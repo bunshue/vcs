@@ -139,12 +139,11 @@ string_html_data = """
         </div>
         <h3>分區3</h3>
         <div class="content">
-        E-Mail：<a href="mailto:mail@test.com.tw">mail</a><br>
-        E-Mail2：<a href="mailto:mail2@test.com.tw">mail2</a><br>
-        <ul class="price">定價：360元 </ul>
-        <img src="http://www.sinaimg.cn/edu/deco/2012/0718/images/logo.jpg">
-        <img src="https://www.epochtimes.com/assets/themes/djy/images/DJY-Web-Logo-new.png">
-        <img src="http://www.csharphelper.com/logo.png">
+            E-Mail1：<a href="mailto:bunshue@gmail.com">mail1</a><br>
+            E-Mail2：<a href="mailto:bunshue@gmail.com">mail2</a><br>
+            <img src="http://www.sinaimg.cn/edu/deco/2012/0718/images/logo.jpg">
+            <img src="https://www.epochtimes.com/assets/themes/djy/images/DJY-Web-Logo-new.png">
+            <img src="http://www.csharphelper.com/logo.png">
         </div>
         <h3>分區4</h3>
         <div class="content">
@@ -167,7 +166,8 @@ string_html_data = """
           <li><a href="https://www.google.com/">Google</a></li>
           <li><a href="https://www.youtube.com/">Youtube</a></li>
         </ul>
-       
+
+        <ul class="price">定價：360元 </ul>
 
         <h3>段落</h3>
         <p id="p1">我是段落一</p>
@@ -178,7 +178,7 @@ string_html_data = """
         <a class="redcolor" href="http://powenko.com/1.html" id="link1">test1</a>
         <a class="bluecolor" href="http://powenko.com/2.html" id="link2">test2</a>
         <a class="redcolor" id="link3" href="http://powenko.com/3.html" id="link3">test3</a>
-        <p><a href="https://www.google.com444" id="linkDtc" target="_blank">DDDD</a></p>
+        <p><a href="https://www.google.com444" id="linkDtc" target="_blank">連線到Google</a></p>
 
         <p class="title">文件標題</p>
         <p class="story">Once upon a time there were three little sisters; and their names were
@@ -202,6 +202,7 @@ print("找全部的粗體<b> 標題<title> 段落<p> 超連結<a>")
 cc = soup.find_all("b")  # 取得 全部 <b></b>
 cc = soup.find_all("title")  # 找全部的標題<title>
 cc = soup.find_all("p")  # 找全部的段落<p>
+# cc = soup.find_all("ul")
 # cc = soup.find_all("a")  # 找全部的超連結<a>
 # cc = soup.find_all("p", limit=5)  # 找全部的段落<p> + 條件
 
@@ -350,7 +351,7 @@ cc = soup.find_all("a", {"class": "sister"})
 show_bs4_data(cc)
 
 print("------------------------------")  # 30個
-# 用find找
+# 用find找 + 條件
 
 print("找超連結<a>+條件 yahoo :")
 cc = soup.find("a", {"href": "https://tw.yahoo.com/"})
@@ -367,10 +368,6 @@ cc = soup.find("a", {"href": "https://www.youtube.com/"})
 print("全部 :", cc)
 print("內容 :", cc.text)
 
-print("------------------------------")  # 30個
-
-# 用find找
-
 print("找下一個超連結<a> + 條件")
 cc = soup.find("a", {"href": "http://example.com/elsie"})
 
@@ -381,10 +378,13 @@ cc = soup.find("a", {"id": "link2"})
 
 show_bs4_data(cc)
 
-# 用select選
-all_links = soup.select("#link3")
 
-show_bs4_data(all_links)
+print("找下一個超連結<a> + 條件")
+cc = soup.find("a", {"href": "https://www.youtube.com/"})
+print("全部 :", cc)
+print("內容 :", cc.text)  # First
+
+print("------------------------------")  # 30個
 
 print("找下一個超連結<a> + 條件")
 all_links = soup.find("a", {"id": "link1"})
@@ -394,9 +394,17 @@ show_bs4_data(all_links)
 print(all_links.get("href"))  # http://example.com/elsie
 print(all_links["href"])  # http://example.com/elsie
 
+print("------------------------------------------------------------")  # 60個
+
+# 用select選
+all_links = soup.select("#link3")
+
+show_bs4_data(all_links)
+
 print("------------------------------")  # 30個
 
 print("用 re 搭配搜尋")
+
 print("搜尋網頁中的 e-mail")
 emails = re.findall(r"[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+", string_html_data)
 for email in emails:
@@ -408,26 +416,25 @@ print(price)
 
 print("------------------------------")  # 30個
 print("---------------h3")  # 15個
-cc = soup.find("h3")
-print("全部 :", cc)
-print("內容 :", cc.text)
+print("找下一個標題<h3>")
+cc = soup.find("h3")  # <h3>標題</h3>
+for _ in cc:
+    print("全部 :", _)
+    print("內容 :", _.text)
 print("---------------blueText")  # 15個
 print(soup.select(".blueText"))  # 尋找class是blueText
 print(soup.select(".blueText")[0].text)  # 尋找class是blueText
 print("---------------a")  # 15個
 cc = soup.find("a", {"target": "_blank"})
-print("全部 :", cc)
-print("內容 :", cc.text)
+for _ in cc:
+    print("全部 :", _)
+    print("內容 :", _.text)
 print("---------------linkDtc")  # 15個
-print(soup.select("#linkDtc"))
-print(soup.select("#linkDtc")[0].text)
+cc = soup.select("#linkDtc")
+for _ in cc:
+    print("全部 :", _)
+    print("內容 :", _.text)
 print("---------------a")  # 15個
-print("---------------ul")  # 15個
-data = soup.find("ul")
-link2 = data.find_all("a")
-print("共 :", len(link2), "個, 分別是 :")
-
-show_bs4_data(link2)
 
 print("------------------------------")  # 30個
 
@@ -490,26 +497,37 @@ print("------------------------------")  # 30個
 
 print("找下一個標題<h4>")
 print(soup.find("h4"))
+
 print("找下一個標題<h4> + 條件")
 print(soup.find("h4", {"class": "pk"}))
 print(soup.find("h4").text)
 
 print("找全部的標題<h4>")
 print(soup.find_all("h4"))
+
 print("找全部的標題<h4> + 條件")
 print(soup.find_all("h4", {"class": "pk"}))
 
 print("---------------")  # 15個
 # 用select選
 
-print("h4:", soup.select("h4"))  # 選全部的h4標籤
-print("#station2:", soup.select("#station2"))  # ←查詢所有 id 為 "station2" 的標籤
-print(".pk:", soup.select(".pk"))  # ←查詢所有 class 為 "pk" 的標籤,  # 尋找class是pk
-print("h4.bk", soup.select("h4.bk"))  # ←查詢所有 class 為 "bk" 的 h4 標籤
-
-print(soup.select("#main button .pk"))
-
-print(soup.select("#main button .pk")[1].text)
+cc = soup.select("h4")
+print("h4:", cc)  # 選全部的h4標籤
+print("---------------")  # 15個
+cc = soup.select("#station2")
+print("#station2:", cc)  # ←查詢所有 id 為 "station2" 的標籤
+print("---------------")  # 15個
+cc = soup.select(".pk")
+print(".pk:", cc)  # ←查詢所有 class 為 "pk" 的標籤,  # 尋找class是pk
+print("---------------")  # 15個
+cc = soup.select("h4.bk")
+print("h4.bk", cc)  # ←查詢所有 class 為 "bk" 的 h4 標籤
+print("---------------")  # 15個
+cc = soup.select("#main button .pk")
+print(cc)
+print("---------------")  # 15個
+cc = soup.select("#main button .pk")[1].text
+print(cc)
 # print(soup.select("#footer a")[0]["href"])
 
 print("------------------------------")  # 30個
@@ -596,16 +614,6 @@ for _ in cc:
 print("------------------------------")  # 30個
 
 # 用find找
-
-print("找下一個標題<h3>")
-print(soup.find("h3"))  # <h3>標題</h3>
-
-print("找下一個超連結<a> + 條件")
-cc = soup.find("a", {"href": "https://www.youtube.com/"})
-print("全部 :", cc)
-print("內容 :", cc.text)  # First
-
-print("------------------------------")  # 30個
 
 # 用select選
 data2 = soup.select("#link1")
