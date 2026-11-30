@@ -370,7 +370,6 @@ print("內容 :", cc.text)
 
 print("找下一個超連結<a> + 條件")
 cc = soup.find("a", {"href": "http://example.com/elsie"})
-
 show_bs4_data(cc)
 
 print("找下一個超連結<a> + 條件")
@@ -383,6 +382,12 @@ print("找下一個超連結<a> + 條件")
 cc = soup.find("a", {"href": "https://www.youtube.com/"})
 print("全部 :", cc)
 print("內容 :", cc.text)  # First
+
+# 用find找
+print("找下一個超連結<a> + 條件")
+cc = soup.find("a", {"href": "https://www.google.com/"})
+print("全部 :", cc)
+print("內容 :", cc.text)
 
 print("------------------------------")  # 30個
 
@@ -561,14 +566,14 @@ print("------------------------------")  # 30個
 
 print("select() title")
 
-print("選<title>")
+print("用select選全部標題<title>")
 cc = soup.select("title")  # 選全部的標題<title>
 
 show_bs4_data(cc)
 
 print("---------------")  # 15個
 
-print("select() 選全部<p>")
+print("用select選全部段落<p>")
 cc = soup.select("p")  # 選全部的段落<p>
 print("含<p>標籤的串列長度 = ", len(cc))
 
@@ -593,6 +598,7 @@ print("------------------------------")  # 30個
 print("select().get()")
 
 print("取得網頁中圖片的位址")
+print("用select選全部圖片<img>")
 cc = soup.select("img")  # 選全部的圖片<img>
 print("共 :", len(cc), "個, 分別是 :")
 for _ in cc:
@@ -601,6 +607,7 @@ for _ in cc:
 
 print("取得網頁中的超連結")
 print("選全部的超連結<a>, 用select選")
+print("用select選全部超連結<a>")
 cc = soup.select("a")  # 選全部的圖片<img>
 print("共 :", len(cc), "個, 分別是 :")
 for _ in cc:
@@ -630,6 +637,145 @@ print(soup.select(".redcolor"))  # class="redcolor"  # 尋找class是redcolor
 print("---------------")  # 15個
 print(soup.select("#link3"))  # id="link3"
 print("---------------")  # 15個
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+# 片段html
+
+string_html_data = "<b class='AAAAA'>David Wang</b>"
+
+soup = BeautifulSoup(string_html_data, "lxml")
+print("整個網頁資料 :", soup)
+
+# 用.取
+tag = soup.b
+print("標籤粗體<b> :",  tag)
+
+print('修改標籤屬性為段落<p>')
+tag.name = "p"
+print("標籤段落<p> :",  tag)
+
+print('修改 欄位 class')
+tag["class"] = "BBBBB"
+print("標籤段落<p> :",  tag)
+
+print('新增欄位 id')
+tag["id"] = "name"
+print("標籤段落<p> :",  tag)
+
+print('刪除欄位 class')
+del tag["class"]
+print("標籤段落<p> :",  tag)
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+soup = BeautifulSoup("<b class='score'>David Wang</b>", "lxml")
+print("整個網頁資料 :", soup)
+
+# 用.取
+tag = soup.b
+print("標籤粗體<b> :",  tag)
+
+print("修改標籤內容")
+tag.string = "Lion-Mouse"
+
+print("標籤粗體<b> :",  tag)
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+string_html_data = "<div id='msg' class='body strikeout'>Hello World!</div>"
+soup = BeautifulSoup(string_html_data, "lxml")
+print("整個網頁資料 :", soup)
+
+# 用.取
+tag = soup.div
+print("標籤分區<div> :", tag)
+print("標籤分區內容", tag.string)
+
+print("------------------------------")  # 30個
+
+# BeautifulSoup物件
+string_html_data = "<div id='msg'>Hello World!</div>"
+soup = BeautifulSoup(string_html_data, "lxml")
+print("整個網頁資料 :", soup)
+
+# 用.取
+tag = soup.div
+print("標籤分區<div> :", tag)
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+soup = BeautifulSoup("<b></b>", "lxml")
+print("整個網頁資料 :", soup)
+
+# 用.取
+tag = soup.b
+tag.append("David")
+print("標籤粗體<b> :",  tag)
+
+new_str = NavigableString(" Wang")
+tag.append(new_str)
+print("標籤粗體<b> :",  tag)
+
+print('建立新標籤<a>')
+new_tag = soup.new_tag("a", href="http://www.google.com")
+tag.append(new_tag)
+print("標籤粗體<b> :",  tag)
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+soup = BeautifulSoup("<p><b>David</b></p>", "lxml")
+print("整個網頁資料 :", soup)
+
+# 用.取
+tag = soup.b
+print("標籤粗體<b> :",  tag)
+
+print('建立新標籤<i>')
+new_tag = soup.new_tag("i")
+print("新標籤<i> :",  new_tag)
+
+print("修改標籤內容")
+new_tag.string = "Mary"
+print("新標籤<i> :",  new_tag)
+
+tag.insert_before(new_tag)
+print("標籤粗體<b> :",  tag)
+
+new_string = soup.new_string("John")
+print("標籤粗體<b> :",  new_string)
+
+tag.insert_after(new_string)
+print("標籤粗體<b> :",  tag)
+
+tag.clear()
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+soup = BeautifulSoup("<p><b>David</b></p>", "lxml")
+print("整個網頁資料 :", soup)
+
+# 用.取
+tag = soup.b
+print("標籤粗體<b> :",  tag)
+
+print('建立新標籤<i>')
+new_tag = soup.new_tag("i")
+print("新標籤<i> :",  new_tag)
+
+print("修改標籤內容")
+new_tag.string = "Mary"
+print("新標籤<i> :",  new_tag)
+
+print("置換標籤")
+tag.replace_with(new_tag)
+print("標籤粗體<b> :",  tag)
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -731,12 +877,6 @@ soup = BeautifulSoup(string_html_data, "html.parser")
 
 print("------------------------------")  # 30個
 
-# 用find找
-print("找下一個超連結<a> + 條件")
-cc = soup.find("a", {"href": "https://www.google.com333/"})
-print("全部 :", cc)
-print("內容 :", cc.text)
-
 print("找全部的超連結<a> +  條件")
 cc = soup.find_all("a", {"class": "red"})
 
@@ -806,14 +946,11 @@ print(
 
 print("------------------------------")  # 30個
 
-
-print("------------------------------")  # 30個
-
 # 用select
-print("多重條件選擇")
-data = soup.select("div div p")  # 尋找 div 標籤裡面的 div 標籤裡面的 p 標籤 三者都要符合的抓出來
-print("共 :", len(data), "個, 分別是 :")
-print(data)
+print("多重條件選擇 div+div+p")
+cc = soup.select("div div p")  # 尋找 div 標籤裡面的 div 標籤裡面的 p 標籤 三者都要符合的抓出來
+
+show_bs4_data(cc)
 
 print("------------------------------")  # 30個
 
@@ -838,22 +975,22 @@ this = soup.find("h2", id="this")
 print("取得h2 this :", this)  # 印出整行資料
 print("取得h2 this :", this.text)  # 只印出text部分
 
+print("---------------")  # 15個
+
 print("找全部的標題<h2>")
 h2s = soup.find_all("h2")  # 取得 全部 <h2></h2>
-length = len(h2s)
-print("共 :", length, "個, 分別是 :")
-for nn in range(length):
-    print(h2s[nn].text)  # 使用索引值, 只印出text部分
-# print("取得全部 h2 :", h2s)        #印出全部資料, 一個list
+
+show_bs4_data(h2s)
+
+print("---------------")  # 15個
 
 # 定位多個標籤，則將標籤打包成一個列表就好了。limit屬性則可以限制數量。
 print("多重取得 + 條件")
 h1_h2s = soup.find_all(["h1", "h2"], limit=3)  # 多重取得, 找全部的 標題1<h1> 或 標題2<h2>
-length = len(h1_h2s)
-print("共 :", length, "個, 分別是 :")
-for nn in range(length):
-    print(h1_h2s[nn].text)  # 使用索引值, 只印出text部分
-# print("取得全部 h1 h2 :", h1_h2s)        #印出全部資料, 一個list
+
+show_bs4_data(h1_h2s)
+
+print("---------------")  # 15個
 
 # 用select_one
 # select_one()使用CSS選擇器的語法來定位節點
@@ -862,12 +999,12 @@ print(h1)
 print("取得<h1>??</h1> :", h1)  # 印出整行資料
 print("取得<h1>??</h1> :", h1.text)  # 只印出text部分
 
+print("用select選全部標題<h2>")
 h2s = soup.select("h2")  # 選全部的h2標籤
-length = len(h2s)
-print("共 :", length, "個, 分別是 :")
-for nn in range(length):
-    print(h2s[nn].text)  # 使用索引值, 只印出text部分
-# print("取得全部 h2 :", h2s)        #印出全部資料, 一個list
+
+show_bs4_data(h2s)
+
+print("---------------")  # 15個
 
 # 用select_one by class
 # class 定位
@@ -2069,7 +2206,7 @@ domain = "{}://{}".format(
 print("domain :", domain)
 
 soup = get_soup_from_url(url)
-# print(soup)
+# print("整個網頁資料 :", soup)
 
 # 用find找
 print("多重取得")
@@ -2806,7 +2943,7 @@ url = "https://www.chinatimes.com/realtimenews/?chdtv"  # 中時新聞網
 html_data = requests.get(url, headers=headers)  # same
 
 soup = BeautifulSoup(html_data.text.encode("utf-8"), "html.parser")
-# print(soup)
+# print("整個網頁資料 :", soup)
 
 cc = soup.select(".article-list a")  # 尋找class是article-list a
 for d in cc:  # 取得新聞連結
@@ -2854,7 +2991,7 @@ print("BeautifulSoup 測試 35 抓圖片範例 合併根目錄位址")
 url = "http://www.xzw.com/fortune/"
 
 soup = get_soup_from_url(url)
-# print(soup)
+# print("整個網頁資料 :", soup)
 
 print("找下一個內容分區元素<div> + 條件")
 constellation = soup.find("div", id="list")
@@ -2902,6 +3039,7 @@ soup = get_soup_from_url(url)
 tag = soup.select_one("h2")
 print("h2 :", tag.text)
 
+print("用select選全部粗體<b>")
 tags = soup.select("b")
 print("b :", tags[0].text)
 
@@ -3059,7 +3197,7 @@ html_data = requests.get(url, headers=headers)
 html_data.encoding = "UTF-8"
 
 soup = BeautifulSoup(html_data.text, "html.parser")
-# print(soup)
+# print("整個網頁資料 :", soup)
 
 soup.find(class_="ACG-mainbox1").find(class_="ACG-maintitle").find("a").string
 
@@ -3076,7 +3214,7 @@ url = "https://acg.gamer.com.tw/billboard.php?t=2&p=iOS"
 html_data = requests.get(url, headers=headers)
 
 soup = BeautifulSoup(html_data.text, "html.parser")
-# print(soup)
+# print("整個網頁資料 :", soup)
 
 # 找到所有遊戲排名標題的標籤
 print("找全部的內容分區元素<div> + 條件")
@@ -3105,7 +3243,7 @@ html_data = requests.get(url, headers=headers)
 
 soup = BeautifulSoup(html_data.text, "lxml")  # 取得物件
 # soup = get_soup_from_url(url)
-# print(soup)
+# print("整個網頁資料 :", soup)
 
 # 取得所有文章程式碼
 print("找全部的xx<article>")
@@ -3196,7 +3334,7 @@ html_data.encoding = "utf-8"  # 避免中文亂碼
 
 soup = BeautifulSoup(html_data.text, "html.parser")
 # soup = BeautifulSoup(html_data.text, "lxml")
-# print(soup)
+# print("整個網頁資料 :", soup)
 
 print("找全部的內容分區元素<div> + 條件")
 titles = soup.find_all("div", class_="title")  # 取得 class 為 title 的 div 內容
@@ -3776,12 +3914,8 @@ print(soup.find("title").text)  # 傳回網頁<title>標籤內的資料
 # 用find找
 print("找全部的標題<h2>")
 h2s = soup.find_all("h2")  # 取得 全部 <h2></h2>
-# print("取得全部 h2 :", h2s)        #印出全部資料, 一個list
 
-length = len(h2s)
-print("共 :", length, "個, 分別是 :")
-for nn in range(length):
-    print(h2s[nn].text)  # 使用索引值, 只印出text部分
+show_bs4_data(h2s)
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -4999,7 +5133,7 @@ url = 'https://siluo.household.yunlin.gov.tw/popul05/List.aspx?Parser=99,5,47,,,
 content = requests.get(url).text
 soup = BeautifulSoup(content, "html.parser")
 
-# print(soup)
+# print("整個網頁資料 :", soup)
 
 links = soup.find_all("li", class_="list_date")    # 文章標題
 for link in links:
@@ -5299,6 +5433,7 @@ html_data = session.get(url)
 
 soup = BeautifulSoup(html_data.text, "html.parser")
 
+print("用select選全部標題<title>")
 titles = soup.select(".title")
 
 for title in titles:
@@ -5319,7 +5454,7 @@ if resp and resp.status_code == 200:
     print(resp.status_code)
     print(resp.text)
     soup = BeautifulSoup(resp.text, "html.parser")
-    # print(soup)
+    # print("整個網頁資料 :", soup)
     try:
         h1 = soup.find("h1")
     except:
@@ -6266,118 +6401,6 @@ for link in photos:
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
-# 片段html
-
-string_html_data = "<p>Hello World!</p>"
-soup = BeautifulSoup(string_html_data, "lxml")
-
-soup = BeautifulSoup("<b class='score'>Joe</b>", "lxml")
-
-# 用.取
-tag = soup.b
-tag.name = "p"
-tag["class"] = "question"
-tag["id"] = "name"
-print(tag)
-del tag["class"]
-print(tag)
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-soup = BeautifulSoup("<b class='score'>Joe</b>", "lxml")
-
-# 用.取
-tag = soup.b
-tag.string = "Mary"
-print(tag)
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-# Tag物件
-# NavigableString物件
-# navigable 可航行的；可操縱的，可駕駛的
-
-string_html_data = "<div id='msg' class='body strikeout'>Hello World!</div>"
-soup = BeautifulSoup(string_html_data, "lxml")
-
-# 用.取
-tag = soup.div
-print(type(tag))
-print(tag)
-print(tag.string)  # 標籤內容
-print(type(tag.string))  # NavigableString型態
-
-print("------------------------------")  # 30個
-
-# BeautifulSoup物件
-string_html_data = "<div id='msg'>Hello World!</div>"
-soup = BeautifulSoup(string_html_data, "lxml")
-
-# 用.取
-tag = soup.div
-print(soup.name)
-print(type(soup))  # BeautifulSoup型態
-
-print("------------------------------")  # 30個
-
-# Comment物件
-string_html_data = "<p><!-- 註解文字 --></p>"
-soup = BeautifulSoup(string_html_data, "lxml")
-
-# 用.取
-comment = soup.p.string
-print(comment)
-print(type(comment))  # Comment型態
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-soup = BeautifulSoup("<b></b>", "lxml")
-
-# 用.取
-tag = soup.b
-tag.append("Joe")
-print(tag)
-new_str = NavigableString(" Chen")
-tag.append(new_str)
-print(tag)
-new_tag = soup.new_tag("a", href="http://www.example.com")
-tag.append(new_tag)
-print(tag)
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-soup = BeautifulSoup("<p><b>One</b></p>", "lxml")
-
-# 用.取
-tag = soup.b
-new_tag = soup.new_tag("i")
-new_tag.string = "Two"
-tag.insert_before(new_tag)
-
-new_string = soup.new_string("Three")
-tag.insert_after(new_string)
-
-tag.clear()
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-soup = BeautifulSoup("<p><b>One</b></p>", "lxml")
-
-# 用.取
-tag = soup.b
-new_tag = soup.new_tag("i")
-new_tag.string = "Two"
-tag.replace_with(new_tag)
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-
 # useful
 def get_text(tag):
     if tag:
@@ -6726,10 +6749,7 @@ print("------------------------------------------------------------")  # 60個
 soup = BeautifulSoup(string_html_data, "html.parser")
 soup = BeautifulSoup(string_html_data, "lxml")
 
-
-# print("整個網頁資料 :", soup)
-print(dir(soup))
-
+print(dir(soup))  # bs4 可以用的函數
 
 # 有卡條件
 print("BeautifulSoup 測試 53")
@@ -6748,3 +6768,7 @@ select 是選全部
 find 是找第一個
 find_all 是找全部
 """
+
+string_html_data = "<p><!-- 註解文字 --></p>"
+
+
