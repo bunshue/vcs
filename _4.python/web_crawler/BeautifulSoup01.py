@@ -218,7 +218,6 @@ string_html_data = """
         and they lived at the bottom of a well.</p>
         <p class="story">...</p>
 
-
     </body>
 </html>
 """
@@ -250,6 +249,17 @@ print("找全部的影像<img>")
 imglist = soup.find_all("img")  # 找全部的圖片<img>,  取得 全部 <img></img>
 
 show_bs4_img_data(imglist)
+
+print("---------------")  # 15個
+
+tags = soup("img")  # 找全部的影像<img>
+print("全部的影像<img>, 共 :", len(tags), "個")
+print(tags)
+for tag in tags:
+    print(tag)
+    print("圖片網址 :", tag.get("src", None))
+    # print("alt屬性 :", tag["alt"])
+    print("屬性 :", tag.attrs)
 
 print("------------------------------")  # 30個
 
@@ -408,14 +418,23 @@ print("內容 :", cc.text)
 print("------------------------------")  # 30個
 
 print("找下一個超連結<a> + 條件")
-all_links = soup.find("a", {"id": "link1"})
-
-show_bs4_data(all_links)
-
-print(all_links.get("href"))  # http://example.com/elsie
-print(all_links["href"])  # http://example.com/elsie
+cc = soup.find("a", {"id": "link1"})
+print("全部 :", cc)
+print("內容 :", cc.text)
+print(cc.get("href"))  # http://example.com/elsie
+print(cc["href"])  # http://example.com/elsie
 
 print("------------------------------------------------------------")  # 60個
+
+# 用select選
+
+print("用select選全部標題<h4>")
+cc = soup.select("h4")
+print("h4:", cc)  # 選全部的h4標籤
+
+print("用select選全部標題<h2>")
+cc = soup.select("h2")  # 選全部的h2標籤
+print("h2:", cc)  # 選全部的h4標籤
 
 # 用select選
 all_links = soup.select("#link3")
@@ -517,23 +536,95 @@ print("------------------------------")  # 30個
 # 用find找
 
 print("找下一個標題<h4>")
-print(soup.find("h4"))
+cc = soup.find("h4")
+print("共 :", len(cc), "個")
+print("全部 :", cc)  # 印出整行資料
+print("內容 :", cc.text)  # 只印出text部分
+
+print("---------------")  # 15個
 
 print("找下一個標題<h4> + 條件")
 print(soup.find("h4", {"class": "pk"}))
 print(soup.find("h4").text)
 
+print("---------------")  # 15個
+
 print("找全部的標題<h4>")
-print(soup.find_all("h4"))
+cc = soup.find_all("h4")
+print("共 :", len(cc), "個")
+print(cc)
 
 print("找全部的標題<h4> + 條件")
-print(soup.find_all("h4", {"class": "pk"}))
+cc = soup.find_all("h4", {"class": "pk"})
+print("共 :", len(cc), "個")
+print(cc)
+
+
+print("找全部的標題<h2>")
+h2s = soup.find_all("h2")  # 取得 全部 <h2></h2>
+
+show_bs4_data(h2s)
+
+print("---------------")  # 15個
+
+# 定位多個標籤，則將標籤打包成一個列表就好了。limit屬性則可以限制數量。
+print("多重取得 + 條件")
+h1_h2s = soup.find_all(["h1", "h2"], limit=3)  # 多重取得, 找全部的 標題1<h1> 或 標題2<h2>
+
+show_bs4_data(h1_h2s)
+
+print("---------------")  # 15個
+
+print("找全部的標題<h4> + 條件")
+cc = soup.find_all("h4", limit=2)  # 取得 全部 <h4></h4> + 條件
+print("共 :", len(cc), "個, 分別是 :")
+for c in cc:  # 列印串列元素內容
+    print("全部 :", c)
+    print("內容 :", c.text)
+
+print("找全部的標題<h4>")
+cc = soup.find_all("h4")  # 取得 全部 <h4></h4>
+print("列印Tag串列 = ", cc)  # 列印串列
+
+print("\n使用Text屬性列印串列元素 : ")
+for c in cc:  # 列印串列元素內容
+    print("全部 :", c)
+    print("內容 :", c.text)
+
+print("\n使用getText()方法列印串列元素 : ")
+for c in cc:
+    print(c.getText())
+
+print("------------------------------")  # 30個
+
+# 用find找
+
+print("找全部的標題<h4> + 條件")  # ???
+cc = soup.find_all(id="content")
+for c in cc:
+    print("全部 :", c)
+    print("內容 :", c.text)
+
+print("------------------------------")  # 30個
+
+
+print("---------------")  # 15個
+
+print("找全部的超連結<a> +  條件")
+cc = soup.find_all("a", {"class": "red"})
+print("共 :", len(cc), "個")
+print(cc)
+
+print("---------------")  # 15個
+
+print("找下一個超連結<a> + 條件")
+cc = soup.find("a", {"href": "https://tw.yahoo.com/"})
+print("取得a 指明 href :", cc)  # 印出整行資料
+print("取得a 指明 href :", cc.text)  # 只印出text部分
 
 print("---------------")  # 15個
 # 用select選
 
-cc = soup.select("h4")
-print("h4:", cc)  # 選全部的h4標籤
 print("---------------")  # 15個
 cc = soup.select("#station2")
 print("#station2:", cc)  # ←查詢所有 id 為 "station2" 的標籤
@@ -752,13 +843,13 @@ print("整個網頁資料 :", soup)
 tag = soup.b
 print("標籤粗體<b> :", tag)
 
-print("建立新標籤<i>")
+print("建立新標籤斜體文字<i>")
 new_tag = soup.new_tag("i")
-print("新標籤<i> :", new_tag)
+print("新標籤斜體文字<i> :", new_tag)
 
 print("修改標籤內容")
 new_tag.string = "Mary"
-print("新標籤<i> :", new_tag)
+print("新標籤斜體文字<i> :", new_tag)
 
 tag.insert_before(new_tag)
 print("標籤粗體<b> :", tag)
@@ -781,13 +872,13 @@ print("整個網頁資料 :", soup)
 tag = soup.b
 print("標籤粗體<b> :", tag)
 
-print("建立新標籤<i>")
+print("建立新標籤斜體文字<i>")
 new_tag = soup.new_tag("i")
-print("新標籤<i> :", new_tag)
+print("新標籤斜體文字<i> :", new_tag)
 
 print("修改標籤內容")
 new_tag.string = "Mary"
-print("新標籤<i> :", new_tag)
+print("新標籤斜體文字<i> :", new_tag)
 
 print("置換標籤")
 tag.replace_with(new_tag)
@@ -928,22 +1019,6 @@ print(soup.select("div img")[0]["src"])  # http://example.com/three.jpg
 print("------------------------------------------------------------")  # 60個
 # 用find找
 
-print("找下一個標題<h1>")
-cc = soup.find("h1")
-print("全部 :", cc)  # 印出整行資料
-print("內容 :", cc.text)  # 只印出text部分
-
-print("有3個, 需要縮小範圍")
-
-print("找全部的超連結<a> +  條件")
-print(soup.find_all("a", {"class": "red"}))
-
-print("有2個, 需要縮小範圍")
-
-print("找下一個超連結<a> + 條件")
-cc = soup.find("a", {"href": "https://easun.org/perl/perl-toc/ch05.html"})
-print("取得a 指明 href :", cc)  # 印出整行資料
-print("取得a 指明 href :", cc.text)  # 只印出text部分
 
 print("------------------------------")  # 30個
 
@@ -975,6 +1050,10 @@ print("找下一個標題<h1>")
 h1 = soup.find("h1")
 print("全部 :", h1)  # 印出整行資料
 print("內容 :", h1.text)  # 只印出text部分
+print("內容 :", h1.string)
+print("內容 :", h1.getText())
+
+# 取得文字, 定位到指定的節點後，可以使用text或string取得文字，或者也可以用getText()
 
 print("尋找符合標籤的第一個節點 find by class")
 # 使用class屬性定位，但因為在Python中已經有class保留字了，所以改用class_
@@ -993,32 +1072,12 @@ print("取得h2 this :", this.text)  # 只印出text部分
 
 print("---------------")  # 15個
 
-print("找全部的標題<h2>")
-h2s = soup.find_all("h2")  # 取得 全部 <h2></h2>
-
-show_bs4_data(h2s)
-
-print("---------------")  # 15個
-
-# 定位多個標籤，則將標籤打包成一個列表就好了。limit屬性則可以限制數量。
-print("多重取得 + 條件")
-h1_h2s = soup.find_all(["h1", "h2"], limit=3)  # 多重取得, 找全部的 標題1<h1> 或 標題2<h2>
-
-show_bs4_data(h1_h2s)
-
-print("---------------")  # 15個
-
 # 用select_one
 # select_one()使用CSS選擇器的語法來定位節點
 h1 = soup.select_one("h1")
 print(h1)
 print("取得<h1>??</h1> :", h1)  # 印出整行資料
 print("取得<h1>??</h1> :", h1.text)  # 只印出text部分
-
-print("用select選全部標題<h2>")
-h2s = soup.select("h2")  # 選全部的h2標籤
-
-show_bs4_data(h2s)
 
 print("---------------")  # 15個
 
@@ -1043,17 +1102,6 @@ print("找下一個標題<h2> + 條件")
 # print(this.find_next_sibling())
 # print(this.find_parent())
 
-# 取得文字
-# 定位到指定的節點後，可以使用text或string取得文字，或者也可以用getText()
-print("找下一個標題<h1>")
-h1 = soup.find("h1")
-print("h1 getText() :", h1.getText())
-print("h1 text :", h1.text)
-print("h1 strint :", h1.string)
-print("內容 :", h1.string)
-print("取得<h1>??</h1> :", h1)  # 印出整行資料
-print("取得<h1>??</h1> :", h1.text)  # 只印出text部分
-
 print("------------------------------")  # 30個
 
 # 取得屬性值
@@ -1065,7 +1113,7 @@ print("取得圖片超連結 取得 img src", img.get("src"))
 
 print("下載圖片 另存新檔")
 filename = img["src"].split("/")[-1]  # 取得圖檔名
-filename2 = "download_foldername/tmp_" + filename
+filename2 = download_foldername + "/tmp_" + filename
 img = requests.get(img["src"])
 with open(filename2, "wb") as file:
     file.write(img.content)
@@ -1074,36 +1122,6 @@ print("圖片下載完成, 檔案 : " + filename2)
 print("------------------------------------------------------------")  # 60個
 # 用find找
 
-print("找下一個標題<h1>")
-cc = soup.find("h1")
-print("資料型態       = ", type(cc))
-print("列印Tag        = ", cc)
-print("Text屬性內容   = ", cc.text)
-print("String屬性內容 = ", cc.string)
-
-print("找全部的標題<h1> + 條件")
-cc = soup.find_all("h1", limit=2)  # 取得 全部 <h1></h1> + 條件
-print("共 :", len(cc), "個, 分別是 :")
-for c in cc:  # 列印串列元素內容
-    print("全部 :", c)
-    print("內容 :", c.text)
-
-print("找全部的標題<h1>")
-cc = soup.find_all("h1")  # 取得 全部 <h1></h1>
-print("資料型態    = ", type(cc))  # 列印資料型態
-print("列印Tag串列 = ", cc)  # 列印串列
-
-print("\n使用Text屬性列印串列元素 : ")
-for c in cc:  # 列印串列元素內容
-    print("全部 :", c)
-    print("內容 :", c.text)
-
-print("\n使用getText()方法列印串列元素 : ")
-for c in cc:
-    print(c.getText())
-
-print("------------------------------")  # 30個
-
 # 用find找
 cc = soup.find(id="author")
 print("全部 :", cc)
@@ -1111,19 +1129,8 @@ print("內容 :", cc.text)
 
 print("------------------------------")  # 30個
 
-# 用find找
-
-print("找全部的標題<h4> + 條件")  # ???
-cc = soup.find_all(id="content")
-for c in cc:
-    print("全部 :", c)
-    print("內容 :", c.text)
-
-print("------------------------------")  # 30個
-
 # 用select選
 cc = soup.select("#author")
-print("資料型態     = ", type(cc))  # 列印資料型態
 print("串列長度     = ", len(cc))  # 列印串列長度
 print("元素資料型態 = ", type(cc[0]))  # 列印元素資料型態
 print("元素內容     = ", cc[0].getText())  # 列印元素內容
@@ -1142,23 +1149,6 @@ print("------------------------------")  # 30個
 # 用select選
 cc = soup.select("#author")
 print(str(cc[0].attrs))
-
-print("------------------------------")  # 30個
-
-
-print("------------------------------")  # 30個
-
-tags = soup("img")  # 找全部的影像<img>
-print("全部的影像<img>, 共 :", len(tags), "個")
-print(tags)
-for tag in tags:
-    print(tag)
-    print("圖片網址 :", tag.get("src", None))
-    # print("alt屬性 :", tag["alt"])
-    print("屬性 :", tag.attrs)
-
-print("------------------------------")  # 30個
-
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -2854,7 +2844,7 @@ for title in titles:
     if cnt > 5:
         break
 
-# 3030
+print("------------------------------")  # 30個
 
 print("找全部的超連結<a> +  條件")
 pages = soup.find_all("a", class_="c-pagination")
@@ -6347,14 +6337,6 @@ print("標籤內容 :", tag.b.string)
 print("URL網址 :", tag.get("href", None))
 print("target屬性 :", tag["target"])
 
-print("------------------------------")  # 30個
-
-# 用find找
-
-print("找下一個標題<h1>")
-h1 = soup.find("h1")
-print(soup.find("h1"))
-print(soup.find("h1").text)
 """
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
