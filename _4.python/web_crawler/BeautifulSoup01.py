@@ -165,252 +165,18 @@ print("BeautifulSoup 測試 讀取本地 html 1")
 # 讀取本地檔案 same, 改成讀出來
 # fp = open("data/my_html_01.html", "r", encoding="utf8")
 # string_html_data = fp.read()
+# fp.close()
 
 string_html_data = """
 <html>
-    <head><meta charset="big-5"><title>網頁標題1</title></head>
-<head>
-    <meta charset="utf-8">
-    <title>網頁標題10</title>
-    <style>
-        h1#author { width:400px; height:50px; text-align:center;
-        background:linear-gradient(to right,yellow,green);
-        }
-        h1#content { width:400px; height:50px;
-        background:linear-gradient(to right,yellow,red); 
-        }
-        section { background:linear-gradient(to right bottom,yellow,gray); }
-    </style>
-</head>
-
-    <body>
-        <h3>分區1</h3>
-        <div class="section" id="main">
-            <img alt="奇摩字典" src="https://s.yimg.com/pv/static/img/dict_sfp_bg_min-201806110627.jpg" width="800" alt="奇摩字典"/>
-            <p>車站選擇</p>
-            <button id="station1"><h4 class="bk">台北</h4></button>
-            <button id="station2"><h4 class="pk">台中</h4></button>
-            <button id="station3"><h4 class="pk">台南</h4></button>
-            <button id="station4"><h4 class="pk">高雄</h4></button>
-        </div>
-        <h3 class="heading" id="this">分區2 常用網頁</h3>
-        
-        <p class="title">常用網頁</p>
-        
-        <p class="story">常用網頁 
-        <a href="https://tw.yahoo.com/" target="_blank" class="usually" id="link1">Yahoo</a>,
-        <a href="https://www.google.com/" target="_blank" class="usually" id="link2">Google</a>,
-        <a href="https://www.youtube.com/" target="_blank" class="usually" id="link3">Youtube</a>.        
-        常用網頁</p>
-        <p class="story">...</p>
-
-        <h3>分區2</h3>
-
-        <div class="section" id="footer">
-            <p>臺北市中正區黎明里北平西路3號</p>
-        </div>
-        <h3>分區3</h3>
-        <div class="content">
-            E-Mail1：<a href="mailto:bunshue@gmail.com">mail1</a><br>
-            E-Mail2：<a href="mailto:bunshue@gmail.com">mail2</a><br>
-            <img src="http://www.sinaimg.cn/edu/deco/2012/0718/images/logo.jpg" width="400">
-            <img src="https://www.epochtimes.com/assets/themes/djy/images/DJY-Web-Logo-new.png">
-            <img src="http://www.csharphelper.com/logo.png">
-        </div>
-        <h3>分區4</h3>
-        <div class="content">
-            <div class="item1">
-                <a href="https://www.youtube.com/" class="red" id="link1">Youtube</a><br>
-                <a href="https://www.google.com/" class="red" id="link2">Google</a>
-            </div>
-            <a href="https://tw.yahoo.com/" class="blue" id="link3"><br><img src="https://s.yimg.com/cv/apiv2/twfrontpage/logo/Yahoo-TW-desktop-homepage@2x-new.png">奇摩</a>
-        </div>
-
-        <h3>超連結</h3>
-        <img src="https://www.cns11643.gov.tw/img/bgH.jpg" width="320" alt="全字庫"><br>
-
-        <h3 class="blueText">常用網站</h3>
-        <ul>
-          <li><a href="https://tw.yahoo.com/">Yahoo</a></li>
-          <li><a href="https://www.google.com/">Google</a></li>
-          <li><a href="https://www.youtube.com/">Youtube</a></li>
-        </ul>
-
-        <ul class="price">定價：360元 </ul>
-
-        <h3>段落</h3>
-        <p id="p1">我是段落一</p>
-        <p id="p2" class="red">我是段落二</p>
-        <p class="title1">The test1</p>
-        <p class="title2">The test2</p>
-        <p class="title3">The test3</p>
-        <a class="redcolor" href="http://powenko.com/1.html" id="link1">test1</a>
-        <a class="bluecolor" href="http://powenko.com/2.html" id="link2">test2</a>
-        <a class="redcolor" id="link3" href="http://powenko.com/3.html" id="link3">test3</a>
-        <p><a href="https://www.google.com444" id="linkDtc" target="_blank">連線到Google</a></p>
-
-
-<div class="surveys" id="surveys">
-
-    <div class="survey" id="q1">
-    <p class="question">
-    <a href="http://example.com/google">第1個問題 google</a></p>
-    <ul class="answer">
-    <li class="response">選擇1a<span>AAAA1</span></li>
-    <li class="response selected">選擇1b<span>BBBB1</span></li>
-    </ul>
-    </div>
-
-    <div class="survey" id="q2">
-    <p class="question">
-    <a href="http://example.com/yahoo">第2個問題 yahoo</a></p>
-    <ul class="answer">
-    <li class="response">選擇2a<span>AAAA2</span></li>
-    <li class="response selected">選擇2b<span>BBBB2</span></li>
-    </ul>
-    </div>
-
-    <div class="survey" id="q3">
-    <p class="question">
-    <a href="http://example.com/wiki">第3個問題 wiki</a></p>
-    <ul class="answer">
-    <li class="response">選擇3a<span>AAAA3</span></li>
-    <li class="response selected">選擇3b<span>BBBB3</span></li>
-       <img class="img-fluid rounded" src="img/yes.png" alt="Yes">
-       <img class="img-fluid rounded" src="img/no.png" alt="No">
-    </ul>
-    </div>
-
-</div>
-
-
-<div class="emails" id="emails">
-    <div class="question">電子郵件清單資訊: </div>
-    abc@example.com
-    <div class="survey" data-custom="important">def@example.com</div>
-    <span class="survey" id="email">ghi@example.com</span>
-</div>
-
-
-    <h1 id="author">朱冶蕙</h1>
-    <img src="picture1.jpg" width="100">
-    
-    <section>
-       <h1 id="content">第一本書</h1>
-       <p>這是<strong>朱冶蕙</strong>老師寫的第二本書</p>
-       <img src="picture2.jpg" width="150"
-    </section>
-    
-    <section>
-       <h1 id="content">第二本書</h1>
-       <p>這是朱冶蕙老師寫的第二本書</p>
-       <img src="picture3.jpg" width="200">
-    </section>
-
-    <a href="https://www.google.com111/">超連結1</a><br>
-    <a href="https://www.google.com222/">超連結2</a><br>
-    <a href="https://www.google.com333/">超連結3</a><br>
-    <a href="https://www.google.com444/">超連結4</a><br>
-    <a href="https://www.google.com555/">超連結5</a><br>
-
-    <p id="p1">段落1</p>
-    <p id="p2" class="red">段落2 p2</p>
-    <p id="p2" class="red">段落3 p3</p>
-    <p id="p1">段落4</p>
-    <p id="p1">段落5</p>
-
-    <img src="https://www.google.com.tw/images/branding/googlelogo/1x/googlelogo_color_272x92dp.png">
-
-        <div class="content">
-            <div class="item1">
-                <a href="http://example.com/one" class="red" id="link1">超連結a</a>
-                <a href="http://example.com/two" class="red" id="link2">超連結b</a>
-            </div>
-            <a href="http://example.com/three" class="blue" id="link3">
-                <img src="https://s.yimg.com/cv/apiv2/twfrontpage/logo/Yahoo-TW-desktop-FP@2x.png">超連結c
-            </a>
-        </div>
-    <div>
-    <p>我是段落</p>
-    <img src="https://www.w3.org/html/logo/downloads/HTML5_Logo_256.png" alt="我是圖片">
-    <a href="http://www.e-happy.com.tw">我是超連結</a>
-    </div>
-
-    <div class="content">
-      <img src="https://easun.org/perl/perl-toc/index_2.png">
-    </div>
-    <p class="header">
-      <h1>h1 : Perl學習手札</h1>
-    </p>
-    <h2 class="heading">h2 : 第一章 : 關於Perl</h2>
-    <h2 class="heading" id="this">h2 : 第二章 : 純量變數</h2>
-    <h2 class="heading">h2 : 第三章 : 串列與陣列</h2>
-    <div class="content">
-      <div class="item1">
-        <a href="https://easun.org/perl/perl-toc/ch04.html" class="red" id="link1">第四章 : 基本的控制結構</a>
-        <br>
-        <a href="https://easun.org/perl/perl-toc/ch05.html" class="red" id="link2">第五章 : 雜湊(Hash)</a>
-      </div>
-      <a href="https://easun.org/perl/perl-toc/ch06.html" class="blue" id="link3">第六章 : 副常式</a>
-      <br>
-    </div>
-    <p id="p1">p1 : 第七章 : 正規表示式</p>
-    <p id="p2" class="red">p2 : 第八章 : 更多關於正規表示式</p>
-    <div class="main">
-     <div class="container">
-      <p>p : 對於我們剛剛提出來的資料結構需求，希望能把相同的東西簡單的存取，並且讓它們能被歸納在一起。陣列正是解決這個問題的方案，也就是把一堆性質接近的變數放在同一個資料結構裡，這樣可以很方便的處理跟存取。</p>
-     </div>
-    </div>
-
-  <!-- Surveys -->
-  <div class="surveys" id="surveys">
-   <div class="survey" id="q1">
-    <p class="question">
-      <a href="http://example.com/google">第1個問題 google</a>
-    </p>
-    <ul class="answer">
-     <li class="response">男 - 
-       <span class="score selected">20</span></li>
-     <li class="response">女 - <span class="score">10</span></li>
-    </ul>
-   </div>
-   <div class="survey" id="q2">
-    <p class="question">
-      <a href="http://example.com/yahoo">第2個問題 yahoo</a></p>
-    <ul class="answer">
-     <li class="response">喜歡 - 
-       <span class="score">40</span></li>
-     <li class="response">普通 - 
-       <span class="score selected">20</span></li>
-     <li class="response">不喜歡 - 
-       <span class="score">0</span></li>
-    </ul>
-   </div>
-   <div class="survey" id="q3">
-    <p class="question">
-      <a href="http://example.com/wiki">第3個問題 wiki</a></p>
-    <ul class="answer">
-     <li class="response">會 - 
-       <span class="score selected">34</span>
-       <img class="img-fluid rounded" src="img/yes.png" alt="Yes">
-     </li>
-     <li class="response">不會 - 
-       <span class="score">6</span>
-       <img class="img-fluid rounded" src="img/no.png" alt="No">
-     </li>
-    </ul>
-   </div>
-  </div>
-  <div class="emails" id="emails">
-    <div class="question">電子郵件清單資訊: </div>
-    abc@example.com
-    <div class="survey" data-custom="important">def@example.com</div>
-    <span class="survey" id="email">ghi@example.com</div>
-  </div>
-
-    </body>
 </html>
 """
+
+# 讀取本地檔案 same, 改成讀出來
+fp = open("data/my_html_01.html", "r", encoding="utf8")
+string_html_data = fp.read()
+fp.close()
+
 soup = BeautifulSoup(string_html_data, "html.parser")
 
 print("------------------------------")  # 30個
@@ -425,25 +191,26 @@ cc = soup.find_all("p")  # 找全部的段落<p>
 # cc = soup.find_all("a")  # 找全部的超連結<a>
 # cc = soup.find_all("p", limit=5)  # 找全部的段落<p> + 條件
 
-show_bs4_data(cc)
+# many show_bs4_data(cc)
 
 print("------------------------------")  # 30個
 
 print("多重取得 超連結<a> + 段落<p> ")
 cc = soup.find_all(["a", "p"])  # 多重取得, 找全部的 超連結<a> 或 段落<p>
-show_bs4_data(cc)
+# many show_bs4_data(cc)
 
 print("------------------------------")  # 30個
 
 tags = soup("img")  # 找全部的影像<img>
 print("全部的影像<img>, 共 :", len(tags), "個")
+""" many
 print(tags)
 for tag in tags:
     print(tag)
     print("圖片網址 :", tag.get("src", None))
     # print("alt屬性 :", tag["alt"])
     print("屬性 :", tag.attrs)
-
+"""
 print("------------------------------")  # 30個
 
 print("搜尋網頁中的 jpg圖片連結")
@@ -518,6 +285,7 @@ print("------------------------------")  # 30個
 print("找全部的超連結<a>")
 cc = soup.find_all("a")  # 找全部的超連結<a>, 取得 全部 <a></a>
 print("共 :", len(cc), "個, 分別是 :")
+""" many
 for _ in cc:
     print("全部 :", _)
     print("內容 :", _.text)
@@ -532,7 +300,7 @@ for _ in cc:
         if ".jpg" in _["href"]:
             print("cc :", _["href"])
             target = _["href"]
-
+"""
 
 print("------------------------------")  # 30個
 # 用find找 + 條件
@@ -586,16 +354,12 @@ print("------------------------------------------------------------")  # 60個
 
 # 用select選
 
-print("用select選全部標題<h4>")
-cc = soup.select("h4")
-print("h4:", cc)  # 選全部的h4標籤
+print("用select選全部標題<h3>")
+cc = soup.select("h3")  # 選全部的h3標籤
+print("h3:", cc)  # 選全部的h3標籤
 
-print("用select選全部標題<h2>")
-cc = soup.select("h2")  # 選全部的h2標籤
-print("h2:", cc)  # 選全部的h4標籤
-
-# 用select選
-all_links = soup.select("#link3")
+print('用select選')
+all_links = soup.select("#link1")
 
 show_bs4_data(all_links)
 
@@ -622,8 +386,9 @@ for _ in cc:
 print("---------------blueText")  # 15個
 print(soup.select(".blueText"))  # 有點 尋找class是blueText
 print(soup.select(".blueText")[0].text)  # 尋找class是blueText
-print("---------------linkDtc")  # 15個
-cc = soup.select("#linkDtc")
+
+print("找 id = footer")  # 15個
+cc = soup.select("#footer")
 for _ in cc:
     print("全部 :", _)
     print("內容 :", _.text)
@@ -688,79 +453,65 @@ print("內容 :", cc.text)  # 傳回網頁<title>標籤內的資料
 print("------------------------------")  # 30個
 # 用find找
 
-print("找下一個標題<h4>")
-cc = soup.find("h4")
+print("找下一個標題<h3>")
+cc = soup.find("h3")
 print("共 :", len(cc), "個")
 print("全部 :", cc)  # 印出整行資料
 print("內容 :", cc.text)  # 只印出text部分
 
 print("---------------")  # 15個
 
-print("找下一個標題<h4> + 條件")
-print(soup.find("h4", {"class": "pk"}))
-print(soup.find("h4").text)
+print("找下一個標題<h3> + 條件")
+print(soup.find("h3", {"class": "pk"}))
+print(soup.find("h3").text)
 
 print("---------------")  # 15個
 
-print("找全部的標題<h4>")
-cc = soup.find_all("h4")
+print("找全部的標題<h3>")
+cc = soup.find_all("h3")  # 取得 全部 <h3></h3>
 print("共 :", len(cc), "個")
-print(cc)
-
-print("找全部的標題<h4> + 條件")
-cc = soup.find_all("h4", {"class": "pk"})
-print("共 :", len(cc), "個")
-print(cc)
-
-
-print("找全部的標題<h2>")
-h2s = soup.find_all("h2")  # 取得 全部 <h2></h2>
-
-show_bs4_data(h2s)
-
-print("---------------")  # 15個
-
-# 定位多個標籤，則將標籤打包成一個列表就好了。limit屬性則可以限制數量。
-print("多重取得 + 條件")
-h1_h2s = soup.find_all(["h1", "h2"], limit=3)  # 多重取得, 找全部的 標題1<h1> 或 標題2<h2>
-
-show_bs4_data(h1_h2s)
-
-print("---------------")  # 15個
-
-print("找全部的標題<h4> + 條件")
-cc = soup.find_all("h4", limit=2)  # 取得 全部 <h4></h4> + 條件
-print("共 :", len(cc), "個, 分別是 :")
-for c in cc:  # 列印串列元素內容
-    print("全部 :", c)
-    print("內容 :", c.text)
-
-print("找全部的標題<h4>")
-cc = soup.find_all("h4")  # 取得 全部 <h4></h4>
-print("列印Tag串列 = ", cc)  # 列印串列
 
 print("\n使用Text屬性列印串列元素 : ")
 for c in cc:  # 列印串列元素內容
     print("全部 :", c)
     print("內容 :", c.text)
+    print(c.getText())  # 使用getText()方法列印串列元素
+    print("---------------")  # 15個
 
-print("\n使用getText()方法列印串列元素 : ")
-for c in cc:
-    print(c.getText())
+print("找全部的標題<h3> + 條件a")
+cc = soup.find_all("h3", {"class": "pk"})
+print("共 :", len(cc), "個")
+print(cc)
+
+print("找全部的標題<h3> + 條件b")
+cc = soup.find_all("h3", limit=2)  # 取得 全部 <h3></h3> + 條件
+print("共 :", len(cc), "個, 分別是 :")
+for c in cc:  # 列印串列元素內容
+    print("全部 :", c)
+    print("內容 :", c.text)
+
+print("---------------")  # 15個
+
+# 定位多個標籤，則將標籤打包成一個列表就好了。limit屬性則可以限制數量。
+print("多重取得 + 條件")
+h1_h3s = soup.find_all(["h1", "h3"], limit=3)  # 多重取得, 找全部的 標題1<h1> 或 標題2<h3>
+
+show_bs4_data(h1_h3s)
 
 print("------------------------------")  # 30個
 
 # 用find找
 
-print("找全部的標題<h4> + 條件")  # ???
-cc = soup.find_all(id="content")
+print("找全部的標籤 + id條件")
+cc = soup.find_all(id="link1")
 for c in cc:
     print("全部 :", c)
     print("內容 :", c.text)
 
 print("------------------------------")  # 30個
 
-print(soup("a", limit=2))  # 找全部的超連結<a> + 條件
+cc = soup("a", limit=2)  # 找全部的超連結<a> + 條件
+print(cc)
 
 print("------------------------------")  # 30個
 
@@ -783,15 +534,28 @@ print("---------------")  # 15個
 cc = soup.select(".pk")
 print(".pk:", cc)  # ←查詢所有 class 為 "pk" 的標籤,  # 有點 尋找class是pk
 print("---------------")  # 15個
-cc = soup.select("h4.bk")
-print("h4.bk", cc)  # ←查詢所有 class 為 "bk" 的 h4 標籤
+cc = soup.select("h3.bk")
+print("h3.bk", cc)  # ←查詢所有 class 為 "bk" 的 h3 標籤
 print("---------------")  # 15個
 cc = soup.select("#main button .pk")
 print(cc)
 print("---------------")  # 15個
 cc = soup.select("#main button .pk")[1].text
 print(cc)
-# print(soup.select("#footer a")[0]["href"])
+
+print("找標籤 id='footer'")
+cc = soup.select("#footer")
+for _ in cc:
+    print(_)
+
+print("找標籤 id='footer', 裡面的超連結<a>")
+print(soup.select("#footer a"))
+
+print("找標籤 id='footer', 裡面的超連結<a> 第0個")
+print(soup.select("#footer a")[0])
+
+print("找標籤 id='footer', 裡面的超連結<a> 第0個 的 href")
+print(soup.select("#footer a")[0]["href"])
 
 print("------------------------------")  # 30個
 
@@ -826,7 +590,7 @@ print("用select選全部段落<p>")
 cc = soup.select("p")  # 選全部的段落<p>
 print("含<p>標籤的串列長度 = ", len(cc))
 
-show_bs4_data(cc)
+# many show_bs4_data(cc)
 
 print("---------------")  # 15個
 
@@ -839,7 +603,7 @@ print("---------------")  # 15個
 print("選<.red>")
 cc = soup.select(".red")  # 有點 尋找class是red
 
-show_bs4_data(cc)
+# many show_bs4_data(cc)
 
 print("------------------------------")  # 30個
 
@@ -850,6 +614,7 @@ print("取得網頁中圖片的位址")
 print("用select選全部圖片<img>")
 cc = soup.select("img")  # 選全部的圖片<img>
 print("共 :", len(cc), "個, 分別是 :")
+""" many
 for _ in cc:
     print(_.get("src"))
     # print(_["src"]) same
@@ -866,7 +631,7 @@ for _ in cc:
     print(_.get("href"))
     # print(_["href"]) same
     print("---------------")  # 15個
-
+"""
 print("------------------------------")  # 30個
 
 # 用find找
@@ -883,7 +648,7 @@ print("------------------------------")  # 30個
 
 print(soup.select(".redcolor"))  # class="redcolor"  # 有點 尋找class是redcolor
 print("---------------")  # 15個
-print(soup.select("#link3"))  # id="link3"
+print(soup.select("#link1"))  # id="link1"
 print("---------------")  # 15個
 
 print("------------------------------")  # 30個
@@ -918,15 +683,18 @@ print("------------------------------------------------------------")  # 60個
 
 print("取得超連結")
 cc = soup.select("#link1")
-print("取得link1 :", cc)  # 印出整行資料
-print("取得link1 text :", cc[0].text)  # 只印出text部分
-print("取得link1 get :", cc[0].get("href"))  # https://easun.org/perl/perl-toc/ch01.html
-print("取得link1 href :", cc[0]["href"])  # https://easun.org/perl/perl-toc/ch01.html
+print("共 :", len(cc), "個, 分別是 :")
+for  _ in cc:
+    print("取得link1 text :", _.text)  # 只印出text部分
+    print("取得link1 get :", _.get("href"))
+    print("取得link1 href :", _["href"])
+    print("---------------")  # 15個
 
 print("取得圖片超連結")
-print(
-    "取得div img :", soup.select("div img")[0]["src"]
-)  # https://easun.org/perl/perl-toc/index_2.png
+cc = soup.select("div img")
+for _ in cc:
+    print("取得div img :", _["src"])
+    print("---------------")  # 15個
 
 print("------------------------------")  # 30個
 
@@ -934,7 +702,7 @@ print("------------------------------")  # 30個
 print("多重條件選擇 div+div+p")
 cc = soup.select("div div p")  # 尋找 div 標籤裡面的 div 標籤裡面的 p 標籤 三者都要符合的抓出來
 
-show_bs4_data(cc)
+# many show_bs4_data(cc)
 
 print("------------------------------")  # 30個
 
@@ -952,7 +720,7 @@ print("尋找符合標籤的第一個節點 find by class")
 # 使用class屬性定位，但因為在Python中已經有class保留字了，所以改用class_
 
 print("找下一個內容分區元素<div> + 條件")
-cc = soup.find("div", class_="container")
+cc = soup.find("div", class_="content")
 print("共 :", len(cc), "個, 分別是 :")
 for _ in cc:
     print("全部 :", _)
@@ -1693,9 +1461,8 @@ tag_list = soup.find_all(text=email_regexp)
 print(tag_list)
 
 
-print('aaaa 1669 survey')
+print('aaaa 1466 survey')
 sys.exit()
-
 
 print("------------------------------------------------------------")  # 60個
 print("片段html ST")
