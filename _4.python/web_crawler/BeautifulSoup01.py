@@ -162,6 +162,10 @@ print("BeautifulSoup 測試 讀取本地 html 1")
 
 # data/my_html_01.html
 
+# 讀取本地檔案 same, 改成讀出來
+# fp = open("data/my_html_01.html", "r", encoding="utf8")
+# string_html_data = fp.read()
+
 string_html_data = """
 <html>
     <head><meta charset="big-5"><title>網頁標題1</title></head>
@@ -246,6 +250,48 @@ string_html_data = """
         <p><a href="https://www.google.com444" id="linkDtc" target="_blank">連線到Google</a></p>
 
 
+<div class="surveys" id="surveys">
+
+    <div class="survey" id="q1">
+    <p class="question">
+    <a href="http://example.com/google">第1個問題 google</a></p>
+    <ul class="answer">
+    <li class="response">選擇1a<span>AAAA1</span></li>
+    <li class="response selected">選擇1b<span>BBBB1</span></li>
+    </ul>
+    </div>
+
+    <div class="survey" id="q2">
+    <p class="question">
+    <a href="http://example.com/yahoo">第2個問題 yahoo</a></p>
+    <ul class="answer">
+    <li class="response">選擇2a<span>AAAA2</span></li>
+    <li class="response selected">選擇2b<span>BBBB2</span></li>
+    </ul>
+    </div>
+
+    <div class="survey" id="q3">
+    <p class="question">
+    <a href="http://example.com/wiki">第3個問題 wiki</a></p>
+    <ul class="answer">
+    <li class="response">選擇3a<span>AAAA3</span></li>
+    <li class="response selected">選擇3b<span>BBBB3</span></li>
+       <img class="img-fluid rounded" src="img/yes.png" alt="Yes">
+       <img class="img-fluid rounded" src="img/no.png" alt="No">
+    </ul>
+    </div>
+
+</div>
+
+
+<div class="emails" id="emails">
+    <div class="question">電子郵件清單資訊: </div>
+    abc@example.com
+    <div class="survey" data-custom="important">def@example.com</div>
+    <span class="survey" id="email">ghi@example.com</span>
+</div>
+
+
     <h1 id="author">朱冶蕙</h1>
     <img src="picture1.jpg" width="100">
     
@@ -315,6 +361,52 @@ string_html_data = """
       <p>p : 對於我們剛剛提出來的資料結構需求，希望能把相同的東西簡單的存取，並且讓它們能被歸納在一起。陣列正是解決這個問題的方案，也就是把一堆性質接近的變數放在同一個資料結構裡，這樣可以很方便的處理跟存取。</p>
      </div>
     </div>
+
+  <!-- Surveys -->
+  <div class="surveys" id="surveys">
+   <div class="survey" id="q1">
+    <p class="question">
+      <a href="http://example.com/google">第1個問題 google</a>
+    </p>
+    <ul class="answer">
+     <li class="response">男 - 
+       <span class="score selected">20</span></li>
+     <li class="response">女 - <span class="score">10</span></li>
+    </ul>
+   </div>
+   <div class="survey" id="q2">
+    <p class="question">
+      <a href="http://example.com/yahoo">第2個問題 yahoo</a></p>
+    <ul class="answer">
+     <li class="response">喜歡 - 
+       <span class="score">40</span></li>
+     <li class="response">普通 - 
+       <span class="score selected">20</span></li>
+     <li class="response">不喜歡 - 
+       <span class="score">0</span></li>
+    </ul>
+   </div>
+   <div class="survey" id="q3">
+    <p class="question">
+      <a href="http://example.com/wiki">第3個問題 wiki</a></p>
+    <ul class="answer">
+     <li class="response">會 - 
+       <span class="score selected">34</span>
+       <img class="img-fluid rounded" src="img/yes.png" alt="Yes">
+     </li>
+     <li class="response">不會 - 
+       <span class="score">6</span>
+       <img class="img-fluid rounded" src="img/no.png" alt="No">
+     </li>
+    </ul>
+   </div>
+  </div>
+  <div class="emails" id="emails">
+    <div class="question">電子郵件清單資訊: </div>
+    abc@example.com
+    <div class="survey" data-custom="important">def@example.com</div>
+    <span class="survey" id="email">ghi@example.com</div>
+  </div>
 
     </body>
 </html>
@@ -937,73 +1029,6 @@ cc = soup.select("#author")
 print(str(cc[0].attrs))
 
 print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-print("BeautifulSoup 測試 讀取本地 html 2")
-
-# data/my_html_02.html
-
-# 讀取本地檔案 same, 改成讀出來
-# fp = open("data/my_html_02.html", "r", encoding="utf8")
-# string_html_data = fp.read()
-
-string_html_data = """
-<html>
-
-<head><meta charset="big-5"><title>網頁標題2</title></head>
-
-<body>
-<div class="surveys" id="surveys">
-
-    <div class="survey" id="q1">
-    <p class="question">
-    <a href="http://example.com/google">第1個問題 google</a></p>
-    <ul class="answer">
-    <li class="response">選擇1a<span>AAAA1</span></li>
-    <li class="response selected">選擇1b<span>BBBB1</span></li>
-    </ul>
-    </div>
-
-    <div class="survey" id="q2">
-    <p class="question">
-    <a href="http://example.com/yahoo">第2個問題 yahoo</a></p>
-    <ul class="answer">
-    <li class="response">選擇2a<span>AAAA2</span></li>
-    <li class="response selected">選擇2b<span>BBBB2</span></li>
-    </ul>
-    </div>
-
-    <div class="survey" id="q3">
-    <p class="question">
-    <a href="http://example.com/wiki">第3個問題 wiki</a></p>
-    <ul class="answer">
-    <li class="response">選擇3a<span>AAAA3</span></li>
-    <li class="response selected">選擇3b<span>BBBB3</span></li>
-       <img class="img-fluid rounded" src="img/yes.png" alt="Yes">
-       <img class="img-fluid rounded" src="img/no.png" alt="No">
-    </ul>
-    </div>
-
-</div>
-  
-<div class="emails" id="emails">
-    <div class="question">電子郵件清單資訊: </div>
-    abc@example.com
-    <div class="survey" data-custom="important">def@example.com</div>
-    <span class="survey" id="email">ghi@example.com</span>
-</div>
-
-</body>
-</html>
-"""
-
-# print("檔案內容:")
-# print(string_html_data)
-
-print("------------------------------")  # 30個
-
-# 搜尋HTML標籤
-soup = BeautifulSoup(string_html_data, "lxml")
 
 print("找下一個超連結<a>")
 tag_a = soup.find("a")  # 只能找全部的第一個超連結<a>
@@ -1013,7 +1038,7 @@ print("內容 :", tag_a.string)
 
 print("---------------")  # 15個
 
-# 搜尋HTML標籤的id屬性
+print('搜尋HTML標籤的id屬性')
 
 tag_div = soup.find(id="q1")
 print("找下一個超連結<a> q1")
@@ -1093,22 +1118,6 @@ print("內容 :", tag_a.string)
 
 print("---------------")  # 15個
 
-
-# 使用函數建立搜尋條件
-def is_secondary_question(tag):
-    cc1 = tag.has_attr("href")
-    cc2 = tag.get("href") == "http://example.com/yahoo"
-    print(cc1, cc2)
-    return tag.has_attr("href") and tag.get("href") == "http://example.com/yahoo"
-
-
-print("is_secondary_question")
-tag_a = soup.find(is_secondary_question)
-print("tag_a :", tag_a)
-print(tag_a.prettify())  # pretty打印
-
-print("---------------")  # 15個
-
 print("找出所有問卷的題目字串")
 print("找全部的段落<p> + 條件")
 tag_list = soup.find_all("p", class_="question")  # 找 <p>段落 class為"question"
@@ -1135,11 +1144,7 @@ for tag in tag_list:
 
 print("------------------------------------------------------------")  # 60個
 
-# html 承上
-
-soup = BeautifulSoup(string_html_data, "lxml")
-
-# 使用childen屬性取得子標籤
+print('使用childen屬性取得子標籤')
 tag_div = soup.select("#q2")  # 找到第2題
 tag_ul = tag_div[0].ul  # 走訪到之下的<ul>
 for child in tag_ul.children:
@@ -1147,7 +1152,7 @@ for child in tag_ul.children:
 
 print("------------------------------")  # 30個
 
-# 使用childen屬性取得子標籤
+print('使用childen屬性取得子標籤')
 tag_div = soup.select("#q2")  # 找到第2題
 tag_ul = tag_div[0].ul  # 走訪到之下的<ul>
 for child in tag_ul.children:
@@ -1156,14 +1161,14 @@ for child in tag_ul.children:
 
 print("------------------------------")  # 30個
 
-# 使用屬性向下走訪
+print('使用屬性向下走訪')
 print(soup.html.head.meta["charset"])
 # 使用div屬性取得第1個<div>標籤
-print("內容 :", soup.html.body.div.div.p.a.string)
+# print("內容 :", soup.html.body.div.div.p.a.string)
 
 print("------------------------------")  # 30個
 
-# 使用屬性取得所有子標籤
+print('使用屬性取得所有子標籤')
 tag_div = soup.select("#q2")  # 找到第2題
 tag_ul = tag_div[0].ul  # 走訪到之下的<ul>
 for child in tag_ul.contents:
@@ -1172,7 +1177,7 @@ for child in tag_ul.contents:
 
 print("------------------------------")  # 30個
 
-# 使用屬性取得所有子標籤
+print('使用屬性取得所有子標籤')
 tag_div = soup.select("#q2")  # 找到第2題
 tag_ul = tag_div[0].ul  # 走訪到之下的<ul>
 for child in tag_ul.children:
@@ -1186,7 +1191,7 @@ for child in tag_ul.children:
 
 print("------------------------------")  # 30個
 
-# 使用屬性取得所有子孫標籤
+print('使用屬性取得所有子孫標籤')
 tag_div = soup.select("#q2")  # 找到第2題
 tag_ul = tag_div[0].ul  # 走訪到之下的<ul>
 for child in tag_ul.descendants:
@@ -1195,7 +1200,7 @@ for child in tag_ul.descendants:
 
 print("------------------------------")  # 30個
 
-# 使用屬性取得所有子孫的文字內容
+print('使用屬性取得所有子孫的文字內容')
 tag_div = soup.select("#q2")  # 找到第2題
 tag_ul = tag_div[0].ul  # 走訪到之下的<ul>
 for string in tag_ul.strings:
@@ -1235,7 +1240,7 @@ print(third_li)
 
 print("------------------------------")  # 30個
 
-# 呼叫next_siblings()函數取得所有兄弟標籤
+print('呼叫next_siblings()函數取得所有兄弟標籤')
 for tag in first_li.find_next_siblings():
     print(tag.name, tag.span.string)
 
@@ -1262,52 +1267,41 @@ for tag in third_li.find_previous_siblings():
 """
 print("------------------------------")  # 30個
 
+print('用點找html')
 tag_html = soup.html  # 找到第<html>標籤
 print(type(tag_html), tag_html.name)
 
-tag_next = tag_html.next_element.next_element
-print(type(tag_next), tag_next.name)
-
+print('用點找title')
 tag_title = soup.title  # 找到第<title>標籤
 print(type(tag_title), tag_title.name)
 
+print('用點找html的.next_element.next_element')
+tag_next = tag_html.next_element.next_element
+print(type(tag_next), tag_next.name)
+
+print('用點找html的.next_element.next_element')
 tag_previous = tag_title.previous_element.previous_element
 print(type(tag_previous), tag_previous.name)
 
 print("------------------------------")  # 30個
 
 tag_div = soup.find(id="emails")
+print("共 :", len(tag_div), "個, 分別是 :")
 for element in tag_div.next_elements:
+    continue
     if not isinstance(element, NavigableString):
         print(element.name)
 
 print("------------------------------")  # 30個
 
 tag_div = soup.find(id="q1")
+print("共 :", len(tag_div), "個, 分別是 :")
 for element in tag_div.previous_elements:
+    continue
     if not isinstance(element, NavigableString):
         print(element.name)
 
 print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-print("BeautifulSoup 測試 讀取本地 html 1")
-
-# 讀取遠端檔案
-# html_data = requests.get("https://fchart.github.io/ML/Surveys.html")
-# html_data.encoding = "utf8"
-# soup = BeautifulSoup(html_data.text, "lxml")
-
-# 讀取本地檔案 same, 改成讀出來
-# 讀取本地檔案
-with open("data/Surveys.html", "r", encoding="utf8") as fp:
-    soup = BeautifulSoup(fp, "lxml")
-    # print("整個網頁資料 :", soup)
-
-print("網頁標題 :", soup.title)  # 用來檢查是否有抓到正確的資料
-print(soup)
-
-print("------------------------------")  # 30個
 
 # <p>全部 : <p class="question"><a href="http://example.com/google">第1個問題 google</a></p>
 # <a>全部 :                     <a href="http://example.com/google">第1個問題 google</a>
@@ -1332,13 +1326,13 @@ print("全部 :", tag_p)
 print("段落<p>內找連結<a>")
 tag_a = tag_p.find("a")
 print("全部 :", tag_a)
-print("內容 :", tag_p.a.text)
-print("內容 :", tag_a.text)
+# print("內容 :", tag_p.a.text)
+# print("內容 :", tag_a.text)
 
 print("------------------------------")  # 30個
 
 print("走訪下一層HTML標籤")
-print("內容 :", soup.html.body.div.div.p.a.text)
+# print("內容 :", soup.html.body.div.div.p.a.text)
 
 print("------------------------------")  # 30個
 
@@ -1374,7 +1368,7 @@ print("內容 :", tag_span.text)
 # 搜尋第2題的第1個<span>標籤
 tag_div = soup.find(id="q2")
 tag_span = tag_div.find(class_="score")
-print("內容 :", tag_span.text)
+# NG print("內容 :", tag_span.text)
 
 print("------------------------------")  # 30個
 
@@ -1535,7 +1529,7 @@ print(tag_list)
 print("---------------")  # 15個
 print("cccc")
 print(tag_list[0].string)
-print("內容 :", tag_span.string)
+# NG print("內容 :", tag_span.string)
 
 tag = soup.find(href=url_regexp)
 print(tag["href"], tag.text)
@@ -1575,7 +1569,7 @@ for tag_div in tag_first_div:
     print("---------------")  # 15個
 
 tag_div = tag_first_div.select("div:nth-of-type(3)")
-print(tag_div[0].prettify())  # pretty打印
+# NG print(tag_div[0].prettify())  # pretty打印
 
 print("------------------------------")  # 30個
 
@@ -1697,6 +1691,11 @@ print("---------------")  # 15個
 
 tag_list = soup.find_all(text=email_regexp)
 print(tag_list)
+
+
+print('aaaa 1669 survey')
+sys.exit()
+
 
 print("------------------------------------------------------------")  # 60個
 print("片段html ST")
@@ -6508,3 +6507,36 @@ print("BeautifulSoup 測試 01 抓取一個網頁的所有圖片檔")
 # .split("/")[-1]
 
 # f = open(img_filename, "wb")  # 使用 open 設定以二進位格式寫入圖片檔案
+# soup = BeautifulSoup(string_html_data, "lxml")
+
+
+
+# 使用函數建立搜尋條件
+def is_secondary_question(tag):
+    cc1 = tag.has_attr("href")
+    cc2 = tag.get("href") == "http://example.com/yahoo"
+    print(cc1, cc2)
+    return tag.has_attr("href") and tag.get("href") == "http://example.com/yahoo"
+
+
+
+
+
+"""
+print("BeautifulSoup 測試 讀取本地 html 1")
+
+# 讀取遠端檔案
+# html_data = requests.get("https://fchart.github.io/ML/Surveys.html")
+# html_data.encoding = "utf8"
+# soup = BeautifulSoup(html_data.text, "lxml")
+
+# 讀取本地檔案 same, 改成讀出來
+# 讀取本地檔案
+with open("data/Surveys.html", "r", encoding="utf8") as fp:
+    soup = BeautifulSoup(fp, "lxml")
+    # print("整個網頁資料 :", soup)
+
+print("網頁標題 :", soup.title)  # 用來檢查是否有抓到正確的資料
+print(soup)
+"""
+
