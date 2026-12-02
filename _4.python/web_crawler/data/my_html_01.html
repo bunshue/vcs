@@ -1,6 +1,20 @@
 <!DOCTYPE html>
 <html>
     <head><meta charset="big-5"><title>網頁標題1</title></head>
+<head>
+    <meta charset="utf-8">
+    <title>網頁標題10</title>
+    <style>
+        h1#author { width:400px; height:50px; text-align:center;
+        background:linear-gradient(to right,yellow,green);
+        }
+        h1#content { width:400px; height:50px;
+        background:linear-gradient(to right,yellow,red); 
+        }
+        section { background:linear-gradient(to right bottom,yellow,gray); }
+    </style>
+</head>
+
     <body>
         <h3>分區1</h3>
         <div class="section" id="main">
@@ -11,7 +25,19 @@
             <button id="station3"><h4 class="pk">台南</h4></button>
             <button id="station4"><h4 class="pk">高雄</h4></button>
         </div>
+        <h3 class="heading" id="this">分區2 常用網頁</h3>
+        
+        <p class="title">常用網頁</p>
+        
+        <p class="story">常用網頁 
+        <a href="https://tw.yahoo.com/" target="_blank" class="usually" id="link1">Yahoo</a>,
+        <a href="https://www.google.com/" target="_blank" class="usually" id="link2">Google</a>,
+        <a href="https://www.youtube.com/" target="_blank" class="usually" id="link3">Youtube</a>.        
+        常用網頁</p>
+        <p class="story">...</p>
+
         <h3>分區2</h3>
+
         <div class="section" id="footer">
             <p>臺北市中正區黎明里北平西路3號</p>
         </div>
@@ -34,10 +60,6 @@
 
         <h3>超連結</h3>
         <img src="https://www.cns11643.gov.tw/img/bgH.jpg" width="320" alt="全字庫"><br>
-        <img src="data/google.jpg" width="400" alt="Google"><br>
-        <a href="https://tw.yahoo.com/" target="_blank">Yahoo</a><br>
-        <a href="https://www.google.com/" target="_blank">Google</a><br>
-        <a href="https://www.youtube.com/" target="_blank">Youtube</a><br>
 
         <h3 class="blueText">常用網站</h3>
         <ul>
@@ -59,15 +81,82 @@
         <a class="redcolor" id="link3" href="http://powenko.com/3.html" id="link3">test3</a>
         <p><a href="https://www.google.com444" id="linkDtc" target="_blank">連線到Google</a></p>
 
-        <p class="title">文件標題</p>
-        <p class="story">Once upon a time there were three little sisters; and their names were
-        <a href="http://example.com/elsie" class="sister" id="link1">Elsie</a>,
-        <a href="http://example.com/lacie" class="sister" id="link2">Lacie</a> and
-        <a href="http://example.com/tillie" class="sister" id="link3">Tillie</a>;
-        and they lived at the bottom of a well.</p>
-        <p class="story">...</p>
+
+    <h1 id="author">朱冶蕙</h1>
+    <img src="picture1.jpg" width="100">
+    
+    <section>
+       <h1 id="content">第一本書</h1>
+       <p>這是<strong>朱冶蕙</strong>老師寫的第二本書</p>
+       <img src="picture2.jpg" width="150"
+    </section>
+    
+    <section>
+       <h1 id="content">第二本書</h1>
+       <p>這是朱冶蕙老師寫的第二本書</p>
+       <img src="picture3.jpg" width="200">
+    </section>
+
+    <a href="https://www.google.com111/">超連結1</a><br>
+    <a href="https://www.google.com222/">超連結2</a><br>
+    <a href="https://www.google.com333/">超連結3</a><br>
+    <a href="https://www.google.com444/">超連結4</a><br>
+    <a href="https://www.google.com555/">超連結5</a><br>
+
+    <p id="p1">段落1</p>
+    <p id="p2" class="red">段落2 p2</p>
+    <p id="p2" class="red">段落3 p3</p>
+    <p id="p1">段落4</p>
+    <p id="p1">段落5</p>
+
+    <img src="https://www.google.com.tw/images/branding/googlelogo/1x/googlelogo_color_272x92dp.png">
+
+        <div class="content">
+            <div class="item1">
+                <a href="http://example.com/one" class="red" id="link1">超連結a</a>
+                <a href="http://example.com/two" class="red" id="link2">超連結b</a>
+            </div>
+            <a href="http://example.com/three" class="blue" id="link3">
+                <img src="https://s.yimg.com/cv/apiv2/twfrontpage/logo/Yahoo-TW-desktop-FP@2x.png">超連結c
+            </a>
+        </div>
+    <div>
+    <p>我是段落</p>
+    <img src="https://www.w3.org/html/logo/downloads/HTML5_Logo_256.png" alt="我是圖片">
+    <a href="http://www.e-happy.com.tw">我是超連結</a>
+    </div>
+
+    <div class="content">
+      <img src="https://easun.org/perl/perl-toc/index_2.png">
+    </div>
+    <p class="header">
+      <h1>h1 : Perl學習手札</h1>
+    </p>
+    <h2 class="heading">h2 : 第一章 : 關於Perl</h2>
+    <h2 class="heading" id="this">h2 : 第二章 : 純量變數</h2>
+    <h2 class="heading">h2 : 第三章 : 串列與陣列</h2>
+    <div class="content">
+      <div class="item1">
+        <a href="https://easun.org/perl/perl-toc/ch04.html" class="red" id="link1">第四章 : 基本的控制結構</a>
+        <br>
+        <a href="https://easun.org/perl/perl-toc/ch05.html" class="red" id="link2">第五章 : 雜湊(Hash)</a>
+      </div>
+      <a href="https://easun.org/perl/perl-toc/ch06.html" class="blue" id="link3">第六章 : 副常式</a>
+      <br>
+    </div>
+    <p id="p1">p1 : 第七章 : 正規表示式</p>
+    <p id="p2" class="red">p2 : 第八章 : 更多關於正規表示式</p>
+    <div class="main">
+     <div class="container">
+      <p>p : 對於我們剛剛提出來的資料結構需求，希望能把相同的東西簡單的存取，並且讓它們能被歸納在一起。陣列正是解決這個問題的方案，也就是把一堆性質接近的變數放在同一個資料結構裡，這樣可以很方便的處理跟存取。</p>
+     </div>
+    </div>
+
+
+
 
 
     </body>
 </html>
+
 

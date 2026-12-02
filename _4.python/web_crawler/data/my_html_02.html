@@ -1,89 +1,47 @@
-<!DOCTYPE html>
 <html>
-<head>
-    <meta charset="utf-8">
-    <title>網頁標題10</title>
-    <style>
-        h1#author { width:400px; height:50px; text-align:center;
-        background:linear-gradient(to right,yellow,green);
-        }
-        h1#content { width:400px; height:50px;
-        background:linear-gradient(to right,yellow,red); 
-        }
-        section { background:linear-gradient(to right bottom,yellow,gray); }
-    </style>
-</head>
+
+<head><meta charset="big-5"><title>�������D2</title></head>
+
 <body>
-    <a href="https://www.google.com111/">超連結1</a><br>
-    <a href="https://www.google.com222/">超連結2</a><br>
-    <a href="https://www.google.com333/">超連結3</a><br>
-    <a href="https://www.google.com444/">超連結4</a><br>
-    <a href="https://www.google.com555/">超連結5</a><br>
+<div class="surveys" id="surveys">
 
-    <p id="p1">段落1</p>
-    <p id="p2" class="red">段落2 p2</p>
-    <p id="p2" class="red">段落3 p3</p>
-    <p id="p1">段落4</p>
-    <p id="p1">段落5</p>
-
-    <img src="https://www.google.com.tw/images/branding/googlelogo/1x/googlelogo_color_272x92dp.png">
-
-        <div class="content">
-            <div class="item1">
-                <a href="http://example.com/one" class="red" id="link1">超連結a</a>
-                <a href="http://example.com/two" class="red" id="link2">超連結b</a>
-            </div>
-            <a href="http://example.com/three" class="blue" id="link3">
-                <img src="https://s.yimg.com/cv/apiv2/twfrontpage/logo/Yahoo-TW-desktop-FP@2x.png">超連結c
-            </a>
-        </div>
-    <div>
-    <p>我是段落</p>
-    <img src="https://www.w3.org/html/logo/downloads/HTML5_Logo_256.png" alt="我是圖片">
-    <a href="http://www.e-happy.com.tw">我是超連結</a>
+    <div class="survey" id="q1">
+    <p class="question">
+    <a href="http://example.com/google">��1�Ӱ��D google</a></p>
+    <ul class="answer">
+    <li class="response">���1a<span>AAAA1</span></li>
+    <li class="response selected">���1b<span>BBBB1</span></li>
+    </ul>
     </div>
 
-    <div class="content">
-      <img src="https://easun.org/perl/perl-toc/index_2.png">
-    </div>
-    <p class="header">
-      <h1>h1 : Perl學習手札</h1>
-    </p>
-    <h2 class="heading">h2 : 第一章 : 關於Perl</h2>
-    <h2 class="heading" id="this">h2 : 第二章 : 純量變數</h2>
-    <h2 class="heading">h2 : 第三章 : 串列與陣列</h2>
-    <div class="content">
-      <div class="item1">
-        <a href="https://easun.org/perl/perl-toc/ch04.html" class="red" id="link1">第四章 : 基本的控制結構</a>
-        <br>
-        <a href="https://easun.org/perl/perl-toc/ch05.html" class="red" id="link2">第五章 : 雜湊(Hash)</a>
-      </div>
-      <a href="https://easun.org/perl/perl-toc/ch06.html" class="blue" id="link3">第六章 : 副常式</a>
-      <br>
-    </div>
-    <p id="p1">p1 : 第七章 : 正規表示式</p>
-    <p id="p2" class="red">p2 : 第八章 : 更多關於正規表示式</p>
-    <div class="main">
-     <div class="container">
-      <p>p : 對於我們剛剛提出來的資料結構需求，希望能把相同的東西簡單的存取，並且讓它們能被歸納在一起。陣列正是解決這個問題的方案，也就是把一堆性質接近的變數放在同一個資料結構裡，這樣可以很方便的處理跟存取。</p>
-     </div>
+    <div class="survey" id="q2">
+    <p class="question">
+    <a href="http://example.com/yahoo">��2�Ӱ��D yahoo</a></p>
+    <ul class="answer">
+    <li class="response">���2a<span>AAAA2</span></li>
+    <li class="response selected">���2b<span>BBBB2</span></li>
+    </ul>
     </div>
 
-    <h1 id="author">朱冶蕙</h1>
-    <img src="picture1.jpg" width="100">
-    
-    <section>
-       <h1 id="content">第一本書</h1>
-       <p>這是<strong>朱冶蕙</strong>老師寫的第二本書</p>
-       <img src="picture2.jpg" width="150"
-    </section>
-    
-    <section>
-       <h1 id="content">第二本書</h1>
-       <p>這是朱冶蕙老師寫的第二本書</p>
-       <img src="picture3.jpg" width="200">
-    </section>
+    <div class="survey" id="q3">
+    <p class="question">
+    <a href="http://example.com/wiki">��3�Ӱ��D wiki</a></p>
+    <ul class="answer">
+    <li class="response">���3a<span>AAAA3</span></li>
+    <li class="response selected">���3b<span>BBBB3</span></li>
+       <img class="img-fluid rounded" src="img/yes.png" alt="Yes">
+       <img class="img-fluid rounded" src="img/no.png" alt="No">
+    </ul>
+    </div>
+
+</div>
+  
+<div class="emails" id="emails">
+    <div class="question">�q�l�l��M���T: </div>
+    abc@example.com
+    <div class="survey" data-custom="important">def@example.com</div>
+    <span class="survey" id="email">ghi@example.com</span>
+</div>
 
 </body>
 </html>
-
