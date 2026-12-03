@@ -91,7 +91,7 @@ def save_html_file(url):
     filename = "download_foldername/tmp_" + os.path.basename(url)
     filename = filename + ".html"
     with open(filename, "wb") as f:
-        f.write(html_data.content)  # 將response.content二進位內容寫入為本地檔案
+        f.write(html_data.content)  # 將html_data.content二進位內容寫入為本地檔案
     print("存檔檔案 :", filename)
 
 
@@ -147,7 +147,7 @@ def download_file(img_url):
     print("本地檔案 :", img_filename)
     html_data = requests.get(img_url)
     f = open(img_filename, "wb")  # 指定開啟檔案路徑
-    f.write(html_data.content)  # 將response.content二進位內容寫入為本地檔案
+    f.write(html_data.content)  # 將html_data.content二進位內容寫入為本地檔案
     f.close()
 
 
@@ -3443,17 +3443,17 @@ headers = {
 }
 
 # 不使用 headers, 不能抓
-# response = requests.get(url) # 403 Forbidden
+# html_data = requests.get(url) # 403 Forbidden
 
 # 使用 headers, 可以抓
-response = requests.get(url, headers=headers)
+html_data = requests.get(url, headers=headers)
 
-print("HTTP狀態碼 :", response.status_code)
+print("HTTP狀態碼 :", html_data.status_code)
 
-if response.status_code == 200:
-    print(response.text)
+if html_data.status_code == 200:
+    print(html_data.text)
 
-soup = BeautifulSoup(response.text, "lxml")
+soup = BeautifulSoup(html_data.text, "lxml")
 cc = soup.find_all("p")  # 找全部的段落<p>
 
 show_bs4_data(cc)
@@ -3506,7 +3506,7 @@ html_data.encoding = "utf-8"  # 網頁編碼模式  # 因為該網頁編碼為 u
 
 print(html_data.text)  # HTML網頁內容
 
-# NG print(html_data.json())  # response轉成json格式
+# NG print(html_data.json())  # html_data轉成json格式
 
 # soup = BeautifulSoup(html_data.text, "html.parser")  # 使用 html.parser 解析器
 # soup = BeautifulSoup(html_data.text, "html5lib")  # 使用 html5lib 解析器
@@ -4328,7 +4328,15 @@ def searchdic(search_word):
 
     # yahoo字典的網址，可修改網址查詢想要的單字，網址當中的%s為格式化字串
     url = "https://tw.dictionary.search.yahoo.com/search?p=%s" % (search_word)
-    html_data = get_html_data1(url)
+
+    print("取得網頁資料 :", url)
+    html_data = requests.get(url, headers=headers)  # 用 requests 的 get 方法把網頁抓下來
+
+    # 檢查 HTTP 回應碼是否為 requests.codes.ok(200)
+    if html_data.status_code != requests.codes.ok:
+        print("讀取網頁資料錯誤, url :", html_data.url)
+        return None
+    
     """ same
     payload = {'p': search_word}
     html_data = requests.get('https://tw.dictionary.search.yahoo.com/search?', params = payload)
@@ -4481,6 +4489,9 @@ while True:
         print("找不到 :", search_word)
     else:
         print(result)
+
+
+sys.exit()
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -6256,3 +6267,89 @@ print("------------------------------------------------------------")  # 60個
 
 
 print("------------------------------")  # 30個
+
+
+
+#  下載雅虎/譯典通 的英文字念法
+
+import requests
+
+word = "elephant"
+
+# 直接組合美式發音網址（資料夾 m 代表美式，f 代表英式）
+mp3_url = f"https://s.yimg.com/bg/dict/dreye/live/m/{word.lower()}.mp3"
+
+headers = {"User-Agent": "Mozilla/5.0"}
+html_data = requests.get(mp3_url, headers=headers)
+
+if html_data.status_code == 200:
+    with open(f"{word}_us.mp3", "wb") as f:
+        f.write(html_data.content)
+    print(f"直接下載成功：{word}_us.mp3")
+else:
+    print(f"找不到固定路徑音檔（狀態碼：{html_data.status_code}），建議改用方法一。")
+
+# 6060
+# 6060
+  
+import re
+import requests
+from bs4 import BeautifulSoup
+
+word = "elephant"  # 欲查詢的單字
+
+url = f"https://tw.dictionary.search.yahoo.com/search?p={word}"
+headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"}
+
+html_data = requests.get(url, headers=headers)
+
+soup = BeautifulSoup(html_data.text, "html.parser")
+print(soup)
+
+# 1. 找到包含「美式」的區塊，並取得按鈕的 class
+us_audio_id = None
+for block in soup.select("div.compText"):
+    print('a')
+    if "美式" in block.get_text():
+        print('b')
+        sound_span = block.select_one("span.dict-sound")
+        if sound_span:
+            print('c')
+            # 從 class 列表中找出 'audio-xxxx'
+            for cls in sound_span.get("class", []):
+                if cls.startswith("audio-"):
+                    us_audio_id = cls
+                    break
+    if us_audio_id:
+        print('x')
+        break
+
+# 2. 在網頁原始碼的 JS 資料中，用正則表達式找出該 ID 對應的 MP3 網址
+if us_audio_id:
+  print('a1')
+  # Yahoo 字典通常會把音檔路徑存成 JSON 格式，包含該 audio_id 與 .mp3 網址
+  pattern = rf'"{us_audio_id}"\s*:\s*\{{[^}}]*?"url"\s*:\s*"([^"]+\.mp3)"'
+  match = re.search(pattern, html_data.text)
+  print('a2', match)
+
+  if match:
+    # 處理 JSON 跳脫字元（例如 \/ 轉為 /）
+    mp3_url = match.group(1).replace("\\/", "/")
+    print(f"找到美式發音網址: {mp3_url}")
+
+    # 3. 下載 MP3 檔案
+    audio_data = requests.get(mp3_url, headers=headers).content
+    with open(f"{word}_us.mp3", "wb") as f:
+      f.write(audio_data)
+    print(f"已儲存為 {word}_us.mp3")
+  else:
+    print("有找到 ID，但無法從原始碼匹配到 MP3 網址（網頁結構可能已更新）。")
+else:
+  print("找不到美式發音按鈕。")
+
+
+import sys
+sys.exit()
+
+
+

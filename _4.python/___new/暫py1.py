@@ -1,4 +1,79 @@
 
+
+
+
+https://s.yimg.com/bg/dict/dreye/live/m/computer.mp3
+
+方法二：直接組合 Yahoo 字典固定音檔網址（最快、免開瀏覽器）
+
+根據 Yahoo 奇摩字典 的圖床結構（s.yimg.com），大部分常見英文單字的美式發音檔都遵循固定路徑規則，你可以直接用 requests 測試下載，速度最快：
+• 美式發音路徑規則：https://s.yimg.com/bg/dict/dreye/live/m/{單字小寫}.mp3
+• 英式發音路徑規則：https://yimg.com{單字小寫}.mp3
+
+
+
+# ------------------------------------------------------------  # 60個
+html
+
+<div class="compText mr-10 d-ib">
+這是一個區塊容器，用來包住發音標籤與按鈕。
+
+
+• <span class="fz-13 fc-2nd">美式</span>
+	• 顯示「美式」兩個字。
+	• fz-13 設定字體大小為 13px，fc-2nd 設定次要文字顏色（通常是灰色）。
+
+
+# ------------------------------------------------------------  # 60個
+
+保留 html 語法
+
+	<section>
+		<h1 id="content">第一本書</h1>
+		<p>這是<strong>朱冶蕙</strong>老師寫的第二本書</p>
+		<img src="picture2.jpg" width="150"
+	</section>
+    
+	<section>
+		<h1 id="content">第二本書</h1>
+		<p>這是朱冶蕙老師寫的第二本書</p>
+		<img src="picture3.jpg" width="200">
+	</section>
+	
+
+
+        <div class="content">
+		<div class="item1">
+			<a href="http://example.com/one" class="red" id="link1">超連結a</a>
+			<a href="http://example.com/two" class="red" id="link2">超連結b</a>
+		</div>
+        </div>
+
+
+
+	<p class="header">
+		<h1>h1 : Perl學習手札</h1>
+	</p>
+
+	<h2 class="heading">h2 : 第一章 : 關於Perl</h2>
+	<h2 class="heading" id="this">h2 : 第二章 : 純量變數</h2>
+	<h2 class="heading">h2 : 第三章 : 串列與陣列</h2>
+	<div class="content">
+		<div class="item1">
+			<a href="https://easun.org/perl/perl-toc/ch04.html" class="red" id="link1">第四章 : 基本的控制結構</a><br>
+			<a href="https://easun.org/perl/perl-toc/ch05.html" class="red" id="link2">第五章 : 雜湊(Hash)</a>
+		</div>
+		<a href="https://easun.org/perl/perl-toc/ch06.html" class="blue" id="link3">第六章 : 副常式</a><br>
+	</div>
+	
+	<div class="main">
+		<div class="container">
+			<p>陣列正是解決這個問題的方案，也就是把一堆性質接近的變數放在同一個資料結構裡，這樣可以很方便的處理跟存取。</p>
+		</div>
+	</div>
+
+# ------------------------------------------------------------  # 60個
+
 # 直接寫 Python 腳本批量修改（大型專案推薦）
 
 from pathlib import Path
