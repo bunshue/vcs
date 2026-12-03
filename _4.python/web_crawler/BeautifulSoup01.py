@@ -240,6 +240,7 @@ for img in imglist:
 print("找全部的影像<img>")
 imglist = soup.find_all("img")  # 取得 全部 <img></img>
 print("共 :", len(imglist), "個, 分別是 :")
+
 for img in imglist:
     # print("全部 :", img)
     img_url = img["src"]  # = img.get("src")
@@ -288,6 +289,26 @@ for img in imglist:
 print("------------------------------")  # 30個
 
 print("找全部的超連結<a> find_all")
+cc = soup.find_all("a")  # 找全部的超連結<a>
+show_bs4_data(cc)
+
+print("---------------")  # 15個
+
+# 用find_all找 + 條件
+
+print("找全部的超連結<a> +  條件")
+cc = soup.find_all("a", {"class": "red"})
+show_bs4_data(cc)
+
+print("---------------")  # 15個
+
+print("找出內容字串為 Google 的 標籤 超連結<a>")
+cc = soup.find_all("a", string="Google")
+show_bs4_data(cc)
+
+print("---------------")  # 15個
+
+print("找全部的超連結<a> find_all")
 cc = soup.find_all("a")  # 找全部的超連結<a>, 取得 全部 <a></a>
 print("共 :", len(cc), "個, 分別是 :")
 cnt = 0
@@ -308,31 +329,32 @@ for _ in cc:
     if cnt > 4:
         break
 
-print("---------------")  # 15個
+print("------------------------------------------------------------")  # 60個
 
-print("找全部的超連結<a> find_all")
-cc = soup.find_all("a")  # 找全部的超連結<a>
-show_bs4_data(cc)
+# soup 直接找所有標籤 'img' 'a'
 
-print("---------------")  # 15個
+cc = soup("img")  # 找全部的影像<img>
 
-print("找全部的超連結<a> 'a'")
+cc = soup("a", limit=5)  # 找全部的超連結<a> + 條件
+
+print("找全部的超連結<a>")
 cc = soup("a")  # 找全部的超連結<a>
-show_bs4_data(cc)
 
-print("---------------")  # 15個
+print("共找到", len(cc), "個連結")
 
-# 用find找 + 條件
-
-print("找全部的超連結<a> +  條件")
-cc = soup.find_all("a", {"class": "red"})
-show_bs4_data(cc)
-
-print("---------------")  # 15個
-
-print("找出內容字串為 Google 的 標籤 超連結<a>")
-cc = soup.find_all("a", string="Google")
-show_bs4_data(cc)
+for tag in cc:
+    continue  # many
+    print(tag.get("href"))
+    print("URL網址: ", tag.get("href"))
+    print("標籤內容: ", tag.text)
+    # print("target屬性: ", tag["target"])
+    print("標籤名稱 :", tag.name)
+    print("標籤內容 :", tag)
+    print("標籤內容 :", tag.text)
+    print("標籤內容 :", tag.string)
+    # print("標籤內容 :", tag.b.string)
+    print("URL網址 :", tag.get("href"))
+    print("---------------")  # 15個
 
 print("------------------------------")  # 30個
 
@@ -357,6 +379,126 @@ print("找超連結<a> + 條件")
 cc = soup.find("a", {"target": "_blank"})
 print("全部 :", cc)
 print("內容 :", cc.text)
+
+print("---------------")  # 15個
+
+print("找下一個超連結<a>")
+print(soup.find("a").get_text())  # 輸出第一個 a tag 的內容
+print(soup.find("a")["href"])  # 輸出第一個 a tag 的 href 屬性內容
+
+print("找下一個超連結<a>")
+tag_a = soup.find("a")  # 只能找全部的第一個超連結<a>
+print("全部 :", tag_a)
+print("內容 :", tag_a.text)
+
+print("------------------------------")  # 30個
+# 用find找
+# 1. 找下一個 + 條件
+# 2. 找全部的 + 條件
+
+print("找下一個段落<p>")
+print(soup.find("p"))  # 只能找全部的第一個段落<p>
+
+print("找下一個段落<p> + 條件")
+cc = soup.find("p", {"id": "p2", "class": "red"})
+print(cc)
+
+print("找下一個段落<p> + 條件")
+cc = soup.find("p", id="p2", class_="red")
+print(cc)
+
+print("------------------------------")  # 30個
+
+# 用find找
+print("find 段落<p>")
+
+print("找下一個段落<p>")
+print(soup.find("p"))  # 只能找全部的第一個段落<p>
+
+print("找下一個段落<p> + 條件")
+print(soup.find("p", {"id": "p2", "class": "red"}))
+
+print("找下一個段落<p> + 條件")
+print(soup.find("p", id="p2", class_="red"))
+
+print("取得 p, p2 class red", soup.find("p", {"id": "p2", "class": "red"}))
+
+print("取得 p, p2 class red", soup.find("p", id="p2", class_="red"))
+
+print("------------------------------")  # 30個
+
+# 用find找
+print("找下一個標題<h3>")
+h3 = soup.find("h3")
+print("全部 :", h3)  # 印出整行資料
+print("內容 :", h3.text)  # 只印出text部分
+print("內容 :", h3.string)
+print("內容 :", h3.getText())
+
+# 取得文字, 定位到指定的節點後，可以使用text或string取得文字，或者也可以用getText()
+
+print("尋找符合標籤的第一個節點 find by class")
+# 使用class屬性定位，但因為在Python中已經有class保留字了，所以改用class_
+
+print("找下一個內容分區元素<div> + 條件")
+cc = soup.find("div", class_="content")
+print("共 :", len(cc), "個, 分別是 :")
+for _ in cc:
+    print("全部 :", _)
+    print("內容 :", _.text)
+    print("---------------")  # 15個
+
+print("------------------------------")  # 30個
+
+print("找下一個標題<h3> + 條件, 用id屬性定位")
+
+search_pattern = soup.select_one("h3#search_pattern")
+print("共 :", len(search_pattern), "個")
+print("h3#search_pattern :", search_pattern)  # 印出整行資料
+print("h3#search_pattern :", search_pattern.text)  # 只印出text部分
+
+
+search_pattern = soup.find("h3", id="search_pattern")
+print("共 :", len(search_pattern), "個")
+print("取得h3 search_pattern :", search_pattern)  # 印出整行資料
+print("取得h3 search_pattern :", search_pattern.text)  # 只印出text部分
+
+print("---------------")  # 15個
+
+
+print("找下一個標題<h3> + 條件, 用id屬性定位")
+search_pattern = soup.find("h3", id="search_pattern")
+print("共 :", len(search_pattern), "個")
+print(search_pattern)
+
+# 尋找parent和sibling
+
+
+print("---------------")  # 15個
+print(search_pattern.find_previous_sibling())
+print("---------------")  # 15個
+print(search_pattern.find_next_sibling())
+print("---------------")  # 15個
+print(search_pattern.find_parent())
+
+# 用select_one
+# select_one()使用CSS選擇器的語法來定位節點
+h3 = soup.select_one("h3")
+print(h3)
+print("取得<h3>??</h3> :", h3)  # 印出整行資料
+print("取得<h3>??</h3> :", h3.text)  # 只印出text部分
+
+print("---------------")  # 15個
+
+print("用select選全部標題<h2>")
+tag = soup.select_one("h2")
+print("h2 :", tag.text)
+
+tag1 = soup.select_one("#q2")
+tag2 = tag1.select_one("b")
+# print("b :", tag2.text)
+
+print("---------------")  # 15個
 
 print("------------------------------------------------------------")  # 60個
 print("用select選 ST")
@@ -394,20 +536,20 @@ print(soup.select("#footer a")[0]["href"])
 
 print(soup.select("div img")[0]["src"])  # http://example.com/three.jpg
 
-print(soup.select(".redcolor"))  # class="redcolor"  # 有點 尋找class是redcolor
-
 print("------------------------------")  # 30個
 
 # 用select選
 cc = soup.select("#author")
+tag = cc[0]
+
 print("串列長度     = ", len(cc))  # 列印串列長度
-print("元素資料型態 = ", type(cc[0]))  # 列印元素資料型態
-print("元素內容     = ", cc[0].getText())  # 列印元素內容
-print("列出串列元素的資料型態    = ", type(cc[0]))
-print(cc[0])
-print("列出str()轉換過的資料型態 = ", type(str(cc[0])))
-print(str(cc[0]))
-print("標籤屬性 :", str(cc[0].attrs))
+print("元素資料型態 = ", type(tag))  # 列印元素資料型態
+print("元素內容     = ", tag.getText())  # 列印元素內容
+print("列出串列元素的資料型態    = ", type(tag))
+print(tag)
+print("列出str()轉換過的資料型態 = ", type(str(tag)))
+print(str(tag))
+print("標籤屬性 :", str(tag.attrs))
 
 print("------------------------------")  # 30個
 
@@ -427,8 +569,8 @@ print("------------------------------")  # 30個
 tag_div = soup.select("#q1")
 print(tag_div[0].p.a.text)
 
-tag_span = soup.select("span#email")
-print(tag_span[0].text)
+cc = soup.select("span#email")
+print(cc[0].text)
 
 tag_div = soup.select("#q1, #q2")  # 多個id屬性
 for item in tag_div:
@@ -437,10 +579,32 @@ for item in tag_div:
 print("------------------------------")  # 30個
 
 # 用select選
+# 用select選, 有點 尋找class="xxxxxx"
+
+cc = soup.select(".response")  # 有點 尋找class="response"
+
+show_bs4_data(cc)
+
+cc = soup.select(".red")  # 有點 尋找class="red"
+
+show_bs4_data(cc)
+
+print("有點 尋找class='question'")
+tag_p = soup.select(".question")  # 有點 尋找class="question"
+for item in tag_p:
+    print(item.text)
 
 print("---------------")  # 15個
-cc = soup.select(".pk")
-print(".pk:", cc)  # ←查詢所有 class 為 "pk" 的標籤,  # 有點 尋找class是pk
+
+print("尋找class~='selected'")
+cc = soup.select("[class~=selected]")
+for item in cc:
+    print(item.text)
+
+print("------------------------------")  # 30個
+
+cc = soup.select(".pk")  # 有點 尋找class="pk"
+print(".pk:", cc)  # ←查詢所有 class 為 "pk" 的標籤,  # 有點 尋找class="pk"
 print("---------------")  # 15個
 cc = soup.select("h3.bk")
 print("h3.bk", cc)  # ←查詢所有 class 為 "bk" 的 h3 標籤
@@ -457,10 +621,6 @@ print("------------------------------")  # 30個
 
 print("取得超連結")
 cc = soup.select("#link1")  # id="link1"
-
-print(cc[0].text)
-print(cc[0].get("href"))
-print(cc[0]["href"])
 
 print("共 :", len(cc), "個, 分別是 :")
 for _ in cc:
@@ -487,14 +647,7 @@ show_bs4_data(cc)
 
 print("------------------------------")  # 30個
 
-
-print("---------------blueText")  # 15個
-print(soup.select(".blueText"))  # 有點 尋找class是blueText
-print(soup.select(".blueText")[0].text)  # 尋找class是blueText
-
 # 用select 全選
-
-print("select() title")
 
 print("用select選全部標題<title>")
 cc = soup.select("title")  # 選全部的標題<title>
@@ -509,64 +662,62 @@ print("含<p>標籤的串列長度 = ", len(cc))
 
 show_bs4_data(cc)
 
-print("---------------")  # 15個
-
-print("選<.red>")
-cc = soup.select(".red")  # 有點 尋找class是red
-
-show_bs4_data(cc)
-
 print("------------------------------")  # 30個
 
 # 用select選
 
-print("select().get()")
-
 print("取得網頁中圖片的位址")
 print("用select選全部圖片<img>")
+
 cc = soup.select("img")  # 選全部的圖片<img>
 print("共 :", len(cc), "個, 分別是 :")
-""" many
-for _ in cc:
-    print(_.get("src"))
-    # print(_["src"]) same
 
-print("取得網頁中的超連結")
-print("選全部的超連結<a>, 用select選")
-print("用select選全部超連結<a>")
-cc = soup.select("a")  # 選全部的圖片<img>
-print("共 :", len(cc), "個, 分別是 :")
+cnt = 0
 for _ in cc:
     print("全部 :", _)  # 全部
-    print("內容 :", _.text)  # 內容
-    # print("內容 :", _.string)  # 內容 same
-    print(_.get("href"))
-    # print(_["href"]) same
+    # print("內容 :", _.text)
+    # print("內容 :", _.string)
+    print(_.get("src"))
+    # print(_.get("href"))
+    # print(_["src"])
     print("---------------")  # 15個
-"""
+    cnt += 1
+    if cnt > 4:
+        break
+
 print("------------------------------")  # 30個
 
 # 搜尋<title>標籤, 和<div>標籤下的所有<a>標籤
 tag_title = soup.select("html head title")  # 選全部的<html><head><title>
 print(tag_title[0].text)
-tag_a = soup.select("body div a")
-for tag in tag_a:
-    print(tag["href"])
+
+cc = soup.select("body div a")
+cnt = 0
+for _ in cc:
+    print(_)
+    print(_["href"])
+    print("---------------")  # 15個
+    cnt += 1
+    if cnt > 4:
+        break
 
 print("------------------------------")  # 30個
 
 # 搜尋指定標籤下的直接子標籤
-tag_a = soup.select("p > a")
-for tag in tag_a:
-    print(tag["href"])
-tag_li = soup.select("ul > li:nth-of-type(2)")
-for tag in tag_li:
-    print(tag.text.replace("\n", ""))
-tag_span = soup.select("div > #email")
-for tag in tag_span:
-    print(tag.prettify())  # pretty打印
+cc = soup.select("p > a")
+for _ in cc:
+    print(_["href"])
+
+cc = soup.select("ul > li:nth-of-type(2)")
+for _ in cc:
+    print(_.text.replace("\n", ""))
+
+cc = soup.select("div > #email")
+for _ in cc:
+    print(_.prettify())  # pretty打印
 
 print("------------------------------")  # 30個
+
 
 print("------------------------------------------------------------")  # 60個
 print("用select選 SP")
@@ -622,7 +773,9 @@ for email in emails:
     print(email)
 
 print("搜尋網頁中的 價格")
-price = re.findall(r"[\d]+", soup.select(".price")[0].text)[0]  # 價格  # 有點 尋找class是price
+price = re.findall(r"[\d]+", soup.select(".price")[0].text)[
+    0
+]  # 價格  # 有點 尋找class="price"
 print(price)
 
 print("------------------------------")  # 30個
@@ -671,7 +824,6 @@ print("---------------")  # 15個
 tag_list = soup.find_all(href=url_regexp)
 for tag in tag_list:
     print(tag["href"], tag.text)
-
 
 print("------------------------------")  # 30個
 
@@ -859,133 +1011,12 @@ for c in cc:
     print("內容 :", c.text)
 
 print("------------------------------")  # 30個
-
-cc = soup("a", limit=2)  # 找全部的超連結<a> + 條件
-print(cc)
-
-print("------------------------------")  # 30個
-
-print("找下一個超連結<a>")
-print(soup.find("a").get_text())  # 輸出第一個 a tag 的內容
-print(soup.find("a")["href"])  # 輸出第一個 a tag 的 href 屬性內容
-
-print("找下一個超連結<a>")
-tag_a = soup.find("a")  # 只能找全部的第一個超連結<a>
-print("全部 :", tag_a)
-print("內容 :", tag_a.text)
-
-print("------------------------------")  # 30個
-# 用find找
-# 1. 找下一個 + 條件
-# 2. 找全部的 + 條件
-
-print("找下一個段落<p>")
-print(soup.find("p"))  # 只能找全部的第一個段落<p>
-
-print("找下一個段落<p> + 條件")
-cc = soup.find("p", {"id": "p2", "class": "red"})
-print(cc)
-
-print("找下一個段落<p> + 條件")
-cc = soup.find("p", id="p2", class_="red")
-print(cc)
-
-print("------------------------------")  # 30個
-
-# 用find找
-print("find 段落<p>")
-
-print("找下一個段落<p>")
-print(soup.find("p"))  # 只能找全部的第一個段落<p>
-
-print("找下一個段落<p> + 條件")
-print(soup.find("p", {"id": "p2", "class": "red"}))
-
-print("找下一個段落<p> + 條件")
-print(soup.find("p", id="p2", class_="red"))
-
-print("取得 p, p2 class red", soup.find("p", {"id": "p2", "class": "red"}))
-
-print("取得 p, p2 class red", soup.find("p", id="p2", class_="red"))
-
-print("------------------------------")  # 30個
-
-# 用find找
-print("找下一個標題<h3>")
-h3 = soup.find("h3")
-print("全部 :", h3)  # 印出整行資料
-print("內容 :", h3.text)  # 只印出text部分
-print("內容 :", h3.string)
-print("內容 :", h3.getText())
-
-# 取得文字, 定位到指定的節點後，可以使用text或string取得文字，或者也可以用getText()
-
-print("尋找符合標籤的第一個節點 find by class")
-# 使用class屬性定位，但因為在Python中已經有class保留字了，所以改用class_
-
-print("找下一個內容分區元素<div> + 條件")
-cc = soup.find("div", class_="content")
-print("共 :", len(cc), "個, 分別是 :")
-for _ in cc:
-    print("全部 :", _)
-    print("內容 :", _.text)
-    print("---------------")  # 15個
-
-print("尋找符合標籤的第一個節點 find by id")
-# 用id屬性定位。
-print("找下一個標題<h3> + 條件")
-this = soup.find("h3", id="this")
-print("取得h3 this :", this)  # 印出整行資料
-print("取得h3 this :", this.text)  # 只印出text部分
-
 print("---------------")  # 15個
-
-# 用select_one
-# select_one()使用CSS選擇器的語法來定位節點
-h3 = soup.select_one("h3")
-print(h3)
-print("取得<h3>??</h3> :", h3)  # 印出整行資料
-print("取得<h3>??</h3> :", h3.text)  # 只印出text部分
-
-print("---------------")  # 15個
-"""
-tag = soup.select_one("h2")
-print("h2 :", tag.text)
-
-print("用select選全部粗體<b>")
-tags = soup.select("b")
-print("b :", tags[0].text)
-
-tag = soup.select_one("#q2")
-tag2 = tag.select_one("b")
-print("b :", tag2.text)
-
-tags = soup.select(".response")  # 有點 尋找class是response
-print("li :", tags[0].text)
-print("li :", tags[1].text)
-"""
-print("---------------")  # 15個
-
 # 用select_one by class
 # class 定位
 p = soup.select_one("div.section")
 print("取得div.section :", p)  # 印出整行資料
 print("取得div.section :", p.text)  # 只印出text部分
-
-# 用select_one by id
-# id定位
-this = soup.select_one("h3#this")
-print("h3#this :", this)  # 印出整行資料
-print("h3#this :", this.text)  # 只印出text部分
-
-# 尋找parent和sibling
-
-print("找下一個標題<h3> + 條件")
-# this = soup.find("h3", id="this")
-# print(this)
-# print(this.find_previous_sibling())
-# print(this.find_next_sibling())
-# print(this.find_parent())
 
 print("------------------------------")  # 30個
 
@@ -1026,17 +1057,17 @@ print("---------------")  # 15個
 
 print("class樣式屬性")
 tag_li = soup.find(attrs={"class": "response"})
-tag_span = tag_li.find("span")
-print("內容 :", tag_span.string)
+cc = tag_li.find("span")
+print("內容 :", cc.string)
 """
 # 目前還是只能找到第1個
 tag_li = soup.find(attrs={"class": "response"})
-tag_span = tag_li.find("span")
-print("內容 :", tag_span.string)
+cc = tag_li.find("span")
+print("內容 :", cc.string)
 
 tag_li = soup.find(attrs={"class": "response"})
-tag_span = tag_li.find("span")
-print("內容 :", tag_span.string)
+cc = tag_li.find("span")
+print("內容 :", cc.string)
 """
 print("------------------------------")  # 30個
 """找不到第1個
@@ -1328,13 +1359,13 @@ print("內容 :", tag_a.text)
 print("------------------------------")  # 30個
 
 # 使用class屬性搜尋<span>標籤
-tag_span = soup.find(attrs={"class": "score"})
-print("內容 :", tag_span.text)
+cc = soup.find(attrs={"class": "score"})
+print("內容 :", cc.text)
 
 # 搜尋第2題的第1個<span>標籤
 tag_div = soup.find(id="q2")
-tag_span = tag_div.find(class_="score")
-# NG print("內容 :", tag_span.text)
+cc = tag_div.find(class_="score")
+# NG print("內容 :", cc.text)
 
 print("------------------------------")  # 30個
 
@@ -1481,30 +1512,16 @@ print(tag_list)
 print("------------------------------")  # 30個
 
 print("找下一個內容分區元素<div> + 條件")
-tag_first_div = soup.find("div")
-print("共 :", len(tag_first_div), "個, 分別是 :")
+cc = soup.find("div")
+print("共 :", len(cc), "個, 分別是 :")
 
-for tag_div in tag_first_div:
+for tag_div in cc:
     # print(tag_div)
     print(tag_div.text)
     print("---------------")  # 15個
 
-tag_div = tag_first_div.select("div:nth-of-type(3)")
+tag_div = cc.select("div:nth-of-type(3)")
 # NG print(tag_div[0].prettify())  # pretty打印
-
-print("------------------------------")  # 30個
-
-print("找下一個內容分區元素<div> + 條件")
-tag_div = soup.find("div")  # 第1個<div>標籤
-print("共 :", len(tag_div), "個, 分別是 :")
-
-tag_p = tag_div.select(".question")  # 有點 尋找class是question
-for item in tag_p:
-    print(item.a["href"])
-
-tag_span = soup.select("[class~=selected]")
-for item in tag_span:
-    print(item.text)
 
 print("------------------------------")  # 30個
 
@@ -2321,7 +2338,7 @@ soup = BeautifulSoup(html_data.text, "html.parser")
 # 尋找所有 <td class="style2"> xxxx </td>
 
 print("用select選全部 class='style2'")
-cc = soup.select(".style2")  # 有點 尋找class是style2
+cc = soup.select(".style2")  # 有點 尋找class="style2"
 
 print("顯示新書書名")
 
@@ -2382,7 +2399,7 @@ soup = BeautifulSoup(html_data.text, "html.parser")
 print("用select選全部 <td> 的 <a> 的 <img>")
 imglist = soup.select("td a img")
 imglistOk = []
-listBookName = soup.select(".style2")  # 有點 尋找class是style2
+listBookName = soup.select(".style2")  # 有點 尋找class="style2"
 
 # 逐一取得博碩新書圖檔並放入images資料夾下
 for img in imglist:
@@ -2505,7 +2522,7 @@ for aa in article:
     print("aa :", aa)
 print("------------------------------------------------------------")  # 60個
 
-news_title = title.text.strip()  # strip()用來刪除文字前面和後面多餘的空白
+news_title = title.text.strip()
 print(news_title)
 
 news_content = article.text
@@ -2584,11 +2601,9 @@ print("共 :", len(titles), "個, 分別是 :")
 cnt = 0
 for title in titles:
     print("------------------------------")  # 30個
-    print(title)
-    print("---------------")  # 15個
-    print(title.a.text)
-    print("---------------")  # 15個
-    print(title.a["href"])
+    print("全部 :", title)
+    print("內容 :", title.a.text)
+    print("連結 :", title.a["href"])
     print("---------------")  # 15個
     cnt += 1
     if cnt > 5:
@@ -2613,9 +2628,8 @@ for page in range(1, last_page + 1):
     cnt = 0
     for title in titles:
         print("------------------------------")  # 30個
-        print(title.a.text)
-        print("---------------")  # 15個
-        print(title.a["href"])
+        print("內容 :", title.a.text)
+        print("連結 :", title.a["href"])
         print("---------------")  # 15個
         cnt += 1
         if cnt > 5:
@@ -2631,20 +2645,17 @@ url = "https://feebee.com.tw/s/?q=raspberry+pi+3"
 html_data = requests.get(url)
 soup = BeautifulSoup(html_data.text.encode("utf-8"), "html.parser")
 
-cc = soup.select(".items")  # 有點 尋找class是items
-print(len(cc))
-
-print(cc[0])
+cc = soup.select(".items")  # 有點 尋找class="items"
 
 cnt = 0
 for _ in cc:
     # <div class="shop_container ellipsis">
     # <h2 class="large">傑森創工 樹莓派 GPIO擴展板 聯集板 適用 Raspberry Pi 3 1個</h2>
     print("品名 :", _.select("h2")[0].text)  # 尋找標籤標題<h2>
-    print("品名 :", _.select(".large")[0].text)  # 有點 尋找class是large
-    print("價格 :", _.select(".price")[0].text)  # 有點 尋找class是price
-    print("價格 :", _.select(".ellipsis")[0].text)  # 有點 尋找class是ellipsis
-    print("價格 :", _.select(".xlarge")[0].text)  # 有點 尋找class是xlarge
+    print("品名 :", _.select(".large")[0].text)  # 有點 尋找class="large"
+    print("價格 :", _.select(".price")[0].text)  # 有點 尋找class="price"
+    print("價格 :", _.select(".ellipsis")[0].text)  # 有點 尋找class="ellipsis"
+    print("價格 :", _.select(".xlarge")[0].text)  # 有點 尋找class="xlarge"
     # <span aria-label="NT$180  " class="price ellipsis xlarge">180</span>
     # <span aria-label="NT$1,800" class="price ellipsis xlarge">1,800</span>,
     # print("c :", _.select("a")[0].get("href"))
@@ -2664,7 +2675,7 @@ html_data = requests.get(url)
 soup = BeautifulSoup(html_data.text.encode("utf-8"), "html.parser")
 
 # <section class="focus-news">
-cc = soup.select(".focus-news")  # 有點 尋找class是focus-news 焦點新聞
+cc = soup.select(".focus-news")  # 有點 尋找class="focus-news" 焦點新聞
 
 cnt = 0
 for lines in cc:
@@ -2673,7 +2684,7 @@ for lines in cc:
         break
 
     print("len =", len(lines))
-    for line in lines.select(".title"):  #  有點 尋找class是title
+    for line in lines.select(".title"):  #  有點 尋找class="title"
         print("---------------")  # 15個
         print("全部 :", line)  # 整個class的資料
         print("文字 :", line.select("a")[0].text)  # 取出Text, 超連結<a>的第0個的text
@@ -2697,7 +2708,7 @@ html_data = requests.get(url, headers=headers)  # same
 soup = BeautifulSoup(html_data.text.encode("utf-8"), "html.parser")
 # print("整個網頁資料 :", soup)
 
-cc = soup.select(".article-list a")  #  有點 尋找class是article-list a
+cc = soup.select(".article-list a")  #  有點 尋找class="article-list a"  ????
 for d in cc:  # 取得新聞連結
     url = "https://www.chinatimes.com" + d.get("href")
     if (len(url) > 58) and (url not in urls):
@@ -2721,7 +2732,7 @@ for url in urls:  # 逐一取得新聞
         if href != None and href.startswith("https://"):
             print(href)
 
-    cc = soup.select(".article-body p")  # 新聞內容  # 有點 尋找class是article-body p
+    cc = soup.select(".article-body p")  # 新聞內容  # 有點 尋找class="article-body p" ????
     # print("取得新聞內容", cc)
     print("處理第 {} 則新聞".format(cnt))
 
@@ -2936,7 +2947,7 @@ for game in games:
     # print(game)
     print("名次 :", game.find(class_="ACG-mainumber").string)
     print("名稱 :", game.find(class_="ACG-maintitle").find("a").string)
-    print("全部 :", game.text.strip())  # strip()用來刪除文字前面和後面多餘的空白
+    print("全部 :", game.text.strip())
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -3021,7 +3032,7 @@ for title in titles:
         print(url + title.find("a")["href"], end="\n\n")  # 使用 ["href"] 取得 href 的屬性
         print("全部<div> :", title)
         print("全部<a>   :", title.a)
-        print("內容      :", title.a.text)
+        print("內容 :", title.a.text)
         print("---------------")  # 15個
 
 print("找全部的內容分區元素<div> + 條件")
@@ -3119,7 +3130,7 @@ soup = get_soup_from_url(url)
 print("找全部的內容分區元素<div> + 條件")
 all_links = soup.find_all("div", class_="title")  # 文章標題
 for link in all_links:
-    print(link.text.strip())  # strip()用來刪除文字前面和後面多餘的空白
+    print(link.text.strip())
 
 print("------------------------------------------------------------")  # 60個
 
@@ -3324,8 +3335,8 @@ html_data.encoding = "utf-8"  # 因為該網頁編碼為 utf-8，加上 .encodin
 
 soup = BeautifulSoup(html_data.text, "html.parser")  # 轉換成標籤樹
 
-# 取出中獎號碼的位置  # 有點 尋找class是container-fluid
-td = soup.select(".container-fluid")[0].select(".etw-tbiggest")
+# 取出中獎號碼的位置  # 有點 尋找class="container-fluid"
+td = soup.select(".container-fluid")[0].select(".etw-tbiggest")  # 有點 尋找class="xxxxxxx"
 ns = td[0].getText()  # 特別獎
 n1 = td[1].getText()  # 特獎
 # 頭獎，因為存入串列會出現 /n 換行符，使用 [-8:] 取出最後八碼
@@ -3501,8 +3512,8 @@ print(html_data.text)  # HTML網頁內容
 # soup = BeautifulSoup(html_data.text, "html5lib")  # 使用 html5lib 解析器
 soup = BeautifulSoup(html_data.text, "html.parser")
 
-# 取得所有 class 為 reservoir 的 tag   # 尋找class是reservoir
-reservoir = soup.select(".reservoir")
+# 取得所有 class 為 reservoir 的 tag
+reservoir = soup.select(".reservoir")  # 有點 尋找class="reservior"
 
 for cc in reservoir:
     # print(cc)
@@ -3537,6 +3548,7 @@ with index_html:
     print("找全部的影像<img>")
     imglist = soup.find_all("img")  # 取得 全部 <img></img>
     print("共 :", len(imglist), "個, 分別是 :")
+
     for img in imglist:
         # print("全部 :", img)
         # print("網址 :", img.get("src"))
@@ -3715,22 +3727,24 @@ def showpage(url, kind):
     soup = get_soup_from_url(url)
     # 近期新書、在 class="mod type02_m012 clearfix" 中
     res = soup.find_all("div", {"class": "mod type02_m012 clearfix"})[0]
-    items = res.select(".item")  # 所有 item  # 有點 尋找class是item
+    items = res.select(".item")  # 所有 item  # 有點 尋找class="item"
     n = 0  # 計算該分頁共有多少本書
     print("共 :", len(items), "個, 分別是 :")
     for item in items:
         print(item)
-        msg = item.select(".msg")[0]  # 有點 尋找class是msg
+        msg = item.select(".msg")[0]  # 有點 尋找class="msg"
         # src = item.select("a img")[0]["src"]
         title = msg.select("a")[0].text  # 書名
         # img_url = src.split("?i=")[-1].split("&")[0]  # 圖片網址
         author = msg.select("a")[1].text  # 作者
         publish = msg.select("a")[2].text  # 出版社
         date = msg.find("span").text.split("：")[-1]  # 出版日期
-        onsale = item.select(".price .set2")[0].text  # 優惠價  # 有點 尋找class是price .set2
+        onsale = item.select(".price .set2")[
+            0
+        ].text  # 優惠價  # 有點 尋找class="price .set2" ????
         content = (
             item.select(".txt_cont")[0].text.replace(" ", "").strip()
-        )  # 內容  # 有點 尋找class是txt_cont
+        )  # 內容  # 有點 尋找class="txt_cont"
         # 將資料加入 list1 串列中
         # listdata = [kind, title, img_url, author, publish, date, onsale, content]
         # list1.append(listdata)
@@ -3788,10 +3802,10 @@ if 0 < kindno <= len(hrefs):
     try:
         pages = int(
             soup.select(".cnt_page span")[0].text
-        )  # 該分類共有多少頁  # 有點 尋找class是cnt_page span
+        )  # 該分類共有多少頁  # 有點 尋找class="cnt_page span" ????
         print("共有", pages, "頁")
         for page in range(1, pages + 1):
-            pageurl = kindurl + "&page=" + str(page).strip()  # strip()用來刪除文字前面和後面多餘的空白
+            pageurl = kindurl + "&page=" + str(page).strip()
             print("第", page, "頁", pageurl)
             if page == 1:  # 只看第1頁
                 showpage(pageurl, kind)
@@ -4183,37 +4197,36 @@ print("------------------------------------------------------------")  # 60個
 def showsite(siteurl):
     html = requests.get(siteurl).text
     soup = BeautifulSoup(html, "html.parser")
-    kind = soup.select(".content-header-desc__detail")[
-        1
-    ].text.strip()  # 分類  # strip()用來刪除文字前面和後面多餘的空白
-    area = soup.select(".content-header-desc__detail")[
-        2
-    ].text.strip()  # 區  # strip()用來刪除文字前面和後面多餘的空白
+
+    # 分類
+    kind = soup.select(".content-header-desc__detail")[1].text.strip()
+
+    # 區
+    area = soup.select(".content-header-desc__detail")[2].text.strip()
+
     item_desc = soup.select(".location-item .location-item__desc")  # 店名、地址
+
     name = item_desc[0].select("p")[0].text  # 店名
+
+    # 圖片名稱
     img_url = (
         soup.find("div", {"class": "images-featured-big-slider"})
         .get("style")
         .split("'")[1]
-    )  # 圖片名稱
+    )
     lat = soup.select("#js-location-map")[0]["data-lat"]  # 緯度
     lng = soup.select("#js-location-map")[0]["data-lon"]  # 經度
-    tel = soup.select(".location-item .location-item__desc")[
-        2
-    ].text.strip()  # 電話  # strip()用來刪除文字前面和後面多餘的空白
-    addr = (
-        item_desc[0]
-        .select("p")[1]
-        .text.replace(" ", "")
-        .replace("\n", "")
-        .strip()  # strip()用來刪除文字前面和後面多餘的空白
-    )  # 地址
-    desc = soup.select(".restaurant-desc")[
-        0
-    ].text.strip()  # 說明  # strip()用來刪除文字前面和後面多餘的空白
-    working_hours = soup.select(".location-item .location-item__desc")[
-        1
-    ].text.strip()  # 營業時間  # strip()用來刪除文字前面和後面多餘的空白
+
+    # 電話
+    tel = soup.select(".location-item .location-item__desc")[2].text.strip()
+
+    # 地址
+    addr = item_desc[0].select("p")[1].text.replace(" ", "").replace("\n", "").strip()
+
+    desc = soup.select(".restaurant-desc")[0].text.strip()
+
+    # 營業時間
+    working_hours = soup.select(".location-item .location-item__desc")[1].text.strip()
     print("分類:", kind)  # 分類
     print("地區:", area)  # 地區
     print("店名:", name)  # 店名
@@ -4231,7 +4244,9 @@ def getpageurl(page, url):
     global n, totpages
     html = requests.get(url).text
     soup = BeautifulSoup(html, "html.parser")
-    items = soup.select(".grid-restaurants__item__inner")  # 有點
+    items = soup.select(
+        ".grid-restaurants__item__inner"
+    )  # 有點 尋找class="grid-restaurants__item__inner"
     print("第" + str(page) + "頁,共有" + str(len(items)) + "間")
     for item in items:
         n += 1
@@ -4544,7 +4559,7 @@ def showpage(url, kind):
     # 近期新書、在 class="mod type02_m012 clearfix" 中
     res = soup.find_all("div", {"class": "mod type02_m012 clearfix"})[0]
     print("共 :", len(res), "個, 分別是 :")
-    items = res.select(".item")  # 所有 item
+    items = res.select(".item")  # 有點 尋找class="item"
     n = 0  # 計算該分頁共有多少本書
     for item in items:
         msg = item.select(".msg")[0]
@@ -4750,7 +4765,7 @@ links = soup.find_all("li", class_="list_date")    # 文章標題
 print("共 :", len(links), "個, 分別是 :")
 
 for link in links:
-    print(link.text.strip()) # strip()用來刪除文字前面和後面多餘的空白
+    print(link.text.strip())
     dddd = link.find_all("span", role="gridcell")    # 文章標題
     for ddd in dddd:
         print(ddd.text.strip())
@@ -4824,7 +4839,7 @@ links = soup.find_all("div", class_="title")  # 文章標題
 print("共 :", len(links), "個, 分別是 :")
 # print(links)
 for link in links:
-    print(link.text.strip())  # strip()用來刪除文字前面和後面多餘的空白
+    print(link.text.strip())
 
 print("BeautifulSoup 測試 1b 使用 session")
 
@@ -4840,7 +4855,7 @@ soup = BeautifulSoup(response.text, "html.parser")
 links = soup.find_all("div", class_="title")  # 文章標題
 print("共 :", len(links), "個, 分別是 :")
 for link in links:
-    print(link.text.strip())  # strip()用來刪除文字前面和後面多餘的空白
+    print(link.text.strip())
 
 print("BeautifulSoup 測試 1c")
 
@@ -4855,7 +4870,7 @@ rs.post("https://www.ptt.cc/ask/over18", data=payload, headers=headers)
 res = rs.get(url, headers=headers)
 
 soup = BeautifulSoup(res.text, "html.parser")
-items = soup.select(".r-ent")
+items = soup.select(".r-ent")  # 有點 尋找class="r-ent"
 for item in items:
     print(
         item.select(".date")[0].text,
@@ -5050,11 +5065,11 @@ html_data = session.get(url)
 soup = BeautifulSoup(html_data.text, "html.parser")
 
 print("用select選全部標題<title>")
-titles = soup.select(".title")
+titles = soup.select(".title")  # 有點 尋找class="title"
 
 for title in titles:
-    print(title.a.text)
-    print(title.a["href"])
+    print("內容 :", title.a.text)
+    print("連結 :", title.a["href"])
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -5447,9 +5462,8 @@ url = "http://tw.running.biji.co/index.php?q=album&act=photo_list&album_id=30668
 html = requests.get(url)
 
 soup = BeautifulSoup(html.text, "html.parser")
-title = soup.find(
-    "h1", {"class": "album-title flex-1"}
-).text.strip()  # strip()用來刪除文字前面和後面多餘的空白
+
+title = soup.find("h1", {"class": "album-title flex-1"}).text.strip()
 
 url = "https://running.biji.co/index.php?pop=ajax&func=album&fename=load_more_photos_in_listing_computer"
 
@@ -5461,11 +5475,12 @@ payload = {
     "album_id": "30668",
 }
 html = requests.post(url, data=payload)
+
 # 在回應頁面中找出所有照片連結
 soup = BeautifulSoup(html.text, "html.parser")
 
 # 處理所有 <img> 標籤
-photos = soup.select(".photo_img")  # 有點 尋找class是photo_img
+photos = soup.select(".photo_img")  # 有點 尋找class="photo_img"
 
 for photo in photos:
     # 讀取 src 屬性內容
@@ -5498,9 +5513,8 @@ url = "http://tw.running.biji.co/index.php?q=album&act=photo_list&album_id=30668
 html = requests.get(url)
 
 soup = BeautifulSoup(html.text, "html.parser")
-title = (
-    soup.find("h1", {"class": "album-title flex-1"}).text.strip() + "_全部相片"
-)  # strip()用來刪除文字前面和後面多餘的空白
+
+title = soup.find("h1", {"class": "album-title flex-1"}).text.strip() + "_全部相片"
 
 url = "https://running.biji.co/index.php?pop=ajax&func=album&fename=load_more_photos_in_listing_computer"
 
@@ -5518,7 +5532,7 @@ for i in range(200):
     html = requests.post(url, data=payload)
     soup = BeautifulSoup(html.text, "html.parser")
     # 處理所有 <img> 標籤
-    photos = soup.select(".photo_img")  # 有點 尋找class是photo_img
+    photos = soup.select(".photo_img")  # 有點 尋找class="photo_img"
     for photo in photos:
         # 讀取 src 屬性內容
         src = photo["src"]
@@ -5559,7 +5573,7 @@ for i in range(page):
     url = baseurl + str(i + 1)
     html = requests.get(url)
     soup = BeautifulSoup(html.text, "lxml")
-    job = soup.select(".jbInfoin")  # 取class=jbInfoin內容  # 有點 尋找class是jbInfoin
+    job = soup.select(".jbInfoin")  # 有點 尋找class="jbInfoin"
     for j in range(len(job)):
         work = job[j].h3.a.text  # 職務名稱
         work = work.replace("【誠徵】", "").replace("【急徵】", "").replace("誠徵", "")
@@ -5621,7 +5635,7 @@ for i in range(page):
     url = baseurl + str(i + 1)
     html = requests.get(url)
     soup = BeautifulSoup(html.text, "lxml")
-    job = soup.select(".it-md")  # 取class=jbInfoin內容  # 有點 尋找class是it-md
+    job = soup.select(".it-md")  # 有點 尋找class="it-md"
     for j in range(len(job)):
         work = job[j].find("div", class_="position0").a.text  # 職務名稱
         work = work.replace("【誠徵】", "").replace("【急徵】", "").replace("誠徵", "")
@@ -5782,20 +5796,6 @@ print("------------------------------------------------------------")  # 60個
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
-"""
-tags = soup("a")  # 找全部的超連結<a>
-print(len(tags))
-print(tags)
-tag = tags[1]
-print("標籤名稱 :", tag.name)
-print("標籤內容 :", tag)
-print("標籤內容 :", tag.text)
-print("標籤內容 :", tag.string)
-print("標籤內容 :", tag.b.string)
-print("URL網址 :", tag.get("href"))
-print("target屬性 :", tag["target"])
-
-"""
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
@@ -5824,7 +5824,7 @@ print("------------------------------------------------------------")  # 60個
 # useful
 def get_text(tag):
     if tag:
-        return tag.text.strip()  # strip()用來刪除文字前面和後面多餘的空白
+        return tag.text.strip()
     else:
         return "N/A"
 
@@ -5940,8 +5940,9 @@ soup = BeautifulSoup(html_data.text, "html.parser")  # 轉換內容
 print("找下一個標題<h1>")
 title = soup.find("h1")  # 找到 h1 的內容
 
-a = soup.select(".Fz(32px)")[0]  # 找到第一個 class 為 Fz(32px) 的內容  # 有點 尋找class是Fz(32px)
-b = soup.select(".Fz(20px)")[0]  # 找到第一個 class 為 Fz(20px) 的內容  # 有點 尋找class是Fz(20px)
+a = soup.select(".Fz(32px)")[0]  # 找到第一個 有點 尋找class="Fz(32px)"
+b = soup.select(".Fz(20px)")[0]  # 找到第一個 有點 尋找class="Fz(20px)"
+
 s = ""  # 漲或跌的狀態
 try:
     # 如果 main-0-QuoteHeader-Proxy id 的 div 裡有 C($c-trend-down) 的 class
@@ -5982,8 +5983,9 @@ def getStock(url):
     soup = BeautifulSoup(html_data.text, "html.parser")
     print("找下一個標題<h1>")
     title = soup.find("h1")
-    a = soup.select(".Fz(32px)")[0]  # 有點 尋找class是Fz(32px)
-    b = soup.select(".Fz(20px)")[0]  # 有點 尋找class是Fz(20px)
+    a = soup.select(".Fz(32px)")[0]  # 有點 尋找class="Fz(32px)"
+    b = soup.select(".Fz(20px)")[0]  # 有點 尋找class="Fz(20px)"
+
     s = ""
     try:
         if soup.select("#main-0-QuoteHeader-Proxy")[0].select(".C($c-trend-down)")[0]:
@@ -6252,19 +6254,5 @@ print("------------------------------------------------------------")  # 60個
 # html使用<a>標籤來製作連結
 # 抓取網頁所有的 <a href="XXXXXXXXXXXXX">YYYYYYYYYY</a> 之XXXXXXXXXXXXX部分 即網頁連結
 
-
-print("------------------------------")  # 30個
-
-print("找所有連結a")
-tags = soup("a")
-print("共找到", len(tags), "個連結")
-for tag in tags:
-    print(tag.get("href"))
-
-print("看第12個連結")
-tag = tags[12]
-print("URL網址: ", tag.get("href"))
-print("標籤內容: ", tag.text)
-print("target屬性: ", tag["target"])
 
 print("------------------------------")  # 30個
