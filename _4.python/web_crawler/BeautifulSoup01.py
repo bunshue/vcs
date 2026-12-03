@@ -204,27 +204,29 @@ show_bs4_data(cc)
 
 print("------------------------------")  # 30個
 
-tags = soup("img")  # 找全部的影像<img>
-print("全部的影像<img>, 共 :", len(tags), "個")
-""" many
-print(tags)
-for tag in tags:
-    print(tag)
-    print("圖片網址 :", tag.get("src", None))
-    # print("alt屬性 :", tag["alt"])
-    print("屬性 :", tag.attrs)
-"""
+print("抓取一個網頁的所有圖片連結網址, 找所有圖片img")
+imglist = soup("img")  # 找全部的影像<img>
+print("全部的影像<img>, 共 :", len(imglist), "個")
+
+for img in imglist:
+    # many
+    continue
+    print("全部 :", img)
+    # src = img.get("src")
+    # href = img.get("href")
+
+    print("標籤屬性 :", img.attrs)
+    print("圖片網址 :", img.get("src"))
+    print("width屬性 :", img.get("width"))
+    print("has屬性 :", img.has_attr("href"))
+    # print("alt屬性: ", img["alt"])
+    if img.has_attr("href") == True:
+        url = img.get("href")
+        print("AAAAAA :", url)
+    print("---------------")  # 15個
+
 print("------------------------------")  # 30個
 
-print("搜尋網頁中的 jpg圖片連結")
-regex = re.compile(".*\.jpg")
-
-print("找全部的影像<img> + 條件")
-imglist = soup.find_all("img", {"src": regex})
-
-show_bs4_img_data(imglist)
-
-print("------------------------------")  # 30個
 """ 存圖的
 print("找全部的影像<img>")
 imglist = soup.find_all("img")  # 找全部的圖片<img>,  取得 全部 <img></img>
@@ -405,7 +407,7 @@ print("列出串列元素的資料型態    = ", type(cc[0]))
 print(cc[0])
 print("列出str()轉換過的資料型態 = ", type(str(cc[0])))
 print(str(cc[0]))
-print(str(cc[0].attrs))
+print("標籤屬性 :", str(cc[0].attrs))
 
 print("------------------------------")  # 30個
 
@@ -570,9 +572,49 @@ print("------------------------------------------------------------")  # 60個
 print("用select選 SP")
 print("------------------------------------------------------------")  # 60個
 
-print("------------------------------")  # 30個
+print("------------------------------------------------------------")  # 60個
+print("使用 table ST")
+print("------------------------------------------------------------")  # 60個
+
+tag_table = soup.find(class_="tt")  # 找到<table>
+rows = tag_table.findAll("tr")  # 找出所有<tr>  # <tr>：table的row
+print("共 :", len(rows), "個, 分別是 :")
+for row in rows:
+    rowList = []
+    for cell in row.findAll(["td", "th"]):
+        rowList.append(cell.get_text().replace("\n", "").replace("\r", ""))
+    print(rowList)
+
+
+# 開啟CSV檔案寫入截取的資料
+csvfile = "tmp_CompanySales.csv"
+with open(csvfile, "w+", newline="", encoding="utf-8") as fp:
+    writer = csv.writer(fp)
+    for row in rows:
+        rowList = []
+        for cell in row.findAll(["td", "th"]):
+            rowList.append(cell.get_text().replace("\n", "").replace("\r", ""))
+        writer.writerow(rowList)
+
+print("------------------------------------------------------------")  # 60個
+print("使用 table SP")
+print("------------------------------------------------------------")  # 60個
+
+print("------------------------------------------------------------")  # 60個
+print("使用 re 搭配搜尋 ST")
+print("------------------------------------------------------------")  # 60個
 
 print("用 re 搭配搜尋")
+
+print("搜尋網頁中的 jpg圖片連結")
+regex = re.compile(".*\.jpg")
+
+print("找全部的影像<img> + 條件")
+imglist = soup.find_all("img", {"src": regex})
+
+show_bs4_img_data(imglist)
+
+print("------------------------------")  # 30個
 
 print("搜尋網頁中的 e-mail")
 emails = re.findall(r"[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+", string_html_data)
@@ -584,12 +626,123 @@ price = re.findall(r"[\d]+", soup.select(".price")[0].text)[0]  # 價格  # 有�
 print(price)
 
 print("------------------------------")  # 30個
-print("---------------h3")  # 15個
+
+# 正規表達式搜尋文字內容
+regexp = re.compile("男-")
+tag_str = soup.find(string=regexp)
+print("tag_str")
+print(tag_str)
+
+regexp = re.compile("\w+-")  # 字元+-
+tag_list = soup.find_all(string=regexp)
+print("tag_list")
+print(tag_list)
+
+# 使用正規表達式搜尋電子郵件地址
+email_regexp = re.compile("\w+@\w+\.\w+")
+tag_str = soup.find(string=email_regexp)
+print("tag_str")
+print(tag_str)
+print("---------------")  # 15個
+tag_list = soup.find_all(string=email_regexp)
+print("tag_list")
+print(tag_list)
+
+# 使用正規表達式搜尋URL網址
+url_regexp = re.compile("^http:")
+tag_href = soup.find(href=url_regexp)
+
+print("tag_href")
+print(tag_href)
+print("---------------")  # 15個
+tag_list = soup.find_all(href=url_regexp)
+print("tag_list")
+print(tag_list)
+print("---------------")  # 15個
+print("cccc")
+print(tag_list[0].string)
+# NG print("內容 :", tag_span.string)
+
+tag = soup.find(href=url_regexp)
+print(tag["href"], tag.text)
+
+print("---------------")  # 15個
+
+tag_list = soup.find_all(href=url_regexp)
+for tag in tag_list:
+    print(tag["href"], tag.text)
+
+
+print("------------------------------")  # 30個
+
+# 使用正規表達式搜尋文字內容
+tag_str = soup.find(string="男 -")
+print(tag_str)
+regexp = re.compile("男 -")
+tag_str = soup.find(string=regexp)
+print(tag_str)
+
+print("---------------")  # 15個
+
+regexp = re.compile("\w+ -")
+tag_list = soup.find_all(string=regexp)
+print(tag_list)
+
+print("------------------------------")  # 30個
+
+# 使用正規表達式搜尋電子郵件地址
+email_regexp = re.compile("\w+@\w+\.\w+")
+tag_str = soup.find(string=email_regexp)
+print(tag_str)
+
+print("---------------")  # 15個
+
+tag_list = soup.find_all(string=email_regexp)
+print(tag_list)
+
+print("------------------------------")  # 30個
+
 print("找下一個標題<h3>")
 cc = soup.find("h3")  # <h3>標題</h3>
 for _ in cc:
     print("全部 :", _)
     print("內容 :", _.text)
+
+
+print("找下一個標題<h3>")
+tag = soup.find("h3")
+print("h3 :", tag.text)
+
+"""
+tag = soup.find("b")  # 找下一個粗體<b>
+print("全部 :", tag)
+print("內容 :", tag.text)
+print("內容 :", tag.string)
+
+tag = soup.find("li", {"id": "q2"})
+tag_q = tag.find("b")  # 找下一個粗體<b>
+print("Question :", tag_q.text)
+
+tags_a = tag.find_all("li", {"class": "response"})
+for tag in tags_a:
+    print("Ans :", tag.text)
+
+tags_a = tag.find_all("li", class_="response")
+for tag in tags_a:
+    print("Ans :", tag.text)
+
+print("找全部的xx<li> + 條件")
+tags_li = soup.find_all("li", class_="response", limit=3)
+print("共 :", len(tags_li), "個, 分別是 :")
+print(tags_li)
+"""
+print("------------------------------")  # 30個
+
+tag_ans1 = soup.find("li", class_="response")
+print(tag_ans1.text)
+
+tag_ans2 = tag_ans1.find_next()
+print(tag_ans2.text)
 
 print("------------------------------")  # 30個
 
@@ -794,6 +947,23 @@ print(h3)
 print("取得<h3>??</h3> :", h3)  # 印出整行資料
 print("取得<h3>??</h3> :", h3.text)  # 只印出text部分
 
+print("---------------")  # 15個
+"""
+tag = soup.select_one("h2")
+print("h2 :", tag.text)
+
+print("用select選全部粗體<b>")
+tags = soup.select("b")
+print("b :", tags[0].text)
+
+tag = soup.select_one("#q2")
+tag2 = tag.select_one("b")
+print("b :", tag2.text)
+
+tags = soup.select(".response")  # 有點 尋找class是response
+print("li :", tags[0].text)
+print("li :", tags[1].text)
+"""
 print("---------------")  # 15個
 
 # 用select_one by class
@@ -1175,19 +1345,19 @@ print("內容 :", tag_div.text)
 print("------------------------------")  # 30個
 
 # 使用文字內容來搜尋標籤
-tag_str = soup.find(text="請問你的")
+tag_str = soup.find(string="請問你的")
 print(tag_str)
-tag_str = soup.find(text="10")
+tag_str = soup.find(string="10")
 print(tag_str)
 print(type(tag_str))  # NavigableString型態
 print(tag_str.parent.name)  # 父標籤名稱
-tag_str = soup.find(text="男 - ")
+tag_str = soup.find(string="男 - ")
 print(tag_str)
 
 print("------------------------------")  # 30個
 
 # 測試取出<li>標籤的內容
-tag_str = soup.find(text="女 - ")
+tag_str = soup.find(string="女 - ")
 print(tag_str)
 tag_li = soup.find(class_="response")
 print("內容 :", tag_li.text)
@@ -1224,7 +1394,7 @@ tag_div = soup.find("div", id="q2")
 print("共 :", len(tag_div), "個, 分別是 :")
 
 # 找出所有文字內容清單
-tag_str_list = tag_div.find_all(text=True)
+tag_str_list = tag_div.find_all(string=True)
 print("共 :", len(tag_str_list), "個, 分別是 :")
 for _ in tag_str_list:
     print(_)
@@ -1236,13 +1406,13 @@ tag_div = soup.find("div", id="q2")
 print("共 :", len(tag_div), "個, 分別是 :")
 
 # 找出所有文字內容串列
-tag_str_list = tag_div.find_all(text=True)
+tag_str_list = tag_div.find_all(string=True)
 print("共 :", len(tag_str_list), "個, 分別是 :")
 for _ in tag_str_list:
     print(_)
 
 # 找出指定的文字內容串列
-tag_str_list = tag_div.find_all(text=["20", "40"])
+tag_str_list = tag_div.find_all(string=["20", "40"])
 print("共 :", len(tag_str_list), "個, 分別是 :")
 for _ in tag_str_list:
     print(_)
@@ -1259,7 +1429,7 @@ for tag in tag_list:
     print("內容 :", tag.name, tag.text.replace("\n", ""))
 
 # 找出指定的文字內容清單
-tag_str_list = tag_div.find_all(text=["20", "40"])
+tag_str_list = tag_div.find_all(string=["20", "40"])
 print("共 :", len(tag_str_list), "個, 分別是 :")
 for _ in tag_str_list:
     print(_)
@@ -1290,51 +1460,6 @@ print("------------------------------")  # 30個
 tag_list = tag_div.find_all("li", recursive=False)
 print("tag_list")
 print(tag_list)
-
-# 正規表達式搜尋文字內容
-regexp = re.compile("男-")
-tag_str = soup.find(text=regexp)
-print("tag_str")
-print(tag_str)
-
-regexp = re.compile("\w+-")  # 字元+-
-tag_list = soup.find_all(text=regexp)
-print("tag_list")
-print(tag_list)
-
-# 使用正規表達式搜尋電子郵件地址
-email_regexp = re.compile("\w+@\w+\.\w+")
-tag_str = soup.find(text=email_regexp)
-print("tag_str")
-print(tag_str)
-print("---------------")  # 15個
-tag_list = soup.find_all(text=email_regexp)
-print("tag_list")
-print(tag_list)
-
-# 使用正規表達式搜尋URL網址
-url_regexp = re.compile("^http:")
-tag_href = soup.find(href=url_regexp)
-
-print("tag_href")
-print(tag_href)
-print("---------------")  # 15個
-tag_list = soup.find_all(href=url_regexp)
-print("tag_list")
-print(tag_list)
-print("---------------")  # 15個
-print("cccc")
-print(tag_list[0].string)
-# NG print("內容 :", tag_span.string)
-
-tag = soup.find(href=url_regexp)
-print(tag["href"], tag.text)
-
-print("---------------")  # 15個
-
-tag_list = soup.find_all(href=url_regexp)
-for tag in tag_list:
-    print(tag["href"], tag.text)
 
 print("------------------------------")  # 30個
 
@@ -1416,33 +1541,12 @@ print(tag_a.prettify())  # pretty打印
 
 print("------------------------------")  # 30個
 
-# 使用正規表達式搜尋文字內容
-tag_str = soup.find(text="男 -")
-print(tag_str)
-regexp = re.compile("男 -")
-tag_str = soup.find(text=regexp)
-print(tag_str)
-
-print("---------------")  # 15個
-
-regexp = re.compile("\w+ -")
-tag_list = soup.find_all(text=regexp)
-print(tag_list)
-
-print("------------------------------")  # 30個
-
-# 使用正規表達式搜尋電子郵件地址
-email_regexp = re.compile("\w+@\w+\.\w+")
-tag_str = soup.find(text=email_regexp)
-print(tag_str)
-
-print("---------------")  # 15個
-
-tag_list = soup.find_all(text=email_regexp)
-print(tag_list)
-
-print("aaaa 1466 survey")
+print("aaaa 1535 survey")
 sys.exit()
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
 
 print("------------------------------------------------------------")  # 60個
 print("片段html ST")
@@ -2679,66 +2783,6 @@ for photo in photos:  # 迴圈下載圖片與儲存
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
-print("BeautifulSoup 測試 37")
-url = "https://fchart.github.io/Elements.html"
-soup = get_soup_from_url(url)
-
-tag = soup.select_one("h2")
-print("h2 :", tag.text)
-
-print("用select選全部粗體<b>")
-tags = soup.select("b")
-print("b :", tags[0].text)
-
-tag = soup.select_one("#q2")
-tag2 = tag.select_one("b")
-print("b :", tag2.text)
-
-tags = soup.select(".response")  # 有點 尋找class是response
-print("li :", tags[0].text)
-print("li :", tags[1].text)
-
-print("------------------------------")  # 30個
-
-print("找下一個標題<h2>")
-tag = soup.find("h2")
-print("h2 :", tag.text)
-
-tag = soup.find("b")  # 找下一個粗體<b>
-print("全部 :", tag)
-print("內容 :", tag.text)
-print("內容 :", tag.string)
-
-tag = soup.find("li", {"id": "q2"})
-tag_q = tag.find("b")  # 找下一個粗體<b>
-print("Question :", tag_q.text)
-
-tags_a = tag.find_all("li", {"class": "response"})
-for tag in tags_a:
-    print("Ans :", tag.text)
-
-tags_a = tag.find_all("li", class_="response")
-for tag in tags_a:
-    print("Ans :", tag.text)
-
-print("------------------------------")  # 30個
-
-print("找全部的xx<li> + 條件")
-tags_li = soup.find_all("li", class_="response", limit=3)
-print("共 :", len(tags_li), "個, 分別是 :")
-print(tags_li)
-
-print("------------------------------")  # 30個
-
-tag_ans1 = soup.find("li", class_="response")
-print(tag_ans1.text)
-
-tag_ans2 = tag_ans1.find_next()
-print(tag_ans2.text)
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
 print("BeautifulSoup 測試 42")
 
 print("臺灣證交所本國上市證券")
@@ -2967,7 +3011,6 @@ html_data = requests.get(url=url)
 html_data.encoding = "utf-8"  # 避免中文亂碼
 
 soup = BeautifulSoup(html_data.text, "html.parser")
-# soup = BeautifulSoup(html_data.text, "lxml")
 # print("整個網頁資料 :", soup)
 
 print("找全部的內容分區元素<div> + 條件")
@@ -5318,28 +5361,6 @@ else:
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
-url = "https://fchart.github.io/ML/table.html"
-csvfile = "tmp_CompanySales.csv"
-html_data = requests.get(url)
-html_data.encoding = "utf8"
-soup = BeautifulSoup(html_data.text, "lxml")
-
-tag_table = soup.find(class_="tt")  # 找到<table>
-rows = tag_table.findAll("tr")  # 找出所有<tr>  # <tr>：table的row
-print("共 :", len(rows), "個, 分別是 :")
-
-# 開啟CSV檔案寫入截取的資料
-with open(csvfile, "w+", newline="", encoding="utf-8") as fp:
-    writer = csv.writer(fp)
-    for row in rows:
-        rowList = []
-        for cell in row.findAll(["td", "th"]):
-            rowList.append(cell.get_text().replace("\n", "").replace("\r", ""))
-        writer.writerow(rowList)
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -5650,6 +5671,7 @@ print("------------------------------------------------------------")  # 60個
 """ wait long
 print("requests 1")
 
+# 讀取遠端檔案
 html_data = requests.get("https://tw.yahoo.com/")
 print(html_data.text)
 
@@ -5770,7 +5792,7 @@ print("標籤內容 :", tag)
 print("標籤內容 :", tag.text)
 print("標籤內容 :", tag.string)
 print("標籤內容 :", tag.b.string)
-print("URL網址 :", tag.get("href", None))
+print("URL網址 :", tag.get("href"))
 print("target屬性 :", tag["target"])
 
 """
@@ -5833,51 +5855,6 @@ headers = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/80.0.3987.132 Safari/537.36"
 }
 """
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-print("抓取一個網頁的所有連結網址")
-
-# html使用<a>標籤來製作連結
-# 抓取網頁所有的 <a href="XXXXXXXXXXXXX">YYYYYYYYYY</a> 之XXXXXXXXXXXXX部分 即網頁連結
-
-url = "https://hispark.hccg.gov.tw/"  # 新竹市路邊停車收費網
-html_data = requests.get(url)
-
-soup = BeautifulSoup(html_data.text, "lxml")
-
-print("------------------------------")  # 30個
-
-print("找所有連結a")
-tags = soup("a")
-print("共找到", len(tags), "個連結")
-for tag in tags:
-    print(tag.get("href", None))
-
-print("看第12個連結")
-tag = tags[12]
-print("URL網址: ", tag.get("href", None))
-print("標籤內容: ", tag.text)
-print("target屬性: ", tag["target"])
-
-print("------------------------------")  # 30個
-
-# html使用<img>來顯示圖片
-# <img src="https://hispark.hccg.gov.tw/uploadfile/images/relatedlink/relatedlink_2.jpg" width="170" height="67" border="0" />
-
-print("抓取一個網頁的所有圖片連結網址")
-print("找所有圖片img")
-tags = soup("img")
-print("共找到", len(tags), "個圖片")
-for tag in tags:
-    print(tag.get("src", None))
-
-print("看第0個圖片")
-tag = tags[0]
-print("圖片網址: ", tag.get("src", None))
-print("alt屬性: ", tag["alt"])
-print("屬性: ", tag.attrs)
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -6262,8 +6239,6 @@ num = datas.find("div", class_="ball_red").text
 
 # savie pic
 
-print("BeautifulSoup 測試 01 抓取一個網頁的所有圖片檔")
-
 # pppppppppppp
 
 # .split("/")[-1]
@@ -6271,30 +6246,25 @@ print("BeautifulSoup 測試 01 抓取一個網頁的所有圖片檔")
 # f = open(img_filename, "wb")  # 使用 open 設定以二進位格式寫入圖片檔案
 # soup = BeautifulSoup(string_html_data, "lxml")
 
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
 
-# 使用函數建立搜尋條件
-def is_secondary_question(tag):
-    cc1 = tag.has_attr("href")
-    cc2 = tag.get("href") == "http://example.com/yahoo"
-    print(cc1, cc2)
-    return tag.has_attr("href") and tag.get("href") == "http://example.com/yahoo"
+# html使用<a>標籤來製作連結
+# 抓取網頁所有的 <a href="XXXXXXXXXXXXX">YYYYYYYYYY</a> 之XXXXXXXXXXXXX部分 即網頁連結
 
 
-"""
-print("BeautifulSoup 測試 讀取本地 html 1")
+print("------------------------------")  # 30個
 
-# 讀取遠端檔案
-# html_data = requests.get("https://fchart.github.io/ML/Surveys.html")
-# html_data.encoding = "utf8"
-# soup = BeautifulSoup(html_data.text, "lxml")
+print("找所有連結a")
+tags = soup("a")
+print("共找到", len(tags), "個連結")
+for tag in tags:
+    print(tag.get("href"))
 
-# 讀取本地檔案 same, 改成讀出來
-# 讀取本地檔案
-html_filename = "data/Surveys.html"
-with open(html_filename, "r", encoding="utf8") as fp:
-    soup = BeautifulSoup(fp, "lxml")
-    # print("整個網頁資料 :", soup)
+print("看第12個連結")
+tag = tags[12]
+print("URL網址: ", tag.get("href"))
+print("標籤內容: ", tag.text)
+print("target屬性: ", tag["target"])
 
-print("網頁標題 :", soup.title)  # 用來檢查是否有抓到正確的資料
-print(soup)
-"""
+print("------------------------------")  # 30個
