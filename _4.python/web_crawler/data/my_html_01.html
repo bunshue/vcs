@@ -36,6 +36,7 @@
 
 	</head>
 <body>
+<!-- 網頁導覽 -->
 
 	<!-- Navigation -->
 	<nav class="navbar bg-dark fixed-top" id="mainNav">
@@ -220,108 +221,56 @@
 	<!-- Surveys -->
 	<div class="surveys" id="surveys">
 		<div class="survey" id="q1">
-		<p class="question">
-		<a href="http://example.com/google">第1個問題 google</a>
-		</p>
-		<ul class="answer">
-		<li class="response">選擇1a<span>AAAA1</span></li>
-		<li class="response selected">選擇1b<span>BBBB1</span></li>
-		</ul>
-		</div>
-
-		<div class="survey" id="q2">
-		<p class="question">
-		<a href="http://example.com/yahoo">第2個問題 yahoo</a></p>
-		<ul class="answer">
-		<li class="response">選擇2a<span>AAAA2</span></li>
-		<li class="response selected">選擇2b<span>BBBB2</span></li>
-		</ul>
-		</div>
-
-		<div class="survey" id="q3">
-		<p class="question">
-		<a href="http://example.com/wiki">第3個問題 wiki</a></p>
-		<ul class="answer">
-		<li class="response">選擇3a<span>AAAA3</span></li>
-		<li class="response selected">選擇3b<span>BBBB3</span></li>
-		<img class="img-fluid rounded" src="img/yes.png" alt="Yes">
-		<img class="img-fluid rounded" src="img/no.png" alt="No">
-		</ul>
-		</div>
-	</div>
-	
-	<!-- Surveys -->
-	<div class="surveys" id="surveys">
-		<div class="survey" id="q1">
 		<p class="question"><a href="http://example.com/google">第1個問題 google</a></p>
 		<ul class="answer">
-			<li class="response">選擇1a<span class="score selected">20</span></li>
-			<li class="response">選擇1b<span class="score">10</span></li>
+			<li class="response">選擇1a<span class="score selected">AAAA1</span></li>
+			<li class="response selected">選擇1b<span class="score">BBBB1</span></li>
 		</ul>
 		</div>
-		
+
 		<div class="survey" id="q2">
 		<p class="question"><a href="http://example.com/yahoo">第2個問題 yahoo</a></p>
 		<ul class="answer">
-			<li class="response">選擇2a<span class="score">40</span></li>
-			<li class="response">選擇2b<span class="score selected">20</span></li>
-			<li class="response">選擇2c<span class="score">0</span></li>
+			<li class="response">選擇2a<span class="score">AAAA2</span></li>
+			<li class="response selected">選擇2b<span class="score selected">BBBB2</span></li>
+			<li class="response">選擇2c<span class="score">CCCC2</span></li>
 		</ul>
 		</div>
-		
+
 		<div class="survey" id="q3">
 		<p class="question"><a href="http://example.com/wiki">第3個問題 wiki</a></p>
 		<ul class="answer">
-			<li class="response">選擇3a<span class="score selected">34</span>
+			<li class="response">選擇3a<span class="score selected">AAAA3</span>
 				<img class="img-fluid rounded" src="img/yes.png" alt="Yes">
 			</li>
-			<li class="response">選擇3b<span class="score">6</span>
+			<li class="response selected">選擇3b<span class="score">BBBB3</span>
 				<img class="img-fluid rounded" src="img/no.png" alt="No">
 			</li>
 		</ul>
 		</div>
+	</div>
+	
 		
-		</div>
 		<div class="emails" id="emails">
-		<div class="question">電子郵件清單資訊: </div>
-		abc@example.com
-		<div class="survey" data-custom="important">def@example.com</div>
-		<span class="survey" id="email">ghi@example.com</span>
+			<div class="question">電子郵件清單資訊: </div>
+			abc@example.com
+			<div class="survey" data-custom="important">def@example.com</div>
+			<span class="survey" id="email">ghi@example.com</span>
 		</div>
 	</div>
 
+<br><br>
 
-  <!-- Surveys -->
-  <div class="surveys" id="surveys">
-   <div class="survey" id="q1">
-    <p class="question">
-      <a href="/surveys/q1">請問你的性別?</a></p>
-    <ul class="answer">
-     <li class="response">男 - <span class="score">20</span></li>
-     <li class="response">女 - <span class="score">10</span></li>
-    </ul>
-   </div>
-   
-   <div class="survey" id="q2">
-    <p class="question">
-      <a href="/surveys/q2">請問你是否喜歡偵探小說?</a></p>
-    <ul class="answer">
-     <li class="response">喜歡 - <span class="score">40</span></li>
-     <li class="response">普通 - <span class="score">20</span></li>
-     <li class="response">不喜歡 - <span class="score">0</span></li>
-    </ul>
-   </div>
-  
-   <div class="survey" id="q3">
-    <p class="question">
-      <a href="/surveys/q1">請問你是否會程式設計?</a></p>
-    <ul class="answer">
-     <li class="response">會 - <span class="score">34</span></li>
-     <li class="response">不會 - <span class="score">6</span></li>
-    </ul>
-   </div>
-  </div>
+<div class="surveys" id="surveys">
+	<h2>使用者滿意度調查</h2>
+	<form>
+		<label for="username">您的姓名：</label>
+		<input type="text" id="username" name="username" required>
+		<button type="submit">送出問卷</button>
+	</form>
+</div>
 
+<br><br>
 
 	<h1 id="author">朱冶蕙</h1>
 	<img src="picture1.jpg" width="100">

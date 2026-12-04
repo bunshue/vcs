@@ -2,14 +2,12 @@
 
 
 
-https://s.yimg.com/bg/dict/dreye/live/m/computer.mp3
-
 方法二：直接組合 Yahoo 字典固定音檔網址（最快、免開瀏覽器）
 
-根據 Yahoo 奇摩字典 的圖床結構（s.yimg.com），大部分常見英文單字的美式發音檔都遵循固定路徑規則，你可以直接用 requests 測試下載，速度最快：
+大部分常見英文單字的美式發音檔都遵循固定路徑規則，你可以直接用 requests 測試下載，速度最快：
+                     https://s.yimg.com/bg/dict/dreye/live/m/computer.mp3
 • 美式發音路徑規則：https://s.yimg.com/bg/dict/dreye/live/m/{單字小寫}.mp3
 • 英式發音路徑規則：https://yimg.com{單字小寫}.mp3
-
 
 
 # ------------------------------------------------------------  # 60個
@@ -18,11 +16,9 @@ html
 <div class="compText mr-10 d-ib">
 這是一個區塊容器，用來包住發音標籤與按鈕。
 
-
-• <span class="fz-13 fc-2nd">美式</span>
-	• 顯示「美式」兩個字。
-	• fz-13 設定字體大小為 13px，fc-2nd 設定次要文字顏色（通常是灰色）。
-
+<span class="fz-13 fc-2nd">美式</span>
+顯示「美式」兩個字。
+fz-13 設定字體大小為 13px，fc-2nd 設定次要文字顏色（通常是灰色）。
 
 # ------------------------------------------------------------  # 60個
 
