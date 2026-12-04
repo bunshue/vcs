@@ -823,9 +823,9 @@ for email in emails:
     print(email)
 
 print("搜尋網頁中的 價格")
-price = re.findall(r"[\d]+", soup.select(".price")[0].text)[
-    0
-]  # 價格  # 有點 尋找class="price"
+
+# 價格  # 有點 尋找class="price"
+price = re.findall(r"[\d]+", soup.select(".price")[0].text)[0]
 print(price)
 
 print("------------------------------")  # 30個
@@ -3372,89 +3372,40 @@ fp.close()
 
 soup = BeautifulSoup(string_html_data, "html.parser")
 
-p_elems = [element.text for element in soup.find_all("p")]
+cc = soup.find_all("p")
+
+p_elems = []
+
+for element in cc:
+    p_elems.append(element.text)
+
+print(len(p_elems))
+
+print("------------------------------")  # 30個
+
+# re 的使用
 
 speech = " ".join(p_elems)  # 將段落內容串在一起
 
-# 修正錯字、刪除多餘的空格、移除非字母內容
-speech = speech.replace(")mowing", "knowing")
-speech = re.sub("\s+", " ", speech)
-speech_edit = re.sub("[^a-zA-Z]", " ", speech)
-speech_edit = re.sub("\s+", " ", speech_edit)
+speech = re.sub("\s+", " ", speech) # 刪除多餘的空格
 
-# many
-# print(speech_edit)
+speech_edit = re.sub("[^a-zA-Z]", " ", speech)  # 移除非字母內容
 
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
+print(speech_edit)
 
-print("BeautifulSoup 測試 61")
-exist_url = []
-g_writecount = 0
+# 提取所有文本
+chinese_text = "".join([p.get_text() for p in soup.find_all("p")])
 
-full_url = "https://zh.wikipedia.org/wiki/%E6%8B%BF%E7%A0%B4%E4%BB%91%E4%B8%80%E4%B8%96"  # 填写你要爬取的网页
-
-
-def scrappy(url, depth=1):
-    global g_writecount
-    try:
-        headers = {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/75.0.3770.142 Safari/537.36"
-        }
-        html_data = requests.get(full_url, headers=headers)
-        html = html_data.text
-    except Exception as e:
-        print("Failed downloading and saving ", full_url)
-        print(e)
-        exist_url.append(full_url)
-        return None
-
-    exist_url.append(url)
-
-    soup = BeautifulSoup(html, "lxml")
-
-    # 提取所有文本
-    chinese_text = "".join([p.get_text() for p in soup.find_all("p")])
-
-    # 保存中文文本到文件
-    with open("tmp_chinese_txt.txt", "a+", encoding="utf-8") as f:
-        f.write(chinese_text)
-
-    link_list = re.findall('<a href="/wiki/([^:#=<>]*?)".*?</a>', html)
-    unique_list = list(set(link_list) - set(exist_url))
-
-    for eachone in unique_list:
-        print("找到連結 :", eachone)
-        g_writecount += 1
-        output = (
-            "No."
-            + str(g_writecount)
-            + "\t Depth:"
-            + str(depth)
-            + "\t"
-            + full_url
-            + " -> "
-            + eachone
-            + "\n"
-        )
-        # print(output)
-
-        if depth < 1:
-            time.sleep(5)  # 添加5秒的延迟
-            scrappy(eachone, depth + 1)
-
-
-# 效果：给一个网页，返回一个chinese_txt文件，
-# 里面有爬回这个网页内全部的文字，
-# 以及网页内全部的链接内的网页文字也会被爬到。
-
-scrappy(full_url)
+# 保存中文文本到文件
+with open("tmp_chinese_txt.txt", "a+", encoding="utf-8") as f:
+    f.write(chinese_text)
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
 url = "https://zh.wikipedia.org/zh-tw/愛因斯坦"
-url = "https://zh.wikipedia.org/zh-tw/%E9%98%BF%E5%B0%94%E4%BC%AF%E7%89%B9%C2%B7%E7%88%B1%E5%9B%A0%E6%96%AF%E5%9D%A6"
+# url = "https://zh.wikipedia.org/zh-tw/%E9%98%BF%E5%B0%94%E4%BC%AF%E7%89%B9%C2%B7%E7%88%B1%E5%9B%A0%E6%96%AF%E5%9D%A6"
+url = "https://zh.wikipedia.org/wiki/%E6%B2%83%E4%BC%A6%C2%B7%E5%B7%B4%E8%8F%B2%E7%89%B9"
 
 headers = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/75.0.3770.142 Safari/537.36"
@@ -3472,6 +3423,8 @@ if html_data.status_code == 200:
     print(html_data.text)
 
 soup = BeautifulSoup(html_data.text, "lxml")
+print(soup)
+
 cc = soup.find_all("p")  # 找全部的段落<p>
 
 show_bs4_data(cc)
@@ -6371,3 +6324,29 @@ print("------------------------------------------------------------")  # 60個
 
 html_data = requests.get(url)
 html_data.raise_for_status()  # 如果發生錯誤的話, 會丟出 exception
+
+
+
+animals = []
+
+animals.append('鼠')
+animals.append('牛')
+animals.append('虎')
+animals.append('兔')
+animals.append('龍')
+print(animals)
+
+all_animals = "".join(animals)  # 將段落內容串在一起, 使用連接字串
+print(all_animals)
+
+all_animals = "|_|".join(animals)  # 將段落內容串在一起, 使用連接字串
+print(all_animals)
+
+
+
+exist_url = []
+link_list = []
+unique_list = list(set(link_list) - set(exist_url))
+
+
+
