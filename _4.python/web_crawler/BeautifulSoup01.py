@@ -161,7 +161,7 @@ if not os.path.exists(download_foldername):
 
 # import shutil
 # shutil.rmtree(download_foldername)
-
+'''
 print("------------------------------------------------------------")  # 60個
 print("讀取本地html ST")
 print("------------------------------------------------------------")  # 60個
@@ -3225,131 +3225,32 @@ for cc in reservoir:
     # 取得內容的 class 為 name 的 div 文字
     print(cc.find("div", class_="name").get_text(), end="\t")
     print(cc.find("div", class_="volumn").get_text(), end="\n")
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-print("抓取網頁 分析 10")
-
-import dominate
-from dominate.tags import *
-from dominate.util import raw
-
-url = "http://aiworker2000.pixnet.net/blog/post/16062839"
-index_html = dominate.document(title="圖形檔案索引")
-
-with index_html.head:
-    meta(charset="utf-8")
-
-with index_html:
-    h1("圖形檔案索引")
-    hr()
-    # html = requests.get(url).text
-    # soup = BeautifulSoup(html, "lxml")
-    soup = get_soup_from_url(url)
-    # print(soup.prettify())  # 把排版後的 html 印出來
-
-    # 用find找
-    print("找全部的影像<img>")
-    imglist = soup.find_all("img")  # 取得 全部 <img></img>
-    print("共 :", len(imglist), "個, 分別是 :")
-
-    for img in imglist:
-        # print("全部 :", img)
-        # print("網址 :", img.get("src"))
-        if img.get("src") != None:
-            img_url = img["src"]  # = img.get("src")
-            if ".jpg" in img_url:
-                print("取得圖片網址 :", img_url)
-                # os.path.basename(url)  # 取出路徑中的檔案名稱
-                img_filename = os.path.basename(img_url)  # 從圖片網址取出檔案名
-                print("本地檔案 :", img_filename)
-                img_link = a(href=img_filename)
-                img_link += img(src=img_filename, width=200)
-                img_filename = os.path.join(download_foldername, img_filename)
-                print("本地檔案 :", img_filename)
-                """ NG
-                with open(img_filename, "wb") as fp:
-                    img_data = urllib.request.urlopen(img_url).read()
-                    fp.write(img_data)
-                """
-
-html_filename = os.path.join(download_foldername, "index.html")
-with open(html_filename, "wt", encoding="utf-8") as fp:
-    fp.write(str(index_html))
-
+'''
 print("------------------------------------------------------------")  # 60個
 # www.books.com.tw
 print("------------------------------------------------------------")  # 60個
-
+"""
 # 博客來-中文書>暢銷榜
 url = "https://www.books.com.tw/web/sys_saletopb/books/19/?loc=P_0002_020"
 
-html_data = requests.get(url, headers=headers)
-
-soup = BeautifulSoup(html_data.text, "html.parser")
-print(soup.prettify())  # 把排版後的 html 印出來
-
-print("找全部的影像<img> + 條件")
-imglist = soup.find_all("img", {"class": "cover"})
-
-print("共 :", len(imglist), "個, 分別是 :")
-
-cnt = 0
-for img in imglist:
-    # print(img)
-    print(img["alt"])
-    cnt += 1
-    if cnt > 10:
-        break
-
-cnt = 0
-for i, title in enumerate(imglist):
-    print("第{}名：{}".format(i + 1, title["alt"]))
-    cnt += 1
-    if cnt > 10:
-        break
-
-print("------------------------------")  # 30個
-
-print("找全部的xx<li>")
-books = soup.find_all("li", {"class": "item"})
-
-print("共 :", len(books), "個, 分別是 :")
-
-cnt = 0
-for book in books:
-    # print(book)
-    # print(book.find("img"))
-    if book.find("img") != None:
-        print(book.find("img")["alt"])
-        print("---------------")  # 15個
-    cnt += 1
-    if cnt > 30:
-        break
-
-print("共 :", len(books), "個, 分別是 :")
-
-for i, book in enumerate(books):
-    # print(i, book)
-    if i > 22 and i < 30:
-        print("第{}名：".format(i - 22), end="\t")
-        print(book.find("img")["alt"])
-        for info in book.find("ul").find_all("li"):  # 取得 全部 <li></li>
-            print(info.text)
-        print("---------------")  # 15個
+headers = {
+    "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"
+    "AppleWebKit/537.36 (KHTML, like Gecko)"
+    "Chrome/63.0.3239.132 Safari/537.36"
+}
 
 print("------------------------------------------------------------")  # 60個
 # www.books.com.tw
 print("------------------------------------------------------------")  # 60個
-""" NG
+
 # 博客來寵物電子書
 url = "https://www.books.com.tw/web/sys_cebbotm/cebook/1003/?loc=P_0001_2_003"
 soup = get_soup_from_url(url)
-# print(soup.prettify())  # 把排版後的 html 印出來
+print(soup.prettify())  # 把排版後的 html 印出來
 
 print("找全部的內容分區元素<div> + 條件")
 listAll = soup.find_all("div", class_="item")  # 取得<div class="item">標籤的內容
+
 print("共 :", len(listAll), "個, 分別是 :")
 cnt = 0
 for book in listAll:  # 將資料利用迴圈依序解析
@@ -3477,7 +3378,6 @@ def twobyte(kindno):
     else:
         kindnostr = str(kindno)
     return kindnostr
-
 
 print("------------------------------")  # 30個
 
@@ -6415,4 +6315,54 @@ print("webp" in text)
 
 print("------------------------------------------------------------")  # 60個
 
+
+
+'''
+                print("本地檔案 :", img_filename)
+                with open(img_filename, "wb") as fp:
+                    img_data = urllib.request.urlopen(img_url).read()
+                    fp.write(img_data)
+
+'''
+
+
+
+# enumerate的用法
+
+animals = []
+
+animals.append("鼠")
+animals.append("牛")
+animals.append("虎")
+animals.append("兔")
+animals.append("龍")
+print(animals)
+
+
+for i, animal in enumerate(animals):
+    print("第{}名：{}".format(i + 1, animal))
+
+
+for i, book in enumerate(books):
+    print("第{}名：".format(i - 22), end="\t")
+    print(book.find("img")["alt"])
+    for info in book.find("ul").find_all("li"):  # 取得 全部 <li></li>
+        print(info.text)
+
+
+
+import sys
+
+sys.exit()
+
+
+
+
+
+
+
+print("找全部的影像<img> + 條件")
+imglist = soup.find_all("img", {"class": "cover"})
+
+books = soup.find_all("li", {"class": "item"})
 
