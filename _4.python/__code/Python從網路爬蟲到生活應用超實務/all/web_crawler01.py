@@ -2,7 +2,6 @@ import csv
 import requests
 from bs4 import BeautifulSoup
 
-
 print("------------------------------------------------------------")  # 60個
 
 # 共同
@@ -155,18 +154,6 @@ try:
     scheduler.start()
 except (KeyboardInterrupt, SystemExit):
     scheduler.shutdown()
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-url = "https://www.msn.com/zh-tw/weather/today/台北,台灣/we-city?iso=TW"
-url = "https://www.msn.com/zh-tw/weather/forecast?iso=TW"
-
-response = requests.get(url)
-soup = BeautifulSoup(response.text, "lxml")
-span = soup.find("span", class_="current")
-print(span.text)
-print(span.get("aria-label"))
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -864,46 +851,8 @@ updater.idle()
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
-from apscheduler.schedulers.blocking import BlockingScheduler
-
-api_key = "<API金鑰>"
-
-
-def email_alert(first, second=None, third=None):
-    URL = "https://maker.ifttt.com/trigger/{0}/with/key/{1}/?"
-    event_name = "web_scraping"
-    url = URL.format(event_name, api_key)
-    data = {}
-    data["value1"] = first
-    data["value2"] = second
-    data["value3"] = third
-    for key, val in data.items():
-        if val:
-            url = url + key + "=" + str(val) + "&"
-    requests.get(url)
-
-
-def task():
-    url = "https://www.msn.com/zh-tw/weather/today/台北,台灣/we-city?iso=TW"
-    response = requests.get(url)
-    soup = BeautifulSoup(response.text, "lxml")
-    span = soup.find("span", class_="current")
-    temp = span.text
-    summary = span.get("aria-label")
-    email_alert(temp, summary)
-
-
-scheduler = BlockingScheduler()
-scheduler.add_job(task, "interval", minutes=2)
-try:
-    scheduler.start()
-except (KeyboardInterrupt, SystemExit):
-    scheduler.shutdown()
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
 from telegram.ext import Updater, CommandHandler
+from apscheduler.schedulers.blocking import BlockingScheduler
 from apscheduler.schedulers.background import BackgroundScheduler
 
 api_key = "<API金鑰>"
@@ -933,6 +882,21 @@ def task():
     summary = span.get("aria-label")
     email_alert(temp, summary)
 
+"""
+def task():
+    localtime = time.asctime(time.localtime(time.time()))
+    print(localtime, ": 執行任務3...")
+"""
+
+scheduler = BlockingScheduler()
+scheduler.add_job(task, "interval", minutes=2)
+# scheduler.add_job(task, "interval", seconds=3)
+try:
+    scheduler.start()
+except (KeyboardInterrupt, SystemExit):
+    scheduler.shutdown()
+
+# 3030
 
 scheduler = BackgroundScheduler()
 scheduler.add_job(task, "interval", minutes=2)
@@ -965,24 +929,6 @@ dispatcher.add_handler(CommandHandler("stop", stop))
 print("Telegram Bot 管家機器人啟動中...")
 updater.start_polling()
 updater.idle()
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-from apscheduler.schedulers.blocking import BlockingScheduler
-
-
-def task():
-    localtime = time.asctime(time.localtime(time.time()))
-    print(localtime, ": 執行任務3...")
-
-
-scheduler = BlockingScheduler()
-scheduler.add_job(task, "interval", seconds=3)
-try:
-    scheduler.start()
-except (KeyboardInterrupt, SystemExit):
-    scheduler.shutdown()
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -1053,10 +999,11 @@ with open(csvfile, "w+", newline="", encoding="big5") as fp:
             lst.append(cell.text.replace("\n", "").replace("\r", ""))
         writer.writerow(lst)
 
+
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 """
-公開資訊觀測站
+MOPS公開資訊觀測站
 https://mops.twse.com.tw/mops/web/index
 """
 
@@ -1064,16 +1011,23 @@ from fake_useragent import UserAgent
 from io import StringIO
 
 
+# df = get_monthly_report(0, 109, 1)
+
 def get_monthly_report(s_type, year, month, delay=5):
+    print("type :", s_type)
+    print("年 :", year)
+    print("月 :", month)
     if year > 1990:
         year -= 1911
     URL = "https://mops.twse.com.tw/nas/t21/{}/"
+    print(URL)
     stock_type = ["sii", "otc", "rotc"]
     URL = URL.format(stock_type[s_type])
     url = URL + "t21sc03_{0}_{1}.html".format(str(year), str(month))
     ua = UserAgent()
     user_agent = ua.random
     headers = {"User-Agent": user_agent}
+    print(url)
     r = requests.get(url, headers=headers)
     r.encoding = "big5"
     dfs = pd.read_html(StringIO(r.text), encoding="big5")
@@ -1092,11 +1046,13 @@ def get_monthly_report(s_type, year, month, delay=5):
     return df
 
 
-"""
 df = get_monthly_report(0, 109, 1)
 print(df.shape)
 print(df.head())
-"""
+
+
+sys.exit()
+
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 

@@ -2859,7 +2859,7 @@ headers = {"user-agent": ua.random}
 r = requests.get(url, headers=headers)
 if r.status_code == requests.codes.ok:
     soup = BeautifulSoup(r.text, "lxml")
-    print(soup)
+    print(soup.prettify())  # 把排版後的 html 印出來
 
 
 with open("movies.csv", "w+", newline="", encoding="utf-8") as fp:

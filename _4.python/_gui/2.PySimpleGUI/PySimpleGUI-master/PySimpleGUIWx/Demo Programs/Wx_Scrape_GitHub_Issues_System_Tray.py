@@ -36,7 +36,7 @@ def get_num_issues():
     # parse the downloaded homepage and grab all text,
     soup = BeautifulSoup(response.text, "lxml")
     # look for phrase "XXX Open"
-    # print(soup)
+    # print(soup.prettify())  # 把排版後的 html 印出來
     findopen = re.compile(r"\d+ Open")
     # get number of open issues
     number_open_string = findopen.search(str(soup)).group()

@@ -2207,7 +2207,7 @@ with request.urlopen(req_obj) as res_obj:
         if trailer.find("a") is None:
             trailer_address = ""
         else:
-            trailer_address = trailer.find("a")["href"]
+            trailer_address = trailer.find("a")["href"]  # 輸出第一個 a tag 的 href 屬性內容
 
         starts = row.find("h6" , attrs={"class" : "count"})
         lastweek_rank = lastweek_rank.string if lastweek_rank.string else ""
@@ -2524,7 +2524,7 @@ url = "https://www.cna.com.tw/news/ait/202308280292.aspx"  # 繼探月成功後 
 html = requests.get(url, headers=headers).text
 
 soup = BeautifulSoup(html, "html.parser")  # 解析原始碼
-print(soup)
+print(soup.prettify())  # 把排版後的 html 印出來
 
 print("找下一個內容分區元素<div> + 條件")
 article = soup.find("div", class_="paragraph")
@@ -2846,6 +2846,38 @@ print("已存檔到 :", filename)
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
+import requests
+
+"""
+臺灣證券交易所 取得股票資料
+1. 先到首頁 F12→Network→Fetch/XHR→找到API網址→直接抓API
+2. https://mis.twse.com.tw/stock/api/getStockInfo.jsp?ex_ch=tse_2330.tw&json=1&delay=0&_=1796630896733&lang=zh_tw
+3. 分析URL
+"""
+url = "https://mis.twse.com.tw/stock/api/getStockInfo.jsp"
+
+params = {
+    "ex_ch": "tse_2330.tw",  # 交易所_股票代號.市場, 上市(TSE)
+    "json": "1",  #請回傳JSON格式
+    "delay": "0",  # 即時資料
+    "lang": "zh_tw"
+}
+
+# ex_ch=tse_0050.tw
+
+print("------------------------------")  # 30個
+
+r = requests.get(url, params=params)
+print(r.text)
+
+print("------------------------------")  # 30個
+
+data = requests.get(url, params=params).json()
+print(data)
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
 print("BeautifulSoup 測試 43")
 print("將網頁上的資料存成csv檔")
 
@@ -2999,306 +3031,6 @@ for item in listItems:
 print("取得文章數量 共 :", len(listItems))
 
 print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-print("抓取網頁 分析 13")
-
-url = "https://www.ptt.cc/bbs/Gossiping/index.html"
-
-# 不使用  cookies 也可以抓網頁
-# html_data = requests.get(url=url, cookies=cookies)
-html_data = requests.get(url=url)
-html_data.encoding = "utf-8"  # 避免中文亂碼
-
-soup = BeautifulSoup(html_data.text, "html.parser")
-# print(soup.prettify())  # 把排版後的 html 印出來
-
-print("找全部的內容分區元素<div> + 條件")
-titles = soup.find_all("div", class_="title")  # 取得 class 為 title 的 div 內容
-for title in titles:
-    if title.find("a") != None:  # 判斷如果不為 None
-        print(title.find("a").get_text())  # 取得 div 裡 a 的內容，使用 get_text() 取得文字
-        print(url + title.find("a")["href"], end="\n\n")  # 使用 ["href"] 取得 href 的屬性
-        print("全部<div> :", title)
-        print("全部<a>   :", title.a)
-        print("內容 :", title.a.text)
-        print("---------------")  # 15個
-
-print("找全部的內容分區元素<div> + 條件")
-titles = soup.find_all("div", class_="title")  # 取得 class 為 title 的 div 內容
-output = ""  # 建立 output 變數
-for i in titles:
-    if i.find("a") != None:
-        # 將資料一次記錄到 output 變數裡
-        output = (
-            output + i.find("a").get_text() + "\n" + url + i.find("a")["href"] + "\n\n"
-        )
-print(output)
-
-f = open("tmp_aaaaa.txt", "w")  # 建立並開啟純文字文件
-f.write(output)  # 將資料寫入檔案裡
-f.close()
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-url = "https://www.ptt.cc/bbs/NBA/index6503.html"
-
-DELETED = BeautifulSoup("<a href='Deleted'>本文已刪除</a>", "lxml").a
-
-html_data = requests.get(url)
-if html_data.status_code == requests.codes.ok:
-    html_data.encoding = "utf8"
-    soup = BeautifulSoup(html_data.text, "lxml")
-    print("找全部的內容分區元素<div> + 條件")
-    tag_divs = soup.find_all("div", class_="r-ent")
-    for tag in tag_divs:
-        tag_a = tag.find("a") or DELETED
-        print(tag_a["href"])
-        print("內容 :", tag_a.text)
-        print("內容 :", tag.find("div", class_="author").string)
-else:
-    print("HTTP請求錯誤..." + url)
-
-print("------------------------------------------------------------")  # 60個
-
-url = "https://www.ptt.cc/bbs/Gossiping/index.html"
-
-# 不使用  cookies 也可以抓網頁
-html_data = requests.get(url, cookies=cookies)
-
-if html_data.status_code == requests.codes.ok:
-    html_data.encoding = "utf8"
-    soup = BeautifulSoup(html_data.text, "lxml")
-    print("找全部的內容分區元素<div> + 條件")
-    tag_divs = soup.find_all("div", class_="r-ent")
-    for tag in tag_divs:
-        if tag.find("a"):  # 是否有<a>標籤
-            tag_a = tag.find("a")
-            print(tag_a["href"])
-            print("內容 :", tag_a.text)
-            print("內容 :", tag.find("div", class_="author").string)
-else:
-    print("HTTP請求錯誤..." + url)
-
-print("------------------------------------------------------------")  # 60個
-
-from urllib.parse import urljoin
-
-url = "http://www.majortests.com/word-lists/word-list-01.html"
-PTT = "https://wwww.ptt.cc/bbs/movie/index.html"
-
-catalog = ["movie", "NBA", "Gossiping"]
-
-for i in range(1, 5):
-    url = urljoin(url, "world-list-0{0}.html".format(i))
-    print(url)
-print("---------------")  # 15個
-
-for item in catalog:
-    url = urljoin(PTT, "../{0}/index.html".format(item))
-    print(url)
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-print("BeautifulSoup 測試 04")
-
-# PTT C_Chat板每篇文章的標題
-
-url = "https://www.ptt.cc/bbs/C_Chat/index.html"
-
-domain = "{}://{}".format(
-    urllib.parse.urlparse(url).scheme, urllib.parse.urlparse(url).hostname
-)
-print("domain :", domain)
-
-soup = get_soup_from_url(url)
-
-# 發現全部的文章標題都在class="title"的div中
-print("找全部的內容分區元素<div> + 條件")
-all_links = soup.find_all("div", class_="title")  # 文章標題
-for link in all_links:
-    print(link.text.strip())
-
-print("------------------------------------------------------------")  # 60個
-
-# 參考 https://ithelp.ithome.com.tw/articles/10186119
-
-print("BeautifulSoup 測試 17 PTT NBA 板")
-
-url = "https://www.ptt.cc/bbs/NBA/index.html"  # PTT NBA 板
-html_data = requests.get(url)  # 用 requests 的 get 方法把網頁抓下來
-
-soup = BeautifulSoup(html_data.text, "lxml")  # 指定 lxml 作為解析器
-
-print("一些 BeautifulSoup 的屬性或方法")
-
-# Beautiful Soup 幫我們將 html 檔案轉換為 bs4 的物件，像是標籤（Tag），
-# 標籤中的內容（NavigableString）與 BeautifulSoup 物件本身。
-
-# 用.取
-print(type(soup.a))
-print("---------------")  # 15個
-print(soup.a.name)  # 抓標籤名 a
-print("---------------")  # 15個
-print(soup.a["id"])  # 抓<a></a>的 id 名稱
-print("------------------------------")  # 30個
-print("標籤中的內容（NavigableString）")
-print("型態 :", type(soup.a.string))
-print("內容 :", soup.a.string)
-print("------------------------------")  # 30個
-print("爬樹")
-
-# DOM（Document Object Model）的樹狀結構觀念在使用 BeautifulSoup 扮演至關重要的角色，所以我們也要練習爬樹。
-print("往下爬")
-# 從標籤中回傳更多資訊。
-
-# title = soup.body.h1 取的全部的 <body> 下的 <h1>
-
-print(soup.body.a.contents)
-print(list(soup.body.a.children))
-print("內容 :", soup.body.a.string)
-
-print("往上爬")
-# 回傳上一階層的標籤。
-
-print("往旁邊爬")
-# 回傳同一階層的標籤。
-
-first_a_tag = soup.body.a
-next_to_first_a_tag = first_a_tag.next_sibling
-print(first_a_tag)
-print("---------------")  # 15個
-print(next_to_first_a_tag)
-print("---------------")  # 15個
-print(next_to_first_a_tag.previous_sibling)
-
-print("------------------------------")  # 30個
-
-print("搜尋")
-# 這是我們主要使用 BeautifulSoup 套件來做網站解析的方法。
-# find() 方法
-# find_all() 方法
-
-print("可以在第二個參數 class_= 加入 CSS 的類別。")
-
-print("找下一個內容分區元素<div> + 條件")
-cc = soup.find("div", class_="r-ent")
-print("共 :", len(cc), "個, 分別是 :")
-
-print("------------------------------")  # 30個
-
-# BeautifulSoup 牛刀小試
-
-"""
-大略照著官方文件練習了前面的內容之後，
-我們參考Tutorial of PTT crawler來應用 BeautifulSoup
-把 PTT NBA 版首頁資訊包含推文數，作者 id，文章標題與發文日期搜集下來。
-我們需要的資訊都放在 CSS 類別為 r-ent 的 <div></div> 中。
-"""
-
-print("找全部的內容分區元素<div> + 條件")
-posts = soup.find_all("div", class_="r-ent")
-print(posts)
-type(posts)
-
-# 注意這個 posts 物件是一個 ResultSet，一般我們使用迴圈將裡面的每一個元素再抓出來，先練習一下作者 id。
-
-print("------------------------------")  # 30個
-
-author_ids = []  # 建立一個空的 list 來放置作者 id
-print("找全部的內容分區元素<div> + 條件")
-posts = soup.find_all("div", class_="r-ent")
-for post in posts:
-    author_ids.extend(post.find("div", class_="author"))
-
-print(author_ids)
-
-print("------------------------------")  # 30個
-
-print("接下來我們把推文數，文章標題與發文日期一起寫進去。")
-
-author_ids = []  # 建立一個空的 list 來放作者 id
-recommends = []  # 建立一個空的 list 來放推文數
-post_titles = []  # 建立一個空的 list 來放文章標題
-post_dates = []  # 建立一個空的 list 來放發文日期
-
-print("找全部的超連結<a> + 條件")
-posts = soup.find_all("div", class_="r-ent")
-for post in posts:
-    try:
-        author_ids.append(post.find("div", class_="author").string)
-    except:
-        author_ids.append(np.nan)
-    try:
-        post_titles.append(post.find("a").string)
-    except:
-        post_titles.append(np.nan)
-    try:
-        post_dates.append(post.find("div", class_="date").string)
-    except:
-        post_dates.append(np.nan)
-
-# 推文數藏在 div 裡面的 span 所以分開處理
-print("找全部的內容分區元素<div> + 條件")
-recommendations = soup.find_all("div", class_="nrec")
-for recommendation in recommendations:
-    try:
-        recommends.append(int(recommendation.find("span").string))
-    except:
-        recommends.append(np.nan)
-
-print(author_ids)
-print(recommends)
-print(post_titles)
-print(post_dates)
-
-print("------------------------------")  # 30個
-
-# 檢查結果都沒有問題之後，那我們就可以把這幾個 list 放進 dictionary 接著轉換成 data frame 了。
-
-author_ids = []  # 建立一個空的 list 來放作者 id
-recommends = []  # 建立一個空的 list 來放推文數
-post_titles = []  # 建立一個空的 list 來放文章標題
-post_dates = []  # 建立一個空的 list 來放發文日期
-
-print("找全部的內容分區元素<div> + 條件")
-posts = soup.find_all("div", class_="r-ent")
-for post in posts:
-    try:
-        author_ids.append(post.find("div", class_="author").string)
-    except:
-        author_ids.append(np.nan)
-    try:
-        post_titles.append(post.find("a").string)
-    except:
-        post_titles.append(np.nan)
-    try:
-        post_dates.append(post.find("div", class_="date").string)
-    except:
-        post_dates.append(np.nan)
-
-# 推文數藏在 div 裡面的 span 所以分開處理
-print("找全部的內容分區元素<div> + 條件")
-recommendations = soup.find_all("div", class_="nrec")
-for recommendation in recommendations:
-    try:
-        recommends.append(int(recommendation.find("span").string))
-    except:
-        recommends.append(np.nan)
-
-ptt_nba_dict = {
-    "author": author_ids,
-    "recommends": recommends,
-    "title": post_titles,
-    "date": post_dates,
-}
-
-ptt_nba_df = pd.DataFrame(ptt_nba_dict)
-ptt_nba_df
-
-print("------------------------------------------------------------")  # 60個
 print("統一發票")
 print("------------------------------------------------------------")  # 60個
 
@@ -3312,7 +3044,7 @@ html_data = requests.get(url)  # 取得網頁內容
 html_data.encoding = "utf-8"  # 因為該網頁編碼為 utf-8，加上 .encoding 避免亂碼
 
 soup = BeautifulSoup(html_data.text, "html.parser")  # 轉換成標籤樹
-print(soup)
+print(soup.prettify())  # 把排版後的 html 印出來
 
 # 取出中獎號碼的位置  # 有點 尋找class="container-fluid"
 td = soup.select(".container-fluid")[0].select(".etw-tbiggest")  # 有點 尋找class="xxxxxxx"
@@ -3387,7 +3119,7 @@ print("------------------------------")  # 30個
 
 speech = " ".join(p_elems)  # 將段落內容串在一起
 
-speech = re.sub("\s+", " ", speech) # 刪除多餘的空格
+speech = re.sub("\s+", " ", speech)  # 刪除多餘的空格
 
 speech_edit = re.sub("[^a-zA-Z]", " ", speech)  # 移除非字母內容
 
@@ -3405,7 +3137,9 @@ print("------------------------------------------------------------")  # 60個
 
 url = "https://zh.wikipedia.org/zh-tw/愛因斯坦"
 # url = "https://zh.wikipedia.org/zh-tw/%E9%98%BF%E5%B0%94%E4%BC%AF%E7%89%B9%C2%B7%E7%88%B1%E5%9B%A0%E6%96%AF%E5%9D%A6"
-url = "https://zh.wikipedia.org/wiki/%E6%B2%83%E4%BC%A6%C2%B7%E5%B7%B4%E8%8F%B2%E7%89%B9"
+url = (
+    "https://zh.wikipedia.org/wiki/%E6%B2%83%E4%BC%A6%C2%B7%E5%B7%B4%E8%8F%B2%E7%89%B9"
+)
 
 headers = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/75.0.3770.142 Safari/537.36"
@@ -3423,7 +3157,7 @@ if html_data.status_code == 200:
     print(html_data.text)
 
 soup = BeautifulSoup(html_data.text, "lxml")
-print(soup)
+print(soup.prettify())  # 把排版後的 html 印出來
 
 cc = soup.find_all("p")  # 找全部的段落<p>
 
@@ -3851,125 +3585,6 @@ for i in range(1, 10):
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
-# 目標url網址
-url = "https://www.ptt.cc"
-MAX_PUSH = 50
-TOPIC = "Gossiping"
-# TOPIC = "NBA"
-
-headers = {
-    "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"
-    "AppleWebKit/537.36 (KHTML, like Gecko)"
-    "Chrome/63.0.3239.132 Safari/537.36"
-}
-
-# 這兩個網站, 沒有用headers和cookies, 看起來也OK
-
-
-def parse_html(html_data):
-    if html_data.status_code == requests.codes.ok:
-        html_data.encoding = "utf8"
-        print("aaaa")
-        print(html_data.text)
-        print("bbbb")
-        soup = BeautifulSoup(html_data.text, "lxml")
-    else:
-        print("HTTP請求錯誤..." + url)
-        soup = None
-    return soup
-
-
-def get_articles(soup, date):
-    articles = []
-    # 取得上一頁的超連結
-    print("找下一個內容分區元素<div> + 條件")
-    paging_div = soup.find("div", class_="btn-group btn-group-paging")
-    print("共 :", len(paging_div), "個, 分別是 :")
-
-    print("找全部的超連結<a> +  條件")
-    paging_a = paging_div.find_all("a", class_="btn")
-    prev_url = paging_a[1]["href"]
-
-    print("找全部的內容分區元素<div> + 條件")
-    tag_divs = soup.find_all("div", class_="r-ent")
-    print("共 :", len(tag_divs), "個, 分別是 :")
-    print(tag_divs)
-    for tag in tag_divs:
-        print(tag)
-        # 判斷文章的日期
-        if tag.find("div", class_="date").text.strip() == date:
-            push_count = 0  # 取得推文數
-            push_str = tag.find("div", class_="nrec").text
-            if push_str:
-                try:
-                    push_count = int(push_str)  # 轉換成數字
-                except ValueError:  # 轉換失敗，可能是"爆"或 "X1","X2"
-                    if push_str == "爆":
-                        push_count = 99
-                    elif push_str.startswith("X"):
-                        push_count = -10
-            # 取得貼章的超連結和標題文字
-            if tag.find("a"):  # 有超連結，表示文章存在
-                href = tag.find("a")["href"]
-                title = tag.find("a").text
-                author = tag.find("div", class_="author").string
-                articles.append(
-                    {
-                        "title": title,
-                        "href": href,
-                        "push_count": push_count,
-                        "author": author,
-                    }
-                )
-    return articles, prev_url
-
-
-def save_to_json(articles, file):
-    print("今天總共有: " + str(len(articles)) + " 篇文章")
-    threshold = MAX_PUSH
-    print("熱門文章(> %d 推): " % (threshold))
-    for item in articles:  # 顯示熱門文章清單
-        if int(item["push_count"]) > threshold:
-            print(item["title"], item["href"], item["author"])
-    with open(file, "w", encoding="utf-8") as fp:  # 寫入JSON檔案
-        json.dump(articles, fp, indent=2, sort_keys=True, ensure_ascii=False)
-
-
-def web_scraping_bot(url):
-    articles = []
-    print("抓取網路資料中...")
-    cc = requests.get(url, headers=headers, cookies=cookies)
-    soup = parse_html(cc)
-    if soup:
-        # 取得今天日期, 去掉開頭"0"符合PTT的日期格式
-        today = time.strftime("%m/%d").lstrip("0")
-        # 取得目前頁面的今日文章清單
-        current_articles, prev_url = get_articles(soup, today)
-        print("current_articles :", current_articles)
-        articles += current_articles
-        """ NG
-        while current_articles:
-            articles += current_articles
-            print("等待2秒鐘...")
-            time.sleep(2)
-            # 剖析上一頁繼續尋找是否有今日的文章
-            cc = requests.get(url + prev_url, headers=headers, cookies=cookies)
-            soup = parse_html(cc)
-            current_articles, prev_url = get_articles(soup, today)
-        """
-    return articles
-
-
-""" NG
-url = url + "/bbs/" + TOPIC + "/index.html"
-print(url)
-articles = web_scraping_bot(url)
-for item in articles:
-    print(item)
-save_to_json(articles, "tmp_articles.json")
-"""
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
 """ NG
 url = "https://irs.thsrc.com.tw/IMINT/"
 
@@ -4796,38 +4411,473 @@ for i in range(0, length):
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
-print("有無 cookies 之比較")
+url = "https://www.ptt.cc/bbs/NBA/index6503.html"
 
-# gossiping
-url = "https://www.ptt.cc/bbs/Gossiping/index.html"  # 八卦板的網址
+DELETED = BeautifulSoup("<a href='Deleted'>本文已刪除</a>", "lxml").a
 
-print("無 cookies")
 html_data = requests.get(url)
-# print(html_data.text)
-soup = BeautifulSoup(html_data.text, "html.parser")
-print(soup.prettify())
+if html_data.status_code == requests.codes.ok:
+    html_data.encoding = "utf8"
+    soup = BeautifulSoup(html_data.text, "lxml")
+    print("找全部的內容分區元素<div> + 條件")
+    tag_divs = soup.find_all("div", class_="r-ent")
+    for tag in tag_divs:
+        tag_a = tag.find("a") or DELETED
+        print(tag_a["href"])
+        print("內容 :", tag_a.text)
+        print("內容 :", tag.find("div", class_="author").string)
+else:
+    print("HTTP請求錯誤..." + url)
 
-print("有 cookies")
-cookies = {"over18": "1"}
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+from urllib.parse import urljoin
+
+url = "http://www.majortests.com/word-lists/word-list-01.html"
+PTT = "https://wwww.ptt.cc/bbs/movie/index.html"
+
+catalog = ["movie", "NBA", "Gossiping"]
+
+for i in range(1, 5):
+    url = urljoin(url, "world-list-0{0}.html".format(i))
+    print(url)
+print("---------------")  # 15個
+
+for item in catalog:
+    url = urljoin(PTT, "../{0}/index.html".format(item))
+    print(url)
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+print("BeautifulSoup 測試 04")
+
+# PTT C_Chat板每篇文章的標題
+
+url = "https://www.ptt.cc/bbs/C_Chat/index.html"
+
+domain = "{}://{}".format(
+    urllib.parse.urlparse(url).scheme, urllib.parse.urlparse(url).hostname
+)
+print("domain :", domain)
+
+soup = get_soup_from_url(url)
+
+# 發現全部的文章標題都在class="title"的div中
+print("找全部的內容分區元素<div> + 條件")
+titles = soup.find_all("div", class_="title")  # 文章標題
+for title in titles:
+    print(title.text.strip())
+
+print("------------------------------------------------------------")  # 60個
+
+# 參考 https://ithelp.ithome.com.tw/articles/10186119
+
+print("BeautifulSoup 測試 17 PTT NBA 板")
+
+url = "https://www.ptt.cc/bbs/NBA/index.html"  # PTT NBA 板
+html_data = requests.get(url)  # 用 requests 的 get 方法把網頁抓下來
+
+soup = BeautifulSoup(html_data.text, "lxml")  # 指定 lxml 作為解析器
+
+print("一些 BeautifulSoup 的屬性或方法")
+
+# Beautiful Soup 幫我們將 html 檔案轉換為 bs4 的物件，像是標籤（Tag），
+# 標籤中的內容（NavigableString）與 BeautifulSoup 物件本身。
+
+# 用.取
+print(type(soup.a))
+print("---------------")  # 15個
+print(soup.a.name)  # 抓標籤名 a
+print("---------------")  # 15個
+print(soup.a["id"])  # 抓<a></a>的 id 名稱
+print("------------------------------")  # 30個
+print("標籤中的內容（NavigableString）")
+print("型態 :", type(soup.a.string))
+print("內容 :", soup.a.string)
+print("------------------------------")  # 30個
+print("爬樹")
+
+# DOM（Document Object Model）的樹狀結構觀念在使用 BeautifulSoup 扮演至關重要的角色，所以我們也要練習爬樹。
+print("往下爬")
+# 從標籤中回傳更多資訊。
+
+# title = soup.body.h1 取的全部的 <body> 下的 <h1>
+
+print(soup.body.a.contents)
+print(list(soup.body.a.children))
+print("內容 :", soup.body.a.string)
+
+print("往上爬")
+# 回傳上一階層的標籤。
+
+print("往旁邊爬")
+# 回傳同一階層的標籤。
+
+first_a_tag = soup.body.a
+next_to_first_a_tag = first_a_tag.next_sibling
+print(first_a_tag)
+print("---------------")  # 15個
+print(next_to_first_a_tag)
+print("---------------")  # 15個
+print(next_to_first_a_tag.previous_sibling)
+
+print("------------------------------")  # 30個
+
+print("搜尋")
+# 這是我們主要使用 BeautifulSoup 套件來做網站解析的方法。
+# find() 方法
+# find_all() 方法
+
+print("可以在第二個參數 class_= 加入 CSS 的類別。")
+
+print("找下一個內容分區元素<div> + 條件")
+cc = soup.find("div", class_="r-ent")
+print("共 :", len(cc), "個, 分別是 :")
+
+print("------------------------------")  # 30個
+
+# BeautifulSoup 牛刀小試
+
+"""
+大略照著官方文件練習了前面的內容之後，
+我們參考Tutorial of PTT crawler來應用 BeautifulSoup
+把 PTT NBA 版首頁資訊包含推文數，作者 id，文章標題與發文日期搜集下來。
+我們需要的資訊都放在 CSS 類別為 r-ent 的 <div></div> 中。
+"""
+
+print("找全部的內容分區元素<div> + 條件")
+posts = soup.find_all("div", class_="r-ent")
+print(posts)
+type(posts)
+
+# 注意這個 posts 物件是一個 ResultSet，一般我們使用迴圈將裡面的每一個元素再抓出來，先練習一下作者 id。
+
+print("------------------------------")  # 30個
+
+author_ids = []  # 建立一個空的 list 來放置作者 id
+print("找全部的內容分區元素<div> + 條件")
+posts = soup.find_all("div", class_="r-ent")
+for post in posts:
+    author_ids.extend(post.find("div", class_="author"))
+
+print(author_ids)
+
+print("------------------------------")  # 30個
+
+print("接下來我們把推文數，文章標題與發文日期一起寫進去。")
+
+author_ids = []  # 建立一個空的 list 來放作者 id
+recommends = []  # 建立一個空的 list 來放推文數
+post_titles = []  # 建立一個空的 list 來放文章標題
+post_dates = []  # 建立一個空的 list 來放發文日期
+
+print("找全部的超連結<a> + 條件")
+posts = soup.find_all("div", class_="r-ent")
+for post in posts:
+    try:
+        author_ids.append(post.find("div", class_="author").string)
+    except:
+        author_ids.append(np.nan)
+    try:
+        post_titles.append(post.find("a").string)
+    except:
+        post_titles.append(np.nan)
+    try:
+        post_dates.append(post.find("div", class_="date").string)
+    except:
+        post_dates.append(np.nan)
+
+# 推文數藏在 div 裡面的 span 所以分開處理
+print("找全部的內容分區元素<div> + 條件")
+recommendations = soup.find_all("div", class_="nrec")
+for recommendation in recommendations:
+    try:
+        recommends.append(int(recommendation.find("span").string))
+    except:
+        recommends.append(np.nan)
+
+print(author_ids)
+print(recommends)
+print(post_titles)
+print(post_dates)
+
+print("------------------------------")  # 30個
+
+# 檢查結果都沒有問題之後，那我們就可以把這幾個 list 放進 dictionary 接著轉換成 data frame 了。
+
+author_ids = []  # 建立一個空的 list 來放作者 id
+recommends = []  # 建立一個空的 list 來放推文數
+post_titles = []  # 建立一個空的 list 來放文章標題
+post_dates = []  # 建立一個空的 list 來放發文日期
+
+print("找全部的內容分區元素<div> + 條件")
+posts = soup.find_all("div", class_="r-ent")
+for post in posts:
+    try:
+        author_ids.append(post.find("div", class_="author").string)
+    except:
+        author_ids.append(np.nan)
+    try:
+        post_titles.append(post.find("a").string)
+    except:
+        post_titles.append(np.nan)
+    try:
+        post_dates.append(post.find("div", class_="date").string)
+    except:
+        post_dates.append(np.nan)
+
+# 推文數藏在 div 裡面的 span 所以分開處理
+print("找全部的內容分區元素<div> + 條件")
+recommendations = soup.find_all("div", class_="nrec")
+for recommendation in recommendations:
+    try:
+        recommends.append(int(recommendation.find("span").string))
+    except:
+        recommends.append(np.nan)
+
+ptt_nba_dict = {
+    "author": author_ids,
+    "recommends": recommends,
+    "title": post_titles,
+    "date": post_dates,
+}
+
+ptt_nba_df = pd.DataFrame(ptt_nba_dict)
+ptt_nba_df
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+# PTT 八卦版
+url = "https://www.ptt.cc/bbs/Gossiping/index.html"
+
+# 不使用  cookies 也可以抓網頁
 html_data = requests.get(url, cookies=cookies)
-# print(html_data.text)
+
+if html_data.status_code == requests.codes.ok:
+    html_data.encoding = "utf8"
+    soup = BeautifulSoup(html_data.text, "lxml")
+    print("找全部的內容分區元素<div> + 條件")
+    tag_divs = soup.find_all("div", class_="r-ent")
+    for tag in tag_divs:
+        if tag.find("a"):  # 是否有<a>標籤
+            tag_a = tag.find("a")
+            print(tag_a["href"])
+            print("內容 :", tag_a.text)
+            print("內容 :", tag.find("div", class_="author").string)
+else:
+    print("HTTP請求錯誤..." + url)
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+
+# PTT 八卦版
+url = "https://www.ptt.cc/bbs/Gossiping/index.html"
+
+# 不使用  cookies 也可以抓網頁
+# html_data = requests.get(url=url, cookies=cookies)
+html_data = requests.get(url=url)
+html_data.encoding = "utf-8"  # 避免中文亂碼
+
 soup = BeautifulSoup(html_data.text, "html.parser")
-print(soup.prettify())
+# print(soup.prettify())  # 把排版後的 html 印出來
 
-print("BeautifulSoup 測試 1a 使用 cookie")
+print("找全部的內容分區元素<div> + 條件")
+titles = soup.find_all("div", class_="title")  # 取得 class 為 title 的 div 內容
+for title in titles:
+    if title.find("a") != None:  # 判斷如果不為 None
+        print(title.find("a").get_text())  # 取得 div 裡 a 的內容，使用 get_text() 取得文字
+        print(url + title.find("a")["href"], end="\n\n")  # 使用 ["href"] 取得 href 的屬性
+        print("全部<div> :", title)
+        print("全部<a>   :", title.a)
+        print("內容 :", title.a.text)
+        print("---------------")  # 15個
 
-url = "https://www.ptt.cc/bbs/Gossiping/index.html"  # 八卦板的網址
+print("找全部的內容分區元素<div> + 條件")
+titles = soup.find_all("div", class_="title")  # 取得 class 為 title 的 div 內容
+output = ""  # 建立 output 變數
+for title in titles:
+    if title.find("a") != None:
+        # 將資料一次記錄到 output 變數裡
+        output = (
+            output
+            + title.find("a").get_text()
+            + "\n"
+            + url
+            + title.find("a")["href"]  # 輸出第一個 a tag 的 href 屬性內容
+            + "\n\n"
+        )
+print(output)
+
+f = open("tmp_aaaaa.txt", "w")  # 建立並開啟純文字文件
+f.write(output)  # 將資料寫入檔案裡
+f.close()
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+# 目標url網址
+url = "https://www.ptt.cc"
+MAX_PUSH = 50
+TOPIC = "Gossiping"
+# TOPIC = "NBA"
+
+headers = {
+    "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"
+    "AppleWebKit/537.36 (KHTML, like Gecko)"
+    "Chrome/63.0.3239.132 Safari/537.36"
+}
+
+# 這兩個網站, 沒有用headers和cookies, 看起來也OK
+
+
+def parse_html(html_data):
+    if html_data.status_code == requests.codes.ok:
+        html_data.encoding = "utf8"
+        print("aaaa")
+        print(html_data.text)
+        print("bbbb")
+        soup = BeautifulSoup(html_data.text, "lxml")
+    else:
+        print("HTTP請求錯誤..." + url)
+        soup = None
+    return soup
+
+
+def get_articles(soup, date):
+    articles = []
+    # 取得上一頁的超連結
+    print("找下一個內容分區元素<div> + 條件")
+    paging_div = soup.find("div", class_="btn-group btn-group-paging")
+    print("共 :", len(paging_div), "個, 分別是 :")
+
+    print("找全部的超連結<a> +  條件")
+    paging_a = paging_div.find_all("a", class_="btn")
+    prev_url = paging_a[1]["href"]
+
+    print("找全部的內容分區元素<div> + 條件")
+    tag_divs = soup.find_all("div", class_="r-ent")
+    print("共 :", len(tag_divs), "個, 分別是 :")
+    print(tag_divs)
+    for tag in tag_divs:
+        print(tag)
+        # 判斷文章的日期
+        if tag.find("div", class_="date").text.strip() == date:
+            push_count = 0  # 取得推文數
+            push_str = tag.find("div", class_="nrec").text
+            if push_str:
+                try:
+                    push_count = int(push_str)  # 轉換成數字
+                except ValueError:  # 轉換失敗，可能是"爆"或 "X1","X2"
+                    if push_str == "爆":
+                        push_count = 99
+                    elif push_str.startswith("X"):
+                        push_count = -10
+            # 取得貼章的超連結和標題文字
+            if tag.find("a"):  # 有超連結，表示文章存在
+                href = tag.find("a")["href"]  # 輸出第一個 a tag 的 href 屬性內容
+                title = tag.find("a").text
+                author = tag.find("div", class_="author").string
+                articles.append(
+                    {
+                        "title": title,
+                        "href": href,
+                        "push_count": push_count,
+                        "author": author,
+                    }
+                )
+    return articles, prev_url
+
+
+def save_to_json(articles, file):
+    print("今天總共有: " + str(len(articles)) + " 篇文章")
+    threshold = MAX_PUSH
+    print("熱門文章(> %d 推): " % (threshold))
+    for item in articles:  # 顯示熱門文章清單
+        if int(item["push_count"]) > threshold:
+            print(item["title"], item["href"], item["author"])
+    with open(file, "w", encoding="utf-8") as fp:  # 寫入JSON檔案
+        json.dump(articles, fp, indent=2, sort_keys=True, ensure_ascii=False)
+
+
+def web_scraping_bot(url):
+    articles = []
+    print("抓取網路資料中...")
+    cc = requests.get(url, headers=headers, cookies=cookies)
+    soup = parse_html(cc)
+    if soup:
+        # 取得今天日期, 去掉開頭"0"符合PTT的日期格式
+        today = time.strftime("%m/%d").lstrip("0")
+        # 取得目前頁面的今日文章清單
+        current_articles, prev_url = get_articles(soup, today)
+        print("current_articles :", current_articles)
+        articles += current_articles
+        """ NG
+        while current_articles:
+            articles += current_articles
+            print("等待2秒鐘...")
+            time.sleep(2)
+            # 剖析上一頁繼續尋找是否有今日的文章
+            cc = requests.get(url + prev_url, headers=headers, cookies=cookies)
+            soup = parse_html(cc)
+            current_articles, prev_url = get_articles(soup, today)
+        """
+    return articles
+
+
+""" NG
+url = url + "/bbs/" + TOPIC + "/index.html"
+print(url)
+articles = web_scraping_bot(url)
+for item in articles:
+    print(item)
+save_to_json(articles, "tmp_articles.json")
+"""
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+print("BeautifulSoup 測試 1a 使用 cookie/headers")
+
+# PTT 八卦版, 有阻擋
+url = "https://www.ptt.cc/bbs/Gossiping/index.html"
+
+print("無 cookies, 抓不到")
+# html_data = requests.get(url)
+# print(html_data.text)
+
+print("------------------------------")  # 30個
+
+print("有 cookies, 也抓不到")
+cookies = {"over18": "1"}
+# html_data = requests.get(url, cookies=cookies)
+# print(html_data.text)
+
+print("------------------------------")  # 30個
 
 my_headers = {"cookie": "over18=1"}  # cookie設定
 
 response = requests.get(url, headers=my_headers)  # 放在headers欄位中傳送
 soup = BeautifulSoup(response.text, "html.parser")  # 解析原始碼
-# print(soup.prettify())
-links = soup.find_all("div", class_="title")  # 文章標題
-print("共 :", len(links), "個, 分別是 :")
-# print(links)
-for link in links:
-    print(link.text.strip())
+print(soup.prettify())
+titles = soup.find_all("div", class_="title")  # 文章標題
+print("共 :", len(titles), "個, 分別是 :")
+
+for title in titles:
+    if title.find("a") != None:  # 判斷如果不為 None
+        print(title.text.strip())
+        print(title.find("a").get_text())  # 取得 div 裡 a 的內容，使用 get_text() 取得文字
+        print(url + title.find("a")["href"], end="\n\n")  # 使用 ["href"] 取得 href 的屬性
+        print("全部<div> :", title)
+        print("全部<a>   :", title.a)
+        print("內容 :", title.a.text)
+        print("---------------")  # 15個
+    else:
+        print("XXXXXXX")
+
+print("------------------------------")  # 30個
 
 print("BeautifulSoup 測試 1b 使用 session")
 
@@ -4840,14 +4890,17 @@ response = rs.get(url)  # 再get一次PTT八卦板首頁
 print(response.status_code)
 
 soup = BeautifulSoup(response.text, "html.parser")
-links = soup.find_all("div", class_="title")  # 文章標題
-print("共 :", len(links), "個, 分別是 :")
-for link in links:
-    print(link.text.strip())
+titles = soup.find_all("div", class_="title")  # 文章標題
+print("共 :", len(titles), "個, 分別是 :")
+for title in titles:
+    print(title.text.strip())
+
+print("------------------------------")  # 30個
 
 print("BeautifulSoup 測試 1c")
 
-url = "https://www.ptt.cc/bbs/Gossiping/index.html"  # 八卦板的網址
+# PTT 八卦版
+url = "https://www.ptt.cc/bbs/Gossiping/index.html"
 
 payload = {"from": url, "yes": "yes"}
 headers = {
@@ -4860,11 +4913,9 @@ res = rs.get(url, headers=headers)
 soup = BeautifulSoup(res.text, "html.parser")
 items = soup.select(".r-ent")  # 有點 尋找class="r-ent"
 for item in items:
-    print(
-        item.select(".date")[0].text,
-        item.select(".author")[0].text,
-        item.select(".title")[0].text,
-    )
+    print("標題 :", item.select(".title")[0].text)
+    print("作者 :", item.select(".author")[0].text)
+    print("---------------")  # 15個
 
 print("------------------------------")  # 30個
 
@@ -4876,13 +4927,16 @@ rs = requests.session()
 # post傳遞資料
 response = rs.post("https://www.ptt.cc/ask/over18", data=payload)
 # 再get一次PTT八卦板首頁
-response = rs.get("https://www.ptt.cc/bbs/Gossiping/index.html")
+
+# PTT 八卦版
+url = "https://www.ptt.cc/bbs/Gossiping/index.html"
+response = rs.get(url)
 print(response.status_code)
 
 root = BeautifulSoup(response.text, "html.parser")
-links = root.find_all("div", class_="title")  # 文章標題
-for link in links:
-    page_url = "https://www.ptt.cc" + link.a["href"]
+titles = root.find_all("div", class_="title")  # 文章標題
+for title in titles:
+    page_url = "https://www.ptt.cc" + title.a["href"]
     print(page_url)
     response = rs.get(page_url)
     result = BeautifulSoup(response.text, "html.parser")
@@ -4908,6 +4962,7 @@ for link in links:
     # 將每一行合併
     content = "\n".join(texts)
     print(content)
+    print("---------------")  # 15個
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -4915,14 +4970,17 @@ print("------------------------------------------------------------")  # 60個
 # PTT八卦版爬蟲
 
 # 基本參數
+
+# PTT 八卦版
 url = "https://www.ptt.cc/bbs/Gossiping/index.html"
 payload = {"from": "/bbs/Gossiping/index.html", "yes": "yes"}
-data = []  # 全部文章的資料
-num = 0
 
 # 用session紀錄此次使用的cookie
 rs = requests.session()
 response = rs.post("https://www.ptt.cc/ask/over18", data=payload)
+
+data = []  # 全部文章的資料
+num = 0
 
 # 爬取兩頁
 for i in range(2):
@@ -4933,13 +4991,13 @@ for i in range(2):
     # print(soup.prettify())
 
     # 找出每篇文章的連結
-    links = soup.find_all("div", class_="title")
-    print("共 :", len(links), "個, 分別是 :")
-    for link in links:
+    titles = soup.find_all("div", class_="title")
+    print("共 :", len(titles), "個, 分別是 :")
+    for title in titles:
         # 如果文章已被刪除，連結為None
-        if link.a != None:
+        if title.a != None:
             article_data = {}  # 單篇文章的資料
-            page_url = "https://www.ptt.cc/" + link.a["href"]
+            page_url = "https://www.ptt.cc/" + title.a["href"]
 
             # 進入文章頁面
             response = rs.get(page_url)
@@ -5030,6 +5088,7 @@ for i in range(2):
 
     # 找到上頁的網址，並更新url
     url = "https://www.ptt.cc/" + soup.find("a", string="‹ 上頁")["href"]
+    print("---------------")  # 15個
 
 # print(data)
 # 輸出JSON檔案
@@ -5039,6 +5098,7 @@ with open("tmp_data.json", "w", encoding="utf-8") as f:
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
+# PTT 八卦版
 url = "https://www.ptt.cc/bbs/Gossiping/index.html"
 
 session = requests.Session()
@@ -5108,7 +5168,7 @@ def get_articles(dom, date):
 
             # To retrieve title and href of the article:
             if d.find("a"):
-                href = d.find("a")["href"]
+                href = d.find("a")["href"]  # 輸出第一個 a tag 的 href 屬性內容
                 title = d.find("a").text
                 author = d.find("div", "author").text if d.find("div", "author") else ""
                 articles.append(
@@ -5294,48 +5354,16 @@ HTML <title> 元素定義了顯示在瀏覽器標題欄或頁面標籤上的文�
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
 print("抓取網頁 分析 12")
 
-url = "https://tw.appledaily.com/new/realtime/"
-html_data = requests.get(url)
-soup = BeautifulSoup(html_data.text, "lxml")
-# soup = get_soup_from_url(url)
-
-headlines = soup.find("ul", {"class": "rtddd slvl"})
-items = headlines.find_all("li")  # 取得 全部 <li></li>
-print("共 :", len(items), "個, 分別是 :")
-for item in items:
-    print(item.find("h1").text)
-    time.sleep(random.randint(0, 2))
-    content_url = item.find("a")["href"]
-    print(content_url)
-    html_data = requests.get(content_url)
-    soup = BeautifulSoup(html_data.text, "lxml")
-    # soup = get_soup_from_url(url)
-    print("找下一個標題<h1>")
-    title = soup.find("h1")
-    print(title.text)
-    article = soup.find("article", {"class": "ndArticle_content clearmen"})
-    print(article.find("p").text)
-
-print("------------------------------")  # 30個
-
-url = "http://www.google.com.tw"
+url = "https://mis.twse.com.tw/stock/index?lang=zhHant"
 
 html_data = requests.get(url)
 html_data.encoding = "utf8"
 
 soup = BeautifulSoup(html_data.text, "lxml")
+
 img = soup.find("img")
-# 取得屬性值
-# 對於有屬性值的節點，就用get("屬性")或類似字典的方式["屬性"]取得屬性值。
-# 取得<img>標籤中的src屬性值：
-print("取得圖片超連結 取得 img src", img["src"])
-print("取得圖片超連結 取得 img src", img.get("src"))
 
 # 取出Logo圖片的正規運算式
 match = re.search(r"(/[^/#?]+)+\.(?:jpg|gif|png)", str(img))
@@ -5347,7 +5375,31 @@ print(url)
 html_data = requests.get(url, stream=True)
 
 if html_data.status_code == 200:
-    path = "tmp_logo.png"
+    path = "tmp_logoaaaaaa.png"
+    with open(path, "wb") as fp:
+        for chunk in html_data:
+            fp.write(chunk)
+    print("圖檔logo.png已經下載")
+else:
+    print("錯誤! HTTP請求失敗...")
+sys.exit()
+
+url = "http://www.google.com.tw"
+
+html_data = requests.get(url)
+html_data.encoding = "utf8"
+
+soup = BeautifulSoup(html_data.text, "lxml")
+img = soup.find("img")
+
+img_url = img["src"]  # = img.get("src")
+# print("全部 :", img)
+print("網址 :", img_url)
+
+html_data = requests.get(url+img_url, stream=True)
+
+if html_data.status_code == 200:
+    path = "tmp_logo2222.png"
     with open(path, "wb") as fp:
         for chunk in html_data:
             fp.write(chunk)
@@ -5355,9 +5407,7 @@ if html_data.status_code == 200:
 else:
     print("錯誤! HTTP請求失敗...")
 
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
+sys.exit()
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -6276,7 +6326,7 @@ headers = {
 html_data = requests.get(url, headers=headers)
 
 soup = BeautifulSoup(html_data.text, "html.parser")
-print(soup)
+print(soup.prettify())  # 把排版後的 html 印出來
 
 # 1. 找到包含「美式」的區塊，並取得按鈕的 class
 us_audio_id = None
@@ -6326,14 +6376,13 @@ html_data = requests.get(url)
 html_data.raise_for_status()  # 如果發生錯誤的話, 會丟出 exception
 
 
-
 animals = []
 
-animals.append('鼠')
-animals.append('牛')
-animals.append('虎')
-animals.append('兔')
-animals.append('龍')
+animals.append("鼠")
+animals.append("牛")
+animals.append("虎")
+animals.append("兔")
+animals.append("龍")
 print(animals)
 
 all_animals = "".join(animals)  # 將段落內容串在一起, 使用連接字串
@@ -6343,10 +6392,27 @@ all_animals = "|_|".join(animals)  # 將段落內容串在一起, 使用連接�
 print(all_animals)
 
 
-
 exist_url = []
 link_list = []
 unique_list = list(set(link_list) - set(exist_url))
 
+
+# 取得屬性值
+# 對於有屬性值的節點，就用get("屬性")或類似字典的方式["屬性"]取得屬性值。
+# 取得<img>標籤中的src屬性值：
+
+
+
+import requests
+
+url = "https://mis.twse.com.tw/stock/assets/index-DiSnUU2W.js"
+
+text = requests.get(url).text
+
+print("jpg" in text)
+print("png" in text)
+print("webp" in text)
+
+print("------------------------------------------------------------")  # 60個
 
 
