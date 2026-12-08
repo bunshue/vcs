@@ -3225,7 +3225,7 @@ for cc in reservoir:
     # 取得內容的 class 為 name 的 div 文字
     print(cc.find("div", class_="name").get_text(), end="\t")
     print(cc.find("div", class_="volumn").get_text(), end="\n")
-'''
+
 print("------------------------------------------------------------")  # 60個
 # www.books.com.tw
 print("------------------------------------------------------------")  # 60個
@@ -4147,20 +4147,46 @@ for _ in list1:  # 資料
 """
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
+'''
 
+# 081~109年大溪區歷年人口數、戶數統計
+#      https://www.daxi-hro.tycg.gov.tw/News_Content.aspx?n=13267&s=1092867
 url = "https://www.daxi-hro.tycg.gov.tw/News_Content.aspx?n=13267&s=1092867"
 # url = "http://www.daxi-hro.tycg.gov.tw/home.jsp?id=25&parentpath=0,21,22"
 content = requests.get(url).text
 soup = BeautifulSoup(content, "html.parser")
+print(soup.prettify())  # 把排版後的 html 印出來
+
+tables = soup.find_all("table")  # 找全部的表格<table>
+print("共 :", len(tables), "個, 分別是 :")
+
+for table in tables:
+    # print("全部 :", table)
+    # print("Text :", table.text)
+    rows = table.findAll("tr")  # 找出所有<tr>  # <tr>：table的row
+    print("共 :", len(rows), "個, 分別是 :")
+    for row in rows:
+        rowList = []
+        for cell in row.findAll(["td", "th"]):
+            rowList.append(cell.get_text().replace("\n", "").replace("\r", ""))
+        print(rowList)
+    print("---------------")  # 15個
+
+print("------------------------------")  # 30個
 
 # 人口統計
 person_data = list()  # 人口統計資料
 data1 = soup.find("tbody")
-# print(data1)
+print("tbody")
+print(data1)
 
 rows = data1.find_all("tr")
 for row in rows:
+    # print("row :", row)
     cols = row.find_all("td")
+    for _ in cols:
+        print(_.text)
+    
     if len(cols) > 0:
         if cols[1].text != "─":
             person_data.append(
@@ -4188,6 +4214,8 @@ for i in range(0, length):
     person1.append(person_data[i][1])
     person2.append(person_data[i][2])
     person3.append(person_data[i][3])
+
+print("------------------------------")  # 30個
 
 # 戶數統計
 house_data = list()  # 戶數統計資料
@@ -4232,6 +4260,9 @@ print(year2)
 print('house')
 print(house)
 """
+
+sys.exit()
+
 print("------------------------------")  # 30個
 
 # 第一張圖
@@ -4253,6 +4284,8 @@ plt.xlabel("年度")
 plt.ylabel("戶數")
 
 plt.show()
+
+sys.exit()
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個

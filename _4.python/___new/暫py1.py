@@ -1,4 +1,304 @@
 
+看顯卡型號
+
+!nvidia-smi
+
+6060
+
+是想問 Parallel.For 跟 Parallel.ForEach 差在哪裡 嗎？
+
+
+
+其實可以把它想成：
+
+for (...)
+對應：
+Parallel.For(...)
+
+
+而
+foreach (...)
+對應：
+Parallel.ForEach(...)
+
+Parallel.For(0, 100, i =>
+{
+    Console.WriteLine(i);
+});
+
+
+Parallel.ForEach(files, file =>
+{
+    Console.WriteLine(file);
+});
+
+
+
+
+
+你的檔案統計範例
+
+你之前常常寫：
+
+foreach (string filename in
+    Directory.GetFiles(
+        foldername,
+        "*.*",
+        SearchOption.AllDirectories))
+{
+    total_size +=
+        new FileInfo(filename).Length;
+}
+
+如果只是讀取：
+
+Parallel.ForEach(files, file =>
+{
+    long size =
+        new FileInfo(file).Length;
+});
+
+沒問題。
+
+using System.Threading;
+
+long total_size = 0;
+
+Parallel.ForEach(files, file =>
+{
+    long size =
+        new FileInfo(file).Length;
+
+    Interlocked.Add(
+        ref total_size,
+        size);
+});
+
+
+
+Parallel.ForEach(files,
+    new ParallelOptions
+    {
+        MaxDegreeOfParallelism = 4
+    },
+    file =>
+    {
+        Convert(file);
+    });
+
+以前的CPU
+Core i7-7700
+4 Core
+8 Thread
+4 顆真正的核心，但每個核心可以同時執行兩條執行緒：
+4 Core × 2 = 8 Thread
+=> Hyper-Threading
+
+    
+我有一個 CPU 是 Intel Core 5 120U，他說是:
+• 核心／執行緒：10 核 12 緒（2 個效能核心 P-core + 8 個效率核心 E-core）
+
+2 個 P-Core (效能核心, 支援 HyperThreading) 2 P-Core = 4 Thread
+8 個 E-Core (效率核心) 8 E-Core = 8 Thread
+10 Core
+12 Thread
+Environment.ProcessorCount = 12
+P-Core = 壯漢
+E-Core = 普通工人
+
+
+那先不說我的Core 5 120U，因為裡面還有P-Core和E-Core，
+
+我們先講 Core i7-7700，你說這個有 4 Core 8 Thread
+
+在我不知道 多核心平行轉換 時，我做一個很複雜的運算
+那是說，整個CPU就只有1個Core用1個Thread來做事，是這樣嗎?
+
+
+
+<br>
+關於你說的 多核心平行轉換, Parallel.ForEach(...)
+可否給我一個Visual C#範例，讓我見識一下這個東西的厲害?
+<br>
+<br>
+
+
+
+
+但如果單執行緒時 CPU 還能 Turbo 到很高時脈，
+
+例如：
+
+單核心 5GHz
+全核心 3GHz
+
+
+
+Windows 的排程器會自由調度。
+
+第1秒
+跑在 Core #1
+
+第2秒
+跑在 Core #3
+
+第3秒
+跑在 Core #0
+
+
+那我可以指定哪個Core來執行工作嗎?
+
+例如我有4 Core, 每個Core有兩個Thread
+
+我要
+Core  #1 做 do_something_1()
+Core  #2 做 do_something_2()
+Core  #3 做 do_something_3()
+Core  #4 做 do_something_4()
+
+這樣可以嗎?
+
+Processor Affinity
+處理器親和性 => 這個 Thread 偏好在哪些 CPU 上執行
+
+Core0 Thread0
+Core0 Thread1
+
+Core1 Thread0
+Core1 Thread1
+
+Core2 Thread0
+Core2 Thread1
+
+Core3 Thread0
+Core3 Thread1
+
+Windows 看到的是：
+CPU 0
+CPU 1
+CPU 2
+CPU 3
+CPU 4
+CPU 5
+CPU 6
+CPU 7
+共 8 個 Logical Processor。
+
+using System.Diagnostics;
+
+Process.GetCurrentProcess().ProcessorAffinity = (IntPtr)1;
+00000001
+只用 CPU0
+    
+Process.GetCurrentProcess().ProcessorAffinity = (IntPtr)15;
+00001111
+CPU0
+CPU1
+CPU2
+CPU3
+可以使用。
+
+
+如果我現在的 CPU 是 4 Core 8 Thread
+
+我寫了
+for(int i=0;i<800;i++)
+{
+    new Thread(Work).Start();
+}
+
+
+Affinity Mask 是什麼？
+
+0001
+CPU0
+
+0010
+CPU1
+
+0100
+CPU2
+
+1000
+CPU3
+
+
+(IntPtr)(1 << cpuNo)
+cpuNo=0 → 0001
+
+cpuNo=1 → 0010
+
+cpuNo=2 → 0100
+
+cpuNo=3 → 1000
+
+
+指定多個 CPU
+
+
+SetThreadAffinityMask(GetCurrentThread(),(IntPtr)3);
+0011
+CPU0 或 CPU1
+
+
+VS2010 時代更常看到的方法
+
+其實很多人不是綁 Thread。
+
+而是綁整個 Process：
+
+using System.Diagnostics;
+ 
+Process p =
+    Process.GetCurrentProcess();
+ 
+p.ProcessorAffinity =
+    (IntPtr)0x0F;
+
+代表：
+
+00001111
+
+只允許：
+
+CPU0
+CPU1
+CPU2
+CPU3
+
+使用。
+
+
+
+    
+    
+    
+
+    DateTime start = DateTime.Now;
+
+    Parallel.ForEach(files, file =>
+    {
+        string pngFile =
+            Path.ChangeExtension(
+                file,
+                ".png");
+
+        ConvertWebpToPng(
+            file,
+            pngFile);
+    });
+
+    MessageBox.Show(
+        "完成\r\n耗時：" +
+        (DateTime.Now - start)
+            .TotalSeconds
+            .ToString("0.0") +
+        " 秒");
+}
+    
+    
+//6060
+
 
 # 取得目前所在行號
 
