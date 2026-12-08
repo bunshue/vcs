@@ -23,10 +23,14 @@ plt.rcParams["font.sans-serif"] = "Microsoft JhengHei"  # 將字體換成 Micros
 plt.rcParams["axes.unicode_minus"] = False  # 讓負號可正常顯示
 plt.rcParams["font.size"] = 12  # 設定字型大小
 
+print("------------------------------------------------------------")  # 60個
+print(time.ctime())
+print("------------------------------------------------------------")  # 60個
 
 def show():
+    # return
+    # plt.tight_layout()
     plt.show()
-    pass
 
 
 print("------------------------------------------------------------")  # 60個
@@ -260,7 +264,7 @@ g_plt_figsize = (14, 7)
 
 
 def init_plot_set():
-    """全局plot设置"""
+    # 全局plot设置
     import seaborn as sns
 
     sns.set_context("notebook", rc={"figure.figsize": g_plt_figsize})
@@ -304,9 +308,6 @@ print("一次100度 : ", aa)
 print(aa / 100)
 
 
-sys.exit()
-
-
 # 假設每戶用電300度
 aa = 120 * 1.78 + 180 * 2.55 + 75
 print(aa)
@@ -321,8 +322,6 @@ print(aa / 600)
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
-import os
-import time
 import ctypes
 import requests
 
@@ -362,11 +361,434 @@ if __name__ == "__main__":
     main()
 
 print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+from opencc import OpenCC
+
+print('簡中轉正中')
+cc = OpenCC('s2t')
+
+text = "正体中文转换成简体中文范例"
+print("簡中 :", text)
+
+text = cc.convert(text)
+print("正中 :", text)
+
+print("---------------")  # 15個
+
+print('正中轉簡中')
+cc = OpenCC('t2s')
+
+text = "正體中文轉換成簡體中文範例"
+print("正中 :", text)
+
+text = cc.convert(text)
+print("簡中 :", text)
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+# 用 str.isalpha() 篩選文字
+
+text = "大家好，我今年30歲! Hello 123"
+
+result = ""
+
+for ch in text:
+    if ch.isalpha():
+        result += ch
+
+print(result)
+
+# 直接指定要刪除的符號
+text = "大家好，我是David。"
+
+punctuation = "，。！？；：、"
+punctuation = "，。！？；：、（）【】《》〈〉「」『』,.!?;:()[]{}\"'"
+
+for p in punctuation:
+    text = text.replace(p, "")
+
+print(text)
+
+
+# 只保留中文
+text = """
+大家好！
+I am David.
+今天股票上漲123點。
+"""
+
+result = ""
+
+for ch in text:
+    if '\u4e00' <= ch <= '\u9fff':
+        result += ch
+
+print(result)
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+
+def get_text():
+    # filename = "D:/_git/vcs/_ok_program/小朋友讀唐詩/data/article.txt"
+    filename = "D:/_git/vcs/_ok_program/小朋友讀唐詩/data/poetry.txt"
+    with open(filename, "r", encoding="big5") as f:
+        text = f.read()
+        return text
+    
+print("------------------------------")  # 30個
+
+text = "我愛台灣"
+
+for i in range(len(text) - 1):
+    word = text[i] + text[i + 1]
+    print(word)
+
+
+print("------------------------------")  # 30個
+
+print('統計單字出現頻率')
+
+from collections import Counter
+import jieba
+import re
+
+text ="""
+PotPlayer
+
+視頻/視頻渲染器/ [選] 內置Direct3D 11 視頻渲染器
+
+聲音/規格化-混響/[取消勾選] 播放時開啟規格化
+
+右鍵 / 播放 / [勾選] 鼠標指向進度條時顯示縮略圖
+
+播放 / [勾選] 記憶播放位置
+
+右鍵 / 字幕 / 在線字幕搜索 / 在線字幕搜索設置
+"""
+
+# print(text)
+
+text = get_text()
+# print(text)
+
+print("------------------------------")  # 30個
+
+print("字頻統計, 使用 re")
+
+# 去除標點符號, 只保留中文字
+text = re.sub(r"[^\u4e00-\u9fff]", "", text)
+text = re.sub(r"[^\u4e00-\u9fff]", " ", text)
+# print(text)
+
+counter = Counter(text)
+
+# 前10名
+for char, count in counter.most_common(10):
+    print(f"[{char}] {count} 次")
+
+print("------------------------------")  # 30個
+
+print("字頻統計, 不使用 re")
+chars = []
+
+for ch in text:
+    if '\u4e00' <= ch <= '\u9fff':
+        chars.append(ch)
+
+# print(chars)
+
+# 前10名
+counter = Counter(chars)
+
+for ch, count in counter.most_common(10):
+    print(f"[{ch}] {count} 次")
+
+print("------------------------------")  # 30個
+
+print("詞頻統計")
+words = jieba.cut(text)
+
+counter = Counter(words)
+
+# 前10名
+for word, count in counter.most_common(10):
+    print(f"[{word}] {count} 次")
+
+    
+print("------------------------------------------------------------")  # 60個
+
+text = "我要吃飯我要睡覺"
+text = get_text()
+# print(text)
+
+data = {}  # 建立一個字典儲存字頻的結果
+
+def is_chinese(ch):
+    return '\u4e00' <= ch <= '\u9fff'
+
+for ch in text:
+    # 清除空白與標點符號 same
+    # if ch in " ，。！？；：「」『』（）()":
+    #    continue
+    if not is_chinese(ch):
+        continue
+
+    if ch not in data:
+        data[ch] = 0
+
+    data[ch] += 1
+
+# print(type(data))
+# print(data)
+
+# 排序
+result = sorted(
+    data.items(),
+    key=lambda x: x[1],
+    reverse=True
+)
+
+# print(result)
+
+for ch, count in result[:10]:
+    print(ch, count)
+
+
+print("------------------------------")  # 30個
+
+data = {}  # 建立一個字典儲存 雙字頻 的結果
+
+# 去除標點符號, 只保留中文字
+text = re.sub(r"[^\u4e00-\u9fff]", "", text)
+text = re.sub(r"[^\u4e00-\u9fff]", " ", text)
+# print(text)
+
+
+for i in range(len(text) - 1):
+
+    word = text[i] + text[i + 1]
+
+    if word not in data:
+        data[word] = 0
+
+    data[word] += 1
+
+# print(data)
+
+# 排序
+result = sorted(
+    data.items(),
+    key=lambda x: x[1],
+    reverse=True
+)
+
+# print(result)
+
+for ch, count in result[:10]:
+    print(ch, count)
+
+
+"""
+# 三字(Trigram)
+
+for i in range(len(text) - 2):
+    word = text[i] + text[i+1] + text[i+2]
+"""
+
+# word = text[i:i+3]   # 三字
+# word = text[i:i+4]   # 四字
+# word = text[i:i+5]   # 五字
+
+print("------------------------------------------------------------")  # 60個
+
+# 加上去除空白與標點
+
+data = {}  # 建立一個字典儲存字頻的結果
+
+text = """
+離婚後我成了首富！
+重生後，我嫁給了首富。
+戰神歸來。
+"""
+""" 使用 all()
+for i in range(len(text) - 1):
+
+    word = text[i:i+2]
+
+    # 只保留兩個都是中文字的組合
+    if not all('\u4e00' <= ch <= '\u9fff' for ch in word):
+        continue
+
+    if word not in data:
+        data[word] = 0
+
+    data[word] += 1
+"""
+
+def is_chinese(ch):
+    return '\u4e00' <= ch <= '\u9fff'
+
+data = {}  # 建立一個字典儲存字頻的結果
+
+for i in range(len(text)-1):
+
+    ch1 = text[i]
+    ch2 = text[i+1]
+
+    if not is_chinese(ch1):
+        continue
+
+    if not is_chinese(ch2):
+        continue
+
+    word = ch1 + ch2
+
+    if word not in data:
+        data[word] = 0
+
+    data[word] += 1
+    
+# 依照次數排序
+result = sorted(
+    data.items(),
+    key=lambda x: x[1],
+    reverse=True
+)
+
+for word, count in result:
+    print(word, count)
+
+print("------------------------------")  # 30個
+
+text = get_text()
+# print(text)
+
+def is_chinese(ch):
+    return '\u4e00' <= ch <= '\u9fff'
+
+data = {}  # 建立一個字典儲存字頻的結果
+
+for i in range(len(text) - 1):
+
+    word = text[i:i + 2]
+
+    ok = True
+
+    for ch in word:
+        if not is_chinese(ch):
+            ok = False
+            break
+
+    if not ok:
+        continue
+
+    if word not in data:
+        data[word] = 0
+
+    data[word] += 1
+
+
+result = sorted(
+    data.items(),
+    key=lambda x: x[1],
+    reverse=True
+)
+
+for word, count in result[:10]:
+    print(f"[{word}] {count} 次")
+
+
+""" 若是三字頻
+for i in range(len(text) - 2):
+    word = text[i:i + 3]
+"""
+
+print("------------------------------")  # 30個
+
+# N 字頻
+
+def is_chinese(ch):
+    return '\u4e00' <= ch <= '\u9fff'
+
+
+def count_ngram(text, n):
+
+    data = {}
+
+    for i in range(len(text) - n + 1):
+
+        word = text[i:i+n]
+
+        ok = True
+
+        for ch in word:
+            if not is_chinese(ch):
+                ok = False
+                break
+
+        if not ok:
+            continue
+
+        if word not in data:
+            data[word] = 0
+
+        data[word] += 1
+
+    return data
+
+
+text = get_text()
+
+# 二字頻率
+result2 = count_ngram(text, 2)
+
+# 三字頻率
+result3 = count_ngram(text, 3)
+
+print("===== 二字頻率 =====")
+
+for word, count in sorted(
+        result2.items(),
+        key=lambda x: x[1],
+        reverse=True)[:10]:
+
+    print(word, count)
+
+print()
+
+print("===== 三字頻率 =====")
+
+for word, count in sorted(
+        result3.items(),
+        key=lambda x: x[1],
+        reverse=True)[:10]:
+
+    print(word, count)
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+
+
+
+print("------------------------------------------------------------")  # 60個
 print("作業完成")
 print("------------------------------------------------------------")  # 60個
 sys.exit()
 
+# 6060
 print("------------------------------------------------------------")  # 60個
+# 3030
+print("------------------------------")  # 30個
+# 1515
+print("---------------")  # 15個
 
 
 print("------------------------------------------------------------")  # 60個

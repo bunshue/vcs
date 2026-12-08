@@ -1,5 +1,39 @@
 
 
+# 取得目前所在行號
+
+import inspect
+
+def get_line_number():
+    # f_back 代表呼叫這個函式的那一行；若要取得當下行號則不用 .f_back
+    return inspect.currentframe().f_back.f_lineno
+
+print("目前行號:", inspect.currentframe().f_lineno)  # 直接取得這一行
+print("呼叫處行號:", get_line_number())             # 取得呼叫函式的這一行
+
+
+
+
+import sys
+
+# 0 代表當前這一行，1 代表上一層呼叫者的行號
+print("目前行號:", sys._getframe(0).f_lineno)
+
+
+import logging
+
+logging.basicConfig(
+    level=logging.DEBUG,
+    format='%(filename)s:%(lineno)d - %(message)s'
+)
+
+logging.debug("這裡會自動印出檔名和行號")
+
+
+
+
+6060
+
 
 
 方法二：直接組合 Yahoo 字典固定音檔網址（最快、免開瀏覽器）
@@ -883,46 +917,6 @@ Successfully installed mypythoncommon-0.0.1
 Note : 之後重新建立同名套件時，也不能重複使用之前發過的檔名與版本號
 
 # ------------------------------------------------------------  # 60個
-# ------------------------------------------------------------  # 60個
-
-import sys
-import requests
-import re
-from bs4 import BeautifulSoup
-
-def get_html_data1(url):
-    print('取得網頁資料: ', url)
-    resp = requests.get(url)
-    # 檢查 HTTP 回應碼是否為 requests.codes.ok(200)
-    if resp.status_code != requests.codes.ok:
-        print('讀取網頁資料錯誤, url: ', resp.url)
-        return None
-    else:
-        return resp
-
-print('BeautifulSoup 測試 1')
-
-url = 'https://pornav.co/'
-html_data = get_html_data1(url)
-if html_data:
-        soup = BeautifulSoup(html_data.text, 'html.parser')
-        #print(soup.prettify())  #prettify()這個函數可以將DOM tree以比較美觀的方式印出。
-
-        print("取得網頁標題", soup.title)
-
-        print('搜尋網頁中的 jpg圖片連結')
-        regex = re.compile('.*\.jpg')
-        imglist = soup.find_all("img", {"src":regex})
-        for img in imglist:
-            print(img["src"])
-        
-else:
-        print('無法取得網頁資料')
-
-
-
-print('BeautifulSoup 測試 作業完成')
-
 # ------------------------------------------------------------  # 60個
 
 import sys
@@ -3221,6 +3215,28 @@ print(f"非0元素的座標 \n{loc_img}")
 # ------------------------------------------------------------  # 60個
 # ------------------------------------------------------------  # 60個
 
+像 __doc__ 這樣前後都有雙底線的名稱，
+在 Python 叫做 魔術方法（Magic Methods） 或 雙底線方法（Dunder Methods，Double Underscore 的縮寫）
+
+1. 常見特殊屬性
+• __name__：模組或函式的名稱。
+• __dict__：儲存物件或模組屬性的字典（例如 obj.__dict__）。
+• __file__：模組所在的檔案路徑。
+• __class__：物件所屬的類別。
+
+2. 常見類別魔術方法（控制物件行為）
+
+• __init__：建立新物件時的初始化方法（建構式）。
+• __str__：定義使用 print() 或 str() 印出物件時顯示的友善字串。
+• __repr__：定義開發除錯或互動模式下看到的官方字串表示。
+• __len__：讓自訂物件支援 len(obj)。
+• __call__：讓物件可以像函式一樣被呼叫 obj()。
+
+3. 運算子重載方法
+
+• __add__：定義 + 運算子的行為。
+• __eq__：定義 == 相等比較的行為。
+• __getitem__ / __setitem__：定義中括號取值與賦值（如 obj[key]）。
 
 # ------------------------------------------------------------  # 60個
 # ------------------------------------------------------------  # 60個
@@ -4221,25 +4237,7 @@ Numpy 知識
 1-8 使用linspace( )函數建立陣列
 1-9 使用reshape( )函數更改陣列形式
  
-
-
-
-Python對正則表達式的支持
-
-Python提供了re模塊來支持正則表達式相關操作，下面是re模塊中的核心函數。
-函數 	說明
-compile(pattern, flags=0) 	編譯正則表達式返回正則表達式對象
-match(pattern, string, flags=0) 	用正則表達式匹配字符串 成功返回匹配對象 否則返回None
-search(pattern, string, flags=0) 	搜索字符串中第一次出現正則表達式的模式 成功返回匹配對象 否則返回None
-split(pattern, string, maxsplit=0, flags=0) 	用正則表達式指定的模式分隔符拆分字符串 返回列表
-sub(pattern, repl, string, count=0, flags=0) 	用指定的字符串替換原字符串中與正則表達式匹配的模式 可以用count指定替換的次數
-fullmatch(pattern, string, flags=0) 	match函數的完全匹配（從字符串開頭到結尾）版本
-findall(pattern, string, flags=0) 	查找字符串所有與正則表達式匹配的模式 返回字符串的列表
-finditer(pattern, string, flags=0) 	查找字符串所有與正則表達式匹配的模式 返回一個迭代器
-purge() 	清除隱式編譯的正則表達式的緩存
-re.I / re.IGNORECASE 	忽略大小寫匹配標記
-re.M / re.MULTILINE 	多行匹配標記
-
+# ------------------------------------------------------------  # 60個
 
 如何撈出目前已安裝之模組與其版本?以期在另一台電腦上一次安裝
 

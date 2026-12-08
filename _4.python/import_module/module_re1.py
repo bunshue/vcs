@@ -29,6 +29,23 @@ re.split
 # re.I  # 傳回搜尋忽略大小寫的結果
 # re.VERBOSE  # 傳回搜尋結果
 
+
+Python對正則表達式的支持
+
+Python提供了re模塊來支持正則表達式相關操作，下面是re模塊中的核心函數。
+函數 	說明
+compile(pattern, flags=0) 	編譯正則表達式返回正則表達式對象
+match(pattern, string, flags=0) 	用正則表達式匹配字符串 成功返回匹配對象 否則返回None
+search(pattern, string, flags=0) 	搜索字符串中第一次出現正則表達式的模式 成功返回匹配對象 否則返回None
+split(pattern, string, maxsplit=0, flags=0) 	用正則表達式指定的模式分隔符拆分字符串 返回列表
+sub(pattern, repl, string, count=0, flags=0) 	用指定的字符串替換原字符串中與正則表達式匹配的模式 可以用count指定替換的次數
+fullmatch(pattern, string, flags=0) 	match函數的完全匹配（從字符串開頭到結尾）版本
+findall(pattern, string, flags=0) 	查找字符串所有與正則表達式匹配的模式 返回字符串的列表
+finditer(pattern, string, flags=0) 	查找字符串所有與正則表達式匹配的模式 返回一個迭代器
+purge() 	清除隱式編譯的正則表達式的緩存
+re.I / re.IGNORECASE 	忽略大小寫匹配標記
+re.M / re.MULTILINE 	多行匹配標記
+
 """
 
 import sys
@@ -490,6 +507,7 @@ print("------------------------------------------------------------")  # 60個
 """
 print('拆解e-mail')
 import requests
+
 pattern = r"([a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+)"
 url = 'http://csharphelper.com/blog/'
 html_data = requests.get(url).text
@@ -500,6 +518,7 @@ for email in emails:
 
 print('------------------------------------------------------------')	#60個
 print('拆解e-mail')
+
 import requests
 
 pattern = re.compile('[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+')
@@ -2417,16 +2436,63 @@ print("------------------------------------------------------------")  # 60個
 
 print("------------------------------------------------------------")  # 60個
 
+print("------------------------------------------------------------")  # 60個
+
 
 print("------------------------------------------------------------")  # 60個
 print("作業完成")
 print("------------------------------------------------------------")  # 60個
 sys.exit()
 
+# 6060
+print("------------------------------------------------------------")  # 60個
+# 3030
+print("------------------------------")  # 30個
+# 1515
+print("---------------")  # 15個
+
+
 print("------------------------------------------------------------")  # 60個
 
 
 print("------------------------------------------------------------")  # 60個
 
 
-print("------------------------------------------------------------")  # 60個
+
+import re
+import sys
+
+text ="""
+[img]http://d.share.photo.xuite.net/kevin69sinacom/1df448b/4377855/167445644_x.jpg[/img]
+[img]http://d.share.photo.xuite.net/kevin69sinacom/1df4486/4377855/167445639_x.jpg[/img]
+bunshue@gmail.com/name
+<img src="http://tw.news2.yimg.com/xp/cwb/satellite/index.jpg?r=1233776709" width="214" height="230" border="0" /></a></td> </tr>
+
+http://images.google.com/imgres?imgurl=http://www.ednchina.com/images/Article/dbab3b80-40fc-4293-bd9b-dd42e48134d7/7.jpg&imgrefurl=http://article.ednchina.com/2005-09/20059140952372.htm&h=427&w=391&sz=31&hl=zh-TW&start=101&sig2=M9ygB0JvKyUQOgHwQg0hqA&tbnid=9PZGUrRaGK0fUM:&tbnh=126&tbnw=115&ei=eHjKRujwJIvIiwHjs6jbDQ&prev=/images%3Fq%3Dmtd%26start%3D100%26gbv%3D2%26ndsp%3D20%26svnum%3D10%26hl%3Dzh-TW%26sa%3DN
+
+david@insighteyes.com /
+"""
+
+print(text)
+
+print("------------------------------")  # 30個
+
+print('刪除空格與換行')
+text = re.sub("\s+", " ", text)  # 刪除多餘的空格
+
+print(text)
+
+print("------------------------------")  # 30個
+
+print('取出Logo圖片的正規運算式')
+match = re.search(r"(/[^/#?]+)+\.(?:jpg|gif|png)", str(text))
+print(match)
+print("---------------")  # 15個
+print(match.group())
+print("------------------------------")  # 30個
+
+print('移除非字母內容')
+text = re.sub("[^a-zA-Z]", " ", text)  # 移除非字母內容
+
+print(text)
+

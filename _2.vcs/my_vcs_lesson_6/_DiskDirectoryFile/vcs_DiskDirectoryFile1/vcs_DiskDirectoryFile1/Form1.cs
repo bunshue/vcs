@@ -4575,6 +4575,7 @@ namespace vcs_DiskDirectoryFile1
                 else
                 {
                     richTextBox1.Text += "找到 " + len.ToString() + " 筆資料\n";
+                    lb_search_result1.Text = "找到 " + len.ToString() + " 筆資料";
 
                     if (flag_export_dir == true)  // 找資料夾, 全/空/小
                     {

@@ -47,7 +47,7 @@ def show():
     # plt.tight_layout()
     plt.show()
 
-rint("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
 
 
 def printlocal():
@@ -2602,19 +2602,19 @@ print("------------------------------------------------------------")  # 60個
 
 import inspect
 
-# 輸出內建函數名
+print("輸出內建函數名")
 builtin_functions = [
     name for name, obj in inspect.getmembers(__builtins__) if inspect.isbuiltin(obj)
 ]
 for function_name in builtin_functions:
-    print(function_name)
+    print(function_name, end="\t")
 
 print("------------------------------------------------------------")  # 60個
 
-# 輸出內建函數名
+print("輸出內建函數名")
 builtin_functions = dir(__builtins__)
 for function_name in builtin_functions:
-    print(function_name)
+    print(function_name, end="\t")
 
 print("------------------------------------------------------------")  # 60個
 
@@ -10282,11 +10282,20 @@ print("------------------------------------------------------------")  # 60個
 
 
 print("------------------------------------------------------------")  # 60個
+
+
+print("------------------------------------------------------------")  # 60個
 print("作業完成")
 print("------------------------------------------------------------")  # 60個
 sys.exit()
 
+# 6060
 print("------------------------------------------------------------")  # 60個
+# 3030
+print("------------------------------")  # 30個
+# 1515
+print("---------------")  # 15個
+
 
 
 print("------------------------------------------------------------")  # 60個
@@ -11673,35 +11682,6 @@ self.assertDictEqual(obtained, {"x": DEFAULT_X, "y": DEFAULT_Y})
 self.assertNotEqual(end_line, "[clinic]*/[clinic]*/")
 
 print("------------------------------------------------------------")  # 60個
-
-for name, group in (
-    ("y", -1),
-    ("x", -1),
-    ("ch", 0),
-    ("attr", 1),
-):
-    p = function.parameters[name]
-
-
-for name, group in (
-    ("y1", -2),
-    ("y2", -2),
-    ("x1", -1),
-    ("x2", -1),
-    ("ch", 0),
-    ("attr1", 1),
-    ("attr2", 1),
-    ("attr3", 1),
-    ("attr4", 2),
-    ("attr5", 2),
-    ("attr6", 2),
-):
-    p = function.parameters[name]
-    self.assertEqual(p.group, group)
-    self.assertEqual(p.kind, inspect.Parameter.POSITIONAL_ONLY)
-
-# self.assertEqual(function.docstring.strip(),imaginary([[y1, y2,] x1, x2,] ch, [attr1, attr2, attr3, [attr4, attr5,attr6]])
-
 print("------------------------------------------------------------")  # 60個
 
 import unittest
@@ -14107,11 +14087,4 @@ print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
 
-
-# 6060
-print("------------------------------------------------------------")  # 60個
-# 3030
-print("------------------------------")  # 30個
-# 1515
-print("---------------")  # 15個
 

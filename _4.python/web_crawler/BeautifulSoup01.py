@@ -5296,7 +5296,7 @@ img_url = img["src"]  # = img.get("src")
 # print("全部 :", img)
 print("網址 :", img_url)
 
-html_data = requests.get(url+img_url, stream=True)
+html_data = requests.get(url + img_url, stream=True)
 
 if html_data.status_code == 200:
     path = "tmp_logo2222.png"
@@ -6302,7 +6302,6 @@ unique_list = list(set(link_list) - set(exist_url))
 # 取得<img>標籤中的src屬性值：
 
 
-
 import requests
 
 url = "https://mis.twse.com.tw/stock/assets/index-DiSnUU2W.js"
@@ -6316,15 +6315,13 @@ print("webp" in text)
 print("------------------------------------------------------------")  # 60個
 
 
-
-'''
+"""
                 print("本地檔案 :", img_filename)
                 with open(img_filename, "wb") as fp:
                     img_data = urllib.request.urlopen(img_url).read()
                     fp.write(img_data)
 
-'''
-
+"""
 
 
 # enumerate的用法
@@ -6350,19 +6347,12 @@ for i, book in enumerate(books):
         print(info.text)
 
 
-
 import sys
 
 sys.exit()
-
-
-
-
-
 
 
 print("找全部的影像<img> + 條件")
 imglist = soup.find_all("img", {"class": "cover"})
 
 books = soup.find_all("li", {"class": "item"})
-
