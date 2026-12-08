@@ -1,5 +1,54 @@
 ﻿
 
+        private void Form1_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            _workerThread.Abort();
+        }
+
+
+        //兩條 Thread 同時存取同一個變數, 使用volatile, 每次讀取都要真的去記憶體拿，不要偷懶用快取。
+        private volatile bool _cancelRequested = false;
+        private Thread _workerThread;
+
+
+            /* 不好用
+            //把工作丟到另一條 Thread
+            Thread t = new Thread(() =>
+            {
+                do_my_export_really(foldername, btn);
+            });
+
+            t.IsBackground = true;
+            t.Start();
+            */
+
+
+
+        void do_my_export(string foldername, Button btn)
+        {
+            if (_workerThread != null && _workerThread.IsAlive)
+            {
+                richTextBox1.Text += "搜尋進行中, 不能重複搜尋\n";
+                return;
+            }
+            _cancelRequested = false;
+
+            //把工作丟到另一條 Thread
+            _workerThread = new Thread(() =>
+            {
+                do_my_export_really(foldername, btn);
+            });
+
+            _workerThread.IsBackground = true;
+            _workerThread.Start();
+        }
+
+
+
+//------------------------------------------------------------  # 60個    
+    
+    
+
 WinForms 控制項： TextBox / ListBox / RichTextBox
 只能由 UI Thread 操作。
 
@@ -16,7 +65,7 @@ this.Invoke(
     });
     
 
-
+//------------------------------------------------------------  # 60個
 
 
 
@@ -46,7 +95,7 @@ Parallel.ForEach(filelist, file =>
 
 Parallel.ForEach	用的是背景執行緒。
 
-
+//------------------------------------------------------------  # 60個
 
 使用dwebp.exe
 
@@ -65,7 +114,7 @@ dwebp file01.webp -o file01.png
 C#
 Process.Start("dwebp.exe", "\"" + file + "\" -o \"" + pngfile + "\"");
 
-
+//------------------------------------------------------------  # 60個
 
 VS2022
 工具/NuGet套件管理員/套件管理器主控台
@@ -92,7 +141,7 @@ foreach (string file in Directory.GetFiles(foldername,"*.webp",SearchOption.AllD
             string pngfile =
                 Path.ChangeExtension(file, ".png");
 
-
+//------------------------------------------------------------  # 60個
 
 指令：
 
@@ -136,19 +185,11 @@ var sorted = lines.OrderByDescending(x => x).ToArray();
  
 richTextBox1.Lines = sorted;
 
-
-
-
-
-
 //------------------------------------------------------------  # 60個
-
 
 所有的 cwb.gov 改成 cwa.gov
 
-
 //------------------------------------------------------------  # 60個
-
 
             Image tmp = Image.FromFile(filename);
             this.pictureBox1.Image = Image.FromFile(filename);
@@ -286,7 +327,6 @@ else
                     ctrl.MouseClick += TextBox_Enter;
                 }
             }
-
 
 //測不出來
         //----選到textbox時，選取全部文字

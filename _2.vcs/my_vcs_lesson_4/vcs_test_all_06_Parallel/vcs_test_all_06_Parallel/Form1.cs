@@ -66,6 +66,8 @@ namespace vcs_test_all_06_Parallel
         private void button0_Click(object sender, EventArgs e)
         {
             //不使用平行計算
+            //假設有 10 個工作，每個工作要花 1 秒鐘
+
             DateTime t1 = DateTime.Now;
 
             for (int i = 0; i < 10; i++)

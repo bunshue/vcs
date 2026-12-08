@@ -4283,16 +4283,6 @@ namespace vcs_DiskDirectoryFile1
         {
             _cancelRequested = false;
 
-            /* 不好用
-            //把工作丟到另一條 Thread
-            Thread t = new Thread(() =>
-            {
-                do_my_export_really(foldername, btn);
-            });
-
-            t.IsBackground = true;
-            t.Start();
-            */
             do_my_export_really(foldername, btn);
         }
 
@@ -8681,6 +8671,4 @@ IEnumerable<string> files =Directory.EnumerateFiles(foldername);
 而 EnumerateDirectories()、EnumerateFiles() 是一邊找到一邊回傳：
 
 */
-
-
 
