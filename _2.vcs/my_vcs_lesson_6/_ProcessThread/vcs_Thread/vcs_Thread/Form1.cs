@@ -22,6 +22,7 @@ namespace vcs_Thread
         private Thread thread_ex8b;
         private Thread thread_ex10;
         private Thread thread_ex11;
+        private Thread thread_ui_operation;
 
         private bool flag_thread_running8a = false;
         private bool flag_thread_running8b = false;
@@ -777,10 +778,40 @@ namespace vcs_Thread
 
         //------------------------------------------------------------  # 60個
 
+        private void ThreadProc_ui_operation()
+        {
+            Console.WriteLine("啟動一個ThreadProc_ui_operation\n");
+            for (int i = 0; i < 5; i++)
+            {
+                Thread.Sleep(1000);
+                Console.WriteLine("做了一次, 第 " + i.ToString() + " 次");
+
+                //做UI操作, 會觸發 : 跨執行緒作業無效
+                //richTextBox1.Text += "做了一次, 第 " + i.ToString() + " 次\n";
+
+                //要改成 Worker Thread => 送訊息給 UI Thread => 讓 UI Thread 執行
+                this.Invoke(new Action(() =>
+                {
+                    richTextBox1.Text += "做了一次, 第 " + i.ToString() + " 次\n";
+                }));
+            }
+            Console.WriteLine("完成");
+            this.Invoke(new Action(() =>
+            {
+                richTextBox1.Text += "完成\n";
+            }));
+        }
+
         private void button144_Click(object sender, EventArgs e)
         {
             //新進 4
+            //建立 Thread 的工作不能有UI操作
 
+            thread_ui_operation = new Thread(new ThreadStart(ThreadProc_ui_operation));
+            thread_ui_operation.Name = "Thread_ui_operation";  // 設置這個線程的名字
+            thread_ui_operation.Start();
+
+            richTextBox1.Text += "啟動 thread 0, 名稱 : " + thread_ui_operation.Name + "\n";
         }
 
         //------------------------------------------------------------  # 60個

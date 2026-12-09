@@ -642,7 +642,7 @@
             this.button144.Name = "button144";
             this.button144.Size = new System.Drawing.Size(190, 60);
             this.button144.TabIndex = 4;
-            this.button144.Text = "新進 4";
+            this.button144.Text = "建立 Thread 的工作不能有UI操作";
             this.button144.UseVisualStyleBackColor = true;
             this.button144.Click += new System.EventHandler(this.button144_Click);
             // 

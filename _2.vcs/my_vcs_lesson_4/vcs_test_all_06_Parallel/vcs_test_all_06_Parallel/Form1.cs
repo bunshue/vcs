@@ -42,6 +42,7 @@ namespace vcs_test_all_06_Parallel
             button2.Location = new Point(x_st + dx * 0, y_st + dy * 2);
             button3.Location = new Point(x_st + dx * 0, y_st + dy * 3);
             button4.Location = new Point(x_st + dx * 0, y_st + dy * 4);
+            button5.Location = new Point(x_st + dx * 0, y_st + dy * 5);
 
             richTextBox1.Size = new Size(500, 690);
             richTextBox1.Location = new Point(x_st + dx * 1, y_st + dy * 0);
@@ -67,11 +68,10 @@ namespace vcs_test_all_06_Parallel
         private void button0_Click(object sender, EventArgs e)
         {
             richTextBox1.Text += "不使用平行計算\n";
+            richTextBox1.Text += "假設有 10 個工作，每個工作要花 1 秒鐘\n";
             Application.DoEvents();
 
-            //假設有 10 個工作，每個工作要花 1 秒鐘
-
-            DateTime t1 = DateTime.Now;
+            DateTime start_time = DateTime.Now;
 
             for (int i = 0; i < 10; i++)
             {
@@ -80,15 +80,17 @@ namespace vcs_test_all_06_Parallel
                 Console.WriteLine("Task " + i + " ThreadID=" + Thread.CurrentThread.ManagedThreadId);
             }
 
-            Console.WriteLine((DateTime.Now - t1).TotalSeconds);
+            Console.WriteLine("耗時 : " + (DateTime.Now - start_time).TotalSeconds.ToString("0.00") + " 秒");
+            richTextBox1.Text += "耗時 : " + (DateTime.Now - start_time).TotalSeconds.ToString("0.00") + " 秒\n";
         }
 
         private void button1_Click(object sender, EventArgs e)
         {
             richTextBox1.Text += "使用平行計算\n";
+            richTextBox1.Text += "假設有 10 個工作，每個工作要花 1 秒鐘\n";
             Application.DoEvents();
 
-            DateTime t1 = DateTime.Now;
+            DateTime start_time = DateTime.Now;
 
             Parallel.For(0, 10, i =>
             {
@@ -97,13 +99,14 @@ namespace vcs_test_all_06_Parallel
                 Console.WriteLine("Task " + i + " ThreadID=" + Thread.CurrentThread.ManagedThreadId);
             });
 
+            Console.WriteLine("耗時 : " + (DateTime.Now - start_time).TotalSeconds.ToString("0.00") + " 秒");
+            richTextBox1.Text += "耗時 : " + (DateTime.Now - start_time).TotalSeconds.ToString("0.00") + " 秒\n";
 
-            Console.WriteLine((DateTime.Now - t1).TotalSeconds);
-
+            //------------------------------------------------------------  # 60個
 
             //限制最大平行數量
             ParallelOptions options = new ParallelOptions();
-            string foldername = "";
+            string foldername = "D:/_git/vcs/_1.data/______test_files1";
 
             string[] files = Directory.GetFiles(foldername, "*.webp", SearchOption.AllDirectories);
 
@@ -112,9 +115,9 @@ namespace vcs_test_all_06_Parallel
             //MaxDegreeOfParallelism = Environment.ProcessorCount;
 
             Parallel.ForEach(files, options, file =>
-                {
-                    // do_something();
-                });
+            {
+                // do_something();
+            });
         }
 
         private void button2_Click(object sender, EventArgs e)
@@ -124,17 +127,19 @@ namespace vcs_test_all_06_Parallel
 
             string[] files = Directory.GetFiles(foldername, "*.webp", SearchOption.AllDirectories);
 
-            DateTime start = DateTime.Now;
+            DateTime start_time = DateTime.Now;
 
             Parallel.ForEach(files, file =>
             {
                 string pngFile = Path.ChangeExtension(file, ".png");
-
                 // do_something();
             });
 
-            MessageBox.Show("完成\r\n耗時：" + (DateTime.Now - start).TotalSeconds.ToString("0.0") + " 秒");
+            Console.WriteLine("耗時 : " + (DateTime.Now - start_time).TotalSeconds.ToString("0.00") + " 秒");
+            richTextBox1.Text += "耗時 : " + (DateTime.Now - start_time).TotalSeconds.ToString("0.00") + " 秒\n";
         }
+
+        //------------------------------------------------------------  # 60個
 
         void my_Work()
         {
@@ -144,15 +149,10 @@ namespace vcs_test_all_06_Parallel
             {
                 x += Math.Sqrt(12345);
             }
-
         }
 
         private void button3_Click(object sender, EventArgs e)
         {
-            //MessageBox.Show(Environment.ProcessorCount.ToString());
-            int cc = Environment.ProcessorCount;
-            richTextBox1.Text += cc + "\n";
-
             /*
             double x = 0;
 
@@ -172,7 +172,6 @@ namespace vcs_test_all_06_Parallel
             t2.Start();
             t3.Start();
             t4.Start();
-
         }
 
         //------------------------------------------------------------  # 60個
@@ -207,6 +206,7 @@ namespace vcs_test_all_06_Parallel
         {
             //4個 Thread 分別綁定到不同 CPU
             //指定4個執行緒在4個core上執行
+
             Thread t1 = new Thread(() => Work(1, 0));
             Thread t2 = new Thread(() => Work(2, 1));
             Thread t3 = new Thread(() => Work(3, 2));
@@ -223,7 +223,18 @@ namespace vcs_test_all_06_Parallel
             t4.Join();
 
             Console.WriteLine("Done");
-            //Console.ReadKey();
+        }
+
+        //------------------------------------------------------------  # 60個
+
+        private void button5_Click(object sender, EventArgs e)
+        {
+            //Thread 資料
+
+            int cc = Environment.ProcessorCount;
+            richTextBox1.Text += "Environment.ProcessorCount : " + cc + "\n";
+
+            richTextBox1.Text += "ThreadID : " + Thread.CurrentThread.ManagedThreadId + "\n";
         }
     }
 }
