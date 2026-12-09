@@ -109,6 +109,7 @@
             this.richTextBox_katfile2.Size = new System.Drawing.Size(100, 100);
             this.richTextBox_katfile2.TabIndex = 18;
             this.richTextBox_katfile2.Text = "\n金梅字型~字之藏.rar\n華康手書風I~妙筆生花.rar\n華康手書風II~字得奇樂.rar\n華康金蝶2010.part01.rar";
+            this.richTextBox_katfile2.TextChanged += new System.EventHandler(this.richTextBox_katfile2_TextChanged);
             // 
             // Form1
             // 

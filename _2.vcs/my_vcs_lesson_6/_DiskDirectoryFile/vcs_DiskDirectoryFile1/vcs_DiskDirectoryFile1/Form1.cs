@@ -7184,6 +7184,35 @@ namespace vcs_DiskDirectoryFile1
             }
             else if (tabControl1.SelectedTab == tabPage5)
             {
+                richTextBox1.Text += "進入 檔名檢查 頁\n";
+                groupBox_folder.Visible = false;
+                groupBox_search.Visible = false;
+                pictureBox1.Visible = false;
+                listView_dir.Visible = false;
+                listView_file.Visible = false;
+                listView_video.Visible = false;
+                listView_rename_dir.Visible = false;
+                listView_rename_file.Visible = false;
+                bt_clear2.Visible = false;
+
+
+                x_st = 10;
+                y_st = 10;
+                dx = 200 + 10;
+                dy = 60 + 10;
+
+                x_st += 40;
+                y_st = 10;
+
+                int W = (1240 + 180 + 8 - 160) / 2;
+                int dd = 110;
+                richTextBox1.Size = new Size(W, 700);
+                richTextBox1.Location = new Point(x_st + dx * 2 + dd, y_st + dy * 1 + 24 + 50);
+                richTextBox2.Size = new Size(W, 700);
+                richTextBox2.Location = new Point(x_st + dx * 2 + dd + W, y_st + dy * 1 + 24 + 50);
+            }
+            else if (tabControl1.SelectedTab == tabPage6)
+            {
                 //richTextBox1.Text += "進入 其他 頁\n";
                 pictureBox1.Visible = false;
                 groupBox_folder.Visible = false;

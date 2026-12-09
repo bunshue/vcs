@@ -40,10 +40,11 @@ namespace vcs_Thread
 
             //C# 跨 Thread 存取 UI
             //Form1.CheckForIllegalCrossThreadCalls = false;  //解決跨執行緒控制無效	same
-            Control.CheckForIllegalCrossThreadCalls = false;//忽略跨執行緒錯誤
+            //Control.CheckForIllegalCrossThreadCalls = false;//忽略跨執行緒錯誤
 
             //CheckForIllegalCrossThreadCalls = false; 另法
-            get_cpu_useage();
+            //get_cpu_useage();
+            timer11.Enabled = false;
 
             Thread.CurrentThread.Name = "MainThread";  // 設置這個線程的名字
         }
@@ -812,6 +813,20 @@ namespace vcs_Thread
             thread_ui_operation.Start();
 
             richTextBox1.Text += "啟動 thread 0, 名稱 : " + thread_ui_operation.Name + "\n";
+
+            richTextBox1.Text += "------------------------------\n";  // 30個
+
+            Thread t = new Thread(() =>
+            {
+                //做UI操作, 會觸發 : 跨執行緒作業無效
+                //richTextBox1.Text += "在 Thread 內 做UI操作\n";
+
+                this.Invoke(new Action(() =>
+                {
+                    richTextBox1.Text += "在 Thread 內 做UI操作\n";
+                }));
+            });
+            t.Start();
         }
 
         //------------------------------------------------------------  # 60個

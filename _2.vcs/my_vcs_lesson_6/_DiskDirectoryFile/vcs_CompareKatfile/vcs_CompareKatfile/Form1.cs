@@ -96,6 +96,18 @@ namespace vcs_CompareKatfile
                 {
                     // They match. Display them both.
                     dataGridView1.Rows.Add(new Object[] { richTextBox_katfile1.Lines[i1], richTextBox_katfile2.Lines[i2] });
+                    //richTextBox1.Text += "aaaaa\t" + richTextBox_katfile1.Lines[i1] + "\n";
+
+                    //RTB部分著色
+                    //richTextBox1.SelectionStart = 30;
+                    //richTextBox1.SelectionLength = 60;
+                    //richTextBox1.SelectionBackColor = Color.Red;
+
+                    string text = richTextBox_katfile1.Lines[i1];
+                    richTextBox_katfile1.Select(richTextBox_katfile1.Text.IndexOf(text), text.Length);
+                    richTextBox_katfile1.SelectionColor = Color.Red;
+                    //richTextBox1.Text += "(" + richTextBox_katfile1.Text.IndexOf(text).ToString() + ", " + text.Length.ToString() + ")\n";
+
                     i1++;
                     i2++;
                 }
@@ -124,6 +136,13 @@ namespace vcs_CompareKatfile
             {
                 dataGridView1.Rows.Add(new Object[] { null, richTextBox_katfile2.Lines[i] });
             }
+        }
+
+        //------------------------------------------------------------  # 60個
+
+        private void richTextBox_katfile2_TextChanged(object sender, EventArgs e)
+        {
+            btnCompare_Click(sender, e);
         }
     }
 }

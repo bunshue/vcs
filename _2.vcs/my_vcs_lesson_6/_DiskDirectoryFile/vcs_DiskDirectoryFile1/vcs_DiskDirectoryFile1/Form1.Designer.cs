@@ -112,6 +112,7 @@
             this.bt_show_disk_info = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
             this.tabPage5 = new System.Windows.Forms.TabPage();
+            this.tabPage6 = new System.Windows.Forms.TabPage();
             this.cb_operation_mode = new System.Windows.Forms.CheckBox();
             this.bt_test0 = new System.Windows.Forms.Button();
             this.bt_test7 = new System.Windows.Forms.Button();
@@ -159,6 +160,7 @@
             this.bt_disk11 = new System.Windows.Forms.Button();
             this.bt_disk09 = new System.Windows.Forms.Button();
             this.bt_disk10 = new System.Windows.Forms.Button();
+            this.richTextBox2 = new System.Windows.Forms.RichTextBox();
             this.groupBox1.SuspendLayout();
             this.groupBox_search.SuspendLayout();
             this.tabControl1.SuspendLayout();
@@ -168,7 +170,7 @@
             this.groupBox_compare.SuspendLayout();
             this.tabPage3.SuspendLayout();
             this.tabPage4.SuspendLayout();
-            this.tabPage5.SuspendLayout();
+            this.tabPage6.SuspendLayout();
             this.groupBox_folder.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.groupBox_file.SuspendLayout();
@@ -530,6 +532,7 @@
             this.tabControl1.Controls.Add(this.tabPage3);
             this.tabControl1.Controls.Add(this.tabPage4);
             this.tabControl1.Controls.Add(this.tabPage5);
+            this.tabControl1.Controls.Add(this.tabPage6);
             this.tabControl1.Location = new System.Drawing.Point(10, 19);
             this.tabControl1.Name = "tabControl1";
             this.tabControl1.SelectedIndex = 0;
@@ -1144,22 +1147,31 @@
             // 
             // tabPage5
             // 
-            this.tabPage5.Controls.Add(this.cb_operation_mode);
-            this.tabPage5.Controls.Add(this.bt_test0);
-            this.tabPage5.Controls.Add(this.bt_test7);
-            this.tabPage5.Controls.Add(this.bt_test3);
-            this.tabPage5.Controls.Add(this.bt_setup);
-            this.tabPage5.Controls.Add(this.bt_test2);
-            this.tabPage5.Controls.Add(this.bt_test6);
-            this.tabPage5.Controls.Add(this.bt_test1);
-            this.tabPage5.Controls.Add(this.bt_test5);
-            this.tabPage5.Controls.Add(this.bt_test4);
             this.tabPage5.Location = new System.Drawing.Point(4, 22);
             this.tabPage5.Name = "tabPage5";
             this.tabPage5.Size = new System.Drawing.Size(528, 136);
-            this.tabPage5.TabIndex = 5;
-            this.tabPage5.Text = "其他";
+            this.tabPage5.TabIndex = 6;
+            this.tabPage5.Text = "檔名";
             this.tabPage5.UseVisualStyleBackColor = true;
+            // 
+            // tabPage6
+            // 
+            this.tabPage6.Controls.Add(this.cb_operation_mode);
+            this.tabPage6.Controls.Add(this.bt_test0);
+            this.tabPage6.Controls.Add(this.bt_test7);
+            this.tabPage6.Controls.Add(this.bt_test3);
+            this.tabPage6.Controls.Add(this.bt_setup);
+            this.tabPage6.Controls.Add(this.bt_test2);
+            this.tabPage6.Controls.Add(this.bt_test6);
+            this.tabPage6.Controls.Add(this.bt_test1);
+            this.tabPage6.Controls.Add(this.bt_test5);
+            this.tabPage6.Controls.Add(this.bt_test4);
+            this.tabPage6.Location = new System.Drawing.Point(4, 22);
+            this.tabPage6.Name = "tabPage6";
+            this.tabPage6.Size = new System.Drawing.Size(528, 136);
+            this.tabPage6.TabIndex = 5;
+            this.tabPage6.Text = "其他";
+            this.tabPage6.UseVisualStyleBackColor = true;
             // 
             // cb_operation_mode
             // 
@@ -1715,11 +1727,21 @@
             this.bt_disk10.UseVisualStyleBackColor = true;
             this.bt_disk10.Click += new System.EventHandler(this.bt_disk10_Click);
             // 
+            // richTextBox2
+            // 
+            this.richTextBox2.Font = new System.Drawing.Font("新細明體", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.richTextBox2.Location = new System.Drawing.Point(816, 351);
+            this.richTextBox2.Name = "richTextBox2";
+            this.richTextBox2.Size = new System.Drawing.Size(100, 100);
+            this.richTextBox2.TabIndex = 308;
+            this.richTextBox2.Text = "";
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1096, 731);
+            this.Controls.Add(this.richTextBox2);
             this.Controls.Add(this.pictureBox1);
             this.Controls.Add(this.listView_rename_file);
             this.Controls.Add(this.listView_rename_dir);
@@ -1756,8 +1778,8 @@
             this.tabPage3.PerformLayout();
             this.tabPage4.ResumeLayout(false);
             this.tabPage4.PerformLayout();
-            this.tabPage5.ResumeLayout(false);
-            this.tabPage5.PerformLayout();
+            this.tabPage6.ResumeLayout(false);
+            this.tabPage6.PerformLayout();
             this.groupBox_folder.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.groupBox_file.ResumeLayout(false);
@@ -1888,7 +1910,7 @@
         private System.Windows.Forms.Button bt_show_disk_info;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.ComboBox comboBox_drive;
-        private System.Windows.Forms.TabPage tabPage5;
+        private System.Windows.Forms.TabPage tabPage6;
         private System.Windows.Forms.CheckBox cb_operation_mode;
         private System.Windows.Forms.Button bt_test0;
         private System.Windows.Forms.Button bt_test7;
@@ -1899,6 +1921,8 @@
         private System.Windows.Forms.Button bt_test1;
         private System.Windows.Forms.Button bt_test5;
         private System.Windows.Forms.Button bt_test4;
+        private System.Windows.Forms.TabPage tabPage5;
+        private System.Windows.Forms.RichTextBox richTextBox2;
     }
 }
 
