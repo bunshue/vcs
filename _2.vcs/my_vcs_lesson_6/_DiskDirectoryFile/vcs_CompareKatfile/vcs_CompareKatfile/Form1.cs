@@ -37,16 +37,12 @@ namespace vcs_CompareKatfile
             int y_st = 10;
             int dx = 200 + 10;
             int dy = 60 + 10;
+            int W = 410;
 
-            dataGridView1.Columns[0].Width = 190;
-            dataGridView1.Columns[1].Width = 190;
-
-            dataGridView1.Size = new Size(410, 480);
-            richTextBox_katfile1.Size = new Size(200, 480);
-            richTextBox_katfile2.Size = new Size(200, 480);
-            dataGridView1.Location = new Point(x_st + dx * 0, y_st + dy * 0);
-            richTextBox_katfile1.Location = new Point(x_st + dx * 2, y_st + dy * 0);
-            richTextBox_katfile2.Location = new Point(x_st + dx * 3, y_st + dy * 0);
+            richTextBox_katfile1.Size = new Size(W, 480);
+            richTextBox_katfile2.Size = new Size(W, 480);
+            richTextBox_katfile1.Location = new Point(x_st + dx * 0, y_st + dy * 0);
+            richTextBox_katfile2.Location = new Point(x_st + dx * 0 + W + 10, y_st + dy * 0);
 
             richTextBox1.Size = new Size(830, 200);
             richTextBox1.Location = new Point(x_st + dx * 0, y_st + dy * 7);
@@ -81,8 +77,6 @@ namespace vcs_CompareKatfile
             richTextBox_katfile1.Lines = lines1;
             richTextBox_katfile2.Lines = lines2;
 
-            dataGridView1.Rows.Clear();
-
             int len1 = richTextBox_katfile1.Lines.Length;
             int len2 = richTextBox_katfile2.Lines.Length;
             //richTextBox1.Text += "len1 = " + len1.ToString() + "\n";
@@ -95,7 +89,6 @@ namespace vcs_CompareKatfile
                 if (richTextBox_katfile1.Lines[i1] == richTextBox_katfile2.Lines[i2])
                 {
                     // They match. Display them both.
-                    dataGridView1.Rows.Add(new Object[] { richTextBox_katfile1.Lines[i1], richTextBox_katfile2.Lines[i2] });
                     //richTextBox1.Text += "aaaaa\t" + richTextBox_katfile1.Lines[i1] + "\n";
 
                     //RTB部分著色
@@ -114,13 +107,11 @@ namespace vcs_CompareKatfile
                 else if (richTextBox_katfile1.Lines[i1].CompareTo(richTextBox_katfile2.Lines[i2]) < 0)
                 {
                     // Display the directory 1 file.
-                    dataGridView1.Rows.Add(new Object[] { richTextBox_katfile1.Lines[i1], null });
                     i1++;
                 }
                 else
                 {
                     // Display the directory 2 file.
-                    dataGridView1.Rows.Add(new Object[] { null, richTextBox_katfile2.Lines[i2] });
                     i2++;
                 }
             }
@@ -128,13 +119,11 @@ namespace vcs_CompareKatfile
             // Display remaining directory 1 files.
             for (int i = i1; i < richTextBox_katfile1.Lines.Length; i++)
             {
-                dataGridView1.Rows.Add(new Object[] { richTextBox_katfile1.Lines[i], null });
             }
 
             // Display remaining directory 2 files.
             for (int i = i2; i < richTextBox_katfile2.Lines.Length; i++)
             {
-                dataGridView1.Rows.Add(new Object[] { null, richTextBox_katfile2.Lines[i] });
             }
         }
 

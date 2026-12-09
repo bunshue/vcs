@@ -29,39 +29,12 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
-            this.dataGridView1 = new System.Windows.Forms.DataGridView();
-            this.colDir1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Dir2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.btnCompare = new System.Windows.Forms.Button();
             this.richTextBox1 = new System.Windows.Forms.RichTextBox();
             this.bt_clear = new System.Windows.Forms.Button();
             this.richTextBox_katfile1 = new System.Windows.Forms.RichTextBox();
             this.richTextBox_katfile2 = new System.Windows.Forms.RichTextBox();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.SuspendLayout();
-            // 
-            // dataGridView1
-            // 
-            this.dataGridView1.AllowUserToAddRows = false;
-            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.colDir1,
-            this.Dir2});
-            this.dataGridView1.Location = new System.Drawing.Point(10, 10);
-            this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.RowTemplate.Height = 24;
-            this.dataGridView1.Size = new System.Drawing.Size(100, 100);
-            this.dataGridView1.TabIndex = 14;
-            // 
-            // colDir1
-            // 
-            this.colDir1.HeaderText = "Directory 1";
-            this.colDir1.Name = "colDir1";
-            // 
-            // Dir2
-            // 
-            this.Dir2.HeaderText = "Directory 2";
-            this.Dir2.Name = "Dir2";
             // 
             // btnCompare
             // 
@@ -96,7 +69,7 @@
             // 
             // richTextBox_katfile1
             // 
-            this.richTextBox_katfile1.Location = new System.Drawing.Point(120, 10);
+            this.richTextBox_katfile1.Location = new System.Drawing.Point(12, 12);
             this.richTextBox_katfile1.Name = "richTextBox_katfile1";
             this.richTextBox_katfile1.Size = new System.Drawing.Size(100, 100);
             this.richTextBox_katfile1.TabIndex = 17;
@@ -104,7 +77,7 @@
             // 
             // richTextBox_katfile2
             // 
-            this.richTextBox_katfile2.Location = new System.Drawing.Point(230, 10);
+            this.richTextBox_katfile2.Location = new System.Drawing.Point(122, 12);
             this.richTextBox_katfile2.Name = "richTextBox_katfile2";
             this.richTextBox_katfile2.Size = new System.Drawing.Size(100, 100);
             this.richTextBox_katfile2.TabIndex = 18;
@@ -116,27 +89,22 @@
             this.AcceptButton = this.btnCompare;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(400, 276);
+            this.ClientSize = new System.Drawing.Size(327, 267);
             this.Controls.Add(this.btnCompare);
             this.Controls.Add(this.richTextBox_katfile2);
             this.Controls.Add(this.richTextBox_katfile1);
             this.Controls.Add(this.bt_clear);
             this.Controls.Add(this.richTextBox1);
-            this.Controls.Add(this.dataGridView1);
             this.Name = "Form1";
             this.Text = "vcs_CompareKatfile";
             this.Load += new System.EventHandler(this.Form1_Load);
             this.Resize += new System.EventHandler(this.Form1_Resize);
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.ResumeLayout(false);
 
         }
 
         #endregion
 
-        internal System.Windows.Forms.DataGridView dataGridView1;
-        internal System.Windows.Forms.DataGridViewTextBoxColumn colDir1;
-        internal System.Windows.Forms.DataGridViewTextBoxColumn Dir2;
         internal System.Windows.Forms.Button btnCompare;
         private System.Windows.Forms.RichTextBox richTextBox1;
         private System.Windows.Forms.Button bt_clear;

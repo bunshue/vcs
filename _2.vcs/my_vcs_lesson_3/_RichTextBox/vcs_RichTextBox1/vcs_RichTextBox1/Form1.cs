@@ -9,6 +9,7 @@ using System.Windows.Forms;
 
 using System.IO;  // for FILE
 using System.Diagnostics;  // for Process, Stopwatch
+using System.Runtime.InteropServices;   //for DllImport
 
 namespace vcs_RichTextBox1
 {
@@ -278,7 +279,7 @@ namespace vcs_RichTextBox1
             //RTB部分著色
             richTextBox1.SelectionStart = 30;
             richTextBox1.SelectionLength = 60;
-            richTextBox1.SelectionBackColor = Color.Red;
+            richTextBox1.SelectionBackColor = Color.Red;  // 設定指定部分的背景色
         }
 
         //------------------------------------------------------------  # 60個
@@ -362,8 +363,67 @@ namespace vcs_RichTextBox1
 
         //------------------------------------------------------------  # 60個
 
+        private void GotoLine(RichTextBox rtb, int lineNumber)
+        {
+            if (lineNumber < 1 || lineNumber > rtb.Lines.Length)
+                return;
+
+            int index = rtb.GetFirstCharIndexFromLine(lineNumber - 1);
+
+            rtb.SelectionStart = index;
+            rtb.SelectionLength = 0;
+            rtb.ScrollToCaret();
+        }
+
+        //顯示在 RichTextBox 畫面的中央附近
+        //算出目前一頁大約能顯示幾行
+        //先跳到第 500 行
+        //再往上捲半頁
+
+        [DllImport("user32.dll")]
+        private static extern int SendMessage(
+            IntPtr hWnd,
+            int msg,
+            int wParam,
+            int lParam);
+
+        private const int EM_LINESCROLL = 0x00B6;
+
+        private void CenterLine(RichTextBox rtb, int targetLine)
+        {
+            if (targetLine < 1 || targetLine > rtb.Lines.Length)
+                return;
+
+            // 先跳到目標行
+            int index = rtb.GetFirstCharIndexFromLine(targetLine - 1);
+
+            rtb.SelectionStart = index;
+            rtb.SelectionLength = 0;
+            rtb.ScrollToCaret();
+
+            // 計算目前畫面大約可顯示幾行
+            int visibleLines = rtb.ClientSize.Height / rtb.Font.Height;
+
+            // 往上捲半頁
+            SendMessage(
+                rtb.Handle,
+                EM_LINESCROLL,
+                0,
+                -(visibleLines / 2));
+        }
+
         private void button5_Click(object sender, EventArgs e)
         {
+            //讓 RichTextBox 捲動到第 N 行並顯示出來
+            //利用 GetFirstCharIndexFromLine() 找到第 500 行的第一個字元，再把游標移過去
+
+            int line = 100;   // 第500行(從1開始計算)
+            //GotoLine(richTextBox1, line);  //選擇行在上
+
+            CenterLine(richTextBox1, line);  //選擇行置中
+
+
+            ColorLine(richTextBox1, line, Color.Red);
         }
 
         //------------------------------------------------------------  # 60個
@@ -464,9 +524,34 @@ namespace vcs_RichTextBox1
 
         //------------------------------------------------------------  # 60個
 
+        private void ColorLine(RichTextBox rtb, int lineNumber, Color backColor)
+        {
+            // lineNumber 從 1 開始計算
+            int index = rtb.GetFirstCharIndexFromLine(lineNumber - 1);
+
+            if (index < 0)
+                return;
+
+            string[] lines = rtb.Lines;
+
+            if (lineNumber - 1 >= lines.Length)
+                return;
+
+            int length = lines[lineNumber - 1].Length;
+
+            rtb.SelectionStart = index;
+            rtb.SelectionLength = length;
+            rtb.SelectionBackColor = backColor;
+        }
+
         private void button11_Click(object sender, EventArgs e)
         {
+            //SelectionBackColor 設定指定行的背景色
 
+            ColorLine(richTextBox1, 3, Color.Red);
+            ColorLine(richTextBox1, 6, Color.Green);
+            ColorLine(richTextBox1, 9, Color.Blue);
+            ColorLine(richTextBox1, 12, Color.Yellow);
         }
 
         //------------------------------------------------------------  # 60個
@@ -943,7 +1028,23 @@ namespace vcs_RichTextBox1
 
         private void richTextBox1_SelectionChanged(object sender, EventArgs e)
         {
-            lb_richtextbox1_fx6.Text = "SelectionChanged : ST " + richTextBox1.SelectionStart.ToString() + "   " + "len = " + richTextBox1.SelectionLength.ToString();
+            //lb_richtextbox1_fx6.Text = "SelectionChanged : ST " + richTextBox1.SelectionStart.ToString() + "   " + "len = " + richTextBox1.SelectionLength.ToString();
+            //顯示目前游標所在位置
+            //this.Text
+
+            int index = richTextBox1.SelectionStart;
+
+            // 目前是第幾行 (0開始)
+            int line = richTextBox1.GetLineFromCharIndex(index);
+
+            // 該行第一個字元的位置
+            int firstChar = richTextBox1.GetFirstCharIndexFromLine(line);
+
+            // 第幾欄
+            int column = index - firstChar;
+
+            //label1.Text = "列 " + (line + 1).ToString() + ", 行 " + (column + 1).ToString();
+            Console.WriteLine("列 " + (line + 1).ToString() + ", 行 " + (column + 1).ToString());
         }
 
         void show_richtextbox_font()

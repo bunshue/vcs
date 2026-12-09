@@ -338,6 +338,8 @@ namespace vcs_DiskDirectoryFile1
             listView_rename_file.MouseDoubleClick += new MouseEventHandler(listView_rename_file_MouseDoubleClick);
             listView_rename_file.ColumnClick += new ColumnClickEventHandler(listView_rename_file_ColumnClick);
 
+            richTextBox1.SelectionChanged += new EventHandler(richTextBox1_SelectionChanged);
+
             //------------------------------------------------------------  # 60個
 
             filesize_min = Properties.Settings.Default.filesize_min;  // 搜尋 資料夾/檔案 的下限
@@ -743,6 +745,23 @@ namespace vcs_DiskDirectoryFile1
             };
 
             //------------------------------------------------------------  # 60個
+        }
+
+        private void richTextBox1_SelectionChanged(object sender, EventArgs e)
+        {
+            int index = richTextBox1.SelectionStart;
+
+            // 目前是第幾行 (0開始)
+            int line = richTextBox1.GetLineFromCharIndex(index);
+
+            // 該行第一個字元的位置
+            int firstChar = richTextBox1.GetFirstCharIndexFromLine(line);
+
+            // 第幾欄
+            int column = index - firstChar;
+
+            label1.Text = "列 " + (line + 1).ToString() + ", 行 " + (column + 1).ToString();
+            richTextBox2.Text += "列 " + (line + 1).ToString() + ", 行 " + (column + 1).ToString() + "\n";
         }
 
         private void Form1_FormClosing(object sender, FormClosingEventArgs e)
