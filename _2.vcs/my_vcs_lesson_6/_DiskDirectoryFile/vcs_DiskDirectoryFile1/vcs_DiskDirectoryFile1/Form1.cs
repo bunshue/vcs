@@ -1073,6 +1073,10 @@ namespace vcs_DiskDirectoryFile1
             //那些小icon 第5頁 檔名檢查
             bt_open_text_file.Location = new Point(x_st + dx * 0, y_st + dy * 0);
             bt_compare_text.Location = new Point(x_st + dx * 1, y_st + dy * 0);
+            lb_compare_text1.Location = new Point(x_st + dx * 5, y_st + dy * 0);
+            lb_compare_text2.Location = new Point(x_st + dx * 5, y_st + dy * 0 + 30);
+            lb_compare_text1.Text = "";
+            lb_compare_text2.Text = "";
             //那些小icon 第6頁 其他
             bt_test0.Location = new Point(x_st + dx * 0, y_st + dy * 0);
             bt_test1.Location = new Point(x_st + dx * 1, y_st + dy * 0);
@@ -7237,7 +7241,8 @@ namespace vcs_DiskDirectoryFile1
                 richTextBox2.Visible = true;
 
                 this.richTextBox1.Text = "\n二南堂法帖.part01.rar\n二南堂法帖.part02.rar\n二南堂法帖.part03.rar\n二南堂法帖.part04.rar\n中國龍中文字庫50套專業版.rar\n文鼎注音小博士67套字集.rar\n金梅字型~字之藏.rar\n華康手書風I~妙筆生花.rar\n華康手書風II~字得奇樂.rar\n華康金蝶2010.part01.rar\n華康金蝶2010.part02.rar\n華康金蝶2010.part03.rar\n華康金蝶2010.part04.rar\n";
-                this.richTextBox2.Text = "\n金梅字型~字之藏.rar\n華康手書風I~妙筆生花.rar\n華康手書風II~字得奇樂.rar\n華康金蝶2010.part01.rar";
+                //this.richTextBox2.Text = "\n金梅字型~字之藏.rar\n華康手書風I~妙筆生花.rar\n華康手書風II~字得奇樂.rar\n華康金蝶2010.part01.rar\n";
+                this.richTextBox2.Text = "\n金梅字型~字之藏.rar\n華康手書風I~妙筆生花.rar\n華康\n華康金蝶2010.part01.rar\n";
             }
             else if (tabControl1.SelectedTab == tabPage6)
             {
@@ -8261,20 +8266,32 @@ namespace vcs_DiskDirectoryFile1
 
         private void bt_open_text_file_Click(object sender, EventArgs e)
         {
+            //載入, 會覆蓋原本rtb內的資料
+            string filename = @"D:\_git\vcs\_2.vcs\my_vcs_lesson_6\_DiskDirectoryFile\vcs_DiskDirectoryFile1\tmp_filename.txt";
 
+            //讀取純文字檔到richTextBox裏
+            try
+            {
+                richTextBox1.LoadFile(filename, RichTextBoxStreamType.PlainText);  //將指定的文字檔載入到richTextBox
+            }
+            catch (FileNotFoundException)
+            {
+                richTextBox1.Text = "找不到檔案\n";
+            }
         }
 
         private void bt_compare_text_Click(object sender, EventArgs e)
         {
             // 比較 richTextBox1 和 richTextBox2
-            // tabPage5
 
-            richTextBox1.Text += "比較\n";
+            lb_compare_text1.Text = "比較\n";
+            lb_compare_text2.Text = "";
+            Application.DoEvents();
 
             string[] lines1 = richTextBox1.Lines;
             string[] lines2 = richTextBox2.Lines;
-            Array.Sort(lines1);
-            Array.Sort(lines2);
+            //Array.Sort(lines1);
+            //Array.Sort(lines2);
             richTextBox1.Lines = lines1;
             richTextBox2.Lines = lines2;
 
@@ -8283,50 +8300,56 @@ namespace vcs_DiskDirectoryFile1
             //richTextBox1.Text += "len1 = " + len1.ToString() + "\n";
             //richTextBox1.Text += "len2 = " + len2.ToString() + "\n";
 
-            // Compare.
-            int i1 = 0, i2 = 0;
-            while ((i1 < len1) && (i2 < len2))
+            int match_count = 0;
+            string match_result = string.Empty;
+
+            for (int j = 0; j < len2; j++)
             {
-                if (richTextBox1.Lines[i1] == richTextBox2.Lines[i2])
+                string str2 = lines2[j].ToLower();
+                if (str2.Length == 0)
                 {
-                    // They match. Display them both.
-                    //richTextBox1.Text += "aaaaa\t" + richTextBox1.Lines[i1] + "\n";
-
-                    //RTB部分著色
-                    //richTextBox1.SelectionStart = 30;
-                    //richTextBox1.SelectionLength = 60;
-                    //richTextBox1.SelectionBackColor = Color.Red;
-
-                    string text = richTextBox1.Lines[i1];
-                    richTextBox1.Select(richTextBox1.Text.IndexOf(text), text.Length);
-                    richTextBox1.SelectionColor = Color.Red;
-                    //richTextBox1.Text += "(" + richTextBox1.Text.IndexOf(text).ToString() + ", " + text.Length.ToString() + ")\n";
-
-                    i1++;
-                    i2++;
+                    continue;
                 }
-                else if (richTextBox1.Lines[i1].CompareTo(richTextBox2.Lines[i2]) < 0)
+
+                for (int i = 0; i < len1; i++)
                 {
-                    // Display the directory 1 file.
-                    i1++;
-                }
-                else
-                {
-                    // Display the directory 2 file.
-                    i2++;
+                    string str1 = lines1[i].ToLower();
+                    if (str1.Length == 0)
+                    {
+                        continue;
+                    }
+
+                    //  其他的化簡
+
+                    if (str1.Contains(str2) == true)
+                    {
+                        match_count++;
+                        match_result += lines1[i] + "\n";
+                        /*
+                        string text = lines1[i];
+                        richTextBox1.Select(richTextBox1.Text.IndexOf(text), text.Length);
+                        richTextBox1.SelectionColor = Color.Red;
+                        //richTextBox1.Text += "(" + richTextBox1.Text.IndexOf(text).ToString() + ", " + text.Length.ToString() + ")\n";
+                        */
+                    }
                 }
             }
 
-            // Display remaining directory 1 files.
-            for (int i = i1; i < richTextBox1.Lines.Length; i++)
+            lb_compare_text1.Text = "符合 : " + match_count.ToString() + " 項\n";
+            if (match_count > 0)
             {
-            }
-
-            // Display remaining directory 2 files.
-            for (int i = i2; i < richTextBox2.Lines.Length; i++)
-            {
+                richTextBox1.Text = match_result + "\n";
             }
         }
+
+        private void bt_compare_text_info_Click(object sender, EventArgs e)
+        {
+            int len1 = richTextBox1.Lines.Length;
+            int len2 = richTextBox2.Lines.Length;
+            richTextBox2.Text += "len1 = " + len1.ToString() + "\n";
+            richTextBox2.Text += "len2 = " + len2.ToString() + "\n";
+        }
+
 
         //------------------------------------------------------------  # 60個
     }

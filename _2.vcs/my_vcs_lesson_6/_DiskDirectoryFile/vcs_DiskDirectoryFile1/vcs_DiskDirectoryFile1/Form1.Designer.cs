@@ -112,6 +112,9 @@
             this.bt_show_disk_info = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
             this.tabPage5 = new System.Windows.Forms.TabPage();
+            this.bt_compare_text_info = new System.Windows.Forms.Button();
+            this.lb_compare_text1 = new System.Windows.Forms.Label();
+            this.lb_compare_text2 = new System.Windows.Forms.Label();
             this.bt_open_text_file = new System.Windows.Forms.Button();
             this.bt_compare_text = new System.Windows.Forms.Button();
             this.tabPage6 = new System.Windows.Forms.TabPage();
@@ -1150,6 +1153,9 @@
             // 
             // tabPage5
             // 
+            this.tabPage5.Controls.Add(this.bt_compare_text_info);
+            this.tabPage5.Controls.Add(this.lb_compare_text1);
+            this.tabPage5.Controls.Add(this.lb_compare_text2);
             this.tabPage5.Controls.Add(this.bt_open_text_file);
             this.tabPage5.Controls.Add(this.bt_compare_text);
             this.tabPage5.Location = new System.Drawing.Point(4, 22);
@@ -1158,6 +1164,40 @@
             this.tabPage5.TabIndex = 6;
             this.tabPage5.Text = "檔名";
             this.tabPage5.UseVisualStyleBackColor = true;
+            // 
+            // bt_compare_text_info
+            // 
+            this.bt_compare_text_info.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.bt_compare_text_info.Font = new System.Drawing.Font("細明體", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.bt_compare_text_info.Location = new System.Drawing.Point(118, 13);
+            this.bt_compare_text_info.Name = "bt_compare_text_info";
+            this.bt_compare_text_info.Size = new System.Drawing.Size(45, 45);
+            this.bt_compare_text_info.TabIndex = 308;
+            this.bt_compare_text_info.Text = "info";
+            this.bt_compare_text_info.UseVisualStyleBackColor = true;
+            this.bt_compare_text_info.Click += new System.EventHandler(this.bt_compare_text_info_Click);
+            // 
+            // lb_compare_text1
+            // 
+            this.lb_compare_text1.AutoSize = true;
+            this.lb_compare_text1.Font = new System.Drawing.Font("新細明體", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.lb_compare_text1.ForeColor = System.Drawing.Color.Red;
+            this.lb_compare_text1.Location = new System.Drawing.Point(334, 17);
+            this.lb_compare_text1.Name = "lb_compare_text1";
+            this.lb_compare_text1.Size = new System.Drawing.Size(65, 19);
+            this.lb_compare_text1.TabIndex = 306;
+            this.lb_compare_text1.Text = "result1";
+            // 
+            // lb_compare_text2
+            // 
+            this.lb_compare_text2.AutoSize = true;
+            this.lb_compare_text2.Font = new System.Drawing.Font("新細明體", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.lb_compare_text2.ForeColor = System.Drawing.Color.Red;
+            this.lb_compare_text2.Location = new System.Drawing.Point(334, 40);
+            this.lb_compare_text2.Name = "lb_compare_text2";
+            this.lb_compare_text2.Size = new System.Drawing.Size(65, 19);
+            this.lb_compare_text2.TabIndex = 307;
+            this.lb_compare_text2.Text = "result2";
             // 
             // bt_open_text_file
             // 
@@ -1808,6 +1848,7 @@
             this.tabPage4.ResumeLayout(false);
             this.tabPage4.PerformLayout();
             this.tabPage5.ResumeLayout(false);
+            this.tabPage5.PerformLayout();
             this.tabPage6.ResumeLayout(false);
             this.tabPage6.PerformLayout();
             this.groupBox_folder.ResumeLayout(false);
@@ -1955,6 +1996,9 @@
         private System.Windows.Forms.RichTextBox richTextBox2;
         private System.Windows.Forms.Button bt_compare_text;
         private System.Windows.Forms.Button bt_open_text_file;
+        private System.Windows.Forms.Label lb_compare_text1;
+        private System.Windows.Forms.Label lb_compare_text2;
+        private System.Windows.Forms.Button bt_compare_text_info;
     }
 }
 

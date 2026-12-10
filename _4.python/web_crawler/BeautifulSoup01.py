@@ -90,8 +90,8 @@ def save_html_file(url):
     print("取出路徑中的檔案名稱 :", os.path.basename(url))
     filename = "download_foldername/tmp_" + os.path.basename(url)
     filename = filename + ".html"
-    with open(filename, "wb") as f:
-        f.write(html_data.content)  # 將html_data.content二進位內容寫入為本地檔案
+    with open(filename, "wb") as fp:
+        fp.write(html_data.content)  # 將html_data.content二進位內容寫入為本地檔案
     print("存檔檔案 :", filename)
 
 
@@ -146,9 +146,9 @@ def download_file(img_url):
     img_filename = os.path.join(download_foldername, filename)
     print("本地檔案 :", img_filename)
     html_data = requests.get(img_url)
-    f = open(img_filename, "wb")  # 指定開啟檔案路徑
-    f.write(html_data.content)  # 將html_data.content二進位內容寫入為本地檔案
-    f.close()
+    fp = open(img_filename, "wb")  # 指定開啟檔案路徑
+    fp.write(html_data.content)  # 將html_data.content二進位內容寫入為本地檔案
+    fp.close()
 
 
 # 建立 images 目錄儲存圖片, 如果沒有此資料夾就建立
@@ -161,7 +161,7 @@ if not os.path.exists(download_foldername):
 
 # import shutil
 # shutil.rmtree(download_foldername)
-'''
+
 print("------------------------------------------------------------")  # 60個
 print("讀取本地html ST")
 print("------------------------------------------------------------")  # 60個
@@ -283,8 +283,8 @@ for img in imglist:
         print("本地檔案 :", img_filename)
 
         img_data = urlopen(img_url)
-        with open(img_filename, "wb") as f:
-            f.write(img_data.read())
+        with open(img_filename, "wb") as fp:
+            fp.write(img_data.read())
 """
 print("------------------------------")  # 30個
 
@@ -1685,7 +1685,7 @@ print("------------------------------------------------------------")  # 60個
 print("片段html SP")
 print("------------------------------------------------------------")  # 60個
 
-'''
+
 
 
 print("------------------------------------------------------------")  # 60個
@@ -2344,7 +2344,6 @@ for link in all_links:
             image = urlopen(full_path)
             img_filename = os.path.join(download_foldername, filename)
             print("本地檔案 :", img_filename)
-
             fp = open(img_filename, "wb")
             fp.write(image.read())
             fp.close()
@@ -2568,7 +2567,7 @@ print(df)
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
-# 博碩文化新書網頁
+# 博碩文化新書網頁1
 url = "http://www.drmaster.com.tw/Publish_Newbook.asp"
 html_data = requests.get(url)
 html_data.encoding = "utf-8"
@@ -2576,7 +2575,7 @@ html_data.encoding = "utf-8"
 print("網址：%s" % (html_data.url))
 print("狀態：%s" % (html_data.status_code))
 print("表頭：%s" % (html_data.headers))
-print("網頁程式碼：%s" % (html_data.text))
+# many print("網頁程式碼：%s" % (html_data.text))
 
 """
 Response屬性
@@ -2594,6 +2593,9 @@ url 取得網頁的網址
 soup = BeautifulSoup(html_data.text, "html.parser")
 # soup = get_soup_from_url(url) same
 
+print(soup.prettify())  # 把排版後的 html 印出來
+
+# 發現新書資料都放在 <td class="style2"> 之下
 # 尋找所有 <td class="style2"> xxxx </td>
 
 print("用select選全部 class='style2'")
@@ -2605,14 +2607,20 @@ show_bs4_data(cc)
 
 print("------------------------------")  # 30個
 
-print("用select選全部 <td> 的 <a> 的 <img>")
+# 發現新書資料的圖片都放在<td><a><img>之下
+# <td><a href="bookinfo.asp?BookID=MP22615">
+# <img border="0" height="230" src="/Cover/MP22615.png" width="170"/></a></td>
 # <td ><a href="bookinfo.asp?BookID=MM32602">
-#      <img src="/Cover/MM32602.png" width="170" height="230" border="0" ></a></td>
+# <img src="/Cover/MM32602.png" width="170" height="230" border="0" ></a></td>
+
+print("用select選全部 <td> 的 <a> 的 <img>")
 cc = soup.select("td a img")
 
 print("找圖片")
 
 show_bs4_data(cc)
+
+#1515
 
 print("找圖片")
 
@@ -2622,19 +2630,28 @@ for img in cc:
         print("遠端檔案 :", img_url)
     else:
         print("本地檔案 :", img_url)
+    #1515
 
 print("------------------------------------------------------------")  # 60個
 
 # htmlparse06.py   http讀圖部分還沒好
 
-# 博碩文化新書網頁
+# 博碩文化新書網頁2
 url = "http://www.drmaster.com.tw/Publish_Newbook.asp"
 html_data = requests.get(url)
 html_data.encoding = "utf-8"
 soup = BeautifulSoup(html_data.text, "html.parser")
 # soup = get_soup_from_url(url)
 
+print(soup.prettify())  # 把排版後的 html 印出來
+
 print("------------------------------")  # 30個
+
+# 發現新書資料的圖片都放在<td><a><img>之下
+# <td><a href="bookinfo.asp?BookID=MP22615">
+# <img border="0" height="230" src="/Cover/MP22615.png" width="170"/></a></td>
+# <td ><a href="bookinfo.asp?BookID=MM32602">
+# <img src="/Cover/MM32602.png" width="170" height="230" border="0" ></a></td>
 
 print("用select選全部 <td> 的 <a> 的 <img>")
 imglist = soup.select("td a img")
@@ -2644,19 +2661,28 @@ show_bs4_img_data(imglist)
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
-# pppppppppppp
-
 home = "https://www.drmaster.com.tw/"
 
-# 博碩文化新書網頁
+# 博碩文化新書網頁3
 url = "http://www.drmaster.com.tw/Publish_Newbook.asp"
 html_data = requests.get(url)
 html_data.encoding = "utf-8"
 soup = BeautifulSoup(html_data.text, "html.parser")
 # soup = get_soup_from_url(url)
 
+print(soup.prettify())  # 把排版後的 html 印出來
+
+print("------------------------------")  # 30個
+
+# 發現新書資料的圖片都放在<td><a><img>之下
+# <td><a href="bookinfo.asp?BookID=MP22615">
+# <img border="0" height="230" src="/Cover/MP22615.png" width="170"/></a></td>
+# <td ><a href="bookinfo.asp?BookID=MM32602">
+# <img src="/Cover/MM32602.png" width="170" height="230" border="0" ></a></td>
+
 print("用select選全部 <td> 的 <a> 的 <img>")
 imglist = soup.select("td a img")
+
 imglistOk = []
 listBookName = soup.select(".style2")  # 有點 尋找class="style2"
 
@@ -2672,13 +2698,13 @@ for img in imglist:
 pageName = "tmp_newbook.html"
 if os.path.exists(pageName):
     os.remove(pageName)
-f = open(pageName, "w", encoding="utf-8")
+fp = open(pageName, "w", encoding="utf-8")
 
-f.write("<html>\n")
-f.write("<meta charset='utf-8'>\n")
-f.write("<body>\n")
-f.write("<table border>\n")
-f.write("<tr><td>書號</td><td>圖</td><td>書名</td></tr>\n")
+fp.write("<html>\n")
+fp.write("<meta charset='utf-8'>\n")
+fp.write("<body>\n")
+fp.write("<table border>\n")
+fp.write("<tr><td>書號</td><td>圖</td><td>書名</td></tr>\n")
 
 print("---------------")  # 15個
 print("共 :", len(listBookName), "個")
@@ -2689,15 +2715,15 @@ print(imglistOk)
 print("---------------")  # 15個
 
 for n in range(len(listBookName)):
-    f.write("<tr>\n")
-    f.write("<td>%s</td>\n" % (imglistOk[n].split(".")[0]))
-    f.write('<td><img src="images/%s" width="100"></td>\n' % (imglistOk[n]))
-    f.write("<td>%s</td>\n" % (listBookName[n].text))
-    f.write("</tr>\n")
-f.write("</table>\n")
-f.write("</body>\n")
-f.write("</html>\n")
-f.close()
+    fp.write("<tr>\n")
+    fp.write("<td>%s</td>\n" % (imglistOk[n].split(".")[0]))
+    fp.write('<td><img src="images/%s" width="100"></td>\n' % (imglistOk[n]))
+    fp.write("<td>%s</td>\n" % (listBookName[n].text))
+    fp.write("</tr>\n")
+fp.write("</table>\n")
+fp.write("</body>\n")
+fp.write("</html>\n")
+fp.close()
 
 print("%s 網頁建置成功" % (pageName))
 
@@ -2716,12 +2742,13 @@ html.encoding = "utf-8"
 
 soup = BeautifulSoup(html.text, "html.parser")
 
+print(soup.prettify())  # 把排版後的 html 印出來
+
 print("多重取得")
 imglist = soup.find_all(["a", "img"])  # 多重取得, 找全部的 超連結<a> 或 影像<img>
 
 for img in imglist:
-    # dddddd
-    # print("全部 :", img)
+    print("全部 :", img)
     img_url = img["src"]  # = img.get("src")
     print("網址 :", img_url)
 
@@ -2742,9 +2769,9 @@ for img in imglist:
                 image = urlopen(full_path)
                 img_filename = os.path.join(download_foldername, filename)
                 print("本地檔案 :", img_filename)
-                f = open(img_filename, "wb")
-                f.write(image.read())
-                f.close()
+                fp = open(img_filename, "wb")
+                fp.write(image.read())
+                fp.close()
             except:
                 print("{} 無法讀取!".format(filename))
 
@@ -2787,9 +2814,9 @@ print("標題 :", news_title)
 
 news_content = article.text
 
-with open(filename, "w", encoding="utf-8") as f:
-    f.write(news_title + "\n")
-    f.write(news_content)
+with open(filename, "w", encoding="utf-8") as fp:
+    fp.write(news_title + "\n")
+    fp.write(news_content)
 
 print("標題")
 print(news_title)
@@ -3096,8 +3123,8 @@ print("將網頁上的資料存成csv檔")
 print("新北市不動產仲介經紀商業同業公會網站")
 
 csv_filename = "tmp_新北市仲介.csv"
-f = open(csv_filename, "w", encoding="utf-8-sig")
-w = csv.writer(f)
+fp = open(csv_filename, "w", encoding="utf-8-sig")
+writer = csv.writer(fp)
 
 httphead = "https://www.taiwanhouse.org.tw/a/table_blogs/index/21654"
 
@@ -3158,16 +3185,16 @@ for i in range(1, N + 1):
         data = [[F0, F1, F2, F3, F4]]
 
         if i == 1:
-            w.writerows(data)  # 逐行寫入csv檔案
+            writer.writerows(data)  # 逐行寫入csv檔案
         elif i > 1 and count > 0:
-            w.writerows(data)  # 逐行寫入csv檔案
+            writer.writerows(data)  # 逐行寫入csv檔案
 
         count = count + 1
 
         if count > 20:
             break
 
-f.close()
+fp.close()
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -3181,10 +3208,24 @@ html_data = requests.get(url, headers=headers)
 html_data.encoding = "UTF-8"
 
 soup = BeautifulSoup(html_data.text, "html.parser")
-# print(soup.prettify())  # 把排版後的 html 印出來
+print(soup.prettify())  # 把排版後的 html 印出來
 
-soup.find(class_="ACG-mainbox1").find(class_="ACG-maintitle").find("a").string
+print("找三層")
+# 先找 <div class="ACG-mainbox1">
+# 再找 <h1 class="ACG-maintitle">
+# 再找 <a>
+tag = soup.find(class_="ACG-mainbox1").find(class_="ACG-maintitle").find("span")
+print("內容 :", tag.text)
+print("內容 :", tag.string)
 
+tag = soup.find(class_="ACG-mainbox1").find(class_="ACG-maintitle").find("a")
+print("內容 :", tag.text)
+print("內容 :", tag.string)
+
+print("------------------------------")  # 30個
+
+print("找一層, 再從裡面取資料")
+# 找全部的 <div class="ACG-mainbox1">
 cc = soup.findAll(class_="ACG-mainbox1")
 for game in cc:
     print("---------------")  # 15個
@@ -3199,7 +3240,7 @@ url = "https://acg.gamer.com.tw/billboard.php?t=2&p=iOS"
 html_data = requests.get(url, headers=headers)
 
 soup = BeautifulSoup(html_data.text, "html.parser")
-# print(soup.prettify())  # 把排版後的 html 印出來
+print(soup.prettify())  # 把排版後的 html 印出來
 
 # 找到所有遊戲排名標題的標籤
 print("找全部的內容分區元素<div> + 條件")
@@ -3284,8 +3325,8 @@ print(speech_edit)
 chinese_text = "".join([p.get_text() for p in soup.find_all("p")])
 
 # 保存中文文本到文件
-with open("tmp_chinese_txt.txt", "a+", encoding="utf-8") as f:
-    f.write(chinese_text)
+with open("tmp_chinese_txt.txt", "a+", encoding="utf-8") as fp:
+    fp.write(chinese_text)
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -3452,16 +3493,16 @@ for i in range(0, len(listName) // 10):
 print("---------------")  # 15個
 
 # 將listName與listPirce串列的資料依序存入booklist.csv檔中
-f = open("tmp_booklist.csv", "w", encoding="utf-8-sig", newline="")  # 這樣才不會多一行空白
-write = csv.writer(f)
-write.writerow(["書名", "出版社", "價格"])
+fp = open("tmp_booklist.csv", "w", encoding="utf-8-sig", newline="")  # 這樣才不會多一行空白
+writer = csv.writer(fp)
+writer.writerow(["書名", "出版社", "價格"])
 for i in range(0, len(listName)):
     # 分析價格內容，只擷取數字部分
     Price = listPrice[i].text.split("：")[1].split("元")[0].split("折")[-1]
     # 使用text屬性，將標籤內的資料寫入csv檔中
-    write.writerow([listName[i].text, listPress[i].text, Price])
+    writer.writerow([listName[i].text, listPress[i].text, Price])
     # print(listName[i].text, listPress[i].text, Price)
-f.close()
+fp.close()
 
 print("------------------------------")  # 30個
 
@@ -3703,8 +3744,8 @@ for i in range(0, len(field1)):
     )
 
 csv_filename = "tmp_product.csv"
-with open(csv_filename, "w") as f:
-    result = f.write(csv_str)  # 寫入檔案
+with open(csv_filename, "w") as fp:
+    result = fp.write(csv_str)  # 寫入檔案
 
 print("資料已寫入 :", csv_filename)
 """
@@ -3743,8 +3784,8 @@ for i in range(0, len(HandlingUnit)):
     )
 
 csv_filename = "tmp_course_xml.csv"
-with open(csv_filename, "w") as f:
-    story = f.write(csv_str)  # 寫入檔案
+with open(csv_filename, "w") as fp:
+    story = fp.write(csv_str)  # 寫入檔案
 
 print("XML格式資料擷取與應用,已將資料寫入 :", csv_filename)
 """
@@ -3804,10 +3845,11 @@ def web_scraping_bot(urls):
     eng_words = []
 
     for url in urls:
-        print("抓取: " + url + " 網路資料中...")
+        print("抓取網路資料中..., url :", url)
         file = url.split("/")[-1]
         # same ? filename = os.path.basename(full_path)  # 從圖片網址取出檔案名
         # print("抓取: " + file + " 網路資料中...")
+        print("file :", file)
         html_data = get_resource(url)
         if html_data.status_code == requests.codes.ok:
             soup = parse_html(html_data.text)
@@ -3822,7 +3864,8 @@ def web_scraping_bot(urls):
 
 
 urls = generate_urls(URL, 1, 3)
-print(urls)
+for url in urls:
+    print(url)
 
 print("---------------")  # 15個
 
@@ -3837,6 +3880,9 @@ for item in eng_words:
 print("---------------")  # 15個
 
 save_to_csv(eng_words, "tmp_words.csv")
+
+
+sys.exit()
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -3936,21 +3982,9 @@ print("------------------------------------------------------------")  # 60個
 氣象署 / 環境部
 
 """
-print("#抓中央氣象局的衛星雲圖")
 
-url = "https://www.cwa.gov.tw/V8/C/W/OBS_Sat.html"
 
-# TBD
 
-"""
-html_data = get_html_data1(url)
-if html_data:
-        soup = BeautifulSoup(html_data.text, 'html.parser')
-        print("網頁標題 :", soup.title)  # 用來檢查是否有抓到正確的資料
-        
-else:
-        print('無法取得網頁資料')
-"""
 
 print("------------------------------------------------------------")  # 60個
 
@@ -4631,7 +4665,7 @@ def save_to_json(articles, file):
 
 def web_scraping_bot(url):
     articles = []
-    print("抓取網路資料中...")
+    print("抓取網路資料中..., url :", url)
     cc = requests.get(url, headers=headers, cookies=cookies)
     soup = parse_html(cc)
     if soup:
@@ -4917,9 +4951,10 @@ for i in range(2):
     print("---------------")  # 15個
 
 # print(data)
+
 # 輸出JSON檔案
-with open("tmp_data.json", "w", encoding="utf-8") as f:
-    json.dump(data, f)
+with open("tmp_data.json", "w", encoding="utf-8") as fp:
+    json.dump(data, fp)
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -4960,9 +4995,6 @@ def get_web_page(url):
         return None
     else:
         return html_data.text
-
-
-2222
 
 
 def get_articles(dom, date):
@@ -5017,40 +5049,34 @@ def get_author_ids(posts, pattern):
     return ids
 
 
-def main():
-    current_page = get_web_page(PTT_URL + "/bbs/Gossiping/index.html")
-    if current_page:
-        # To keep all of today's articles.
-        articles = []
-        # Today's date, here we remove the 0 at the head to match the format of PTT date.
-        # API doc for strftime: https://docs.python.org/3/library/datetime.html#strftime-strptime-behavior
-        # API doc for lstrip: https://www.tutorialspoint.com/python/string_lstrip.htm
-        today = time.strftime("%m/%d").lstrip("0")
+current_page = get_web_page(PTT_URL + "/bbs/Gossiping/index.html")
+if current_page:
+    # To keep all of today's articles.
+    articles = []
+    # Today's date, here we remove the 0 at the head to match the format of PTT date.
+    # API doc for strftime: https://docs.python.org/3/library/datetime.html#strftime-strptime-behavior
+    # API doc for lstrip: https://www.tutorialspoint.com/python/string_lstrip.htm
+    today = time.strftime("%m/%d").lstrip("0")
+    current_articles, prev_url = get_articles(current_page, today)
+
+    while current_articles:
+        articles += current_articles
+        current_page = get_web_page(PTT_URL + prev_url)
         current_articles, prev_url = get_articles(current_page, today)
 
-        while current_articles:
-            articles += current_articles
-            current_page = get_web_page(PTT_URL + prev_url)
-            current_articles, prev_url = get_articles(current_page, today)
+    print("Today's 5566:")
+    print(get_author_ids(articles, "5566"))
 
-        print("Today's 5566:")
-        print(get_author_ids(articles, "5566"))
-
-        print("\nThere are ", len(articles), " posts today.")
-        threshold = 50
-        print("Hot post(≥ %d push): " % threshold)
-        for article in articles:
-            if int(article["push_count"]) > threshold:
-                print(article)
-        # with as: https://openhome.cc/Gossip/Python/WithAs.html
-        # json.dump: http://python3-cookbook.readthedocs.io/zh_CN/latest/c06/p02_read-write_json_data.html
-        with open("tmp_gossiping.json", "w", encoding="UTF-8") as file:
-            json.dump(articles, file, indent=2, sort_keys=True, ensure_ascii=False)
-
-
-if __name__ == "__main__":
-    main()
-
+    print("\nThere are ", len(articles), " posts today.")
+    threshold = 50
+    print("Hot post(≥ %d push): " % threshold)
+    for article in articles:
+        if int(article["push_count"]) > threshold:
+            print(article)
+    # with as: https://openhome.cc/Gossip/Python/WithAs.html
+    # json.dump: http://python3-cookbook.readthedocs.io/zh_CN/latest/c06/p02_read-write_json_data.html
+    with open("tmp_gossiping.json", "w", encoding="UTF-8") as fp:
+        json.dump(articles, fp, indent=2, sort_keys=True, ensure_ascii=False)
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -5069,45 +5095,40 @@ def get_ip(dom):
         return None
 
 
-def main():
-    print("取得今日文章列表:")
-    current_page = get_web_page(PTT_URL + "/bbs/Gossiping/index.html")
-    if current_page:
-        articles = []
-        today = time.strftime("%m/%d").lstrip("0")
+print("取得今日文章列表:")
+current_page = get_web_page(PTT_URL + "/bbs/Gossiping/index.html")
+if current_page:
+    articles = []
+    today = time.strftime("%m/%d").lstrip("0")
+    current_articles, prev_url = get_articles(current_page, today)
+    while current_articles:
+        articles += current_articles
+        current_page = get_web_page(PTT_URL + prev_url)
         current_articles, prev_url = get_articles(current_page, today)
-        while current_articles:
-            articles += current_articles
-            current_page = get_web_page(PTT_URL + prev_url)
-            current_articles, prev_url = get_articles(current_page, today)
 
-        length = len(articles)
-        print("共 :", length, "個, 分別是 :")
-        print("共 %d 篇文章" % length)
+    length = len(articles)
+    print("共 :", length, "個, 分別是 :")
+    print("共 %d 篇文章" % length)
 
-        for i in range(0, 10):
-            print(articles[i])
+    for i in range(0, 10):
+        print(articles[i])
 
-        print()
-        print()
-        print("取得前10篇文章的資料")
-        for article in articles[:10]:
-            print(article["title"])
+    print()
+    print()
+    print("取得前10篇文章的資料")
+    for article in articles[:10]:
+        print(article["title"])
 
-        print("取得前10篇文章的IP:")
-        country_to_count = dict()
-        for article in articles[:10]:
-            print("查詢 IP:", article["title"])
-            print("111")
-            page = get_web_page(PTT_URL + article["href"])
-            print("222")
-            if page:
-                ip = get_ip(page)
-                print(ip)
-
-
-if __name__ == "__main__":
-    main()
+    print("取得前10篇文章的IP:")
+    country_to_count = dict()
+    for article in articles[:10]:
+        print("查詢 IP:", article["title"])
+        print("111")
+        page = get_web_page(PTT_URL + article["href"])
+        print("222")
+        if page:
+            ip = get_ip(page)
+            print(ip)
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -5257,8 +5278,8 @@ for data in datas:
     full_path = os.path.join(download_foldername, id)  # 儲存的路徑和主檔名
 
     # 儲存圖片
-    with open(full_path + ".png", "wb") as f:
-        f.write(html_data.content)
+    with open(full_path + ".png", "wb") as fp:
+        fp.write(html_data.content)
     print(full_path + ".png")  # 顯示儲存的路徑和檔名
 #    break  # 測試用
 
@@ -5282,8 +5303,8 @@ for data in datas:
 
     full_path = os.path.join(download_foldername, id)  # 儲存的路徑和主檔名
     # 儲存圖片
-    with open(full_path + ".png", "wb") as f:
-        f.write(html_data.content)
+    with open(full_path + ".png", "wb") as fp:
+        fp.write(html_data.content)
     print(full_path + ".png")  # 顯示儲存的路徑和檔名
 
 print("------------------------------------------------------------")  # 60個
@@ -5303,8 +5324,8 @@ for data in datas:
     html_data = requests.get(imginfo["staticUrl"])
     full_path = download_foldername + id + ".png"
 
-    with open(full_path, "wb") as f:
-        f.write(html_data.content)
+    with open(full_path, "wb") as fp:
+        fp.write(html_data.content)
         print(full_path)
 
 print("------------------------------------------------------------")  # 60個
@@ -5353,8 +5374,8 @@ for photo in photos:
             image = urlopen(full_path)
             img_filename = os.path.join(download_foldername, filename)
             print("本地檔案 :", img_filename)
-            with open(img_filename, "wb") as f:
-                f.write(image.read())
+            with open(img_filename, "wb") as fp:
+                fp.write(image.read())
         except:
             print("{} 無法讀取!".format(filename))
 
@@ -5404,8 +5425,8 @@ for i in range(200):
                 image = urlopen(full_path)
                 img_filename = os.path.join(download_foldername, filename)
                 print("本地檔案 :", img_filename)
-                with open(img_filename, "wb") as f:
-                    f.write(image.read())
+                with open(img_filename, "wb") as fp:
+                    fp.write(image.read())
             except:
                 print("{} 無法讀取!".format(filename))
 
@@ -6072,7 +6093,7 @@ num = datas.find("div", class_="ball_red").text
 
 # .split("/")[-1]
 
-# f = open(img_filename, "wb")  # 使用 open 設定以二進位格式寫入圖片檔案
+# fp = open(img_filename, "wb")  # 使用 open 設定以二進位格式寫入圖片檔案
 # soup = BeautifulSoup(string_html_data, "lxml")
 
 print("------------------------------------------------------------")  # 60個
@@ -6098,8 +6119,8 @@ headers = {"User-Agent": "Mozilla/5.0"}
 html_data = requests.get(mp3_url, headers=headers)
 
 if html_data.status_code == 200:
-    with open(f"{word}_us.mp3", "wb") as f:
-        f.write(html_data.content)
+    with open(f"{word}_us.mp3", "wb") as fp:
+        fp.write(html_data.content)
     print(f"直接下載成功：{word}_us.mp3")
 else:
     print(f"找不到固定路徑音檔（狀態碼：{html_data.status_code}），建議改用方法一。")
@@ -6156,8 +6177,8 @@ if us_audio_id:
 
         # 3. 下載 MP3 檔案
         audio_data = requests.get(mp3_url, headers=headers).content
-        with open(f"{word}_us.mp3", "wb") as f:
-            f.write(audio_data)
+        with open(f"{word}_us.mp3", "wb") as fp:
+            fp.write(audio_data)
         print(f"已儲存為 {word}_us.mp3")
     else:
         print("有找到 ID，但無法從原始碼匹配到 MP3 網址（網頁結構可能已更新）。")
@@ -6211,10 +6232,10 @@ print("------------------------------------------------------------")  # 60個
 
 
 """
-                print("本地檔案 :", img_filename)
-                with open(img_filename, "wb") as fp:
-                    img_data = urllib.request.urlopen(img_url).read()
-                    fp.write(img_data)
+print("本地檔案 :", img_filename)
+with open(img_filename, "wb") as fp:
+    img_data = urllib.request.urlopen(img_url).read()
+    fp.write(img_data)
 
 """
 
