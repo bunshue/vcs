@@ -1312,6 +1312,7 @@
             // button84
             // 
             this.button84.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.button84.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
             this.button84.Location = new System.Drawing.Point(10, 565);
             this.button84.Name = "button84";
             this.button84.Size = new System.Drawing.Size(60, 60);
@@ -1323,6 +1324,7 @@
             // button85
             // 
             this.button85.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.button85.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
             this.button85.Location = new System.Drawing.Point(76, 565);
             this.button85.Name = "button85";
             this.button85.Size = new System.Drawing.Size(60, 60);
@@ -1334,16 +1336,19 @@
             // button86
             // 
             this.button86.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.button86.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
             this.button86.Location = new System.Drawing.Point(142, 565);
             this.button86.Name = "button86";
             this.button86.Size = new System.Drawing.Size(60, 60);
             this.button86.TabIndex = 91;
+            this.button86.Text = "擷取 icon";
             this.button86.UseVisualStyleBackColor = true;
             this.button86.Click += new System.EventHandler(this.button86_Click);
             // 
             // button87
             // 
             this.button87.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.button87.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
             this.button87.Location = new System.Drawing.Point(207, 565);
             this.button87.Name = "button87";
             this.button87.Size = new System.Drawing.Size(60, 60);
@@ -1354,6 +1359,7 @@
             // button88
             // 
             this.button88.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.button88.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
             this.button88.Location = new System.Drawing.Point(273, 565);
             this.button88.Name = "button88";
             this.button88.Size = new System.Drawing.Size(60, 60);
@@ -1364,6 +1370,7 @@
             // button89
             // 
             this.button89.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.button89.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
             this.button89.Location = new System.Drawing.Point(339, 565);
             this.button89.Name = "button89";
             this.button89.Size = new System.Drawing.Size(60, 60);
@@ -1374,6 +1381,7 @@
             // button90
             // 
             this.button90.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.button90.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
             this.button90.Location = new System.Drawing.Point(408, 565);
             this.button90.Name = "button90";
             this.button90.Size = new System.Drawing.Size(60, 60);
@@ -1384,6 +1392,7 @@
             // button91
             // 
             this.button91.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.button91.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
             this.button91.Location = new System.Drawing.Point(474, 565);
             this.button91.Name = "button91";
             this.button91.Size = new System.Drawing.Size(60, 60);
@@ -1394,6 +1403,7 @@
             // button92
             // 
             this.button92.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.button92.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
             this.button92.Location = new System.Drawing.Point(540, 565);
             this.button92.Name = "button92";
             this.button92.Size = new System.Drawing.Size(60, 60);
@@ -1404,6 +1414,7 @@
             // button93
             // 
             this.button93.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.button93.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
             this.button93.Location = new System.Drawing.Point(606, 565);
             this.button93.Name = "button93";
             this.button93.Size = new System.Drawing.Size(60, 60);
@@ -1414,6 +1425,7 @@
             // button94
             // 
             this.button94.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.button94.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
             this.button94.Location = new System.Drawing.Point(670, 565);
             this.button94.Name = "button94";
             this.button94.Size = new System.Drawing.Size(60, 60);
@@ -1424,6 +1436,7 @@
             // button95
             // 
             this.button95.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.button95.Font = new System.Drawing.Font("新細明體", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
             this.button95.Location = new System.Drawing.Point(736, 565);
             this.button95.Name = "button95";
             this.button95.Size = new System.Drawing.Size(60, 60);

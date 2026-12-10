@@ -111,7 +111,6 @@ namespace vcs_RichTextBox1
             lb_richtextbox1_fx2.Location = new Point(x_st + dx * 2, y_st + dy * 0 + dd * 1);
             lb_richtextbox1_fx3.Location = new Point(x_st + dx * 2, y_st + dy * 0 + dd * 2);
             lb_richtextbox1_fx5.Location = new Point(x_st + dx * 2 + 360, y_st + dy * 0 + dd * 1);
-            lb_richtextbox1_fx6.Location = new Point(x_st + dx * 2 + 360, y_st + dy * 0 + dd * 3 - 10);
             lb_richtextbox1_fx4.Location = new Point(x_st + dx * 2 + 360, y_st + dy * 0 + dd * 0);
             lb_richtextbox1_text.Location = new Point(x_st + dx * 2 + 360 + 260, y_st + dy * 0 + dd * 0);
 
@@ -124,6 +123,8 @@ namespace vcs_RichTextBox1
             lb_richtextbox1.Location = new Point(x_st + dx * 2, y_st + dy * 0 + dd * 4);
             richTextBox1.Size = new Size(820, 460);
             richTextBox1.Location = new Point(x_st + dx * 2, y_st + dy * 0 + dd * 5);
+            lb_position.Location = new Point(x_st + dx * 2 + 820 - 220, y_st + dy * 0 + dd * 4);
+            lb_position.Text = "";
 
             lb_richtextbox2.Location = new Point(x_st + dx * 2, y_st + dy * 8 + 86);
             richTextBox2.Size = new Size(350, 160);
@@ -149,7 +150,6 @@ namespace vcs_RichTextBox1
             bt_shape1.Location = new Point(richTextBox1.Location.X + dd * 12 - 80, richTextBox1.Location.Y + richTextBox1.Size.Height);
             bt_shape2.Location = new Point(richTextBox1.Location.X + dd * 13 - 100, richTextBox1.Location.Y + richTextBox1.Size.Height);
             bt_shape3.Location = new Point(richTextBox1.Location.X + dd * 14 - 120, richTextBox1.Location.Y + richTextBox1.Size.Height);
-
             bt_clear1.Location = new Point(richTextBox1.Location.X + richTextBox1.Size.Width - bt_clear1.Size.Width, richTextBox1.Location.Y + richTextBox1.Size.Height - bt_clear1.Size.Height);
             bt_clear2.Location = new Point(richTextBox2.Location.X + richTextBox2.Size.Width - bt_clear2.Size.Width, richTextBox2.Location.Y + richTextBox2.Size.Height - bt_clear2.Size.Height);
 
@@ -276,10 +276,11 @@ namespace vcs_RichTextBox1
 
         private void button2_Click(object sender, EventArgs e)
         {
-            //RTB部分著色
+            //RTB部分著色, 改變部分字體顏色
             richTextBox1.SelectionStart = 30;
             richTextBox1.SelectionLength = 60;
-            richTextBox1.SelectionBackColor = Color.Red;  // 設定指定部分的背景色
+            richTextBox1.SelectionColor = Color.Red;  //前景色
+            richTextBox1.SelectionBackColor = Color.Green;  // 背景色
         }
 
         //------------------------------------------------------------  # 60個
@@ -720,39 +721,6 @@ namespace vcs_RichTextBox1
 
         //------------------------------------------------------------  # 60個
 
-        /// <summary>自定义方法 -- 
-        ///  获取文本中(行和列)--光标--坐标位置的调用方法
-        /// </summary>
-        /// <param></param>
-        /// <returns></returns>
-        private void Ranks()
-        {
-            /*  得到光标行第一个字符的索引，
-             *  即从第1个字符开始到光标行的第1个字符索引*/
-            int index = richTextBox1.GetFirstCharIndexOfCurrentLine();
-            /*得到光标行的行号,第1行从0开始计算，习惯上我们是从1开始计算，所以+1。 */
-            int line = richTextBox1.GetLineFromCharIndex(index) + 1;
-            /*  SelectionStart得到光标所在位置的索引
-             *  再减去
-             *  当前行第一个字符的索引
-             *  = 光标所在的列数(从0开始)  */
-            int column = richTextBox1.SelectionStart - index + 1;
-            //this.label1.Text = string.Format("第：{0}行 {1}列", line.ToString(), column.ToString());
-            this.Text = string.Format("列 {0}, 行 {1}", line.ToString(), column.ToString());
-        }
-
-        //取得游標所在的行號列號
-        private void richTextBox1_KeyUp(object sender, KeyEventArgs e)
-        {
-            this.Ranks();  //按上、下、左、右时显示
-        }
-
-        //取得游標所在的行號列號
-        private void richTextBox1_MouseUp(object sender, MouseEventArgs e)
-        {
-            this.Ranks();  //点击鼠标时显示
-        }
-
         DateTime doubleClickTimer;
         private void richTextBox1_DoubleClick(object sender, EventArgs e)
         {
@@ -1026,12 +994,29 @@ namespace vcs_RichTextBox1
             richTextBox1.SelectAll();
         }
 
+        //------------------------------------------------------------  # 60個
+
+        ///  獲取文本中(行和列)--光標--坐標位置的調用方法
+        private void Ranks()
+        {
+            /*  得到光標行第一個字符的索引，
+             *  即從第1個字符開始到光標行的第1個字符索引*/
+            int index = richTextBox1.GetFirstCharIndexOfCurrentLine();
+            /*得到光標行的行號,第1行從0開始計算，習慣上我們是從1開始計算，所以+1。 */
+            int line = richTextBox1.GetLineFromCharIndex(index) + 1;
+            /*  SelectionStart得到光標所在位置的索引
+             *  再減去
+             *  當前行第一個字符的索引
+             *  = 光標所在的列數(從0開始)  */
+            int column = richTextBox1.SelectionStart - index + 1;
+            //this.label1.Text = string.Format("第：{0}行 {1}列", line.ToString(), column.ToString());
+            this.Text = string.Format("列 {0}, 行 {1}", line.ToString(), column.ToString());
+        }
+
         private void richTextBox1_SelectionChanged(object sender, EventArgs e)
         {
-            //lb_richtextbox1_fx6.Text = "SelectionChanged : ST " + richTextBox1.SelectionStart.ToString() + "   " + "len = " + richTextBox1.SelectionLength.ToString();
             //顯示目前游標所在位置
-            //this.Text
-
+            /*
             int index = richTextBox1.SelectionStart;
 
             // 目前是第幾行 (0開始)
@@ -1043,9 +1028,28 @@ namespace vcs_RichTextBox1
             // 第幾欄
             int column = index - firstChar;
 
-            //label1.Text = "列 " + (line + 1).ToString() + ", 行 " + (column + 1).ToString();
-            Console.WriteLine("列 " + (line + 1).ToString() + ", 行 " + (column + 1).ToString());
+            lb_position.Text = "列 " + (line + 1).ToString() + ", 行 " + (column + 1).ToString();
+            */
+            int pos = richTextBox1.SelectionStart;
+
+            // 行號 (0開始)
+            int line = richTextBox1.GetLineFromCharIndex(pos);
+
+            // 該行第一個字元位置
+            int lineStart = richTextBox1.GetFirstCharIndexFromLine(line);
+
+            // 欄號 (0開始)
+            int col = pos - lineStart;
+
+            lb_position.Text = string.Format("列 {0}, 行 {1}, 位 {2}", line + 1, col + 1, pos);
+
+            //------------------------------  # 30個
+
+            //取得游標所在的行號列號
+            this.Ranks();
         }
+
+        //------------------------------------------------------------  # 60個
 
         void show_richtextbox_font()
         {
@@ -1494,11 +1498,6 @@ load一檔
 
 //------------------------------------------------------------  # 60個
 
-改變部分字體顏色
-            richTextBox1.SelectionStart = 10;
-            richTextBox1.SelectionLength = 5;
-            richTextBox1.SelectionColor = Color.Red;
-            richTextBox1.SelectionBackColor = Color.Green;
 
 //------------------------------------------------------------  # 60個
 

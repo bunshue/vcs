@@ -47,7 +47,6 @@
             this.lb_richtextbox1_fx3 = new System.Windows.Forms.Label();
             this.lb_richtextbox1_fx4 = new System.Windows.Forms.Label();
             this.lb_richtextbox1_fx5 = new System.Windows.Forms.Label();
-            this.lb_richtextbox1_fx6 = new System.Windows.Forms.Label();
             this.bt_save1 = new System.Windows.Forms.Button();
             this.bt_clear1 = new System.Windows.Forms.Button();
             this.bt_analyze = new System.Windows.Forms.Button();
@@ -103,6 +102,7 @@
             this.button0 = new System.Windows.Forms.Button();
             this.lb_richtextbox_lines = new System.Windows.Forms.Label();
             this.richTextBox_lines = new System.Windows.Forms.RichTextBox();
+            this.lb_position = new System.Windows.Forms.Label();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
             this.SuspendLayout();
@@ -115,15 +115,13 @@
             this.richTextBox1.Size = new System.Drawing.Size(411, 300);
             this.richTextBox1.TabIndex = 1;
             this.richTextBox1.Text = "定風波\n三月七日，沙湖道中遇雨。雨具先去，同行皆狼狽，余獨不覺，已而遂晴，故作此詞。\n莫聽穿林打葉聲，何妨吟嘯且徐行。\n竹杖芒鞋輕勝馬，誰怕？一蓑煙雨任平生。\n料" +
-    "峭春風吹酒醒，微冷，山頭斜照卻相迎。\n回首向來蕭瑟處，歸去，也無風雨也無晴。\n ";
+                "峭春風吹酒醒，微冷，山頭斜照卻相迎。\n回首向來蕭瑟處，歸去，也無風雨也無晴。\n ";
             this.richTextBox1.SelectionChanged += new System.EventHandler(this.richTextBox1_SelectionChanged);
             this.richTextBox1.Click += new System.EventHandler(this.richTextBox1_Click);
             this.richTextBox1.TextChanged += new System.EventHandler(this.richTextBox1_TextChanged);
             this.richTextBox1.DoubleClick += new System.EventHandler(this.richTextBox1_DoubleClick);
-            this.richTextBox1.KeyUp += new System.Windows.Forms.KeyEventHandler(this.richTextBox1_KeyUp);
             this.richTextBox1.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.richTextBox1_MouseDoubleClick);
             this.richTextBox1.MouseMove += new System.Windows.Forms.MouseEventHandler(this.richTextBox1_MouseMove);
-            this.richTextBox1.MouseUp += new System.Windows.Forms.MouseEventHandler(this.richTextBox1_MouseUp);
             // 
             // richTextBox2
             // 
@@ -274,16 +272,6 @@
             this.lb_richtextbox1_fx5.Size = new System.Drawing.Size(245, 21);
             this.lb_richtextbox1_fx5.TabIndex = 110;
             this.lb_richtextbox1_fx5.Text = "C# richTextBox MouseMove";
-            // 
-            // lb_richtextbox1_fx6
-            // 
-            this.lb_richtextbox1_fx6.AutoSize = true;
-            this.lb_richtextbox1_fx6.Font = new System.Drawing.Font("新細明體", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.lb_richtextbox1_fx6.Location = new System.Drawing.Point(668, 413);
-            this.lb_richtextbox1_fx6.Name = "lb_richtextbox1_fx6";
-            this.lb_richtextbox1_fx6.Size = new System.Drawing.Size(271, 21);
-            this.lb_richtextbox1_fx6.TabIndex = 111;
-            this.lb_richtextbox1_fx6.Text = "C# richTextBox MouseSelection";
             // 
             // bt_save1
             // 
@@ -885,11 +873,23 @@
             this.richTextBox_lines.TabIndex = 135;
             this.richTextBox_lines.Text = "";
             // 
+            // lb_position
+            // 
+            this.lb_position.AutoSize = true;
+            this.lb_position.Font = new System.Drawing.Font("新細明體", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.lb_position.ForeColor = System.Drawing.Color.Black;
+            this.lb_position.Location = new System.Drawing.Point(913, 318);
+            this.lb_position.Name = "lb_position";
+            this.lb_position.Size = new System.Drawing.Size(81, 21);
+            this.lb_position.TabIndex = 261;
+            this.lb_position.Text = "position";
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1248, 642);
+            this.Controls.Add(this.lb_position);
             this.Controls.Add(this.richTextBox_lines);
             this.Controls.Add(this.lb_richtextbox_lines);
             this.Controls.Add(this.richTextBox_matrix);
@@ -911,7 +911,6 @@
             this.Controls.Add(this.bt_analyze);
             this.Controls.Add(this.bt_clear1);
             this.Controls.Add(this.bt_save1);
-            this.Controls.Add(this.lb_richtextbox1_fx6);
             this.Controls.Add(this.lb_richtextbox1_fx5);
             this.Controls.Add(this.lb_richtextbox1_fx4);
             this.Controls.Add(this.lb_richtextbox1_fx3);
@@ -979,7 +978,6 @@
         private System.Windows.Forms.Label lb_richtextbox1_fx3;
         private System.Windows.Forms.Label lb_richtextbox1_fx4;
         private System.Windows.Forms.Label lb_richtextbox1_fx5;
-        private System.Windows.Forms.Label lb_richtextbox1_fx6;
         private System.Windows.Forms.Button bt_save1;
         private System.Windows.Forms.Button bt_clear1;
         private System.Windows.Forms.Button bt_analyze;
@@ -1035,6 +1033,7 @@
         private System.Windows.Forms.Button button0;
         private System.Windows.Forms.Label lb_richtextbox_lines;
         private System.Windows.Forms.RichTextBox richTextBox_lines;
+        private System.Windows.Forms.Label lb_position;
     }
 }
 

@@ -191,7 +191,9 @@ namespace _vcs_MakePicture
             richTextBox1.Location = new Point(x_st + dx * 13, y_st + dy * 9 + 30);
             bt_clear.Location = new Point(richTextBox1.Location.X + richTextBox1.Size.Width - bt_clear.Size.Width, richTextBox1.Location.Y + richTextBox1.Size.Height - bt_clear.Size.Height);
 
-            this.Size = new Size(1670, 900);
+            //針對某控件的邊緣 設定表單大小
+            this.ClientSize = new Size(richTextBox1.Right + 10, richTextBox1.Bottom + 10);
+
             this.Text = "_vcs_MakePicture";
 
             //離開按鈕的寫法
@@ -4373,7 +4375,40 @@ namespace _vcs_MakePicture
 
         private void button86_Click(object sender, EventArgs e)
         {
+            //擷取 icon
+            string filename = @"img\icons.jpg";
+            Bitmap bitmap1 = (Bitmap)Bitmap.FromFile(filename);	//Bitmap.FromFile出來的是Image格式
 
+            g = Graphics.FromImage(bitmap1);
+            int x_st = 62 + 95 + 95 + 95 + 95 + 95 + 95;
+            int y_st = 62;
+            int W = 70;
+            int H = 110;
+            int dx = W + 10;
+            for (int i = 0; i < 5; i++)
+            {
+                //g.DrawRectangle(Pens.Red, x_st + i * dx, y_st, W, H);
+                if (i == 0)
+                {
+                    richTextBox1.Text += "(" + (x_st + i * dx).ToString() + ", " + y_st.ToString() + ")\n";
+                }
+            }
+            pictureBox1.Image = bitmap1;
+
+            //62,157,252,347,442,537,632
+            x_st = 632;
+
+            filename = Application.StartupPath + "\\IMG_" + DateTime.Now.ToString("yyyyMMdd_HHmmss") + ".bmp";
+            Bitmap bmp = new Bitmap(W, H);
+
+            Graphics g2 = Graphics.FromImage(bmp);
+            Rectangle rec1 = new Rectangle(new Point(x_st, y_st), new Size(W, H));//原圖位置
+            Rectangle rec2 = new Rectangle(new Point(0, 0), new Size(W, H));//目標位置
+
+            g2.DrawImage(bitmap1, rec2, rec1, GraphicsUnit.Pixel);
+
+            bmp.Save(@filename, ImageFormat.Bmp);
+            richTextBox1.Text += "已存檔 : " + filename + "\n";
         }
 
         //------------------------------------------------------------  # 60個
