@@ -161,7 +161,7 @@ if not os.path.exists(download_foldername):
 
 # import shutil
 # shutil.rmtree(download_foldername)
-
+'''
 print("------------------------------------------------------------")  # 60個
 print("讀取本地html ST")
 print("------------------------------------------------------------")  # 60個
@@ -770,36 +770,6 @@ print("------------------------------------------------------------")  # 60個
 print("用select選 SP")
 print("------------------------------------------------------------")  # 60個
 
-print("------------------------------------------------------------")  # 60個
-print("使用 table ST")
-print("------------------------------------------------------------")  # 60個
-
-# table = soup.find(class_="tt")  # 找到<table> same
-tables = soup.find_all("table")  # 找全部的表格<table>
-for table in tables:
-    # print("全部 :", table)
-    rows = table.findAll("tr")  # 找出所有<tr>  # <tr>：table的row
-    print("共 :", len(rows), "個, 分別是 :")
-    for row in rows:
-        rowList = []
-        for cell in row.findAll(["td", "th"]):
-            rowList.append(cell.get_text().replace("\n", "").replace("\r", ""))
-        print(rowList)
-    print("---------------")  # 15個
-
-    # 開啟CSV檔案寫入截取的資料
-    csvfile = "tmp_CompanySales.csv"
-    with open(csvfile, "w+", newline="", encoding="utf-8") as fp:
-        writer = csv.writer(fp)
-        for row in rows:
-            rowList = []
-            for cell in row.findAll(["td", "th"]):
-                rowList.append(cell.get_text().replace("\n", "").replace("\r", ""))
-            writer.writerow(rowList)
-
-print("------------------------------------------------------------")  # 60個
-print("使用 table SP")
-print("------------------------------------------------------------")  # 60個
 
 print("------------------------------------------------------------")  # 60個
 print("使用 re 搭配搜尋 ST")
@@ -1715,6 +1685,52 @@ print("------------------------------------------------------------")  # 60個
 print("片段html SP")
 print("------------------------------------------------------------")  # 60個
 
+'''
+
+
+print("------------------------------------------------------------")  # 60個
+print("讀取本地html SP")
+print("------------------------------------------------------------")  # 60個
+
+
+print("------------------------------------------------------------")  # 60個
+print("使用 table ST")
+print("------------------------------------------------------------")  # 60個
+
+# 讀取本地檔案
+html_filename = "data/my_html_01.html"
+fp = open(html_filename, "r", encoding="utf8")
+string_html_data = fp.read()
+fp.close()
+
+soup = BeautifulSoup(string_html_data, "html.parser")
+
+# table = soup.find(class_="tt")  # 找到<table> same
+tables = soup.find_all("table")  # 找全部的表格<table>
+for table in tables:
+    # print("全部 :", table)
+    rows = table.findAll("tr")  # 找出所有<tr>  # <tr>：table的row
+    print("共 :", len(rows), "個, 分別是 :")
+    for row in rows:
+        rowList = []
+        for cell in row.findAll(["td", "th"]):
+            rowList.append(cell.get_text().replace("\n", "").replace("\r", ""))
+        print(rowList)
+    print("---------------")  # 15個
+
+    # 開啟CSV檔案寫入截取的資料
+    csvfile = "tmp_CompanySales.csv"
+    with open(csvfile, "w+", newline="", encoding="utf-8") as fp:
+        writer = csv.writer(fp)
+        for row in rows:
+            rowList = []
+            for cell in row.findAll(["td", "th"]):
+                rowList.append(cell.get_text().replace("\n", "").replace("\r", ""))
+            writer.writerow(rowList)
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
 """
 查詢歷史資料 範例
 https://rate.bot.com.tw/xrt/all/2023-03-20
@@ -1870,8 +1886,238 @@ rates = zip(names, prices)
 for rate in rates:
     print(rate)
 
+
 print("------------------------------------------------------------")  # 60個
-print("讀取本地html SP")
+print("------------------------------------------------------------")  # 60個
+
+print("抓取網頁 分析 9")
+
+# 教育部全球資訊網-即時新聞, 第一頁
+url = "https://www.edu.tw/News.aspx?n=9E7AC85F1954DDA8&sms=169B8E91BB75571F"
+soup = get_soup_from_url(url)
+
+table = soup.find("table")  # 先找出table
+
+cc = table.find_all("tr")  # 取得 全部 <tr></tr>  # <tr>：table的row
+"""
+---------------
+row : <tr class="question_tr">
+<td align="center" style="width:20%;">115-11-26</td><td>
+<a class="css_mark" href="News_Content.aspx?n=9E7AC85F1954DDA8&amp;sms=169B8E91BB75571F&amp;s=A7E3710117DF1232" id="ContentPlaceHolder1_gvIndex_lnkTitle_15">臺美教育合作再拓展─教育部與美國愛達荷州、奧克拉荷馬州續簽教育合作備忘錄，並落實北卡羅萊納州教育交流</a>
+</td><td align="left" style="width:20%;">國際及兩岸教育司</td>
+</tr>
+
+臺美教育合作再拓展─教育部與美國愛達荷州、奧克拉荷馬州續簽教育合作備忘錄，並落實北卡羅萊納州教育交流
+"""
+
+for row in cc:
+    print("<tr> :", row)
+    print("<td> :", row.find_all("td"))
+    cells = row.find_all("td")  # 取得 全部 <td></td>  # <td>：定義表格的資料行
+    # 每一個資料行內 有兩個<td>, 只要找有<a>的
+    for cell in cells:
+        a = cell.find("a")
+        if a is not None and a.text != "下一頁":
+            print(a.text)
+            print("---------------")  # 15個
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+print("------------------------------------------------------------")  # 60個
+print("統一發票")
+print("------------------------------------------------------------")  # 60個
+
+## 取得發票號碼
+
+print("BeautifulSoup 測試 57")
+
+url = "https://invoice.etax.nat.gov.tw/index.html"
+
+html_data = requests.get(url)  # 取得網頁內容
+html_data.encoding = "utf-8"  # 因為該網頁編碼為 utf-8，加上 .encoding 避免亂碼
+
+soup = BeautifulSoup(html_data.text, "html.parser")  # 轉換成標籤樹
+print(soup.prettify())  # 把排版後的 html 印出來
+
+# 取出中獎號碼的位置  # 有點 尋找class="container-fluid"
+td = soup.select(".container-fluid")[0].select(".etw-tbiggest")  # 有點 尋找class="xxxxxxx"
+ns = td[0].getText()  # 特別獎
+n1 = td[1].getText()  # 特獎
+# 頭獎，因為存入串列會出現 /n 換行符，使用 [-8:] 取出最後八碼
+n2 = [td[2].getText()[-8:], td[3].getText()[-8:], td[4].getText()[-8:]]
+print("特別獎 :", ns)
+print("特獎 :", n1)
+print("頭獎 :", n2)
+
+print("------------------------------")  # 30個
+
+# 直接把 table 的資料抓出來
+tables = soup.find_all("table")  # 找全部的表格<table>
+for table in tables:
+    print("全部 :", table)
+    rows = table.findAll("tr")  # 找出所有<tr>  # <tr>：table的row
+    print("共 :", len(rows), "個, 分別是 :")
+    for row in rows:
+        rowList = []
+        for cell in row.findAll(["td", "th"]):
+            rowList.append(cell.get_text().replace("\n", "").replace("\r", ""))
+        print(rowList)
+    print("---------------")  # 15個
+    for row in rows:
+        # print(row)
+        tag_p = row.select(".text-center")  # 有點 尋找class="text-center"
+        for _ in tag_p:
+            print(_.text.strip(), end="\t")
+
+        tag_p = row.select(".etw-tbiggest")  # 有點 尋找class="etw-tbiggest"
+        for _ in tag_p:
+            print(_.text.strip(), end="\t")
+
+        tag_p = row.select(".mb-0")  # 有點 尋找class="mb-0"
+        for _ in tag_p:
+            print(_.text.strip(), end="\t")
+        print()
+        print("---------------")  # 15個
+    print("---------------")  # 15個
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+
+# 081~109年大溪區歷年人口數、戶數統計
+url = "https://www.daxi-hro.tycg.gov.tw/News_Content.aspx?n=13267&s=1092867"
+
+content = requests.get(url).text
+soup = BeautifulSoup(content, "html.parser")
+print(soup.prettify())  # 把排版後的 html 印出來
+
+tables = soup.find_all("table")  # 找全部的表格<table>
+print("共 :", len(tables), "個, 分別是 :")
+
+idx = 1
+for table in tables:
+    print("第", idx, "個表格")
+    # print("全部 :", table)
+    # print("Text :", table.text)
+    rows = table.findAll("tr")  # 找出所有<tr>  # <tr>：table的row
+    print("共 :", len(rows), "個, 分別是 :")
+    for row in rows:
+        rowList = []
+        for cell in row.findAll(["td", "th"]):
+            # cc = cell.get_text().replace("\n", "").replace("\r", "")
+            cc = cell.get_text()
+            # \s 會匹配所有 Unicode 空白字元，將它們替換為後者
+            cc = re.sub("\s+", "", cc)  # 刪除多餘的空格
+            rowList.append(cc)
+        print(rowList)
+    print("---------------")  # 15個
+    idx += 1
+
+print("------------------------------")  # 30個
+
+print("人口統計")
+
+person_data = list()  # 人口統計資料
+data1 = soup.find("tbody")
+print("tbody")
+# print(data1)
+
+rows = data1.find_all("tr")
+print("共 :", len(rows), "個, 分別是 :")
+for row in rows:
+    # print("row :", row)
+    cols = row.find_all("td")
+    for _ in cols:
+        continue
+        print(_.text)
+
+    if len(cols) > 0:
+        if cols[1].text != "─":
+            person_data.append(
+                (
+                    (int)(cols[0].text.strip()[:-1]),
+                    (int)(cols[1].text),
+                    (int)(cols[2].text),
+                    (int)(cols[3].text),
+                )
+            )
+            """
+            print(
+                "aaaa",
+                (int)(cols[0].text.strip()[:-1]),
+                (int)(cols[1].text),
+                (int)(cols[2].text),
+                (int)(cols[3].text),
+            )
+            """
+        else:
+            print("xxxxxx1111")
+    else:
+        print("xxxxxx2222")
+
+person_data.reverse()  # 反相
+length = len(person_data)
+print("共 :", length, "個, 分別是 :")
+year1 = []
+person1 = []
+person2 = []
+person3 = []
+for i in range(0, length):
+    year1.append(person_data[i][0])
+    person1.append(person_data[i][1])
+    person2.append(person_data[i][2])
+    person3.append(person_data[i][3])
+
+print("年")
+print(year1)
+print("男")
+print(person1)
+print("女")
+print(person2)
+print("合計")
+print(person3)
+
+print("------------------------------")  # 30個
+
+print("戶數統計")
+
+house_data = list()  # 戶數統計資料
+data1 = soup.select("table[summary^='歷年戶數統計列表排版用']")[0]
+# print(data1)
+
+rows = data1.find_all("tr")
+for row in rows:
+    cols = row.find_all("td")
+    if len(cols) > 0:
+        if cols[1].text != "─":
+            house_data.append(((int)(cols[0].text.strip()[:-1]), (int)(cols[1].text)))
+        else:
+            print("xxxxxx1111")
+    else:
+        print("xxxxxx2222")
+
+house_data.reverse()  # 反相
+length = len(house_data)
+print("共 :", length, "個, 分別是 :")
+year2 = []
+house = []
+for i in range(0, length):
+    year2.append(house_data[i][0])
+    house.append(house_data[i][1])
+
+print("年")
+print(year2)
+print("戶數")
+print(house)
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
 # pppppppppppp
@@ -2554,40 +2800,6 @@ print(news_content)
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
-print("抓取網頁 分析 9")
-
-# 教育部全球資訊網-即時新聞, 第一頁
-url = "https://www.edu.tw/News.aspx?n=9E7AC85F1954DDA8&sms=169B8E91BB75571F"
-soup = get_soup_from_url(url)
-
-table = soup.find("table")  # 先找出table
-
-cc = table.find_all("tr")  # 取得 全部 <tr></tr>  # <tr>：table的row
-"""
----------------
-row : <tr class="question_tr">
-<td align="center" style="width:20%;">115-11-26</td><td>
-<a class="css_mark" href="News_Content.aspx?n=9E7AC85F1954DDA8&amp;sms=169B8E91BB75571F&amp;s=A7E3710117DF1232" id="ContentPlaceHolder1_gvIndex_lnkTitle_15">臺美教育合作再拓展─教育部與美國愛達荷州、奧克拉荷馬州續簽教育合作備忘錄，並落實北卡羅萊納州教育交流</a>
-</td><td align="left" style="width:20%;">國際及兩岸教育司</td>
-</tr>
-
-臺美教育合作再拓展─教育部與美國愛達荷州、奧克拉荷馬州續簽教育合作備忘錄，並落實北卡羅萊納州教育交流
-"""
-
-for row in cc:
-    print("<tr> :", row)
-    print("<td> :", row.find_all("td"))
-    cells = row.find_all("td")  # 取得 全部 <td></td>  # <td>：定義表格的資料行
-    # 每一個資料行內 有兩個<td>, 只要找有<a>的
-    for cell in cells:
-        a = cell.find("a")
-        if a is not None and a.text != "下一頁":
-            print(a.text)
-            print("---------------")  # 15個
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
 print("BeautifulSoup 測試 26")
 
 url = "https://www.mobile01.com/topiclist.php?f=751"
@@ -3029,63 +3241,6 @@ for item in listItems:
     print("=" * 70)
 
 print("取得文章數量 共 :", len(listItems))
-
-print("------------------------------------------------------------")  # 60個
-print("統一發票")
-print("------------------------------------------------------------")  # 60個
-
-## 取得發票號碼
-
-print("BeautifulSoup 測試 57")
-
-url = "https://invoice.etax.nat.gov.tw/index.html"
-
-html_data = requests.get(url)  # 取得網頁內容
-html_data.encoding = "utf-8"  # 因為該網頁編碼為 utf-8，加上 .encoding 避免亂碼
-
-soup = BeautifulSoup(html_data.text, "html.parser")  # 轉換成標籤樹
-print(soup.prettify())  # 把排版後的 html 印出來
-
-# 取出中獎號碼的位置  # 有點 尋找class="container-fluid"
-td = soup.select(".container-fluid")[0].select(".etw-tbiggest")  # 有點 尋找class="xxxxxxx"
-ns = td[0].getText()  # 特別獎
-n1 = td[1].getText()  # 特獎
-# 頭獎，因為存入串列會出現 /n 換行符，使用 [-8:] 取出最後八碼
-n2 = [td[2].getText()[-8:], td[3].getText()[-8:], td[4].getText()[-8:]]
-print("特別獎 :", ns)
-print("特獎 :", n1)
-print("頭獎 :", n2)
-
-print("------------------------------")  # 30個
-
-# 直接把 table 的資料抓出來
-tables = soup.find_all("table")  # 找全部的表格<table>
-for table in tables:
-    print("全部 :", table)
-    rows = table.findAll("tr")  # 找出所有<tr>  # <tr>：table的row
-    print("共 :", len(rows), "個, 分別是 :")
-    for row in rows:
-        rowList = []
-        for cell in row.findAll(["td", "th"]):
-            rowList.append(cell.get_text().replace("\n", "").replace("\r", ""))
-        print(rowList)
-    print("---------------")  # 15個
-    for row in rows:
-        # print(row)
-        tag_p = row.select(".text-center")  # 有點 尋找class="text-center"
-        for _ in tag_p:
-            print(_.text.strip(), end="\t")
-
-        tag_p = row.select(".etw-tbiggest")  # 有點 尋找class="etw-tbiggest"
-        for _ in tag_p:
-            print(_.text.strip(), end="\t")
-
-        tag_p = row.select(".mb-0")  # 有點 尋找class="mb-0"
-        for _ in tag_p:
-            print(_.text.strip(), end="\t")
-        print()
-        print("---------------")  # 15個
-    print("---------------")  # 15個
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -4145,135 +4300,6 @@ print(listtitle)  # 標題
 for _ in list1:  # 資料
     print(_)
 """
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-# 081~109年大溪區歷年人口數、戶數統計
-url = "https://www.daxi-hro.tycg.gov.tw/News_Content.aspx?n=13267&s=1092867"
-
-content = requests.get(url).text
-soup = BeautifulSoup(content, "html.parser")
-print(soup.prettify())  # 把排版後的 html 印出來
-
-tables = soup.find_all("table")  # 找全部的表格<table>
-print("共 :", len(tables), "個, 分別是 :")
-
-idx = 1
-for table in tables:
-    print("第", idx, "個表格")
-    # print("全部 :", table)
-    # print("Text :", table.text)
-    rows = table.findAll("tr")  # 找出所有<tr>  # <tr>：table的row
-    print("共 :", len(rows), "個, 分別是 :")
-    for row in rows:
-        rowList = []
-        for cell in row.findAll(["td", "th"]):
-            # cc = cell.get_text().replace("\n", "").replace("\r", "")
-            cc = cell.get_text()
-            # \s 會匹配所有 Unicode 空白字元，將它們替換為後者
-            cc = re.sub("\s+", "", cc)  # 刪除多餘的空格
-            rowList.append(cc)
-        print(rowList)
-    print("---------------")  # 15個
-    idx += 1
-
-print("------------------------------")  # 30個
-
-print("人口統計")
-
-person_data = list()  # 人口統計資料
-data1 = soup.find("tbody")
-print("tbody")
-# print(data1)
-
-rows = data1.find_all("tr")
-print("共 :", len(rows), "個, 分別是 :")
-for row in rows:
-    # print("row :", row)
-    cols = row.find_all("td")
-    for _ in cols:
-        continue
-        print(_.text)
-
-    if len(cols) > 0:
-        if cols[1].text != "─":
-            person_data.append(
-                (
-                    (int)(cols[0].text.strip()[:-1]),
-                    (int)(cols[1].text),
-                    (int)(cols[2].text),
-                    (int)(cols[3].text),
-                )
-            )
-            """
-            print(
-                "aaaa",
-                (int)(cols[0].text.strip()[:-1]),
-                (int)(cols[1].text),
-                (int)(cols[2].text),
-                (int)(cols[3].text),
-            )
-            """
-        else:
-            print("xxxxxx1111")
-    else:
-        print("xxxxxx2222")
-
-person_data.reverse()  # 反相
-length = len(person_data)
-print("共 :", length, "個, 分別是 :")
-year1 = []
-person1 = []
-person2 = []
-person3 = []
-for i in range(0, length):
-    year1.append(person_data[i][0])
-    person1.append(person_data[i][1])
-    person2.append(person_data[i][2])
-    person3.append(person_data[i][3])
-
-print("年")
-print(year1)
-print("男")
-print(person1)
-print("女")
-print(person2)
-print("合計")
-print(person3)
-
-print("------------------------------")  # 30個
-
-print("戶數統計")
-
-house_data = list()  # 戶數統計資料
-data1 = soup.select("table[summary^='歷年戶數統計列表排版用']")[0]
-# print(data1)
-
-rows = data1.find_all("tr")
-for row in rows:
-    cols = row.find_all("td")
-    if len(cols) > 0:
-        if cols[1].text != "─":
-            house_data.append(((int)(cols[0].text.strip()[:-1]), (int)(cols[1].text)))
-        else:
-            print("xxxxxx1111")
-    else:
-        print("xxxxxx2222")
-
-house_data.reverse()  # 反相
-length = len(house_data)
-print("共 :", length, "個, 分別是 :")
-year2 = []
-house = []
-for i in range(0, length):
-    year2.append(house_data[i][0])
-    house.append(house_data[i][1])
-
-print("年")
-print(year2)
-print("戶數")
-print(house)
-
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
@@ -5836,34 +5862,7 @@ with ThreadPoolExecutor() as executor:
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
-url = "https://tw.stock.yahoo.com/s/list.php?\
-c=%A8%E4%A5%A6%B9q%A4l&rr=0.84235400%201556957344"
-
-# 取得網頁原始程式碼
-res = requests.get(url).text
-
-# 以html.parser解析程式解析程式碼
-soup = BeautifulSoup(res, "html.parser")
-
-# 以<tr>並配合屬性取得表格中每列內容
-rows = soup.find_all("tr", {"height": "30"})  # <tr>：table的row
-
-# 印出要查詢資料各欄位名稱
-print("代號 名稱  時間  成交  買進   賣出  漲跌   張數   昨收   開盤  最高  最低")
-# 讀取每列的內容，找出<td>
-for row in rows:
-    if row.find("td"):
-        # 屬性stripped_strings去餘每欄中字串的空白符號
-        cols = [item for item in row.stripped_strings]
-        # 讀取List物件的元素
-        for item in range(0, len(cols)):
-            print(cols[item], end="\t")
-        print()  # 換行
-
-print("------------------------------------------------------------")  # 60個
-
-print("BeautifulSoup 測試 44")
-# 讀取網頁中的表格
+print("BeautifulSoup 測試 44 讀取網頁中的表格")
 
 url = "https://tw.stock.yahoo.com/s/list.php?\
 c=%A8%E4%A5%A6%B9q%A4l&rr=0.84235400%201556957344"
@@ -5874,9 +5873,7 @@ res = requests.get(url).text
 # 以html.parser解析程式解析程式碼
 soup = BeautifulSoup(res, "html.parser")
 
-# 以<tr>並配合屬性取得表格中每列內容
-
-print("找全部的xx<tr> + 條件")
+print("找全部的xx<tr> + 條件")  # 以<tr>並配合屬性取得表格中每列內容
 rows = soup.find_all("tr", {"height": "30"})  # <tr>：table的row
 
 # 印出要查詢資料各欄位名稱

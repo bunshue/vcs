@@ -760,8 +760,8 @@ namespace vcs_DiskDirectoryFile1
             // 第幾欄
             int column = index - firstChar;
 
-            label1.Text = "列 " + (line + 1).ToString() + ", 行 " + (column + 1).ToString();
-            richTextBox2.Text += "列 " + (line + 1).ToString() + ", 行 " + (column + 1).ToString() + "\n";
+            //label1.Text = "列 " + (line + 1).ToString() + ", 行 " + (column + 1).ToString();
+            //richTextBox2.Text += "列 " + (line + 1).ToString() + ", 行 " + (column + 1).ToString() + "\n";
         }
 
         private void Form1_FormClosing(object sender, FormClosingEventArgs e)
@@ -984,6 +984,8 @@ namespace vcs_DiskDirectoryFile1
             int dx = w + 10;
             int dy = w + 10;
 
+            richTextBox2.Visible = false;
+
             // 分頁部分
             tabControl1.Size = new Size(480, 140);
             tabControl1.Location = new Point(x_st, y_st);
@@ -1068,7 +1070,10 @@ namespace vcs_DiskDirectoryFile1
             bt_show_disk_info.Location = new Point(x_st + dx * 0 + 65, y_st + dy * 0 + 50);
             pictureBox1.Size = new Size(220 - 25, 270 - 15);
             pictureBox1.Visible = false;
-            //那些小icon 第5頁 其他
+            //那些小icon 第5頁 檔名檢查
+            bt_open_text_file.Location = new Point(x_st + dx * 0, y_st + dy * 0);
+            bt_compare_text.Location = new Point(x_st + dx * 1, y_st + dy * 0);
+            //那些小icon 第6頁 其他
             bt_test0.Location = new Point(x_st + dx * 0, y_st + dy * 0);
             bt_test1.Location = new Point(x_st + dx * 1, y_st + dy * 0);
             bt_test2.Location = new Point(x_st + dx * 2, y_st + dy * 0);
@@ -7229,6 +7234,10 @@ namespace vcs_DiskDirectoryFile1
                 richTextBox1.Location = new Point(x_st + dx * 2 + dd, y_st + dy * 1 + 24 + 50);
                 richTextBox2.Size = new Size(W, 700);
                 richTextBox2.Location = new Point(x_st + dx * 2 + dd + W, y_st + dy * 1 + 24 + 50);
+                richTextBox2.Visible = true;
+
+                this.richTextBox1.Text = "\n二南堂法帖.part01.rar\n二南堂法帖.part02.rar\n二南堂法帖.part03.rar\n二南堂法帖.part04.rar\n中國龍中文字庫50套專業版.rar\n文鼎注音小博士67套字集.rar\n金梅字型~字之藏.rar\n華康手書風I~妙筆生花.rar\n華康手書風II~字得奇樂.rar\n華康金蝶2010.part01.rar\n華康金蝶2010.part02.rar\n華康金蝶2010.part03.rar\n華康金蝶2010.part04.rar\n";
+                this.richTextBox2.Text = "\n金梅字型~字之藏.rar\n華康手書風I~妙筆生花.rar\n華康手書風II~字得奇樂.rar\n華康金蝶2010.part01.rar";
             }
             else if (tabControl1.SelectedTab == tabPage6)
             {
@@ -8245,6 +8254,77 @@ namespace vcs_DiskDirectoryFile1
             {
                 richTextBox1.Text += "硬碟 : " + drive_name + " 未Ready\n";
                 g.DrawString("硬碟 : " + drive_name + " 未Ready", new Font("標楷體", 24), new SolidBrush(Color.Blue), new PointF(10, 60));
+            }
+        }
+
+        //------------------------------------------------------------  # 60個
+
+        private void bt_open_text_file_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void bt_compare_text_Click(object sender, EventArgs e)
+        {
+            // 比較 richTextBox1 和 richTextBox2
+            // tabPage5
+
+            richTextBox1.Text += "比較\n";
+
+            string[] lines1 = richTextBox1.Lines;
+            string[] lines2 = richTextBox2.Lines;
+            Array.Sort(lines1);
+            Array.Sort(lines2);
+            richTextBox1.Lines = lines1;
+            richTextBox2.Lines = lines2;
+
+            int len1 = richTextBox1.Lines.Length;
+            int len2 = richTextBox2.Lines.Length;
+            //richTextBox1.Text += "len1 = " + len1.ToString() + "\n";
+            //richTextBox1.Text += "len2 = " + len2.ToString() + "\n";
+
+            // Compare.
+            int i1 = 0, i2 = 0;
+            while ((i1 < len1) && (i2 < len2))
+            {
+                if (richTextBox1.Lines[i1] == richTextBox2.Lines[i2])
+                {
+                    // They match. Display them both.
+                    //richTextBox1.Text += "aaaaa\t" + richTextBox1.Lines[i1] + "\n";
+
+                    //RTB部分著色
+                    //richTextBox1.SelectionStart = 30;
+                    //richTextBox1.SelectionLength = 60;
+                    //richTextBox1.SelectionBackColor = Color.Red;
+
+                    string text = richTextBox1.Lines[i1];
+                    richTextBox1.Select(richTextBox1.Text.IndexOf(text), text.Length);
+                    richTextBox1.SelectionColor = Color.Red;
+                    //richTextBox1.Text += "(" + richTextBox1.Text.IndexOf(text).ToString() + ", " + text.Length.ToString() + ")\n";
+
+                    i1++;
+                    i2++;
+                }
+                else if (richTextBox1.Lines[i1].CompareTo(richTextBox2.Lines[i2]) < 0)
+                {
+                    // Display the directory 1 file.
+                    i1++;
+                }
+                else
+                {
+                    // Display the directory 2 file.
+                    i2++;
+                }
+            }
+
+            // Display remaining directory 1 files.
+            for (int i = i1; i < richTextBox1.Lines.Length; i++)
+            {
+            }
+
+            // Display remaining directory 2 files.
+            for (int i = i2; i < richTextBox2.Lines.Length; i++)
+            {
             }
         }
 

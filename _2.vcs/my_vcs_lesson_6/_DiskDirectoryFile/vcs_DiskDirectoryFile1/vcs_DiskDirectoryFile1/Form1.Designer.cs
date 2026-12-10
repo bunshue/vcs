@@ -112,6 +112,8 @@
             this.bt_show_disk_info = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
             this.tabPage5 = new System.Windows.Forms.TabPage();
+            this.bt_open_text_file = new System.Windows.Forms.Button();
+            this.bt_compare_text = new System.Windows.Forms.Button();
             this.tabPage6 = new System.Windows.Forms.TabPage();
             this.cb_operation_mode = new System.Windows.Forms.CheckBox();
             this.bt_test0 = new System.Windows.Forms.Button();
@@ -170,6 +172,7 @@
             this.groupBox_compare.SuspendLayout();
             this.tabPage3.SuspendLayout();
             this.tabPage4.SuspendLayout();
+            this.tabPage5.SuspendLayout();
             this.tabPage6.SuspendLayout();
             this.groupBox_folder.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
@@ -1147,12 +1150,38 @@
             // 
             // tabPage5
             // 
+            this.tabPage5.Controls.Add(this.bt_open_text_file);
+            this.tabPage5.Controls.Add(this.bt_compare_text);
             this.tabPage5.Location = new System.Drawing.Point(4, 22);
             this.tabPage5.Name = "tabPage5";
             this.tabPage5.Size = new System.Drawing.Size(528, 136);
             this.tabPage5.TabIndex = 6;
             this.tabPage5.Text = "檔名";
             this.tabPage5.UseVisualStyleBackColor = true;
+            // 
+            // bt_open_text_file
+            // 
+            this.bt_open_text_file.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("bt_open_text_file.BackgroundImage")));
+            this.bt_open_text_file.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.bt_open_text_file.Font = new System.Drawing.Font("細明體", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.bt_open_text_file.Location = new System.Drawing.Point(15, 13);
+            this.bt_open_text_file.Name = "bt_open_text_file";
+            this.bt_open_text_file.Size = new System.Drawing.Size(45, 45);
+            this.bt_open_text_file.TabIndex = 305;
+            this.bt_open_text_file.UseVisualStyleBackColor = true;
+            this.bt_open_text_file.Click += new System.EventHandler(this.bt_open_text_file_Click);
+            // 
+            // bt_compare_text
+            // 
+            this.bt_compare_text.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.bt_compare_text.Font = new System.Drawing.Font("細明體", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.bt_compare_text.Location = new System.Drawing.Point(66, 13);
+            this.bt_compare_text.Name = "bt_compare_text";
+            this.bt_compare_text.Size = new System.Drawing.Size(45, 45);
+            this.bt_compare_text.TabIndex = 285;
+            this.bt_compare_text.Text = "比較";
+            this.bt_compare_text.UseVisualStyleBackColor = true;
+            this.bt_compare_text.Click += new System.EventHandler(this.bt_compare_text_Click);
             // 
             // tabPage6
             // 
@@ -1778,6 +1807,7 @@
             this.tabPage3.PerformLayout();
             this.tabPage4.ResumeLayout(false);
             this.tabPage4.PerformLayout();
+            this.tabPage5.ResumeLayout(false);
             this.tabPage6.ResumeLayout(false);
             this.tabPage6.PerformLayout();
             this.groupBox_folder.ResumeLayout(false);
@@ -1923,6 +1953,8 @@
         private System.Windows.Forms.Button bt_test4;
         private System.Windows.Forms.TabPage tabPage5;
         private System.Windows.Forms.RichTextBox richTextBox2;
+        private System.Windows.Forms.Button bt_compare_text;
+        private System.Windows.Forms.Button bt_open_text_file;
     }
 }
 
