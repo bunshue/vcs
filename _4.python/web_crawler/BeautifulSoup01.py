@@ -30,6 +30,7 @@ import sys
 import time
 import math
 import random
+# import datetime
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -3023,6 +3024,10 @@ html_filename = "data/C_public.htm"
 df = pd.read_html(html_filename, header=0, encoding="big5")
 print(df)
 
+# 讀取html sample
+# df3 = pd.read_html("./month_stock.html", encoding="utf8")
+# print(df3)
+
 # df無法整個html資料
 
 """
@@ -3051,6 +3056,69 @@ filename = "tmp_stock_.xlsx"
 newdf.to_excel(filename, sheet_name="Sheet1", index=False)  # 存入excel
 
 print("已存檔到 :", filename)
+
+print("------------------------------------------------------------")  # 60個
+
+url = "http://www.stockq.org/market/currency.php"
+currencys = pd.read_html(url)  # 讀取全球匯率行情表
+
+print(type(currencys))  # 列出資料型態
+print(currencys)  # 列出匯率的串列內容
+
+item = 0
+for currency in currencys:
+    print("元素 : ", item)  # 列出元素編號
+    print(currency)  # 列出元素內容
+    print()
+    item += 1
+
+""" NG
+currency = currencys[7]  # 讀取第7元素
+currency = currency.drop(currency.index[[0, 1]])  # 拋棄前2 row
+currency.columns = ["貨幣", "匯率", "漲跌", "比例", "台北"]  # 建立column標題
+currency.index = range(len(currency.index))  # 建立row標題
+print(currency)
+"""
+
+print("------------------------------------------------------------")  # 60個
+
+url = "https://www.tiobe.com/tiobe-index/"
+tables = pd.read_html(url, header=0, keep_default_na=False)
+print(tables[0])
+
+print("------------------------------------------------------------")  # 60個
+
+
+# 分別從HTML和CSV讀取空氣數據資料
+
+#從網站表格引入數據
+
+# 清新空气--PM2.5和空气质量指数(AQI)实时查询
+# http://www.86pm25.com/
+url = "http://www.86pm25.com/city/hangzhou.html"  # 杭州
+
+df = pd.read_html(url) # 直接讀取網頁中的表格至df
+
+data=df[0]  # 取出第0個df
+print(data)
+
+print("---------------")  # 15個
+
+data.drop(labels=['污染等级'],axis='columns')  # ??
+print(data)
+
+print("---------------")  # 15個
+
+""" NG
+#從CSV引入數據
+df = pd.read_csv("https://opendata.epa.gov.tw/ws/Data/ATM00625/?$format=csv")
+print(df)
+
+#選出高雄市的數據
+
+df1 = df.set_index(['county'])
+df1.loc['高雄市']
+"""
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個

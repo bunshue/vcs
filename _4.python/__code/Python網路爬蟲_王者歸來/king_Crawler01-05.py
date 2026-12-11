@@ -11,6 +11,7 @@ import sys
 import time
 import math
 import random
+# import datetime
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -24,6 +25,9 @@ plt.rcParams["font.sans-serif"] = "Microsoft JhengHei"  # 將字體換成 Micros
 plt.rcParams["axes.unicode_minus"] = False  # 讓負號可正常顯示
 plt.rcParams["font.size"] = 12  # 設定字型大小
 
+print("------------------------------------------------------------")  # 60個
+print(time.ctime())
+print("------------------------------------------------------------")  # 60個
 
 def show():
     plt.show()
@@ -35,7 +39,7 @@ import csv
 import json
 import bs4
 import requests
-'''
+
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 """
@@ -1085,46 +1089,8 @@ plt.yticks(iris_mean.index, iris_mean["species"], rotation=0)
 show()
 
 print("------------------------------------------------------------")  # 60個
-
-# ch4_31.py
-
-url = "http://www.stockq.org/market/currency.php"
-currencys = pd.read_html(url)
-
-print(type(currencys))  # 列出資料型態
-print(currencys)  # 列出匯率的串列內容
-
+print("BeautifulSoup ST")
 print("------------------------------------------------------------")  # 60個
-
-# ch4_32.py
-
-url = "http://www.stockq.org/market/currency.php"
-currencys = pd.read_html(url)  # 讀取全球匯率行情表
-
-item = 0
-for currency in currencys:
-    print("元素 : ", item)  # 列出元素編號
-    print(currency)  # 列出元素內容
-    print()
-    item += 1
-
-print("------------------------------------------------------------")  # 60個
-
-# ch4_33.py
-
-""" NG here
-url = "http://www.stockq.org/market/currency.php"
-currencys = pd.read_html(url)  # 讀取全球匯率行情表
-
-currency = currencys[7]  # 讀取第7元素
-currency = currency.drop(currency.index[[0, 1]])  # 拋棄前2 row
-currency.columns = ["貨幣", "匯率", "漲跌", "比例", "台北"]  # 建立column標題
-currency.index = range(len(currency.index))  # 建立row標題
-print(currency)
-"""
-print("------------------------------------------------------------")  # 60個
-'''
-# ch5_2.py
 
 htmlFile = open("data/myhtml.html", encoding="utf-8")
 objSoup = bs4.BeautifulSoup(htmlFile, "lxml")
@@ -1140,7 +1106,7 @@ print("列印Tag        = ", objTag)
 print("Text屬性內容   = ", objTag.text)
 print("String屬性內容 = ", objTag.string)
 
-# 3030
+print("------------------------------")  # 30個
 
 objTag = objSoup.find_all("h1")
 print("資料型態    = ", type(objTag))  # 列印資料型態
@@ -1149,17 +1115,13 @@ print("以下是列印串列元素 : ")
 for data in objTag:  # 列印串列元素內容
     print(data.text)
 
-# 3030
-
-# ch5_6_1.py
+print("------------------------------")  # 30個
 
 objTag = objSoup.find_all("h1", limit=2)
 for data in objTag:  # 列印串列元素內容
     print(data.text)
 
-# 3030
-
-# ch5_7.py
+print("------------------------------")  # 30個
 
 objTag = objSoup.find_all("h1")
 print("資料型態    = ", type(objTag))  # 列印資料型態
@@ -1171,25 +1133,20 @@ print("\n使用getText()方法列印串列元素 : ")
 for data in objTag:
     print(data.getText())
 
-# 3030
+print("------------------------------")  # 30個
 
 objTag = objSoup.find(id="author")
 print(objTag)
 print(objTag.text)
 
-print("------------------------------------------------------------")  # 60個
-
-
-# 3030
+print("------------------------------")  # 30個
 
 objTag = objSoup.find_all(id="content")
 for tag in objTag:
     print(tag)
     print(tag.text)
 
-print("------------------------------------------------------------")  # 60個
-
-# ch5_7_3.py
+print("------------------------------")  # 30個
 
 htmlFile = "<div book-info='deepmind'>深智數位</div>"
 objSoup = bs4.BeautifulSoup(htmlFile, "lxml")
@@ -1197,9 +1154,7 @@ tag = objSoup.find(attrs={"book-info": "deepmind"})
 print(tag)
 print(tag.text)
 
-print("------------------------------------------------------------")  # 60個
-
-# ch5_7_4.py
+print("------------------------------")  # 30個
 
 htmlFile = "<h1 class='boldtext'>深智數位</h1>"
 objSoup = bs4.BeautifulSoup(htmlFile, "lxml")
@@ -1211,9 +1166,7 @@ tag = objSoup.find("h1", "boldtext")
 print(tag)
 print(tag.text)
 
-print("------------------------------------------------------------")  # 60個
-
-# ch5_7_5.py
+print("------------------------------")  # 30個
 
 htmlFile = "<h1 class='boldtext'>深智數位</h1>"
 objSoup = bs4.BeautifulSoup(htmlFile, "lxml")
@@ -1221,9 +1174,7 @@ tag = objSoup.find("h1", class_=re.compile("text"))
 print(tag)
 print(tag.text)
 
-print("------------------------------------------------------------")  # 60個
-
-# ch5_7_6.py
+print("------------------------------")  # 30個
 
 htmlFile = "<h1 class='bold italic'>深智數位</h1>"
 objSoup = bs4.BeautifulSoup(htmlFile, "lxml")
@@ -1235,9 +1186,7 @@ tag = objSoup.find("h1", class_="italic")
 print(tag)
 print(tag.text)
 
-print("------------------------------------------------------------")  # 60個
-
-# ch5_8.py
+print("------------------------------")  # 30個
 
 htmlFile = open("data/myhtml.html", encoding="utf-8")
 objSoup = bs4.BeautifulSoup(htmlFile, "lxml")
@@ -1248,9 +1197,7 @@ print("串列長度     = ", len(objTag))  # 列印串列長度
 print("元素資料型態 = ", type(objTag[0]))  # 列印元素資料型態
 print("元素內容     = ", objTag[0].getText())  # 列印元素內容
 
-print("------------------------------------------------------------")  # 60個
-
-# ch5_9.py
+print("------------------------------")  # 30個
 
 htmlFile = open("data/myhtml.html", encoding="utf-8")
 objSoup = bs4.BeautifulSoup(htmlFile, "lxml")
@@ -1261,9 +1208,7 @@ print(objTag[0])
 print("列出str()轉換過的資料型態 = ", type(str(objTag[0])))
 print(str(objTag[0]))
 
-print("------------------------------------------------------------")  # 60個
-
-# ch5_10.py
+print("------------------------------")  # 30個
 
 htmlFile = open("data/myhtml.html", encoding="utf-8")
 objSoup = bs4.BeautifulSoup(htmlFile, "lxml")
@@ -1271,9 +1216,7 @@ objSoup = bs4.BeautifulSoup(htmlFile, "lxml")
 objTag = objSoup.select("#author")
 print(str(objTag[0].attrs))
 
-print("------------------------------------------------------------")  # 60個
-
-# ch5_11.py
+print("------------------------------")  # 30個
 
 htmlFile = open("data/myhtml.html", encoding="utf-8")
 objSoup = bs4.BeautifulSoup(htmlFile, "lxml")
@@ -1285,9 +1228,7 @@ for pObj in pObjTag:
     print(pObj.getText())  # 沒有子標籤
     print(pObj.text)  # 沒有子標籤
 
-print("------------------------------------------------------------")  # 60個
-
-# ch5_12.py
+print("------------------------------")  # 30個
 
 htmlFile = open("data/myhtml.html", encoding="utf-8")
 objSoup = bs4.BeautifulSoup(htmlFile, "lxml")
@@ -1297,9 +1238,7 @@ print("含<img>標籤的串列長度 = ", len(imgTag))
 for img in imgTag:
     print(img)
 
-print("------------------------------------------------------------")  # 60個
-
-# ch5_13.py
+print("------------------------------")  # 30個
 
 htmlFile = open("data/myhtml.html", encoding="utf-8")
 objSoup = bs4.BeautifulSoup(htmlFile, "lxml")
@@ -1311,9 +1250,7 @@ for img in imgTag:
     print("列印圖檔     = ", img.get("src"))
     print("列印圖檔     = ", img["src"])
 
-print("------------------------------------------------------------")  # 60個
-
-# ch5_13_1.py
+print("------------------------------")  # 30個
 
 url = "data/ch5_2_1.html"
 htmlFile = open(url, encoding="utf-8")
@@ -1327,9 +1264,7 @@ items = itemobj.find_all("li")
 for item in items:
     print(item.text)
 
-print("------------------------------------------------------------")  # 60個
-
-# ch5_13_2.py
+print("------------------------------")  # 30個
 
 url = "data/ch5_2_2.html"
 htmlFile = open(url, encoding="utf-8")
@@ -1352,9 +1287,7 @@ print("首都 = ", mycity)
 data = dict(zip(mycountry, mycity))
 print(data)  # 字典顯示結果
 
-print("------------------------------------------------------------")  # 60個
-
-# ch5_13_3.py
+print("------------------------------")  # 30個
 
 url = "data/ch5_2_3.html"
 htmlFile = open(url, encoding="utf-8")
@@ -1378,9 +1311,7 @@ print("河川 = ", myriver)
 data = dict(zip(mycountry, myriver))
 print(data)  # 字典顯示結果
 
-print("------------------------------------------------------------")  # 60個
-
-# ch5_13_4.py
+print("------------------------------")  # 30個
 
 url = "data/ch5_2_3.html"
 htmlFile = open(url, encoding="utf-8")
@@ -1401,9 +1332,7 @@ print("河川 = ", myriver)
 data = dict(zip(mycountry, myriver))
 print(data)  # 字典顯示結果
 
-print("------------------------------------------------------------")  # 60個
-
-# ch5_13_5.py
+print("------------------------------")  # 30個
 
 url = "data/ch5_2_3.html"
 htmlFile = open(url, encoding="utf-8")
@@ -1427,9 +1356,7 @@ print("河川 = ", myriver)
 data = dict(zip(mystate, myriver))
 print(data)  # 字典顯示結果
 
-print("------------------------------------------------------------")  # 60個
-
-# ch5_13_6.py
+print("------------------------------")  # 30個
 
 url = "data/ch5_2_1.html"
 htmlFile = open(url, encoding="utf-8")
@@ -1442,9 +1369,7 @@ titleobj = objSoup.find_all("h2")
 title = titleobj[2].find_previous_siblings("h2")  # 前一系列節點
 print("find_previous_siblings = ", title)
 
-print("------------------------------------------------------------")  # 60個
-
-# ch5_13_7.py
+print("------------------------------")  # 30個
 
 url = "data/ch5_2_3.html"
 htmlFile = open(url, encoding="utf-8")
@@ -1459,9 +1384,7 @@ print(river.text)
 river_parent = river.parent()
 print(river_parent)
 
-print("------------------------------------------------------------")  # 60個
-
-# ch5_13_8.py
+print("------------------------------")  # 30個
 
 url = "data/ch5_2_3.html"
 htmlFile = open(url, encoding="utf-8")
@@ -1478,9 +1401,7 @@ print(previous_row)
 next_row = river.parent.find_next_sibling()
 print(next_row)
 
-print("------------------------------------------------------------")  # 60個
-
-# ch5_13_9.py
+print("------------------------------")  # 30個
 
 url = "data/ch5_2_3.html"
 htmlFile = open(url, encoding="utf-8")
@@ -1500,8 +1421,6 @@ next_rows = river.parent.find_previous_siblings()
 print(next_rows)
 
 print("------------------------------------------------------------")  # 60個
-
-# ch5_14.py
 
 url = "http://www.grandtech.info/"  # 上奇資訊網頁
 html = requests.get(url)
@@ -1534,8 +1453,6 @@ if len(imgTag) > 0:  # 如果有找到圖片則執行下載與儲存
         pictFile.close()  # 關閉檔案
 
 print("------------------------------------------------------------")  # 60個
-
-# ch5_15.py
 
 headers = {
     "User-Agent": "Mozilla/5.0 (Windows NT 6.1; WOW64)\
@@ -1574,8 +1491,6 @@ if len(imgTag) > 0:  # 如果有找到圖片則執行下載與儲存
 
 print("------------------------------------------------------------")  # 60個
 
-# ch5_16.py
-
 url = "http://www.taiwanlottery.com.tw"
 html = requests.get(url)
 print("網頁下載中 ...")
@@ -1606,8 +1521,6 @@ print("\n第二區   :", redball[0].text)
 """
 print("------------------------------------------------------------")  # 60個
 
-# ch5_17.py
-
 htmlFile = requests.get("https://tw.yahoo.com/")
 objSoup = bs4.BeautifulSoup(htmlFile.text, "lxml")
 headline_news = objSoup.find_all("a", class_="story-title")
@@ -1617,8 +1530,6 @@ for h in headline_news:
 
 
 print("------------------------------------------------------------")  # 60個
-
-# ch5_18.py
 
 # 使用自己的IP
 headers = {
@@ -1633,6 +1544,9 @@ ip = soup.find("h1", id="ipd")
 """ NG here
 print(ip.text.strip())
 """
+
+print("------------------------------------------------------------")  # 60個
+print("BeautifulSoup SP")
 print("------------------------------------------------------------")  # 60個
 
 
@@ -1644,7 +1558,7 @@ print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
 
-print("------------------------------------------------------------")  # 60個
+
 print("------------------------------------------------------------")  # 60個
 
 
@@ -1653,7 +1567,14 @@ print("作業完成")
 print("------------------------------------------------------------")  # 60個
 sys.exit()
 
+# 6060
 print("------------------------------------------------------------")  # 60個
+# 3030
+print("------------------------------")  # 30個
+# 1515
+print("---------------")  # 15個
+
+
 
 
 print("------------------------------------------------------------")  # 60個

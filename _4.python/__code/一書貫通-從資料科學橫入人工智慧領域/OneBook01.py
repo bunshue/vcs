@@ -27,6 +27,8 @@ plt.rcParams["axes.unicode_minus"] = False  # 讓負號可正常顯示
 plt.rcParams["font.size"] = 12  # 設定字型大小
 
 print("------------------------------------------------------------")  # 60個
+print(time.ctime())
+print("------------------------------------------------------------")  # 60個
 
 import ssl
 
@@ -215,9 +217,10 @@ hsb2 = pd.read_table("data/hsb2.txt")
 cc = hsb2.head()
 print(cc)
 
+# FDIC Failed Bank List
 url = "http://www.fdic.gov/bank/individual/failed/banklist.html"
 html = pd.read_html(url)  # Return a list
-print(html)
+print(html)  # list型態
 
 # xls = pd.read_excel('hsb2.xlsx', sheetname=0) NG
 xls = pd.read_excel("data/hsb2.xlsx")

@@ -5877,7 +5877,7 @@ namespace vcs_DiskDirectoryFile1
                 shortname = shortname.Replace(r.ToLower(), "").Trim();
             }
 
-            richTextBox1.Text += "new1 =  " + shortname + "\n";
+            //richTextBox1.Text += "new1 =  " + shortname + "\n";
 
             //後面是7碼的
             string[] series7 = new string[] {
@@ -6195,8 +6195,6 @@ namespace vcs_DiskDirectoryFile1
             richTextBox1.Text += TimeConversion(elpased_time) + "\n";
             elpased_time = 3600 - 1;
             richTextBox1.Text += TimeConversion(elpased_time) + "\n";
-
-            //lb_search_result2.Text = ((float)elpased_time / 1000).ToString("F2") + " 秒";
         }
 
         private void bt_test4_Click(object sender, EventArgs e)
@@ -6779,7 +6777,14 @@ namespace vcs_DiskDirectoryFile1
 
                 richTextBox1.Text += "all_filename : " + all_filename + "\n";
 
+                string computer_name = Environment.MachineName;  // 電腦名稱
+
                 string prog = @"C:\Users\070601\AppData\Local\Programs\Python\Python311\Lib\idlelib\idle.pyw";
+
+                if (computer_name == "TANGO")
+                {
+                    prog = @"C:\Program Files\Python312\Lib\idlelib\idle.pyw";
+                }
 
                 if (python_editor_path == string.Empty)
                 {
@@ -8288,6 +8293,10 @@ namespace vcs_DiskDirectoryFile1
             lb_compare_text2.Text = "";
             Application.DoEvents();
 
+            //開始計時
+            Stopwatch stopwatch = new Stopwatch();
+            stopwatch.Start();
+
             string[] lines1 = richTextBox1.Lines;
             string[] lines2 = richTextBox2.Lines;
             //Array.Sort(lines1);
@@ -8311,6 +8320,8 @@ namespace vcs_DiskDirectoryFile1
                     continue;
                 }
 
+                string str2_sn = get_shortname(str2);  //取得 shortname
+
                 for (int i = 0; i < len1; i++)
                 {
                     string str1 = lines1[i].ToLower();
@@ -8319,9 +8330,11 @@ namespace vcs_DiskDirectoryFile1
                         continue;
                     }
 
+                    string str1_sn = get_shortname(str1);  //取得 shortname
+
                     //  其他的化簡
 
-                    if (str1.Contains(str2) == true)
+                    if (str1_sn.Contains(str2_sn) == true)
                     {
                         match_count++;
                         match_result += lines1[i] + "\n";
@@ -8335,11 +8348,14 @@ namespace vcs_DiskDirectoryFile1
                 }
             }
 
-            lb_compare_text1.Text = "符合 : " + match_count.ToString() + " 項\n";
             if (match_count > 0)
             {
                 richTextBox1.Text = match_result + "\n";
             }
+            lb_compare_text1.Text = "符合 : " + match_count.ToString() + " 項\n";
+
+            stopwatch.Stop();
+            lb_compare_text2.Text = "時間: " + ((float)stopwatch.ElapsedMilliseconds / 1000).ToString("F2") + " 秒";
         }
 
         private void bt_compare_text_info_Click(object sender, EventArgs e)
@@ -8349,7 +8365,6 @@ namespace vcs_DiskDirectoryFile1
             lb_compare_text1.Text = "len1 = " + len1.ToString();
             lb_compare_text2.Text = "len2 = " + len2.ToString();
         }
-
 
         //------------------------------------------------------------  # 60個
     }
