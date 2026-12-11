@@ -1,4 +1,18 @@
 
+# 開啟CSV檔案寫入資料
+csvfile = "tmp_CompanySales222333.csv"
+with open(csvfile, "w+", newline="", encoding="utf-8") as fp:
+	writer = csv.writer(fp)
+	rowList = ["AAAA", "BBBB", "CCCC", "DDDD"]
+	writer.writerow(rowList)
+	writer.writerow(rowList)
+	writer.writerow(rowList)
+	writer.writerow(rowList)
+	writer.writerow(rowList)
+	writer.writerow(rowList)
+
+
+
 看顯卡型號
 
 !nvidia-smi

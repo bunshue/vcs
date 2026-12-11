@@ -1073,6 +1073,7 @@ namespace vcs_DiskDirectoryFile1
             //那些小icon 第5頁 檔名檢查
             bt_open_text_file.Location = new Point(x_st + dx * 0, y_st + dy * 0);
             bt_compare_text.Location = new Point(x_st + dx * 1, y_st + dy * 0);
+            bt_compare_text_info.Location = new Point(x_st + dx * 2, y_st + dy * 0);
             lb_compare_text1.Location = new Point(x_st + dx * 5, y_st + dy * 0);
             lb_compare_text2.Location = new Point(x_st + dx * 5, y_st + dy * 0 + 30);
             lb_compare_text1.Text = "";
@@ -1530,14 +1531,20 @@ namespace vcs_DiskDirectoryFile1
             File.Delete()  // 刪除檔案
             */
 
-            //根據時間建立文件
-            //File.Create("D:\\______test_files\\" + DateTime.Now.ToString("yyyyMMddhhmmss") + ".jpg");//建立文件
+            //根據時間建立臨時檔案
+            string filename = "tmp_" + DateTime.Now.ToString("yyyyMMddhhmmss") + ".txt";
+            File.Create(filename);//創建文件
+            richTextBox1.Text += "已建立新檔案 : " + filename + "\n";
 
-            //建立臨時檔案
-            //File.Create("tmp_" + DateTime.Now.ToString("yyyyMMddhhmmss") + ".txt");//創建文件
+            /* NG
+            string new_filename = "_tmp_new_filename22222.txt";
+            FileInfo fi = new FileInfo(filename);
+            fi.MoveTo(new_filename);
+            richTextBox1.Text += "已重新命名檔案 : " + new_filename + "\n";
+            */
 
             //刪除檔案 (不使用資源回收筒)
-            string filename = @"D:\_git\vcs\_1.data\______test_files1\vcs_test.txt";
+            filename = @"D:\_git\vcs\_1.data\______test_files1\vcs_test.txt";
             FileInfo fi = new FileInfo(filename);
             if (fi.Exists == true)  // 確認檔案是否存在
             {
@@ -1768,12 +1775,6 @@ namespace vcs_DiskDirectoryFile1
             richTextBox1.Text += "檔案1不存在, 已建立\n";
 
             */
-
-            //根據時間建立文件
-            //File.Create("D:\\______test_files\\" + DateTime.Now.ToString("yyyyMMddhhmmss") + ".jpg");//建立文件
-
-            //建立臨時檔案
-            //File.Create("tmp_" + DateTime.Now.ToString("yyyyMMddhhmmss") + ".txt");//創建文件
 
             //新增檔案
             string filename = "tmp_new_file.txt";
@@ -4794,7 +4795,9 @@ namespace vcs_DiskDirectoryFile1
             foreach (string filename in filenames)
             {
                 if (_cancelRequested == true)
+                {
                     return;
+                }
 
                 // 檔案
                 ProcessFile(filename);
@@ -7223,14 +7226,11 @@ namespace vcs_DiskDirectoryFile1
                 listView_rename_file.Visible = false;
                 bt_clear2.Visible = false;
 
-
                 x_st = 10;
                 y_st = 10;
                 dx = 200 + 10;
                 dy = 60 + 10;
-
                 x_st += 40;
-                y_st = 10;
 
                 int W = (1240 + 180 + 8 - 160) / 2;
                 int dd = 110;
@@ -8346,8 +8346,8 @@ namespace vcs_DiskDirectoryFile1
         {
             int len1 = richTextBox1.Lines.Length;
             int len2 = richTextBox2.Lines.Length;
-            richTextBox2.Text += "len1 = " + len1.ToString() + "\n";
-            richTextBox2.Text += "len2 = " + len2.ToString() + "\n";
+            lb_compare_text1.Text = "len1 = " + len1.ToString();
+            lb_compare_text2.Text = "len2 = " + len2.ToString();
         }
 
 
@@ -8572,13 +8572,6 @@ namespace vcs_DiskDirectoryFile1
 //------------------------------  # 30個
 
 /*
-public static void Rename(this FileInfo fi, string newName)
-{
-    fi.MoveTo(fi.Directory.FullName + "\\" + newName);
-}
-
-//------------------------------------------------------------  # 60個
-
             string save_filename = "filename_" + DateTime.Now.ToString("yyyyMMdd_HHmmss") + ".txt";
 
             FileStream filestream = System.IO.File.Open(save_filename, FileMode.Create);
@@ -8821,5 +8814,11 @@ IEnumerable<string> files =Directory.EnumerateFiles(foldername);
 
 而 EnumerateDirectories()、EnumerateFiles() 是一邊找到一邊回傳：
 
+
+public static void Rename(this FileInfo fi, string newName)
+{
+    fi.MoveTo(fi.Directory.FullName + "\\" + newName);
+}
 */
+
 
