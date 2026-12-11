@@ -337,7 +337,7 @@ for _ in cc:
 
 print("------------------------------------------------------------")  # 60個
 
-# soup 直接找所有標籤 'img' 'a'
+# soup 直接找所有標籤 "img" "a"
 
 cc = soup("img")  # 找全部的影像<img>
 
@@ -2130,14 +2130,6 @@ print(house)
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-# pppppppppppp
-
 print("BeautifulSoup 測試 01 抓取一個網頁的所有圖片檔")
 
 # 文淵閣工作室官網
@@ -2199,15 +2191,28 @@ print("BeautifulSoup 測試 06")
 url = "https://newcar.u-car.com.tw/newcar"
 soup = get_soup_from_url(url)
 
+print(soup.prettify())  # 把排版後的 html 印出來
+
 print("抓出 下拉式選單 的項目")
 
 # 用select選
+# <select id="makeselect" name="makeselect">
 makes = soup.select("#makeselect > option")
 makers = dict()
 for make in makes:
     if make["value"] != "0":
         makers[int(make["value"])] = make.text
+
+print("選擇品牌, 個數 :", len(makers))
 print(makers)
+cnt = 0
+for maker in makers:
+    print(maker, makers[maker])
+    cnt += 1
+    if cnt > 10:
+        break
+
+print("------------------------------")  # 30個
 
 # 用select選
 models = soup.select("#modelselect > option")
@@ -2220,7 +2225,15 @@ for model in models:
         car["make-name"] = makers[car["make"]]
         car["name"] = model.text
         cars.append(car)
+
+print("選擇車款, 個數 :", len(cars))
 print(cars)
+cnt = 0
+for car in cars:
+    print(car)
+    cnt += 1
+    if cnt > 10:
+        break
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -2300,7 +2313,6 @@ for _ in cc:
     except:
         pass
 
-
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
@@ -2373,7 +2385,7 @@ for link in all_links:
                 flag_break = True
                 break
         else:
-            # print('XXXXXXXX')
+            # print("XXXXXXXX")
             pass
 
 print("------------------------------------------------------------")  # 60個
@@ -2381,18 +2393,41 @@ print("------------------------------------------------------------")  # 60個
 
 print("BeautifulSoup 測試 12")
 
+# 抓取網站上的驗證碼圖片
+
+# 監理站服務網
 url = "https://www.mvdis.gov.tw/m3-emv-plate/webpickno/queryPickNo#"
 # html_data = requests.get(url)
 # soup = BeautifulSoup(html_data.text, "html.parser")
 soup = get_soup_from_url(url)
 
-# 用find找
+print(soup.prettify())  # 把排版後的 html 印出來
+
+"""
+<th align="right">
+    <label for="txtVerify">
+        驗證碼：
+    </label>
+</th>
+
+<td align="left">
+    <input class="ipt_std form_mini" id="validateStr" name="validateStr" size="8" type="text" uppercase="true"/>
+    <img align="absbottom" alt="驗證碼" border="0" id="pickimg" src="/m3-emv-plate/captchaImg.jpg"/>
+    <a href="#" onclick="$('#pickimg').attr('src','/m3-emv-plate/captchaImg.jpg?'+new Date());return false;">
+        換一張
+    </a>
+</td>
+"""
+
+# 用find找 <img>圖片, 找唯一識別碼id="pickimg"
 captcha_image = soup.find("img", id="pickimg")["src"]
+print("captcha_image :", captcha_image)
 
 # print("找全部的超連結<a> + 條件")????
 csrf_token = soup.find_all("input", type="hidden")
+
 image_url = urllib.parse.urljoin("https://www.mvdis.gov.tw/", captcha_image)
-print(image_url)
+print("image_url :", image_url)
 
 # 驗證碼 = 0123456789
 captcha = "0123456789"
@@ -2422,6 +2457,8 @@ html = requests.post(
 ).text
 soup = BeautifulSoup(html, "html.parser")
 
+print(soup.prettify())  # 把排版後的 html 印出來
+
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
@@ -2435,45 +2472,52 @@ from urllib import parse
 # urlopen https時需要驗證一次SSL證書，
 # 當網站目標使用自簽名的證書時就會跳出錯誤
 # 使用SSL module把證書驗證改成不需要驗證
-# context = ssl._create_unverified_context()
+context = ssl._create_unverified_context()
 
 url = "https://movies.yahoo.com.tw/chart.html"
 req_obj = request.Request(url)
 
-""" 有問題
-#with request.urlopen(req_obj,context=context) as res_obj:
+""" NG
+# with request.urlopen(req_obj, context=context) as res_obj:
 with request.urlopen(req_obj) as res_obj:
     html_data = res_obj.read()
     html_data = html_data.decode("utf-8")
     print(html_data)
     soup = BeautifulSoup(html_data, "html.parser")
     print("找全部的內容分區元素<div> + 條件")
-    rows = soup.find_all("div", class_ = "tr")
+    rows = soup.find_all("div", class_="tr")
 
     colname = list(rows.pop(0).stripped_strings)
     contents = []
     for row in rows:
-        thisweek_rank = row.find_next("div" , attrs={"class" : "td"})
+        thisweek_rank = row.find_next("div", attrs={"class": "td"})
         updown = thisweek_rank.find_next("div")
         lastweek_rank = updown.find_next("div")
 
         if thisweek_rank.string == str(1):
             movie_title = lastweek_rank.find_next("h2")
         else:
-            movie_title = lastweek_rank.find_next("div" , attrs={"class" : "rank_txt"})
+            movie_title = lastweek_rank.find_next("div", attrs={"class": "rank_txt"})
 
-        release_date = movie_title.find_next("div" , attrs={"class" : "td"})
-        trailer = release_date.find_next("div" , attrs={"class" : "td"})
+        release_date = movie_title.find_next("div", attrs={"class": "td"})
+        trailer = release_date.find_next("div", attrs={"class": "td"})
 
         if trailer.find("a") is None:
             trailer_address = ""
         else:
             trailer_address = trailer.find("a")["href"]  # 輸出第一個 a tag 的 href 屬性內容
 
-        starts = row.find("h6" , attrs={"class" : "count"})
+        starts = row.find("h6", attrs={"class": "count"})
         lastweek_rank = lastweek_rank.string if lastweek_rank.string else ""
 
-        c = [thisweek_rank.string , lastweek_rank , movie_title.string , release_date.string , trailer_address , starts.string]
+        c = [
+            thisweek_rank.string,
+            lastweek_rank,
+            movie_title.string,
+            release_date.string,
+            trailer_address,
+            starts.string,
+        ]
         print("加入: ", c)
         contents.append(c)
 
@@ -2505,7 +2549,7 @@ with open(jsonfilename, "w") as fp:
 
 song_list = data["data"]["charts"]["newrelease"]
 
-# 印10筆資料就好
+# 印10筆資料
 cnt = 0
 # 取得每首歌的排名、曲名、連結、作者、時間
 for song in song_list:
@@ -2540,7 +2584,7 @@ print("------------------------------------------------------------")  # 60個
 
 print("BeautifulSoup 測試 16 好樂迪")
 
-# Python 測試 BeautifulSoup 好樂迪 K歌排行
+# 好樂迪 K歌排行
 
 from urllib import request
 from urllib import parse
@@ -3349,7 +3393,7 @@ for cc in reservoir:
 print("------------------------------------------------------------")  # 60個
 # www.books.com.tw
 print("------------------------------------------------------------")  # 60個
-"""
+
 # 博客來-中文書>暢銷榜
 url = "https://www.books.com.tw/web/sys_saletopb/books/19/?loc=P_0002_020"
 
@@ -3499,6 +3543,7 @@ def twobyte(kindno):
         kindnostr = str(kindno)
     return kindnostr
 
+
 print("------------------------------")  # 30個
 
 list1 = []
@@ -3548,7 +3593,7 @@ if 0 < kindno <= len(hrefs):
         print(item1)
 else:
     print("分類不存在!")
-"""
+
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
@@ -3941,7 +3986,7 @@ def searchdic(search_word):
 
     """ same
     payload = {'p': search_word}
-    html_data = requests.get('https://tw.dictionary.search.yahoo.com/search?', params = payload)
+    html_data = requests.get("https://tw.dictionary.search.yahoo.com/search?", params = payload)
     #相當於寫了 : https://tw.dictionary.search.yahoo.com/search?p=search_word
     """
 
@@ -3953,8 +3998,8 @@ def searchdic(search_word):
         return None
 
     soup = BeautifulSoup(html_data.text, "html.parser")
-    # soup = BeautifulSoup(html_data.text, 'html5lib')   #也可
-    # soup = BeautifulSoup(html_data.text, 'lxml')   # 指定 lxml 作為解析器
+    # soup = BeautifulSoup(html_data.text, "html5lib")   #也可
+    # soup = BeautifulSoup(html_data.text, "lxml")   # 指定 lxml 作為解析器
     print(soup.prettify())  # 把排版後的 html 印出來
 
     sorry_word = soup.find_all("div", class_="w-100p fz-16 va-mid ta-c")
@@ -4029,11 +4074,11 @@ def searchdic(search_word):
     for nn in range(length):
         """debug
         print(nn)
-        print('--------------------')
+        print("--------------------")
         print(div1[nn])   # 使用索引值, 只印出text部分
-        print('--------------------')
+        print("--------------------")
         print(div2[nn])   # 使用索引值, 只印出text部分
-        print('--------------------')
+        print("--------------------")
         """
         result += "詞性\n"
         result += (
@@ -4060,22 +4105,22 @@ def searchdic(search_word):
 # Yahoo字典 SP
 
 """test
-print('------------------------------')
-print('Yahoo字典')
-search_word = 'coordinate'
-#search_word = '英國'
+print("------------------------------")
+print("Yahoo字典")
+search_word = "coordinate"
+#search_word = "英國"
 result = searchdic(search_word)
 print(result)
-print('------------------------------')
-print('Yahoo字典')
-search_word = 'oat'
+print("------------------------------")
+print("Yahoo字典")
+search_word = "oat"
 result = searchdic(search_word)
 print(result)
-print('------------------------------')
-search_word = '英國'
+print("------------------------------")
+search_word = "英國"
 result = searchdic(search_word)
 print(result)
-print('------------------------------')
+print("------------------------------")
 """
 
 while True:
@@ -4133,7 +4178,7 @@ for rank, book in enumerate(ranking, 1):
 
     print("第{}名".format(rank))
     print(book.h4.a.text)
-    detail = book.find_all('a')
+    detail = book.find_all("a")
     print(detail[0].text)
     print(detail[1].text)
     """
@@ -4729,7 +4774,7 @@ for title in titles:
         author = "無"  # 作者
         title = "無"  # 標題
         time = "無"  # 時間
-    # print(author + ' ' + title + ' ' + time)
+    # print(author + " " + title + " " + time)
     # 將整段文字內容抓出來
     all_text = main_content.text
     # 以--切割，抓最後一個--前的所有內容
@@ -4937,7 +4982,7 @@ def get_articles(dom, date):
                 try:
                     push_count = int(push_str)
                 except ValueError:
-                    # If transform failed, it might be '爆', 'X1', 'X2', etc.
+                    # If transform failed, it might be "爆", "X1", "X2", etc.
                     if push_str == "爆":
                         push_count = 99
                     elif push_str.startswith("X"):
@@ -6072,7 +6117,7 @@ for block in soup.select("div.compText"):
         sound_span = block.select_one("span.dict-sound")
         if sound_span:
             print("c")
-            # 從 class 列表中找出 'audio-xxxx'
+            # 從 class 列表中找出 "audio-xxxx"
             for cls in sound_span.get("class", []):
                 if cls.startswith("audio-"):
                     us_audio_id = cls
