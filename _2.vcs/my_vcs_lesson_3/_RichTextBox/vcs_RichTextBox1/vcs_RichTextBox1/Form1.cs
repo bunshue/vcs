@@ -472,6 +472,17 @@ namespace vcs_RichTextBox1
 
         private void button7_Click(object sender, EventArgs e)
         {
+            richTextBox1.Text = "Welcome\nto\nthe\nUnited\nStates\nof\nAmerica";
+
+            //RTB每一行分別處理
+            string[] keywords =
+                richTextBox1.Lines
+                .Where(x => x.Length > 0)
+                //.Select(x => get_shortname(x))  做某件事 
+                .Select(x => x.ToUpper())
+                .ToArray();
+
+            richTextBox1.Lines = keywords;
         }
 
         private void button8_Click(object sender, EventArgs e)

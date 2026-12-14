@@ -1,4 +1,23 @@
 
+from collections import Counter
+
+# 模擬從網頁抓下來、清理掉全形空白後的考生名單
+raw_names = ["陳怡君", "林雅婷", "張志豪", "李怡君", "王冠宇", "黃雅婷", "周怡君"]
+
+# 去除第一個字（簡易取名字，若要更精準可先排除複姓如歐陽、司馬）
+given_names = [name[1:] for name in raw_names if len(name) >= 2]
+
+# 統計最常出現的前 3 個名字
+top_names = Counter(given_names).most_common(3)
+print(top_names)
+# 輸出: [('怡君', 3), ('雅婷', 2), ('志豪', 1)]
+
+
+
+
+6060
+
+
 # 開啟CSV檔案寫入資料
 csvfile = "tmp_CompanySales222333.csv"
 with open(csvfile, "w+", newline="", encoding="utf-8") as fp:
