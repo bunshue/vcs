@@ -3940,12 +3940,51 @@ print("已存檔 :", csv_filename)
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
+import json
+import ssl
+import urllib.request
+
+"""
+政府資料開放平台（https://data.gov.tw/）
+到 AQI 資料集網頁
+https://data.gov.tw/dataset/40448
+複製 下載JSON格式 的 網址
+"""
+url = "https://data.moenv.gov.tw/api/v2/aqx_p_432?api_key=846e44e1-8cc5-4893-ad87-c79d2d383706&limit=1000&sort=ImportDate%20desc&format=JSON"
+
+context = ssl._create_unverified_context()
+
+with urllib.request.urlopen(url, context=context) as jsondata:
+    # 將JSON進行UTF-8的BOM解碼，並把解碼後的資料載入JSON陣列中
+    data = json.loads(jsondata.read().decode("utf-8-sig"))
+
+print(type(data))
+print(data)
+
+"""
+<class 'dict'>
+{'sitename': '三義', 'county': '苗栗縣', 'aqi': '30', 'pollutant': '',
+ 'status': '良好', 'so2': '1.3', 'co': '0.26', 'o3': '37', 'o3_8hr': '32',
+ 'pm10': '12', 'pm2.5': '6', 'no2': '6', 'nox': '8.6', 'no': '2.2',
+ 'wind_speed': '5.7', 'wind_direc': '13', 'publishtime': '2026/12/15 13:00:00',
+ 'co_8hr': '0.2', 'pm2.5_avg': '5.1', 'pm10_avg': '9', 'so2_avg': '1',
+ 'longitude': '120.75957', 'latitude': '24.382484', 'siteid': '27'}
+"""
+for d in data:
+    # print(type(d))
+    # print(d)
+    print(d["sitename"], " AQI=", d["aqi"], " 狀態=", d["status"])
+
+print("------------------------------------------------------------")  # 60個
+
 # xml_parse.py
 
 # 政府資料開放平臺 XML格式資料擷取與應用
 
-url = "https://apiservice.mol.gov.tw/OdService/download/A17000000J-000007-yrg"
+# 職業訓練課程資訊
 
+url = "https://apiservice.mol.gov.tw/OdService/download/A17000000J-000007-yrg"
+url = "https://apiservice.mol.gov.tw/OdService/download/A17000000J-020057-rpR"
 
 """
 import urllib.request as ur
@@ -3960,6 +3999,11 @@ html_data.encoding = "utf-8"  # 因為該網頁編碼為 utf-8，加上 .encodin
 
 data = BeautifulSoup(html_data.text, "xml")
 print(data.prettify())  # 把排版後的 html 印出來
+
+# 主要欄位說明:
+# 辦理單位、開班單位、訓練期間、訓練時段、訓練時數、
+# 訓練地點、訓練位置、報名日期、甄試日期、負擔費用、
+# 聯絡人、聯絡電話、課程名稱、期別、課程代碼、訓練概要、課程內容
 
 HandlingUnit = data.find_all("辦理單位")
 ContactPerson = data.find_all("聯絡人")
@@ -3988,92 +4032,6 @@ print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
 
-def showsite(siteurl):
-    html = requests.get(siteurl).text
-    soup = BeautifulSoup(html, "html.parser")
-    print(soup.prettify())  # 把排版後的 html 印出來
-
-    # 分類
-    kind = soup.select(".content-header-desc__detail")[1].text.strip()
-
-    # 區
-    area = soup.select(".content-header-desc__detail")[2].text.strip()
-
-    item_desc = soup.select(".location-item .location-item__desc")  # 店名、地址
-
-    name = item_desc[0].select("p")[0].text  # 店名
-
-    # 圖片名稱
-    img_url = (
-        soup.find("div", {"class": "images-featured-big-slider"})
-        .get("style")
-        .split("'")[1]
-    )
-    lat = soup.select("#js-location-map")[0]["data-lat"]  # 緯度
-    lng = soup.select("#js-location-map")[0]["data-lon"]  # 經度
-
-    # 電話
-    tel = soup.select(".location-item .location-item__desc")[2].text.strip()
-
-    # 地址
-    addr = item_desc[0].select("p")[1].text.replace(" ", "").replace("\n", "").strip()
-
-    desc = soup.select(".restaurant-desc")[0].text.strip()
-
-    # 營業時間
-    working_hours = soup.select(".location-item .location-item__desc")[1].text.strip()
-    print("分類:", kind)  # 分類
-    print("地區:", area)  # 地區
-    print("店名:", name)  # 店名
-    print("網址:", siteurl)  # 網址
-    print("圖片名稱:", img_url)  # 圖片名稱
-    print("緯度:", lat)  # 緯度
-    print("經度:", lng)  # 經度
-    print("電話:", tel)  # 電話
-    print("地址:", addr)  # 地址
-    print("說明:", desc)  # 說明
-    print("營業時間:", working_hours + "\n")  # 營業時間
-
-
-def getpageurl(page, url):
-    global n, totpages
-    html = requests.get(url).text
-    soup = BeautifulSoup(html, "html.parser")
-    print(soup.prettify())  # 把排版後的 html 印出來
-    items = soup.select(
-        ".grid-restaurants__item__inner"
-    )  # 有點 尋找class="grid-restaurants__item__inner"
-    print("第" + str(page) + "頁,共有" + str(len(items)) + "間")
-    for item in items:
-        n += 1
-        print("n=", n)
-        itemurl = item.select(".resto-inner-title a")[0]["href"]  # 網址
-        siteurl = rooturl + itemurl  # 組成完整網址
-        showsite(siteurl)  # 顯示該店資訊
-        if n == 1:
-            totpages = int(
-                soup.find("input", {"class": "form-control"})["data-max_page"]
-            )  # 總頁數
-
-
-"""
-n = 0  # 計算總共有多少家店
-homeurl = "https://guide.michelin.com/tw/taipei/restaurants?max=30&sort=relevance"
-rooturl = "https://guide.michelin.com"
-getpageurl(1, homeurl)  # 首頁
-
-for page in range(2, totpages + 1):  # 第 2~totpages頁
-    print(homeurl)
-    html = requests.get(homeurl).text
-    soup = BeautifulSoup(html, "html.parser")
-    path = soup.find("a", {"class": "page-arrow"})  # 「>」 下一頁按鈕
-    fullurl = path["href"]  # 讀取 href 內容
-    # 以「?」分割，刪除前面字串中的最後一個字元，再加上 page 後，組成完整的路徑
-    url = rooturl + fullurl.split("?")[0][:-1] + str(page) + "?" + fullurl.split("?")[1]
-    getpageurl(page, url)
-
-print("\n總共有", n, "間")
-"""
 print("------------------------------------------------------------")  # 60個
 print("使用 key ST")
 print("------------------------------------------------------------")  # 60個
@@ -4288,6 +4246,7 @@ url = "https://www.books.com.tw/web/sys_saletopb/books/19/?loc=P_0002_021"
 
 html_data = requests.get(url, headers=headers)
 
+# NG 會遇到機器人檢查
 soup = BeautifulSoup(html_data.text, "html.parser")
 print(soup.prettify())  # prettify()這個函數可以將DOM tree以比較美觀的方式印出。
 
@@ -4323,7 +4282,6 @@ for rank, book in enumerate(ranking, 1):
         break
 
 print("Done")
-
 
 print("------------------------------------------------------------")  # 60個
 
@@ -4389,8 +4347,13 @@ kindno = 1  # 計算共有多少分類
 homeurl = "http://www.books.com.tw/web/books_nbtopm_01/?o=5&v=1"
 mode = "?o=5&v=1"  # 顯示模式：直式  排序依：暢銷度
 url = "http://www.books.com.tw/web/books_nbtopm_"
+
+# NG 會遇到機器人檢查
+
 html = requests.get(homeurl).text
 soup = BeautifulSoup(html, "html.parser")
+print(soup.prettify())  # prettify()這個函數可以將DOM tree以比較美觀的方式印出。
+
 # 中文書新書分類，算出共有多少分類
 res = soup.find("div", {"class": "mod_b type02_l001-1 clearfix"})
 """ NG
@@ -4436,48 +4399,6 @@ for _ in list1:  # 資料
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
-from urllib.parse import urljoin
-
-url = "http://www.majortests.com/word-lists/word-list-01.html"
-PTT = "https://wwww.ptt.cc/bbs/movie/index.html"
-
-catalog = ["movie", "NBA", "Gossiping"]
-
-for i in range(1, 5):
-    url = urljoin(url, "world-list-0{0}.html".format(i))
-    print(url)
-print("---------------")  # 15個
-
-for item in catalog:
-    url = urljoin(PTT, "../{0}/index.html".format(item))
-    print(url)
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-print("BeautifulSoup 測試 04")
-
-# PTT C_Chat板每篇文章的標題
-
-url = "https://www.ptt.cc/bbs/C_Chat/index.html"
-
-domain = "{}://{}".format(
-    urllib.parse.urlparse(url).scheme, urllib.parse.urlparse(url).hostname
-)
-print("domain :", domain)
-
-print("url :", url)
-soup = get_soup_from_url(url)
-
-# 發現全部的文章標題都在class="title"的div中
-print("找全部的內容分區元素<div> + 條件")
-titles = soup.find_all("div", class_="title")  # 文章標題
-for title in titles:
-    print("標題 :", title.text.strip())
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
 url = "https://www.ptt.cc/bbs/NBA/index6503.html"
 
 DELETED = BeautifulSoup("<a href='Deleted'>本文已刪除</a>", "lxml").a
@@ -4492,12 +4413,16 @@ if html_data.status_code == requests.codes.ok:
     print("找全部的內容分區元素<div> + 條件")
     tag_divs = soup.find_all("div", class_="r-ent")
     print("共 :", len(tag_divs), "個, 分別是 :")
+    cnt = 0
     for tag in tag_divs:
         tag_a = tag.find("a") or DELETED
         print("網頁 :", tag_a["href"])
         print("標題 :", tag_a.text)
         print("作者 :", tag.find("div", class_="author").string)
         print("---------------")  # 15個
+        cnt += 1
+        if cnt > 5:
+            break
 else:
     print("HTTP請求錯誤..." + url)
 
@@ -6387,10 +6312,8 @@ url 取得網頁的網址
 
 print(soup.prettify())  # 把排版後的 html 印出來
 
-
 # CDA-A6
 # raspberry
-
 
 """ NG
 #從CSV引入數據
@@ -6402,12 +6325,8 @@ print(df)
 df1 = df.set_index(['county'])
 df1.loc['高雄市']
 """
-
-sys.exit()
-
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
-
 
 # 使用代理抓資料
 # 原本是 html = urlopen(htmlname) NG
@@ -6438,3 +6357,101 @@ with open(file, "w+", newline="", encoding="utf-8") as fp:
     writer = csv.writer(fp)
     for word in eng_words:
         writer.writerow(word)
+
+
+siteurl = rooturl + itemurl  # 組成完整網址
+
+
+items = soup.select(
+    ".grid-restaurants__item__inner"
+)  # 有點 尋找class="grid-restaurants__item__inner"
+itemurl = item.select(".resto-inner-title a")[0]["href"]  # 網址
+soup.find("input", {"class": "form-control"})["data-max_page"]
+
+
+# 分類
+kind = soup.select(".content-header-desc__detail")[1].text.strip()
+
+# 區
+area = soup.select(".content-header-desc__detail")[2].text.strip()
+
+item_desc = soup.select(".location-item .location-item__desc")  # 店名、地址
+
+name = item_desc[0].select("p")[0].text  # 店名
+
+# 圖片名稱
+img_url = (
+    soup.find("div", {"class": "images-featured-big-slider"}).get("style").split("'")[1]
+)
+lat = soup.select("#js-location-map")[0]["data-lat"]  # 緯度
+lng = soup.select("#js-location-map")[0]["data-lon"]  # 經度
+
+# 電話
+tel = soup.select(".location-item .location-item__desc")[2].text.strip()
+
+# 地址
+addr = item_desc[0].select("p")[1].text.replace(" ", "").replace("\n", "").strip()
+
+desc = soup.select(".restaurant-desc")[0].text.strip()
+
+# 營業時間
+working_hours = soup.select(".location-item .location-item__desc")[1].text.strip()
+print("分類:", kind)  # 分類
+print("地區:", area)  # 地區
+print("店名:", name)  # 店名
+print("網址:", siteurl)  # 網址
+print("圖片名稱:", img_url)  # 圖片名稱
+print("緯度:", lat)  # 緯度
+print("經度:", lng)  # 經度
+print("電話:", tel)  # 電話
+print("地址:", addr)  # 地址
+print("說明:", desc)  # 說明
+print("營業時間:", working_hours + "\n")  # 營業時間
+
+
+path = soup.find("a", {"class": "page-arrow"})  # 「>」 下一頁按鈕
+fullurl = path["href"]  # 讀取 href 內容
+
+
+url = "https://www.ptt.cc/bbs/C_Chat/index.html"
+
+# domain 由網址找出 根網址
+domain = "{}://{}".format(
+    urllib.parse.urlparse(url).scheme, urllib.parse.urlparse(url).hostname
+)
+print("domain :", domain)
+
+
+# 發現全部的文章標題都在class="title"的div中
+print("找全部的內容分區元素<div> + 條件")
+titles = soup.find_all("div", class_="title")  # 文章標題
+for title in titles:
+    print("標題 :", title.text.strip())
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+"""
+from urllib.parse import urljoin
+
+url = "http://www.majortests.com/word-lists/word-list-01.html"
+PTT = "https://wwww.ptt.cc/bbs/movie/index.html"
+
+catalog = ["movie", "NBA", "Gossiping"]
+
+for i in range(1, 5):
+    print(url)
+    url = urljoin(url, "world-list-0{0}.html".format(i))
+    print(url)
+    print("---------------")  # 15個
+
+print("---------------")  # 15個
+
+for item in catalog:
+    print(PTT)
+    url = urljoin(PTT, "../{0}/index.html".format(item))
+    print(url)
+    print("---------------")  # 15個
+"""
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
