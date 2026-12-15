@@ -30,6 +30,7 @@ import sys
 import time
 import math
 import random
+
 # import datetime
 import numpy as np
 import pandas as pd
@@ -181,7 +182,7 @@ string_html_data = """
 <html>
 </html>
 """
-'''
+
 # 讀取本地檔案
 html_filename = "data/my_html_01.html"
 string_html_data = read_local_html_file(html_filename)
@@ -1770,6 +1771,11 @@ with open(csvfile, "w+", newline="", encoding="big5") as fp:
             lst.append(cell.text.replace("\n", "").replace("\r", "").strip())
         writer.writerow(lst)
 
+
+# for word_entry in wordlist_table.find_all("tr"):
+# new_word.append(word_entry.th.text)
+# new_word.append(word_entry.td.text)
+
 print("------------------------------")  # 30個
 
 
@@ -2693,8 +2699,8 @@ for img in imglist:
     book_url = home + href
     if "BookID" in book_url:
         print("book_url :", book_url)
-    
-print('找新書資料的圖片')
+
+print("找新書資料的圖片")
 print("用select選全部 <td> 的 <a> 的 <img>")
 # 選三層 td a img
 imglist = soup.select("td a img")
@@ -2745,7 +2751,7 @@ print(imglistOk)
 print("---------------")  # 15個
 
 for n in range(len(listBookName)):
-    print("第",n,"筆 :", imglistOk[n])
+    print("第", n, "筆 :", imglistOk[n])
     fp.write("<tr>\n")
     fp.write("<td>%s</td>\n" % (imglistOk[n].split(".")[0]))
     # fp.write('<td><img src="images/%s" width="100"></td>\n' % (imglistOk[n]))
@@ -3107,15 +3113,15 @@ print(type(tables))  # 列出資料型態
 
 # 找到7個表格, 但是只有一個是有用的
 print("tables共 :", len(tables), "個, 分別是 :")
-idx=0
+idx = 0
 for currency in tables:
-    if idx==5:
-        print("第",idx,"個表格")
+    if idx == 5:
+        print("第", idx, "個表格")
         print(type(currency))
         print(len(currency))
         print(currency.head())
         print(currency[3])
-    idx+=1
+    idx += 1
 
 currency = tables[5]  # 讀取特定表格
 
@@ -3137,20 +3143,20 @@ url = "https://www.tiobe.com/tiobe-index/"
 tables = pd.read_html(url, header=0, keep_default_na=False)
 
 print("table共 :", len(tables), "個, 分別是 :")
-idx=1
+idx = 1
 for table in tables:
-    print("第",idx,"個表格")
+    print("第", idx, "個表格")
     print(type(table))
     print(len(table))
     print(table)
-    idx+=1
+    idx += 1
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
 # 分別從HTML和CSV讀取空氣數據資料
 
-#從網站表格引入數據
+# 從網站表格引入數據
 
 # 清新空气--PM2.5和空气质量指数(AQI)实时查询
 # http://www.86pm25.com/
@@ -3158,26 +3164,26 @@ print("------------------------------------------------------------")  # 60個
 # 杭州PM2.5 及 杭州空气质量指数(AQI)
 url = "http://www.86pm25.com/city/hangzhou.html"  # 杭州
 
-tables = pd.read_html(url) # 直接讀取網頁中的表格至df
+tables = pd.read_html(url)  # 直接讀取網頁中的表格至df
 
 print("table共 :", len(tables), "個, 分別是 :")
-idx=1
+idx = 1
 for table in tables:
-    print("第",idx,"個表格")
+    print("第", idx, "個表格")
     print(type(table))
     print(len(table))
     print(table)
-    idx+=1
+    idx += 1
 
-data=tables[0]  # 取出第0個table
+data = tables[0]  # 取出第0個table
 
-print('原始資料')
+print("原始資料")
 print(data)
 
 print("---------------")  # 15個
 
-data.drop(labels=['污染等级'],axis='columns')  # 沒效, 也不是簡體字
-print('刪除不要的東西')
+data.drop(labels=["污染等级"], axis="columns")  # 沒效, 也不是簡體字
+print("刪除不要的東西")
 print(data)
 
 print("------------------------------------------------------------")  # 60個
@@ -3225,13 +3231,13 @@ print(data["queryTime"])
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
-'''
+
 print("BeautifulSoup 測試 43")
 print("將網頁上的資料存成csv檔")
 
 print("新北市不動產仲介經紀商業同業公會網站")
 
-csv_filename = "tmp_新北市仲介aaaaa.csv"
+csv_filename = "tmp_新北市仲介.csv"
 fp = open(csv_filename, "w", encoding="utf-8-sig")
 writer = csv.writer(fp)
 
@@ -3251,22 +3257,8 @@ for i in range(1, N + 1):
 
     print(htmlname)
 
-    # 使用代理抓資料
-    # 原本是 html = urlopen(htmlname) NG
-    # 改用
-    headers = {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/75.0.3770.142 Safari/537.36"
-    }
-    request = urllib.request.Request(htmlname, headers=headers)
-    html = ""
-    response = urllib.request.urlopen(request)
-    html = response.read().decode("utf-8")
-
-    # 以BeautifulSoup的"lxml"模式解析網頁，設定為soup物件
-    # soup = BeautifulSoup(html, "lxml")
-
     soup = get_soup_from_url(htmlname)
-    # print(soup.prettify())  # 把排版後的 html 印出來
+    print(soup.prettify())  # 把排版後的 html 印出來
 
     count = 0
 
@@ -3275,27 +3267,25 @@ for i in range(1, N + 1):
     for single_tr in cc:
         if count == 0:
             cell = single_tr.findAll("th")  # 處理表頭
-            F0 = cell[0].contents
-            F1 = cell[1].contents
-            F2 = cell[2].contents
-            F3 = cell[3].contents
-            F4 = cell[4].contents
-            print(F0, F1, F2, F3, F4)
+            F0 = cell[0].contents  # 公司名稱
+            F1 = cell[1].contents  # 負責人
+            F2 = cell[2].contents  # 會員代表
+            F3 = cell[3].contents  # 公司電話
+            F4 = cell[4].contents  # 公司住址
         else:
             cell = single_tr.findAll("td")  # 處理表格中資料
-            # print(cell)
-            F0 = cell[0].a.string
-            F1 = cell[1].a.string
-            F2 = cell[2].a.string
-            F3 = cell[3].a.string
-            F4 = cell[4].a.string
-            print(F0, F1, F2, F3, F4)
+            F0 = cell[0].a.string  # 公司名稱
+            F1 = cell[1].a.string  # 負責人
+            F2 = cell[2].a.string  # 會員代表
+            F3 = cell[3].a.string  # 公司電話
+            F4 = cell[4].a.string  # 公司住址
 
         data = [[F0, F1, F2, F3, F4]]
+        print(F0, F1, F2, F3, F4)
 
-        if i == 1:
+        if i == 1:  # 第一頁
             writer.writerows(data)  # 逐行寫入csv檔案
-        elif i > 1 and count > 0:
+        elif i > 1 and count > 0:  # 第一頁以後
             writer.writerows(data)  # 逐行寫入csv檔案
 
         count = count + 1
@@ -3306,8 +3296,6 @@ for i in range(1, N + 1):
 fp.close()
 
 print("已存檔 :", csv_filename)
-
-sys.exit()
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -3698,11 +3686,20 @@ print("------------------------------")  # 30個
 list1 = []
 kindno = 1  # 要下載的分類，預設為第1分類：文學小說
 homeurl = "https://www.books.com.tw/web/books_nbtopm_01/?o=5&v=1"
+
 mode = "?o=5&v=1"  # 顯示模式：直式  排序依：暢銷度
 url = "https://www.books.com.tw/web/books_nbtopm_"
 
-soup = get_soup_from_url(homeurl)
+# NG 直接抓資料
+# soup = get_soup_from_url(homeurl)
 
+# NG 會遇到機器人檢查
+html_data = requests.get(homeurl, headers=headers)  # 取得網頁內容
+soup = BeautifulSoup(html_data.text, "html.parser")  # 解析原始碼
+
+print(soup.prettify())  # 把排版後的 html 印出來
+
+""" 無法繼續
 # 中文書新書分類，取得分類資訊
 # res = soup.find("div", {"class": "mod_b type02_l001-1 clearfix"})  # same
 res = soup.find("div", class_="mod_b type02_l001-1 clearfix")
@@ -3714,6 +3711,7 @@ hrefs = res.select("a")  # 選全部的超連結<a>
 kindno = 1  # 要下載的分類，預設為第1分類：文學小說
 
 if 0 < kindno <= len(hrefs):
+    print("cccc")
     kind = hrefs[kindno - 1].text  # 分類名稱
     print("下載的分類編號：{}   分類名稱：{}".format(kindno, kind))
     # 下載指定的分類
@@ -3742,7 +3740,7 @@ if 0 < kindno <= len(hrefs):
         print(item1)
 else:
     print("分類不存在!")
-
+"""
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
@@ -3783,6 +3781,78 @@ if html_data.status_code == requests.codes.ok:
     print("網頁程式碼：%s" % (html_data.text))  # HTML網頁內容
 else:
     print("HTTP請求錯誤..." + url)
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+print("使用UserAgent")
+
+print("使用 fake user agent")
+from fake_useragent import UserAgent
+
+ua = UserAgent()
+
+print(ua.ie)
+print(ua.google)
+print(ua.firefox)
+print(ua.safari)
+print(ua.random)
+
+print("------------------------------")  # 30個
+
+# 不使用 UserAgent 連接 momo 購物網
+
+url = "https://www.momoshop.com.tw/main/Main.jsp"
+html_data = requests.get(url)
+print("HTTP狀態碼 :", html_data.status_code)
+print("網頁程式碼：%s" % (html_data.text))  # HTML網頁內容
+
+print("---------------")  # 15個
+
+# 使用 UserAgent 連接 momo 購物網
+
+from fake_useragent import UserAgent
+
+ua = UserAgent()
+headers = {"user-agent": ua.random}
+
+url = "https://www.momoshop.com.tw/main/Main.jsp"
+html_data = requests.get(url, headers=headers)
+print("HTTP狀態碼 :", html_data.status_code)
+print("網頁程式碼：%s" % (html_data.text))  # HTML網頁內容
+
+print("------------------------------")  # 30個
+
+from fake_useragent import UserAgent
+
+ua = UserAgent()
+
+
+def proxyGenerator():
+    headers = {"user-agent": ua.random}
+    res = requests.get("https://free-proxy-list.net/", headers=headers)
+    soup = BeautifulSoup(res.text, "lxml")
+    proxies_table = soup.find(id="proxylisttable")  # 唯一識別碼(id)
+    proxies = []
+    for row in proxies_table.tbody.find_all("tr"):
+        proxies.append(
+            {
+                "http": "http://"
+                + row.find_all("td")[0].string
+                + ":"
+                + row.find_all("td")[1].string,
+                "https": "https://"
+                + row.find_all("td")[0].string
+                + ":"
+                + row.find_all("td")[1].string,
+            }
+        )
+    return random.choice(proxies)
+
+
+for n in range(5):
+    proxy = proxyGenerator()
+    print(proxy)
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -3872,19 +3942,25 @@ print("------------------------------------------------------------")  # 60個
 
 # xml_parse.py
 
-"""
-政府資料開放平臺 XML格式資料擷取與應用
+# 政府資料開放平臺 XML格式資料擷取與應用
 
-"""
 url = "https://apiservice.mol.gov.tw/OdService/download/A17000000J-000007-yrg"
 
-import urllib.request as ur
 
-""" NG
+"""
+import urllib.request as ur
 with ur.urlopen(url) as response:
     get_xml = response.read()
+"""
 
-data = BeautifulSoup(get_xml, "xml")
+html_data = requests.get(url)  # 取得網頁內容
+html_data.encoding = "utf-8"  # 因為該網頁編碼為 utf-8，加上 .encoding 避免亂碼
+
+# data = BeautifulSoup(html_data.text, "html.parser")  # 轉換成標籤樹
+
+data = BeautifulSoup(html_data.text, "xml")
+print(data.prettify())  # 把排版後的 html 印出來
+
 HandlingUnit = data.find_all("辦理單位")
 ContactPerson = data.find_all("聯絡人")
 DuringTraining = data.find_all("訓練期間")
@@ -3893,6 +3969,7 @@ CourseTitle = data.find_all("課程名稱")
 
 csv_str = ""
 for i in range(0, len(HandlingUnit)):
+    print("AAAAAAA")
     csv_str += "{},{},{},{},{}\n".format(
         HandlingUnit[i].get_text(),
         ContactPerson[i].get_text(),
@@ -3906,98 +3983,6 @@ with open(csv_filename, "w") as fp:
     story = fp.write(csv_str)  # 寫入檔案
 
 print("已存檔 :", csv_filename)
-"""
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-# 目標URL網址
-URL = "http://www.majortests.com/word-lists/word-list-0{0}.html"
-
-
-def generate_urls(url, start_page, end_page):
-    urls = []
-    for page in range(start_page, end_page + 1):
-        urls.append(url.format(page))
-    return urls
-
-
-def get_resource(url):
-    headers = {
-        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"
-        "AppleWebKit/537.36 (KHTML, like Gecko)"
-        "Chrome/63.0.3239.132 Safari/537.36"
-    }
-    return requests.get(url, headers=headers)
-
-
-def parse_html(html_str):
-    return BeautifulSoup(html_str, "lxml")
-
-
-def get_words(soup, file):
-    words = []
-    count = 0
-
-    # print("找全部的標籤 + 條件")
-    for wordlist_table in soup.find_all(class_="wordlist"):
-        count += 1
-        for word_entry in wordlist_table.find_all("tr"):
-            new_word = []
-            new_word.append(file)
-            new_word.append(str(count))
-            new_word.append(word_entry.th.text)
-            new_word.append(word_entry.td.text)
-            words.append(new_word)
-
-    return words
-
-
-def save_to_csv(words, file):
-    with open(file, "w+", newline="", encoding="utf-8") as fp:
-        writer = csv.writer(fp)
-        for word in words:
-            writer.writerow(word)
-
-
-def web_scraping_bot(urls):
-    eng_words = []
-
-    for url in urls:
-        print("抓取網路資料中..., url :", url)
-        file = url.split("/")[-1]
-        # same ? filename = os.path.basename(full_path)  # 從圖片網址取出檔案名
-        # print("抓取: " + file + " 網路資料中...")
-        print("file :", file)
-        html_data = get_resource(url)
-        if html_data.status_code == requests.codes.ok:
-            soup = parse_html(html_data.text)
-            words = get_words(soup, file)
-            eng_words = eng_words + words
-            print("等待5秒鐘...")
-            time.sleep(5)
-        else:
-            print("HTTP請求錯誤...")
-
-    return eng_words
-
-
-urls = generate_urls(URL, 1, 3)
-for url in urls:
-    print(url)
-
-print("---------------")  # 15個
-
-eng_words = web_scraping_bot(urls)
-
-print("---------------")  # 15個
-
-"""
-for item in eng_words:
-    print(item)
-"""
-print("---------------")  # 15個
-
-save_to_csv(eng_words, "tmp_words.csv")
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -4006,6 +3991,7 @@ print("------------------------------------------------------------")  # 60個
 def showsite(siteurl):
     html = requests.get(siteurl).text
     soup = BeautifulSoup(html, "html.parser")
+    print(soup.prettify())  # 把排版後的 html 印出來
 
     # 分類
     kind = soup.select(".content-header-desc__detail")[1].text.strip()
@@ -4053,6 +4039,7 @@ def getpageurl(page, url):
     global n, totpages
     html = requests.get(url).text
     soup = BeautifulSoup(html, "html.parser")
+    print(soup.prettify())  # 把排版後的 html 印出來
     items = soup.select(
         ".grid-restaurants__item__inner"
     )  # 有點 尋找class="grid-restaurants__item__inner"
@@ -4069,8 +4056,7 @@ def getpageurl(page, url):
             )  # 總頁數
 
 
-""" NG
-# 主程式
+"""
 n = 0  # 計算總共有多少家店
 homeurl = "https://guide.michelin.com/tw/taipei/restaurants?max=30&sort=relevance"
 rooturl = "https://guide.michelin.com"
@@ -5438,7 +5424,7 @@ for data in datas:
     imginfo = json.loads(data.get("data-preview"))
     id = imginfo["id"]
     html_data = requests.get(imginfo["staticUrl"])
-    
+
     img_filename = download_foldername + id + ".png"
 
     with open(img_filename, "wb") as fp:
@@ -5852,78 +5838,6 @@ headers = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/80.0.3987.132 Safari/537.36"
 }
 """
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-print("使用UserAgent")
-
-print("使用 fake user agent")
-from fake_useragent import UserAgent
-
-ua = UserAgent()
-
-print(ua.ie)
-print(ua.google)
-print(ua.firefox)
-print(ua.safari)
-print(ua.random)
-
-print("------------------------------")  # 30個
-
-# 不使用 UserAgent 連接 momo 購物網
-
-url = "https://www.momoshop.com.tw/main/Main.jsp"
-html_data = requests.get(url)
-print("HTTP狀態碼 :", html_data.status_code)
-print("網頁程式碼：%s" % (html_data.text))  # HTML網頁內容
-
-print("---------------")  # 15個
-
-# 使用 UserAgent 連接 momo 購物網
-
-from fake_useragent import UserAgent
-
-ua = UserAgent()
-headers = {"user-agent": ua.random}
-
-url = "https://www.momoshop.com.tw/main/Main.jsp"
-html_data = requests.get(url, headers=headers)
-print("HTTP狀態碼 :", html_data.status_code)
-print("網頁程式碼：%s" % (html_data.text))  # HTML網頁內容
-
-print("------------------------------")  # 30個
-
-from fake_useragent import UserAgent
-
-ua = UserAgent()
-
-
-def proxyGenerator():
-    headers = {"user-agent": ua.random}
-    res = requests.get("https://free-proxy-list.net/", headers=headers)
-    soup = BeautifulSoup(res.text, "lxml")
-    proxies_table = soup.find(id="proxylisttable")  # 唯一識別碼(id)
-    proxies = []
-    for row in proxies_table.tbody.find_all("tr"):
-        proxies.append(
-            {
-                "http": "http://"
-                + row.find_all("td")[0].string
-                + ":"
-                + row.find_all("td")[1].string,
-                "https": "https://"
-                + row.find_all("td")[0].string
-                + ":"
-                + row.find_all("td")[1].string,
-            }
-        )
-    return random.choice(proxies)
-
-
-for n in range(5):
-    proxy = proxyGenerator()
-    print(proxy)
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -6494,3 +6408,33 @@ sys.exit()
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
+
+# 使用代理抓資料
+# 原本是 html = urlopen(htmlname) NG
+# 改用
+headers = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/75.0.3770.142 Safari/537.36"
+}
+request = urllib.request.Request(htmlname, headers=headers)
+html = ""
+response = urllib.request.urlopen(request)
+html = response.read().decode("utf-8")
+
+# 以BeautifulSoup的"lxml"模式解析網頁，設定為soup物件
+# soup = BeautifulSoup(html, "lxml")
+
+
+def get_resource(url):
+    headers = {
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"
+        "AppleWebKit/537.36 (KHTML, like Gecko)"
+        "Chrome/63.0.3239.132 Safari/537.36"
+    }
+    return requests.get(url, headers=headers)
+
+
+file = "tmp_words.csv"
+with open(file, "w+", newline="", encoding="utf-8") as fp:
+    writer = csv.writer(fp)
+    for word in eng_words:
+        writer.writerow(word)

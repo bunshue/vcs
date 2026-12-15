@@ -721,55 +721,43 @@ namespace vcs_ImageProcessingNew
 
         //------------------------------------------------------------  # 60個
 
+        string text = "广州街·香港街";
+        Font font = new Font("微軟正黑體", 72, FontStyle.Bold);
+
         private void button4_Click(object sender, EventArgs e)
         {
             //做浮雕效果
 
-            //string filename = @"D:\_git\vcs\_1.data\______test_files1\ims01.bmp";
             string filename = @"D:\_git\vcs\_1.data\______test_files1\__pic\_scenery\ggb6.jpg";
 
             bitmap1 = (Bitmap)Image.FromFile(filename);	//Image.FromFile出來的是Image格式
 
             Graphics g = Graphics.FromImage(bitmap1);
 
-            string text = "广州街·香港街";
+            //------------------------------  # 30個
 
-            Font font = new Font("微軟正黑體", 72, FontStyle.Bold);
+            int x_st = 50;
+            int y_st = 50;
 
             // 左上高光
-            g.DrawString(text, font, Brushes.White, 48, 48);
+            g.DrawString(text, font, Brushes.White, x_st, y_st);
 
             // 右下陰影
-            g.DrawString(text, font, Brushes.Black, 54, 54);
+            g.DrawString(text, font, Brushes.Black, x_st + 6, y_st + 6);
 
             // 主文字
-            g.DrawString(text, font, Brushes.LightGray, 50, 50);
+            g.DrawString(text, font, Brushes.LightGray, x_st + 2, y_st + 2);
 
-            pictureBox1.Image = bitmap1;
-        }
-
-        private void button5_Click(object sender, EventArgs e)
-        {
-            //做浮雕效果2
-
-            //string filename = @"D:\_git\vcs\_1.data\______test_files1\ims01.bmp";
-            string filename = @"D:\_git\vcs\_1.data\______test_files1\__pic\_scenery\ggb6.jpg";
-
-            bitmap1 = (Bitmap)Image.FromFile(filename);	//Image.FromFile出來的是Image格式
-
-            Graphics g = Graphics.FromImage(bitmap1);
+            //------------------------------  # 30個
 
             g.SmoothingMode = SmoothingMode.AntiAlias;
 
             GraphicsPath path = new GraphicsPath();
 
-            path.AddString(
-                "广州街·香港街",
-                new FontFamily("微軟正黑體"),
-                (int)FontStyle.Bold,
-                100,
-                new Point(50, 80),
-                StringFormat.GenericDefault);
+            x_st = 50;
+            y_st = 100;
+
+            path.AddString(text, new FontFamily("微軟正黑體"), (int)FontStyle.Bold, 100, new Point(x_st, y_st), StringFormat.GenericDefault);
 
             // 陰影
             Matrix m = new Matrix();
@@ -786,33 +774,32 @@ namespace vcs_ImageProcessingNew
             // 外框
             g.DrawPath(new Pen(Color.Gray, 2), path);
 
+
+
+            //------------------------------  # 30個
+
             pictureBox1.Image = bitmap1;
         }
 
-        //6060
+        private void button5_Click(object sender, EventArgs e)
+        {
+            //做浮雕效果2
 
-        private void DrawEmbossText(
-    Graphics g,
-    string text,
-    Font font,
-    Point pt)
+        }
+
+        //------------------------------------------------------------  # 60個
+
+        private void DrawEmbossText(Graphics g, string text, Font font, Point pt)
         {
             GraphicsPath path = new GraphicsPath();
 
-            path.AddString(
-                text,
-                font.FontFamily,
-                (int)font.Style,
-                g.DpiY * font.Size / 72f,
-                pt,
-                StringFormat.GenericDefault);
+            path.AddString(text, font.FontFamily, (int)font.Style, g.DpiY * font.Size / 72f, pt, StringFormat.GenericDefault);
 
             //----------------------------------
             // 1. 黑色陰影
             //----------------------------------
 
-            using (GraphicsPath shadow =
-                (GraphicsPath)path.Clone())
+            using (GraphicsPath shadow = (GraphicsPath)path.Clone())
             {
                 Matrix m = new Matrix();
 
@@ -820,8 +807,7 @@ namespace vcs_ImageProcessingNew
 
                 shadow.Transform(m);
 
-                using (Pen p =
-                    new Pen(Color.FromArgb(180, 0, 0, 0), 3))
+                using (Pen p = new Pen(Color.FromArgb(180, 0, 0, 0), 3))
                 {
                     g.DrawPath(p, shadow);
                 }
@@ -831,8 +817,7 @@ namespace vcs_ImageProcessingNew
             // 2. 白色高光
             //----------------------------------
 
-            using (GraphicsPath highlight =
-                (GraphicsPath)path.Clone())
+            using (GraphicsPath highlight = (GraphicsPath)path.Clone())
             {
                 Matrix m = new Matrix();
 
@@ -840,8 +825,7 @@ namespace vcs_ImageProcessingNew
 
                 highlight.Transform(m);
 
-                using (Pen p =
-                    new Pen(Color.FromArgb(220, 255, 255, 255), 3))
+                using (Pen p = new Pen(Color.FromArgb(220, 255, 255, 255), 3))
                 {
                     g.DrawPath(p, highlight);
                 }
@@ -851,8 +835,7 @@ namespace vcs_ImageProcessingNew
             // 3. 保留背景
             //----------------------------------
 
-            using (Pen p =
-                new Pen(Color.FromArgb(200, 60, 60, 60), 1))
+            using (Pen p = new Pen(Color.FromArgb(200, 60, 60, 60), 1))
             {
                 g.DrawPath(p, path);
             }
@@ -862,7 +845,6 @@ namespace vcs_ImageProcessingNew
 
         private void button6_Click(object sender, EventArgs e)
         {
-            //string filename = @"D:\_git\vcs\_1.data\______test_files1\ims01.bmp";
             string filename = @"D:\_git\vcs\_1.data\______test_files1\__pic\_scenery\ggb6.jpg";
 
             bitmap1 = (Bitmap)Image.FromFile(filename);	//Image.FromFile出來的是Image格式
@@ -876,46 +858,39 @@ namespace vcs_ImageProcessingNew
             g.SmoothingMode = SmoothingMode.AntiAlias;
             g.InterpolationMode = InterpolationMode.HighQualityBicubic;
 
-            // 畫背景
+            //------------------------------  # 30個
+
+            // 畫背景圖
             g.DrawImage(bg, this.ClientRectangle);
 
-            DrawEmbossText(
-                g,
-                "广州街·香港街",
-                new Font("微軟正黑體", 90, FontStyle.Bold),
-                new Point(80, 40));
+            int x_st = 50;
+            int y_st = 150;
 
+            DrawEmbossText(g, text, font, new Point(x_st, y_st));
 
+            //------------------------------  # 30個
 
             pictureBox1.Image = bitmap1;
         }
 
-        //6060
+        //------------------------------------------------------------  # 60個
 
         private void DrawMaskedText(Graphics g, Image bg, string text, Font font, Point pt)
         {
             GraphicsPath path = new GraphicsPath();
 
-            path.AddString(
-                text,
-                font.FontFamily,
-                (int)font.Style,
-                g.DpiY * font.Size / 72f,
-                pt,
-                StringFormat.GenericDefault);
+            path.AddString(text, font.FontFamily, (int)font.Style, g.DpiY * font.Size / 72f, pt, StringFormat.GenericDefault);
 
             // 用背景圖填充文字
 
-            using (TextureBrush brush =
-                new TextureBrush(bg))
+            using (TextureBrush brush = new TextureBrush(bg))
             {
                 g.FillPath(brush, path);
             }
 
             // 細邊框
 
-            using (Pen border =
-                new Pen(Color.FromArgb(80, Color.Black), 1))
+            using (Pen border = new Pen(Color.FromArgb(80, Color.Black), 1))
             {
                 g.DrawPath(border, path);
             }
@@ -936,50 +911,33 @@ namespace vcs_ImageProcessingNew
             g.SmoothingMode = SmoothingMode.AntiAlias;
             g.InterpolationMode = InterpolationMode.HighQualityBicubic;
 
-            g.SmoothingMode = SmoothingMode.AntiAlias;
-            g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+            //------------------------------  # 30個
 
             g.DrawImage(bg, this.ClientRectangle);
 
-                    
-            //DrawMaskedText(Graphics g, Bitmap bg, string text, Font font, Point pt)
-            DrawMaskedText(
-                g,
-                bg,
-                "广州街·香港街",
-                new Font("微軟正黑體", 90, FontStyle.Bold),
-                new Point(80, 40));
+            int x_st = 50;
+            int y_st = 200;
+
+            DrawMaskedText(g, bg, text, font, new Point(x_st, y_st));
+
+            //------------------------------  # 30個
 
             pictureBox1.Image = bitmap1;
         }
 
-        //6060
+        //------------------------------------------------------------  # 60個
 
-        private void DrawMaskedText2(
-    Graphics g,
-    Bitmap textureImage,
-    string text,
-    Font font,
-    int x,
-    int y)
+        private void DrawMaskedText2(Graphics g, Bitmap textureImage, string text, Font font, int x, int y)
         {
-            GraphicsPath path =
-                new GraphicsPath();
+            GraphicsPath path = new GraphicsPath();
 
-            path.AddString(
-                text,
-                font.FontFamily,
-                (int)font.Style,
-                g.DpiY * font.Size / 72f,
-                new Point(x, y),
-                StringFormat.GenericDefault);
+            path.AddString(text, font.FontFamily, (int)font.Style, g.DpiY * font.Size / 72f, new Point(x, y), StringFormat.GenericDefault);
 
             //------------------------------------------------
             // 陰影
             //------------------------------------------------
 
-            using (GraphicsPath shadowPath =
-                (GraphicsPath)path.Clone())
+            using (GraphicsPath shadowPath = (GraphicsPath)path.Clone())
             {
                 Matrix m = new Matrix();
 
@@ -987,14 +945,9 @@ namespace vcs_ImageProcessingNew
 
                 shadowPath.Transform(m);
 
-                using (Pen shadowPen =
-                    new Pen(
-                        Color.FromArgb(180, 0, 0, 0),
-                        3))
+                using (Pen shadowPen = new Pen(Color.FromArgb(180, 0, 0, 0), 3))
                 {
-                    g.DrawPath(
-                        shadowPen,
-                        shadowPath);
+                    g.DrawPath(shadowPen, shadowPath);
                 }
             }
 
@@ -1002,8 +955,7 @@ namespace vcs_ImageProcessingNew
             // 高光
             //------------------------------------------------
 
-            using (GraphicsPath lightPath =
-                (GraphicsPath)path.Clone())
+            using (GraphicsPath lightPath = (GraphicsPath)path.Clone())
             {
                 Matrix m = new Matrix();
 
@@ -1011,14 +963,9 @@ namespace vcs_ImageProcessingNew
 
                 lightPath.Transform(m);
 
-                using (Pen lightPen =
-                    new Pen(
-                        Color.FromArgb(220, 255, 255, 255),
-                        2))
+                using (Pen lightPen = new Pen(Color.FromArgb(220, 255, 255, 255), 2))
                 {
-                    g.DrawPath(
-                        lightPen,
-                        lightPath);
+                    g.DrawPath(lightPen, lightPath);
                 }
             }
 
@@ -1026,26 +973,18 @@ namespace vcs_ImageProcessingNew
             // 用背景圖填入文字
             //------------------------------------------------
 
-            using (TextureBrush brush =
-                new TextureBrush(textureImage))
+            using (TextureBrush brush = new TextureBrush(textureImage))
             {
-                g.FillPath(
-                    brush,
-                    path);
+                g.FillPath(brush, path);
             }
 
             //------------------------------------------------
             // 外框
             //------------------------------------------------
 
-            using (Pen borderPen =
-                new Pen(
-                    Color.FromArgb(120, 0, 0, 0),
-                    1))
+            using (Pen borderPen = new Pen(Color.FromArgb(120, 0, 0, 0), 1))
             {
-                g.DrawPath(
-                    borderPen,
-                    path);
+                g.DrawPath(borderPen, path);
             }
         }
 
@@ -1064,22 +1003,17 @@ namespace vcs_ImageProcessingNew
             g.SmoothingMode = SmoothingMode.AntiAlias;
             g.InterpolationMode = InterpolationMode.HighQualityBicubic;
 
+            //------------------------------  # 30個
+
             // 畫背景圖
-            g.DrawImage(
-                backgroundImageFile,
-                this.ClientRectangle);
+            g.DrawImage(backgroundImageFile, this.ClientRectangle);
 
-            DrawMaskedText2(
-                g,
-                backgroundImageFile,
-                "广州街·香港街",
-                new Font("微軟正黑體", 90, FontStyle.Bold),
-                60,
-                30);
+            int x_st = 60;
+            int y_st = 30;
 
+            DrawMaskedText2(g, backgroundImageFile, text, font, x_st, y_st);
 
-
-
+            //------------------------------  # 30個
 
             pictureBox1.Image = backgroundImageFile;
         }
@@ -1141,9 +1075,14 @@ namespace vcs_ImageProcessingNew
             cx += 5;
             cy += 5;
             if (cx > W)
+            {
                 cx = 0;
+            }
+
             if (cy > H)
+            {
                 cy = 0;
+            }
 
             Bitmap bitmap1 = new Bitmap(W, H);
 
