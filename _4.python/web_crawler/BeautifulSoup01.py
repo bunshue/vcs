@@ -1,3 +1,57 @@
+from bs4 import BeautifulSoup
+import requests
+import json
+import time
+import csv
+url = "https://kma.kkbox.com/charts/api/v1/daily?category=390&date=2023-07-18&lang=tc&limit=50&terr=tw&type=newrelease"
+response = requests.get(url)
+
+data = json.loads(response.text) ##JSON 轉 python
+# print(data)
+
+songlist = data['data']['charts']['newrelease']
+
+csv_filename = "tmp_songs-utf-8-sig.csv"
+with open(csv_filename, 'w', newline='', encoding="UTF-8-sig")as csvfile:
+    #create csv.write
+    write = csv.writer(csvfile)
+    write.writerow(["排名","歌名","連結","作者","發行日期"])
+    #write the first row
+    for song in songlist:
+        song_rank = song['rankings']['this_period']
+        song_name = song['song_name']
+        song_url = song['song_url']
+        song_artist = song['artist_name']
+
+        song_timestamp = int(song["release_date"])
+
+        song_date = time.strftime(
+            "%Y-%m-%d",time.localtime(song_timestamp)
+        )
+
+        # print("排名",song_rank)
+        # print("歌名",song_name)
+        # print("連結",song_url)
+        # print("作者",song_artist)
+        # print("發行日期",song_date)
+
+        #透過ajas爬蟲得到的結果寫入
+        write.writerow(
+            [song_rank, song_name, song_url,  song_artist , song_date])
+
+    # # 從歌曲連結取得歌詞
+    # song_response = requests.get(song_url)
+    # soup = BeautifulSoup(song_response.text,"html.parser")
+    # lyric = soup.find('div',{'class':"lyrics"}).text
+    # print("歌詞:", lyric)
+  
+print("------------------------------------------------------------")  # 60個
+
+
+import sys
+sys.exit()
+
+
 """
 Python 測試 BeautifulSoup
 解讀 本地 / 遠端 網頁資料, 都是使用 html.parser 解析器
@@ -171,7 +225,7 @@ if not os.path.exists(download_foldername):
 
 # import shutil
 # shutil.rmtree(download_foldername)
-
+'''
 print("------------------------------------------------------------")  # 60個
 print("讀取本地html ST")
 print("------------------------------------------------------------")  # 60個
@@ -395,13 +449,11 @@ tag_a = soup.find("a")  # 只能找全部的第一個超連結<a>
 print("全部 :", tag_a)
 print("內容 :", tag_a.text)
 
-
 print("找下一個超連結<a>")
 tag_a = soup.find("a")  # 只能找全部的第一個超連結<a>
 print("全部 :", tag_a)
 print("內容 :", tag_a.text)
 print("內容 :", tag_a.string)
-
 
 print("找下一個超連結<a>")
 print(soup.find("a").get_text())  # 輸出第一個 a tag 的內容
@@ -411,10 +463,6 @@ print("找下一個超連結<a>")
 tag_a = soup.find("a")  # 只能找全部的第一個超連結<a>
 print("全部 :", tag_a)
 print("內容 :", tag_a.text)
-
-
-print("---------------")  # 15個
-
 
 print("------------------------------")  # 30個
 # 用find找
@@ -501,14 +549,12 @@ search_pattern = soup.find("h3", id="search_pattern")
 print("共 :", len(search_pattern), "個")
 print(search_pattern)
 
+print("---------------")  # 15個
+
 # 尋找parent和sibling
 
-
-print("---------------")  # 15個
 print(search_pattern.find_previous_sibling())
-print("---------------")  # 15個
 print(search_pattern.find_next_sibling())
-print("---------------")  # 15個
 print(search_pattern.find_parent())
 
 # 用select_one
@@ -634,7 +680,6 @@ for item in tag_div:
 
 print("------------------------------")  # 30個
 
-# 用select選
 # 用select選, 有點 尋找class="xxxxxx"
 
 cc = soup.select(".response")  # 有點 尋找class="response"
@@ -1044,7 +1089,7 @@ for c in cc:
     print("內容 :", c.text)
 
 print("------------------------------")  # 30個
-print("---------------")  # 15個
+
 # 用select_one by class
 # class 定位
 p = soup.select_one("div.section")
@@ -1185,10 +1230,6 @@ print("------------------------------")  # 30個
 
 print("使用屬性向下走訪")
 print(soup.html.head.meta["charset"])
-# 使用div屬性取得第1個<div>標籤
-# print("內容 :", soup.html.body.div.div.p.a.string)
-
-print("------------------------------")  # 30個
 
 print("使用屬性取得所有子標籤")
 tag_div = soup.select("#q2")  # 找到第2題
@@ -1323,10 +1364,13 @@ for element in tag_div.previous_elements:
     if not isinstance(element, NavigableString):
         print(element.name)
 
-print("------------------------------------------------------------")  # 60個
+print("------------------------------")  # 30個
 
 print("走訪下一層HTML標籤")
+# 使用div屬性取得第1個<div>標籤
+
 # print("內容 :", soup.html.body.div.div.p.a.text)
+# print("內容 :", soup.html.body.div.div.p.a.string)
 
 print("------------------------------")  # 30個
 
@@ -1376,10 +1420,12 @@ print("------------------------------")  # 30個
 # 使用文字內容來搜尋標籤
 tag_str = soup.find(string="請問你的")
 print(tag_str)
+
 tag_str = soup.find(string="10")
 print(tag_str)
 print(type(tag_str))  # NavigableString型態
 # print(tag_str.parent.name)  # 父標籤名稱
+
 tag_str = soup.find(string="男 - ")
 print(tag_str)
 
@@ -2532,7 +2578,7 @@ print(contents)
 """
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
-
+'''
 print("BeautifulSoup 測試 15 KKBOX")
 
 # KKBOX華語新歌日榜
@@ -2585,6 +2631,8 @@ for song in song_list:
     cnt += 1
     if cnt == 10:
         break
+
+sys.exit()
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
