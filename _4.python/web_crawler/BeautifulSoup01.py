@@ -1,57 +1,3 @@
-from bs4 import BeautifulSoup
-import requests
-import json
-import time
-import csv
-url = "https://kma.kkbox.com/charts/api/v1/daily?category=390&date=2023-07-18&lang=tc&limit=50&terr=tw&type=newrelease"
-response = requests.get(url)
-
-data = json.loads(response.text) ##JSON 轉 python
-# print(data)
-
-songlist = data['data']['charts']['newrelease']
-
-csv_filename = "tmp_songs-utf-8-sig.csv"
-with open(csv_filename, 'w', newline='', encoding="UTF-8-sig")as csvfile:
-    #create csv.write
-    write = csv.writer(csvfile)
-    write.writerow(["排名","歌名","連結","作者","發行日期"])
-    #write the first row
-    for song in songlist:
-        song_rank = song['rankings']['this_period']
-        song_name = song['song_name']
-        song_url = song['song_url']
-        song_artist = song['artist_name']
-
-        song_timestamp = int(song["release_date"])
-
-        song_date = time.strftime(
-            "%Y-%m-%d",time.localtime(song_timestamp)
-        )
-
-        # print("排名",song_rank)
-        # print("歌名",song_name)
-        # print("連結",song_url)
-        # print("作者",song_artist)
-        # print("發行日期",song_date)
-
-        #透過ajas爬蟲得到的結果寫入
-        write.writerow(
-            [song_rank, song_name, song_url,  song_artist , song_date])
-
-    # # 從歌曲連結取得歌詞
-    # song_response = requests.get(song_url)
-    # soup = BeautifulSoup(song_response.text,"html.parser")
-    # lyric = soup.find('div',{'class':"lyrics"}).text
-    # print("歌詞:", lyric)
-  
-print("------------------------------------------------------------")  # 60個
-
-
-import sys
-sys.exit()
-
-
 """
 Python 測試 BeautifulSoup
 解讀 本地 / 遠端 網頁資料, 都是使用 html.parser 解析器
@@ -225,7 +171,7 @@ if not os.path.exists(download_foldername):
 
 # import shutil
 # shutil.rmtree(download_foldername)
-'''
+
 print("------------------------------------------------------------")  # 60個
 print("讀取本地html ST")
 print("------------------------------------------------------------")  # 60個
@@ -2578,21 +2524,24 @@ print(contents)
 """
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
-'''
+
 print("BeautifulSoup 測試 15 KKBOX")
 
 # KKBOX華語新歌日榜
+
 # 舊版 OK
 url = "https://kma.kkbox.com/charts/api/v1/daily?category=390&lang=tc&limit=50&terr=tw&type=newrelease"
+
 # 新版NG
 # url = "https://kma.kkbox.com/charts/daily/newrelease?cate=390&lang=tc&terr=tw"
 
 # 取得歌曲資訊json檔
 html_data = requests.get(url)
-# print("HTTP狀態碼 :", html_data.status_code)
-# print("網頁程式碼：%s" % (html_data.text))
+print("HTTP狀態碼 :", html_data.status_code)
+print("網頁程式碼：%s" % (html_data.text))
 
 # 將json字串轉為Python的字典型態
+# json 轉 字典
 data = json.loads(html_data.text)
 
 jsonfilename = "tmp_json.json"
@@ -2602,7 +2551,7 @@ with open(jsonfilename, "w") as fp:
 
 song_list = data["data"]["charts"]["newrelease"]
 
-# 印10筆資料
+print("印10筆資料")
 cnt = 0
 # 取得每首歌的排名、曲名、連結、作者、時間
 for song in song_list:
@@ -2614,13 +2563,13 @@ for song in song_list:
     # 從timestamp轉為日期格式
     song_date = time.strftime("%Y-%m-%d", time.localtime(song_timestamp))
 
-    print("排名:", song_rank)
+    print("排名:", song_rank, end="\t\t")
     print("歌名:", song_name)
-    print("作者:", song_artist)
+    print("作者:", song_artist, end="\t")
     print("發行日期:", song_date)
-    print("連結:", song_url)
+    # print("連結:", song_url)
 
-    # 從歌曲連結取得歌詞
+    # 從歌曲連結取得歌詞, 使用 bs4
     # html_data = requests.get(song_url)
     # soup = BeautifulSoup(html_data.text, "html.parser")
     # print("找下一個內容分區元素<div> + 條件")
@@ -2631,8 +2580,6 @@ for song in song_list:
     cnt += 1
     if cnt == 10:
         break
-
-sys.exit()
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -2654,6 +2601,8 @@ context = ssl._create_unverified_context()
 # 給好樂迪的網址建立 Request, 台語點播排行
 url = "https://www.holiday.com.tw/SongInfo/SongList.aspx?st=top&lt=tt"
 req_obj = request.Request(url)
+
+# NG 抓不到資料
 
 song_list = []
 # 發送 request
@@ -2693,6 +2642,8 @@ home = "https://www.drmaster.com.tw/"
 url = "http://www.drmaster.com.tw/Publish_Newbook.asp"  # 博碩文化新書網頁
 html_data = requests.get(url)
 html_data.encoding = "utf-8"
+
+print("網頁程式碼：%s" % (html_data.text))
 
 soup = BeautifulSoup(html_data.text, "html.parser")
 # soup = get_soup_from_url(url) same
@@ -2818,16 +2769,17 @@ print("------------------------------------------------------------")  # 60個
 
 print("BeautifulSoup 測試 24 中央通訊社新聞")
 
-from fake_useragent import UserAgent
-
-ua = UserAgent()
-headers = {"user-agent": ua.random}
-
 url = "https://www.cna.com.tw/news/aopl/201901050192.aspx"  # 加州保齡球館爆槍擊案 警方：3死4傷
 url = "https://www.cna.com.tw/news/ait/202308280292.aspx"  # 繼探月成功後 印度又將發射太陽探測器
 
+from fake_useragent import UserAgent
+ua = UserAgent()
+headers = {"user-agent": ua.random}
+
 # html_data = requests.get(url) NG, 要用 headers
 html_data = requests.get(url, headers=headers)  # 取得網頁內容
+
+print("網頁程式碼：%s" % (html_data.text))
 
 soup = BeautifulSoup(html_data.text, "html.parser")  # 解析原始碼
 print(soup.prettify())  # 把排版後的 html 印出來
@@ -2850,7 +2802,6 @@ print("BeautifulSoup 測試 26")
 url = "https://www.mobile01.com/topiclist.php?f=751"
 
 from fake_useragent import UserAgent
-
 ua = UserAgent()
 headers = {"user-agent": ua.random}
 
@@ -2915,6 +2866,7 @@ for page in range(1, last_page + 1):
             break
     time.sleep(3)
 """
+
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
@@ -2924,6 +2876,9 @@ url = "https://feebee.com.tw/s/?q=raspberry+pi+3"
 url = "https://feebee.com.tw/s/?q=CDA-A6"
 
 html_data = requests.get(url)
+
+print("網頁程式碼：%s" % (html_data.text))
+
 soup = BeautifulSoup(html_data.text.encode("utf-8"), "html.parser")
 print(soup.prettify())  # 把排版後的 html 印出來
 
@@ -2956,6 +2911,9 @@ print("BeautifulSoup 測試 32 中時新聞網 焦點新聞\n")
 
 url = "https://www.chinatimes.com/?chdtv"
 html_data = requests.get(url)
+
+print("網頁程式碼：%s" % (html_data.text))
+
 soup = BeautifulSoup(html_data.text.encode("utf-8"), "html.parser")
 print(soup.prettify())  # 把排版後的 html 印出來
 
@@ -2978,8 +2936,6 @@ for lines in cc:
         if cnt > 4:
             break
 
-print("------------------------------")  # 30個
-
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
@@ -2990,6 +2946,8 @@ url = "https://www.chinatimes.com/realtimenews/?chdtv"  # 中時新聞網
 
 # html_data = requests.get(url)  # same
 html_data = requests.get(url, headers=headers)  # same
+
+print("網頁程式碼：%s" % (html_data.text))
 
 soup = BeautifulSoup(html_data.text.encode("utf-8"), "html.parser")
 print(soup.prettify())  # 把排版後的 html 印出來
@@ -3223,15 +3181,16 @@ for table in tables:
     print(table)
     idx += 1
 
-data = tables[0]  # 取出第0個table
+data = tables[0]  # 取出第0個表格
 
 print("原始資料")
 print(data)
 
 print("---------------")  # 15個
 
-data.drop(labels=["污染等级"], axis="columns")  # 沒效, 也不是簡體字
 print("刪除不要的東西")
+data.drop(labels=["污染等级"], axis="columns")  # 沒效, 也不是簡體字, 英文也不行
+
 print(data)
 
 print("------------------------------------------------------------")  # 60個
@@ -3356,6 +3315,8 @@ url = "https://acg.gamer.com.tw/billboard.php?t=2&p=Android"
 html_data = requests.get(url, headers=headers)
 html_data.encoding = "UTF-8"
 
+print("網頁程式碼：%s" % (html_data.text))
+
 soup = BeautifulSoup(html_data.text, "html.parser")
 print(soup.prettify())  # 把排版後的 html 印出來
 
@@ -3388,6 +3349,8 @@ print("------------------------------------------------------------")  # 60個
 url = "https://acg.gamer.com.tw/billboard.php?t=2&p=iOS"
 html_data = requests.get(url, headers=headers)
 
+print("網頁程式碼：%s" % (html_data.text))
+
 soup = BeautifulSoup(html_data.text, "html.parser")
 print(soup.prettify())  # 把排版後的 html 印出來
 
@@ -3409,10 +3372,13 @@ print("------------------------------------------------------------")  # 60個
 # 加了 headers 也無法讀取
 
 print("BeautifulSoup 測試 46 NG")
+
 # 指定url變數為「Dcard熱門文章」網頁的網址
 url = "https://www.dcard.tw/f"
 # html_data = requests.get(url)
 html_data = requests.get(url, headers=headers)
+
+print("網頁程式碼：%s" % (html_data.text))
 
 soup = BeautifulSoup(html_data.text, "lxml")  # 取得物件
 # soup = get_soup_from_url(url)
@@ -3497,6 +3463,8 @@ headers = {
 # 使用 headers, 可以抓
 html_data = requests.get(url, headers=headers)
 
+print("網頁程式碼：%s" % (html_data.text))
+
 print("HTTP狀態碼 :", html_data.status_code)
 
 if html_data.status_code == 200:
@@ -3559,9 +3527,7 @@ print("網頁程式碼：%s" % (html_data.text))  # HTML網頁內容
 
 # NG print(html_data.json())  # html_data轉成json格式
 
-# soup = BeautifulSoup(html_data.text, "html.parser")  # 使用 html.parser 解析器
-# soup = BeautifulSoup(html_data.text, "html5lib")  # 使用 html5lib 解析器
-soup = BeautifulSoup(html_data.text, "html.parser")
+soup = BeautifulSoup(html_data.text, "html.parser")  # 使用 html.parser 解析器
 
 # 取得所有 class 為 reservoir 的 tag
 reservoir = soup.select(".reservoir")  # 有點 尋找class="reservior"
@@ -3836,9 +3802,10 @@ print("------------------------------------------------------------")  # 60個
 print("使用UserAgent")
 
 print("使用 fake user agent")
-from fake_useragent import UserAgent
 
+from fake_useragent import UserAgent
 ua = UserAgent()
+headers = {"user-agent": ua.random}
 
 print(ua.ie)
 print(ua.google)
@@ -3860,7 +3827,6 @@ print("---------------")  # 15個
 # 使用 UserAgent 連接 momo 購物網
 
 from fake_useragent import UserAgent
-
 ua = UserAgent()
 headers = {"user-agent": ua.random}
 
@@ -3872,12 +3838,10 @@ print("網頁程式碼：%s" % (html_data.text))  # HTML網頁內容
 print("------------------------------")  # 30個
 
 from fake_useragent import UserAgent
-
 ua = UserAgent()
-
+headers = {"user-agent": ua.random}
 
 def proxyGenerator():
-    headers = {"user-agent": ua.random}
     res = requests.get("https://free-proxy-list.net/", headers=headers)
     soup = BeautifulSoup(res.text, "lxml")
     proxies_table = soup.find(id="proxylisttable")  # 唯一識別碼(id)
@@ -3904,18 +3868,6 @@ for n in range(5):
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
-""" 久
-url = "http://www.majortests.com/word-lists/word-list-0{0}.html"
-
-for i in range(1, 10):
-    url = url.format(i) 
-    html_data = requests.get(url)
-    print("HTTP狀態碼 :", html_data.status_code)
-    print("等待5秒鐘... i = ", i)
-    time.sleep(5) 
-"""
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
 
 """ NG
 url = "https://irs.thsrc.com.tw/IMINT/"
@@ -3932,6 +3884,7 @@ headers = {
 # 將自訂表頭加入 GET 請求中
 html_data = requests.get(url, headers=headers)
 print(html_data)
+print("網頁程式碼：%s" % (html_data.text))
 """
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -3988,7 +3941,6 @@ print("已存檔 :", csv_filename)
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
-import json
 import ssl
 import urllib.request
 
@@ -4004,10 +3956,12 @@ context = ssl._create_unverified_context()
 
 with urllib.request.urlopen(url, context=context) as jsondata:
     # 將JSON進行UTF-8的BOM解碼，並把解碼後的資料載入JSON陣列中
+    # json 轉 字典
     data = json.loads(jsondata.read().decode("utf-8-sig"))
 
 print(type(data))
 print(data)
+
 
 """
 <class 'dict'>
@@ -4018,11 +3972,14 @@ print(data)
  'co_8hr': '0.2', 'pm2.5_avg': '5.1', 'pm10_avg': '9', 'so2_avg': '1',
  'longitude': '120.75957', 'latitude': '24.382484', 'siteid': '27'}
 """
+print("共 :", len(data), "個, 分別是 :")
+
 for d in data:
     # print(type(d))
     # print(d)
     print(d["sitename"], " AQI=", d["aqi"], " 狀態=", d["status"])
 
+print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
 # xml_parse.py
@@ -4040,8 +3997,11 @@ with ur.urlopen(url) as response:
     get_xml = response.read()
 """
 
+# 無資料
 html_data = requests.get(url)  # 取得網頁內容
 html_data.encoding = "utf-8"  # 因為該網頁編碼為 utf-8，加上 .encoding 避免亂碼
+
+print("網頁程式碼：%s" % (html_data.text))
 
 # data = BeautifulSoup(html_data.text, "html.parser")  # 轉換成標籤樹
 
@@ -4076,6 +4036,8 @@ with open(csv_filename, "w") as fp:
 
 print("已存檔 :", csv_filename)
 
+sys.exit()
+
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
@@ -4104,8 +4066,6 @@ print("------------------------------------------------------------")  # 60個
 print("example ST")
 print("------------------------------------------------------------")  # 60個
 
-# class_ 的"_"符號是因為class是保留字，所以加上_符號作區別
-
 import urllib.parse
 import html5lib
 
@@ -4119,6 +4079,8 @@ def searchdic(search_word):
 
     print("取得網頁資料 :", url)
     html_data = requests.get(url, headers=headers)  # 用 requests 的 get 方法把網頁抓下來
+
+    print("網頁程式碼：%s" % (html_data.text))
 
     # 檢查 HTTP 回應碼是否為 requests.codes.ok(200)
     if html_data.status_code != requests.codes.ok:
@@ -4294,6 +4256,8 @@ url = "https://www.books.com.tw/web/sys_saletopb/books/19/?loc=P_0002_021"
 
 html_data = requests.get(url, headers=headers)
 
+print("網頁程式碼：%s" % (html_data.text))
+
 # NG 會遇到機器人檢查
 soup = BeautifulSoup(html_data.text, "html.parser")
 print(soup.prettify())  # prettify()這個函數可以將DOM tree以比較美觀的方式印出。
@@ -4332,7 +4296,7 @@ for rank, book in enumerate(ranking, 1):
 print("Done")
 
 print("------------------------------------------------------------")  # 60個
-
+print("------------------------------------------------------------")  # 60個
 
 def showbook(url, kind):
     html = requests.get(url).text
@@ -4453,6 +4417,8 @@ DELETED = BeautifulSoup("<a href='Deleted'>本文已刪除</a>", "lxml").a
 
 html_data = requests.get(url)
 
+print("網頁程式碼：%s" % (html_data.text))
+
 if html_data.status_code == requests.codes.ok:
     html_data.encoding = "utf8"
     soup = BeautifulSoup(html_data.text, "lxml")
@@ -4483,6 +4449,8 @@ print("BeautifulSoup 測試 17 PTT NBA 板")
 
 url = "https://www.ptt.cc/bbs/NBA/index.html"  # PTT NBA 板
 html_data = requests.get(url)  # 用 requests 的 get 方法把網頁抓下來
+
+print("網頁程式碼：%s" % (html_data.text))
 
 soup = BeautifulSoup(html_data.text, "lxml")  # 指定 lxml 作為解析器
 print(soup.prettify())  # 把排版後的 html 印出來
@@ -4622,6 +4590,8 @@ html_data = requests.get(url=url, cookies=cookies)
 html_data = requests.get(url=url)
 html_data.encoding = "utf8"
 html_data.encoding = "utf-8"  # 避免中文亂碼
+
+print("網頁程式碼：%s" % (html_data.text))
 
 soup = BeautifulSoup(html_data.text, "lxml")
 
@@ -5043,6 +5013,8 @@ session.post(
 # html_data = requests.get(url)  #直接抓, 抓不到資料, 因為有擋
 html_data = session.get(url)
 
+print("網頁程式碼：%s" % (html_data.text))
+
 soup = BeautifulSoup(html_data.text, "html.parser")
 
 print("用select選全部標題<title>")
@@ -5282,6 +5254,8 @@ url = "https://mis.twse.com.tw/stock/index?lang=zhHant"
 html_data = requests.get(url)
 html_data.encoding = "utf8"
 
+print("網頁程式碼：%s" % (html_data.text))
+
 soup = BeautifulSoup(html_data.text, "lxml")
 
 img = soup.find("img")
@@ -5294,6 +5268,8 @@ url = url + str(match.group())
 print(url)
 
 html_data = requests.get(url, stream=True)
+
+print("網頁程式碼：%s" % (html_data.text))
 
 if html_data.status_code == 200:
     path = "tmp_logoaaaaaa.png"
@@ -5310,6 +5286,8 @@ url = "http://www.google.com.tw"
 html_data = requests.get(url)
 html_data.encoding = "utf8"
 
+print("網頁程式碼：%s" % (html_data.text))
+
 soup = BeautifulSoup(html_data.text, "lxml")
 img = soup.find("img")
 
@@ -5318,6 +5296,8 @@ img_url = img["src"]  # = img.get("src")
 print("網址 :", img_url)
 
 html_data = requests.get(url + img_url, stream=True)
+
+print("網頁程式碼：%s" % (html_data.text))
 
 if html_data.status_code == 200:
     path = "tmp_logo2222.png"
@@ -5345,6 +5325,7 @@ print("共 :", len(datas), "個, 分別是 :")
 
 for data in datas:
     # 將字串資料轉換為字典
+    # json 轉 字典
     imginfo = json.loads(data.get("data-preview"))
     id = imginfo["id"]
     html_data = requests.get(imginfo["staticUrl"])  # 載入圖片
@@ -5394,6 +5375,7 @@ datas = soup.find_all("li", {"class": "mdCMN09Li FnStickerPreviewItem"})
 print("共 :", len(datas), "個, 分別是 :")
 
 for data in datas:
+    # json 轉 字典
     imginfo = json.loads(data.get("data-preview"))
     id = imginfo["id"]
     html_data = requests.get(imginfo["staticUrl"])
@@ -5802,6 +5784,9 @@ url = "https://movies.yahoo.com.tw/movie_intheaters.html/?page=1"
 
 # 固定換法
 html_data = requests.get(url)
+
+print("網頁程式碼：%s" % (html_data.text))
+
 soup = BeautifulSoup(html_data.text, "lxml")  # 傳回soup物件可解析網頁
 # 換成
 soup = get_soup_from_url(url)
@@ -5818,6 +5803,8 @@ print("------------------------------------------------------------")  # 60個
 print("BeautifulSoup 測試 58")
 url = "https://tw.stock.yahoo.com/quote/2330"  # 台積電 Yahoo 股市網址
 html_data = requests.get(url)  # 取得網頁內容
+
+print("網頁程式碼：%s" % (html_data.text))
 
 soup = BeautifulSoup(html_data.text, "html.parser")  # 轉換內容
 
@@ -5991,6 +5978,8 @@ url = "https://www.ptt.cc/bbs/Beauty/M.1638380033.A.7C7.html"
 html_data = requests.get(url=url, cookies=cookies)
 # html_data = requests.get(url=url)
 
+print("網頁程式碼：%s" % (html_data.text))
+
 soup = BeautifulSoup(html_data.text, "html.parser")
 
 
@@ -6149,6 +6138,8 @@ headers = {
 }
 
 html_data = requests.get(url, headers=headers)
+
+print("網頁程式碼：%s" % (html_data.text))
 
 soup = BeautifulSoup(html_data.text, "html.parser")
 print(soup.prettify())  # 把排版後的 html 印出來
@@ -6503,3 +6494,9 @@ for item in catalog:
 """
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
+
+# soup = BeautifulSoup(html_data.text, "html5lib")  # 使用 html5lib 解析器
+
+
+# class_ 的"_"符號是因為class是保留字，所以加上_符號作區別
+
