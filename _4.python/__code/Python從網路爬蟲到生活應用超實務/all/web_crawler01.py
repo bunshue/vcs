@@ -999,167 +999,6 @@ with open(csvfile, "w+", newline="", encoding="big5") as fp:
             lst.append(cell.text.replace("\n", "").replace("\r", ""))
         writer.writerow(lst)
 
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-"""
-MOPS公開資訊觀測站
-https://mops.twse.com.tw/mops/web/index
-"""
-
-from fake_useragent import UserAgent
-from io import StringIO
-
-
-# df = get_monthly_report(0, 109, 1)
-
-def get_monthly_report(s_type, year, month, delay=5):
-    print("type :", s_type)
-    print("年 :", year)
-    print("月 :", month)
-    if year > 1990:
-        year -= 1911
-    URL = "https://mops.twse.com.tw/nas/t21/{}/"
-    print(URL)
-    stock_type = ["sii", "otc", "rotc"]
-    URL = URL.format(stock_type[s_type])
-    url = URL + "t21sc03_{0}_{1}.html".format(str(year), str(month))
-    ua = UserAgent()
-    user_agent = ua.random
-    headers = {"User-Agent": user_agent}
-    print(url)
-    r = requests.get(url, headers=headers)
-    r.encoding = "big5"
-    dfs = pd.read_html(StringIO(r.text), encoding="big5")
-    items = []
-    for item in dfs:
-        if item.shape[1] <= 11 and item.shape[1] >= 10:
-            items.append(item)
-    df = pd.concat(items)
-    if "levels" in dir(df.columns):
-        df.columns = df.columns.get_level_values(1)
-    df["當月營收"] = pd.to_numeric(df["當月營收"], "coerce")
-    df = df[~df["當月營收"].isnull()]
-    df = df[df["公司代號"] != "合計"]
-    time.sleep(delay)
-
-    return df
-
-
-df = get_monthly_report(0, 109, 1)
-print(df.shape)
-print(df.head())
-
-
-sys.exit()
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-import datetime
-
-# from monthlyReport import get_monthly_report
-
-data = []
-now = datetime.datetime.now()
-year = now.year
-month = now.month - 1
-if month == 0:
-    month = 12
-    year -= 1
-
-for i in range(12):
-    print("爬取月營收的月份: ", year, "/", month)
-    try:
-        key = "%d-%d-01" % (year, month)
-        m_df = get_monthly_report(0, year, month)
-        m_df.index = m_df["公司代號"]
-        item_df = pd.DataFrame({key: m_df["當月營收"]}).transpose()
-        data.append(item_df)
-    except Exception:
-        print("錯誤: 月營收資料爬取錯誤...")
-    month -= 1
-    if month == 0:
-        month = 12
-        year -= 1
-    time.sleep(10)
-
-df = pd.concat(data)
-df.index = pd.to_datetime(df.index)
-df = df.sort_index()
-print(df.head())
-df.to_csv("tmp_monthlysales.csv")
-
-print("------------------------------")  # 30個
-
-df = pd.read_csv("tmp_monthlysales.csv", index_col=0)
-df.index = pd.to_datetime(df.index)
-print(df["2330"])
-df["2330"].plot(kind="line", title="台積電月營收")
-
-print("------------------------------")  # 30個
-
-df = pd.read_csv("tmp_monthlysales.csv", index_col=0)
-df.index = pd.to_datetime(df.index)
-tsmc = df["2330"]
-print(tsmc / tsmc.shift() - 1)
-(tsmc / tsmc.shift() - 1).plot(kind="line", title="台積電營收成長率")
-
-print("------------------------------")  # 30個
-
-df = pd.read_csv("tmp_monthlysales.csv", index_col=0)
-df.index = pd.to_datetime(df.index)
-
-df1 = df.iloc[-3:].mean() > df.iloc[-12:].mean()
-print(df1[df1 == True].index)
-print("------------------------------")
-df2 = df.rolling(window=3, min_periods=2).mean()
-df2 = (df2 > df2.shift()).iloc[-6:].sum()
-print(df2[df2 == 6].head())
-print("------------------------------")
-df3 = df.iloc[-1] == df.iloc[-12:].max()
-print(df3[df3 == True].index)
-print("------------------------------")
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-"""
-公開資訊觀測站
-https://mops.twse.com.tw/mops/web/index
-"""
-
-from fake_useragent import UserAgent
-from io import StringIO
-
-
-def get_monthly_report(s_type, year, month, delay=5):
-    if year > 1990:
-        year -= 1911
-    URL = "https://mops.twse.com.tw/nas/t21/{}/"
-    stock_type = ["sii", "otc", "rotc"]
-    URL = URL.format(stock_type[s_type])
-    url = URL + "t21sc03_{0}_{1}.html".format(str(year), str(month))
-    ua = UserAgent()
-    user_agent = ua.random
-    headers = {"User-Agent": user_agent}
-    r = requests.get(url, headers=headers)
-    r.encoding = "big5"
-    dfs = pd.read_html(StringIO(r.text), encoding="big5")
-    items = []
-    for item in dfs:
-        if item.shape[1] <= 11 and item.shape[1] >= 10:
-            items.append(item)
-    df = pd.concat(items)
-    if "levels" in dir(df.columns):
-        df.columns = df.columns.get_level_values(1)
-    df["當月營收"] = pd.to_numeric(df["當月營收"], "coerce")
-    df = df[~df["當月營收"].isnull()]
-    df = df[df["公司代號"] != "合計"]
-    time.sleep(delay)
-
-    return df
-
-
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
@@ -1526,14 +1365,16 @@ print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
 
+
 print("------------------------------------------------------------")  # 60個
 print("作業完成")
 print("------------------------------------------------------------")  # 60個
 sys.exit()
 
+# 6060
 print("------------------------------------------------------------")  # 60個
-
-print("------------------------------------------------------------")  # 60個
-
-
+# 3030
+print("------------------------------")  # 30個
+# 1515
+print("---------------")  # 15個
 

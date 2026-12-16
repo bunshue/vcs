@@ -5610,8 +5610,7 @@ request_url = base_url + query_parameter + zipcode
 
 request_url
 
-requests.get(request_url).json()
-
+requests.get(request_url).json()  # html_data轉成json格式
 
 # 有這樣的 API 啊，網址是：https://zipcloud.ibsnet.co.jp/doc/api，請幫我寫出來
 
@@ -5630,7 +5629,7 @@ html_data = requests.get(api_endpoint)
 # 檢查回應狀態
 if html_data.status_code == 200:
     # 解析回應內容
-    data = html_data.json()
+    data = html_data.json()  # html_data轉成json格式
 
     # 驗證 API 回應狀態
     if data["status"] == 200:
@@ -5672,7 +5671,7 @@ html_data = requests.get(api_endpoint, params=params)
 # 檢查回應狀態
 if html_data.status_code == 200:
     # 解析回應內容
-    data = html_data.json()
+    data = html_data.json()  # html_data轉成json格式
 
     # 印出郵遞區域
     print(data["area"])
@@ -5683,10 +5682,10 @@ else:
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
-"""
 api_url = "https://collectionapi.metmuseum.org/public/collection/v1/objects"
 html_data = requests.get(api_url)
-response_dict = html_data.json()
+
+response_dict = html_data.json()  # html_data轉成json格式
 
 response_dict.keys()
 response_dict["total"]
@@ -5696,10 +5695,9 @@ get_object_url = (
 )
 
 html_data = requests.get(get_object_url)
-html_data.json()["objectURL"]
-html_data.json()["title"]
-html_data.json()["primaryImageSmall"]
-"""
+html_data.json()["objectURL"]  # html_data轉成json格式
+html_data.json()["title"]  # html_data轉成json格式
+html_data.json()["primaryImageSmall"]  # html_data轉成json格式
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
