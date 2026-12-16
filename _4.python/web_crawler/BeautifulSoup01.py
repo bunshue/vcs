@@ -2584,6 +2584,72 @@ for song in song_list:
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
+print("BeautifulSoup 測試 15 KKBOX by esther")
+
+url = "https://kma.kkbox.com/charts/api/v1/daily?category=390&date=2023-07-18&lang=tc&limit=50&terr=tw&type=newrelease"
+response = requests.get(url)
+
+data = json.loads(response.text)  ##JSON 轉 python
+# print(data)
+
+songlist = data["data"]["charts"]["newrelease"]
+
+csv_filename = "tmp_songs-utf-8-sig.csv"
+with open(csv_filename, "w", newline="", encoding="UTF-8-sig") as csvfile:
+    # create csv.write
+    write = csv.writer(csvfile)
+    write.writerow(["排名", "歌名", "連結", "作者", "發行日期"])
+    # write the first row
+    for song in songlist:
+        song_rank = song["rankings"]["this_period"]
+        song_name = song["song_name"]
+        song_url = song["song_url"]
+        song_artist = song["artist_name"]
+
+        song_timestamp = int(song["release_date"])
+
+        song_date = time.strftime("%Y-%m-%d", time.localtime(song_timestamp))
+
+        # print("排名",song_rank)
+        # print("歌名",song_name)
+        # print("連結",song_url)
+        # print("作者",song_artist)
+        # print("發行日期",song_date)
+
+        # 透過ajas爬蟲得到的結果寫入
+        write.writerow([song_rank, song_name, song_url, song_artist, song_date])
+
+    # # 從歌曲連結取得歌詞
+    # song_response = requests.get(song_url)
+    # soup = BeautifulSoup(song_response.text,"html.parser")
+    # lyric = soup.find('div',{'class':"lyrics"}).text
+    # print("歌詞:", lyric)
+
+print("------------------------------------------------------------")  # 60個
+
+url = "https://kma.kkbox.com/charts/daily/newrelease?cate=390&lang=tc&terr=tw#"
+response = requests.get(url)
+
+soup = BeautifulSoup(response.text, "html.parser")
+print(soup.prettify())
+
+"""
+## newrelease on the web, which is in f12>Network>newrelease,is like url of web.it shows nothing at preview,and it just an empty shell,so it cannot fetch data from the server 
+## where is the data?
+# http is designed to transfer information between networked devices and provides a framework for client/server communication.
+#http request contains the HTTP method (mostly get),target url, http request headers,and additional url parameters.
+# http response includes information on the request's status (200),the requested content (html,JSON,image...) and optional http headers on how to interpret this content.
+
+AJAX 爬蟲
+kkbox give us an empty shell of html framework,and they fill data by js.
+
+#要找到傳遞資料的api
+daily?category=.... >preview 
+裡面有我們要抓的資料(歌手、歌名、日期等等)
+"""
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
 print("BeautifulSoup 測試 16 好樂迪")
 
 # 好樂迪 K歌排行
@@ -2791,9 +2857,74 @@ print("共 :", len(article), "個, 分別是 :")
 cnt = 0
 for aa in article:
     print("aa :", aa)
+    print("---------------")  # 15個
     cnt += 1
     if cnt > 4:
         break
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+print("iT邦幫忙 技術文章 熱門")
+
+url = "https://ithelp.ithome.com.tw/articles?tab=hot"
+
+response = requests.get(
+    url,
+    headers={
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36"
+    },
+)
+
+# print(response.text)
+
+soup = BeautifulSoup(response.text, "html.parser")
+print(soup.prettify())  # 把排版後的 html 印出來
+
+# 找 h3 下 class="qa-list__title" 裡面的<a>
+# <h3 class="qa-list__title">
+# <a class="qa-list__title-link" href="https://ithelp.ithome.com.tw/articles/10425484">
+# 當我們還在爭論 AI 會不會寫程式，有些開發者的產出已成長 10 倍</a></h3>
+cc = soup.select("h3.qa-list__title a")
+print("共 :", len(cc), "個, 分別是 :")
+for d in cc:
+    print("標題 :", d.text)
+    print("連結 :", d["href"])  # 取<a>標籤中的href : d["href"]
+    print("---------------")  # 15個
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+# use 「request」 to ask request for certain url，傳送需求，需要對方同意才可以繼續使用該url
+# User-Agent(使用者代理)，讓網站認為你是真人
+
+print("iT邦幫忙 鐵人賽, 抓不到資料")
+
+url = "https://ithelp.ithome.com.tw/m/users/20138060/ironman/3885"
+
+response = requests.get(
+    url,
+    headers={
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36"
+    },
+)
+
+# 資料爬取 要取得網站上的甚麼資料，利用html.parseer(HTML解析器)來解析網站，再來因為我們要取得的是文章標題，所以形式是text。程式碼如下:
+soup = BeautifulSoup(response.text, "html.parser")
+print(soup.prettify())  # 把排版後的 html 印出來
+
+print(soup.title)
+# print(soup.head)
+print(soup.head.title)
+print(soup.head.title.string)
+print(soup.select("body.h3"))
+print(soup.find_all("href"))
+
+cc = soup.select("h3")
+print("共 :", len(cc), "個, 分別是 :")
+for d in cc:
+    print(d["href"], d.text)
+    print("---------------")  # 15個
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -2855,6 +2986,7 @@ for page in range(1, last_page + 1):
     current_url = url_pattern.format(page)
     html_data = requests.get(current_url, headers=headers)
     soup = BeautifulSoup(html_data.text, "html.parser")
+    # print(soup.prettify())  # 把排版後的 html 印出來
     print("找全部的內容分區元素<div> + 條件")
     titles = soup.find_all("div", class_="c-listTableTd__title")
     cnt = 0
@@ -2969,6 +3101,7 @@ for url in urls:  # 逐一取得新聞
     print("url :", url)
     html_data = requests.get(url)
     soup = BeautifulSoup(html_data.text, "html.parser")
+    # print(soup.prettify())  # 把排版後的 html 印出來
     # <h1 class="article-title">陸93閱兵後民調變了！近6成支持交流避戰、僅4成信美軍會出兵</h1>
     print("找全部的標題<h1>")
     all_links = soup.find_all("h1")  # 取得 全部 <a></a>
@@ -3198,8 +3331,6 @@ print(data)
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
-import requests
-
 """
 臺灣證券交易所 取得股票資料
 1. 先到首頁 F12→Network→Fetch/XHR→找到API網址→直接抓API
@@ -3414,6 +3545,7 @@ html_filename = "data/Martin Luther King Jr.'s 1962 Speech.html"
 string_html_data = read_local_html_file(html_filename)
 
 soup = BeautifulSoup(string_html_data, "html.parser")
+# print(soup.prettify())  # 把排版後的 html 印出來
 
 cc = soup.find_all("p")
 
@@ -3530,6 +3662,7 @@ print("網頁程式碼：%s" % (html_data.text))  # HTML網頁內容
 # NG print(html_data.json())  # html_data轉成json格式
 
 soup = BeautifulSoup(html_data.text, "html.parser")  # 使用 html.parser 解析器
+# print(soup.prettify())  # 把排版後的 html 印出來
 
 # 取得所有 class 為 reservoir 的 tag
 reservoir = soup.select(".reservoir")  # 有點 尋找class="reservior"
@@ -3711,8 +3844,8 @@ url = "https://www.books.com.tw/web/books_nbtopm_"
 
 # NG 會遇到機器人檢查
 html_data = requests.get(homeurl, headers=headers)  # 取得網頁內容
-soup = BeautifulSoup(html_data.text, "html.parser")  # 解析原始碼
 
+soup = BeautifulSoup(html_data.text, "html.parser")  # 解析原始碼
 print(soup.prettify())  # 把排版後的 html 印出來
 
 """ 無法繼續
@@ -6140,10 +6273,7 @@ print("------------------------------------------------------------")  # 60個
 
 print("------------------------------")  # 30個
 
-
 #  下載雅虎/譯典通 的英文字念法
-
-import requests
 
 word = "elephant"
 
@@ -6165,10 +6295,6 @@ else:
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
-
-import re
-import requests
-from bs4 import BeautifulSoup
 
 word = "elephant"  # 欲查詢的單字
 
@@ -6257,8 +6383,7 @@ unique_list = list(set(link_list) - set(exist_url))
 # 對於有屬性值的節點，就用get("屬性")或類似字典的方式["屬性"]取得屬性值。
 # 取得<img>標籤中的src屬性值：
 
-
-import requests
+print("------------------------------------------------------------")  # 60個
 
 url = "https://mis.twse.com.tw/stock/assets/index-DiSnUU2W.js"
 
@@ -6539,3 +6664,16 @@ print("------------------------------------------------------------")  # 60個
 
 
 # class_ 的"_"符號是因為class是保留字，所以加上_符號作區別
+
+
+# 靜態爬蟲 套件 bs4 (BeautifulSoup4)
+# 需要對HTTP 做出請求的庫，叫做request
+
+
+folder_path = f"./tmp_download_folder/{input_image}/"  # 資料夾路徑
+img_name = folder_path + f"{n}.jpg"  # 檔案名稱命名規則制定
+
+r = requests.get(a)
+os.makedirs(folder_path, exist_ok=True)  # 創建 folder_path 這個變數當中的資料路徑的資料夾，並且卻仁存在
+with open(img_name, "wb") as f:  # 打開檔案名(img_name)，透過二進制寫入(wb)，
+    f.write(r.content)  # 寫入r讀到的所有資料(request.get(a))

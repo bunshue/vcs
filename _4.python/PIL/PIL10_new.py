@@ -501,6 +501,74 @@ new_image = PIL.ImageEnhance.Contrast(image).enhance(1.2)
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
+filename1 = "D:/_git/vcs/_4.python/_data/elephant.jpg"
+filename2 = "D:/_git/vcs/_4.python/_data/picture1.jpg"
+
+from PIL import Image
+
+# 合成照片
+
+imageA = Image.open(filename1)
+
+imageB = Image.open(filename2)
+imageB = imageB.convert("RGBA")
+widthB, heightB = imageB.size
+
+newimageB = imageB.resize((int(widthB * 0.2), int(heightB * 0.2)), Image.LANCZOS)
+
+resultPicture = Image.new("RGBA", imageA.size, (0, 0, 0, 0))
+
+resultPicture.paste(imageA, (0, 0))
+resultPicture.paste(newimageB, (0, 0), newimageB)
+
+img_name = f"tmp_combine.png"
+resultPicture.save(img_name)
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+from PIL import Image
+from PIL import ImageDraw
+from PIL import ImageFont
+
+filename = "D:/_git/vcs/_4.python/_data/picture1.jpg"
+
+img = Image.open(filename)
+
+# img.show()
+
+# 旋轉90度
+# newImg = img.rotate(90)
+
+# 模式轉換
+# black or white [0,1]
+# newImg = img.convert('1')
+# black white gray
+# newImg = img.convert('L')
+# rgba
+# newImg = img.convert("RGB")
+# cmyk 印刷全彩
+# newImg = img.convert("CMYK")
+
+# 更改圖片尺寸(長寬)
+# newImg = img.resize((500,1000),Image.LANCZOS)
+
+# 嵌字，在照片加上文字
+draw = ImageDraw.Draw(img)
+font = ImageFont.truetype("Candara.ttf", 150)
+color = "red"
+text = "Write Some Message"
+
+draw.text((50, 10), text, fill=color, font=font)
+
+# newImg.show(draw.text)
+
+img_name = f"tmp_draw_text.jpg"
+# newImg.save(img_name)
+img.save(img_name)
+
+# newImg.save(img_name,"jpg")
+
 
 print("------------------------------------------------------------")  # 60個
 print("作業完成")

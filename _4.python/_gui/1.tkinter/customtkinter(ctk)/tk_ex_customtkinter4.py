@@ -11,6 +11,7 @@ from PIL import ImageTk, Image
 
 import customtkinter as ctk
 
+
 def stretch_image(event):
     global resized_tk
 
@@ -135,8 +136,4 @@ print("作業完成")
 print("------------------------------------------------------------")  # 60個
 
 
-
 print("------------------------------------------------------------")  # 60個
-
-
-

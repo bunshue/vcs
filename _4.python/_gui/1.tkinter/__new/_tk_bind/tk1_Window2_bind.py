@@ -12,187 +12,213 @@ window = tk.Tk()
 window.geometry("600x800")
 window.title("綁定鍵盤滑鼠事件 Window")
 
+
 def mouseDoubleClick1(event):
-    print('雙擊左鍵', end = ' ')
+    print("雙擊左鍵", end=" ")
+
 
 def mouseDoubleClick2(event):
-    print('雙擊中鍵', end = ' ')
+    print("雙擊中鍵", end=" ")
+
 
 def mouseDoubleClick3(event):
-    print('雙擊右鍵', end = ' ')
+    print("雙擊右鍵", end=" ")
+
 
 def mouseDoubleClick4(event):
-    print('?????', end = ' ')
+    print("?????", end=" ")
+
 
 def mouse_down1(event):
-    print('你按了滑鼠左鍵', end = ' ')
+    print("你按了滑鼠左鍵", end=" ")
     """
     print("在控件位置 : ", event.x, event.y, end = ' ')
     print("視窗位置 : ", event.x_root, event.y_root, end = ' ')
     print("按鍵 : ", event.num, end = ' ')
     """
+
+
 def mouse_down2(event):
-    print('你按了滑鼠中鍵', end = ' ')
-    
+    print("你按了滑鼠中鍵", end=" ")
+
+
 def mouse_down3(event):
-    print('你按了滑鼠右鍵', end = ' ')
+    print("你按了滑鼠右鍵", end=" ")
+
 
 def mouse_down4(event):
-    print('上一頁', end = ' ')
-    
+    print("上一頁", end=" ")
+
+
 def mouse_down5(event):
-    print('下一頁', end = ' ')
+    print("下一頁", end=" ")
+
 
 def mouse_move1(event):
-    print('m1', end = ' ')
+    print("m1", end=" ")
+
 
 def mouse_move2(event):
-    print('m2', end = ' ')
+    print("m2", end=" ")
+
 
 def mouse_move3(event):
-    print('m3', end = ' ')
+    print("m3", end=" ")
+
 
 def mouse_move4(event):
-    print('m4', end = ' ')
+    print("m4", end=" ")
+
 
 def mouse_move5(event):
-    print('m5', end = ' ')
+    print("m5", end=" ")
+
 
 def mouse_up1(event):
-    print('up1', end = ' ')
+    print("up1", end=" ")
+
 
 def mouse_up2(event):
-    print('up2', end = ' ')
+    print("up2", end=" ")
+
 
 def mouse_up3(event):
-    print('up3', end = ' ')
+    print("up3", end=" ")
+
 
 def mouse_up4(event):
-    print('up4', end = ' ')
+    print("up4", end=" ")
+
 
 def mouse_up5(event):
-    print('up5', end = ' ')
+    print("up5", end=" ")
 
-def mouse_motion(event):             # Mouse移動
-    #print(f'x: {event.x} y: {event.y}')
-    #print('滑鼠位置: (%s, %s)' % (event.x, event.y), end = ' ')
-    window.title('滑鼠位置: (%s, %s)' % (event.x, event.y))
+
+def mouse_motion(event):  # Mouse移動
+    # print(f'x: {event.x} y: {event.y}')
+    # print('滑鼠位置: (%s, %s)' % (event.x, event.y), end = ' ')
+    window.title("滑鼠位置: (%s, %s)" % (event.x, event.y))
     x = event.x
     y = event.y
-    message = "滑鼠位置 : x:{}, y:{}".format(x,y)
+    message = "滑鼠位置 : x:{}, y:{}".format(x, y)
     mouse_position.set(message)
+
 
 def mouse_wheel_event(event):
     if event.delta > 0:
-        print('上', end = ' ')
+        print("上", end=" ")
     else:
-        print('下', end = ' ')
+        print("下", end=" ")
+
 
 def processKeyEvent(event):
-    print("keysym? ", event.keysym, end = ' ')
-    print("char? ", event.char, end = ' ')
+    print("keysym? ", event.keysym, end=" ")
+    print("char? ", event.char, end=" ")
     print("keycode? ", event.keycode)
 
-#Mouse Double Click
-window.bind("<Double-1>", mouseDoubleClick1)    #雙擊左鍵
-window.bind("<Double-2>", mouseDoubleClick2)    #雙擊中鍵
-window.bind("<Double-3>", mouseDoubleClick3)    #雙擊右鍵
-window.bind("<Double-4>", mouseDoubleClick4)    #unknown
 
-#Mouse Down
-window.bind("<Button-1>", mouse_down1)  #滑鼠左鍵 單擊
-window.bind("<Button-2>", mouse_down2)  #滑鼠中鍵 單擊
-window.bind("<Button-3>", mouse_down3)  #滑鼠右鍵 單擊
-window.bind("<Button-4>", mouse_down4)  #滑鼠上一頁 單擊
-window.bind("<Button-5>", mouse_down5)  #滑鼠下一頁 單擊
+# Mouse Double Click
+window.bind("<Double-1>", mouseDoubleClick1)  # 雙擊左鍵
+window.bind("<Double-2>", mouseDoubleClick2)  # 雙擊中鍵
+window.bind("<Double-3>", mouseDoubleClick3)  # 雙擊右鍵
+window.bind("<Double-4>", mouseDoubleClick4)  # unknown
 
-#Mouse Move
-window.bind('<Button1-Motion>', mouse_move1)    #滑鼠左鍵 移動
-window.bind('<Button2-Motion>', mouse_move2)    #滑鼠中鍵 移動
-window.bind('<Button3-Motion>', mouse_move3)    #滑鼠右鍵 移動
-window.bind('<Button4-Motion>', mouse_move4)    #滑鼠上一頁 移動
-window.bind('<Button5-Motion>', mouse_move5)    #滑鼠下一頁 移動
+# Mouse Down
+window.bind("<Button-1>", mouse_down1)  # 滑鼠左鍵 單擊
+window.bind("<Button-2>", mouse_down2)  # 滑鼠中鍵 單擊
+window.bind("<Button-3>", mouse_down3)  # 滑鼠右鍵 單擊
+window.bind("<Button-4>", mouse_down4)  # 滑鼠上一頁 單擊
+window.bind("<Button-5>", mouse_down5)  # 滑鼠下一頁 單擊
 
-#Mouse Up
-window.bind('<ButtonRelease-1>', mouse_up1) #滑鼠左鍵 放開
-window.bind('<ButtonRelease-2>', mouse_up2) #滑鼠中鍵 放開
-window.bind('<ButtonRelease-3>', mouse_up3) #滑鼠右鍵 放開
-window.bind('<ButtonRelease-4>', mouse_up4) #滑鼠上一頁 放開
-window.bind('<ButtonRelease-5>', mouse_up5) #滑鼠下一頁 放開
+# Mouse Move
+window.bind("<Button1-Motion>", mouse_move1)  # 滑鼠左鍵 移動
+window.bind("<Button2-Motion>", mouse_move2)  # 滑鼠中鍵 移動
+window.bind("<Button3-Motion>", mouse_move3)  # 滑鼠右鍵 移動
+window.bind("<Button4-Motion>", mouse_move4)  # 滑鼠上一頁 移動
+window.bind("<Button5-Motion>", mouse_move5)  # 滑鼠下一頁 移動
 
-window.bind("<Motion>", mouse_motion)  #滑鼠鼠標位置
+# Mouse Up
+window.bind("<ButtonRelease-1>", mouse_up1)  # 滑鼠左鍵 放開
+window.bind("<ButtonRelease-2>", mouse_up2)  # 滑鼠中鍵 放開
+window.bind("<ButtonRelease-3>", mouse_up3)  # 滑鼠右鍵 放開
+window.bind("<ButtonRelease-4>", mouse_up4)  # 滑鼠上一頁 放開
+window.bind("<ButtonRelease-5>", mouse_up5)  # 滑鼠下一頁 放開
 
-window.bind('<MouseWheel>', mouse_wheel_event)  #滾輪事件
+window.bind("<Motion>", mouse_motion)  # 滑鼠鼠標位置
 
-#鍵盤事件
+window.bind("<MouseWheel>", mouse_wheel_event)  # 滾輪事件
+
+# 鍵盤事件
 window.bind("<Key>", processKeyEvent)
 window.focus_set()
 
-window.bind('<KeyPress>', lambda event: print(f'KeyPress ({event.char})'))
-window.bind('<Alt-KeyPress-a>', lambda event: print('你按了Alt+A ', event))
+window.bind("<KeyPress>", lambda event: print(f"KeyPress ({event.char})"))
+window.bind("<Alt-KeyPress-a>", lambda event: print("你按了Alt+A ", event))
 
-x, y = 0, 0                         # x,y座標
+x, y = 0, 0  # x,y座標
 mouse_position = tk.StringVar()
-text = "滑鼠位置 - x:{}, y:{}".format(x,y)
+text = "滑鼠位置 - x:{}, y:{}".format(x, y)
 mouse_position.set(text)
 
-label1 = tk.Label(window,textvariable=mouse_position)  # 建立標籤
-label1.pack(anchor=tk.S,side=tk.RIGHT,padx=10,pady=10)
+label1 = tk.Label(window, textvariable=mouse_position)  # 建立標籤
+label1.pack(anchor=tk.S, side=tk.RIGHT, padx=10, pady=10)
 
 window.mainloop()
 
 print("------------------------------------------------------------")  # 60個
 
-def do_exit(event):                       # <Esc>事件處理程式
-    print('你按了 ESC')
-   
+
+def do_exit(event):  # <Esc>事件處理程式
+    print("你按了 ESC")
+
+
 window = tk.Tk()
 window.geometry("600x800")
 window.title("綁定鍵盤滑鼠事件 Window")
 
-window.bind("<Escape>", do_exit)             # Esc鍵綁定 do_exit 函數
-label2 = tk.Label(window,text="測試Esc鍵")
+window.bind("<Escape>", do_exit)  # Esc鍵綁定 do_exit 函數
+label2 = tk.Label(window, text="測試Esc鍵")
 label2.pack()
 
 window.mainloop()
 
-print('------------------------------------------------------------')	#60個
+print("------------------------------------------------------------")  # 60個
+
 
 # 事件
 def do_exit(even):
     from tkinter import messagebox
-    if messagebox.askokcancel('Exit','Confirm to exit?'):
+
+    if messagebox.askokcancel("Exit", "Confirm to exit?"):
         window.destroy()
 
-window = tk.Tk()
-window.geometry('300x200')
 
-#綁定事件到Esc鍵，當按下Esc鍵就會調用sys_out函數，彈出對話框
+window = tk.Tk()
+window.geometry("300x200")
+
+# 綁定事件到Esc鍵，當按下Esc鍵就會調用sys_out函數，彈出對話框
 window.bind("<Escape>", do_exit)
 
 window.mainloop()
 
 print("------------------------------------------------------------")  # 60個
 
-def key(event):                     # 處理鍵盤按a ... z
-    print("按了 " + repr(event.char) + " 鍵") 
-   
+
+def key(event):  # 處理鍵盤按a ... z
+    print("按了 " + repr(event.char) + " 鍵")
+
+
 window = tk.Tk()
 window.geometry("600x800")
 window.title("綁定鍵盤滑鼠事件 Window")
 
-window.bind("<Key>",key)              # <Key>鍵綁定key函數
+window.bind("<Key>", key)  # <Key>鍵綁定key函數
 
 window.mainloop()
 
-print('------------------------------------------------------------')	#60個
-
+print("------------------------------------------------------------")  # 60個
 
 
 print("------------------------------------------------------------")  # 60個
 print("作業完成")
 print("------------------------------------------------------------")  # 60個
-
-
-
-

@@ -1,3 +1,140 @@
+import os
+
+a = "../maxine/侖新科技/精密儀器室"
+files = os.listdir(a)
+g = len(a)
+print(g)
+
+for i in range(0, g):
+    os.rename(f"../maxine/侖新科技/精密儀器室/{files[i]}", f"../maxine/侖新科技/有機/{i}.jpg")
+
+# 將路徑存到ａ　變數當中，透過os.listdir 將a 當中所有檔案存到files，利用變數讀取a 裡面有多少檔案，也可以使用讀取files讀出檔案數量
+# 更換檔案名，從0開始到g ，一個一個檔案批次更改，更改後的檔案放在另外一個檔案家中，檔案名稱隨著i 變動
+
+# ------------------------------------------------------------  # 60個
+
+import time
+
+print(time.localtime())
+# print(time.sleep()) 寫法錯誤，讓程式停止指定秒數，在各種領域都會用到。像在爬蟲中就會為了避免太頻繁對伺服器發送要求而讓每一次的發送請求都加入time.sleep()，避免被伺服器偵測。單位是秒。
+print(time.time())
+
+a = time.localtime()
+print("今天是", a.tm_mon, "/", a.tm_mday)
+
+# time.gmtime() 回傳世界utc時間 並非本地時間
+# time.asctime() time.locaaltime()取出的時間轉成字串(list)的形式
+print(time.asctime())
+
+
+# time.strftime() 根據需求指定形式顯示
+print(time.strftime("%Y / %m / %d %H:%M:%S", a))
+
+# ------------------------------------------------------------  # 60個
+
+# 字串格式化:想要在字串內回傳變數的值，要用f 字串。 用法是在字串前加入f ，並在回傳直前加大括弧{}
+a = 10
+print(f"I　have {a} bananas")
+
+# ------------------------------------------------------------  # 60個
+
+import random
+
+# Generate a random integer between 1 and 10
+random_number = random.randint(1, 10)
+print(random_number)
+# 不能用random的檔案名!!
+
+import random
+
+print(random.randrange(1, 11, 3))  # random choose from 1,4,7,10
+
+# random.choice 從指定串列中抽出元素
+import random
+
+print(random.choice(["good morning", "good evening", "good night"]))
+
+# 字串形式，會獨立字元(character)抽選
+import random
+
+print(random.choice("abcdefg"))
+
+
+# random.choices 指定特定串列中抽出複數元素
+# 常用參數K:指定取出的數量& weights: 指定取出的機率
+import random
+
+a = ["good morning", "good evening", "good night"]
+print(random.choices(a, k=2))
+
+# ｒａｎｄｏｍ．ｓａｍｐｌｅ　:從指定的字串(string)中取出特定數量的值，並以串列(list)形式回傳
+
+import random
+
+print(random.sample("abcdefg", 3))
+
+# random.shuffle() 打亂元素順序
+import random
+
+x = ["a", "b", "c"]
+random.shuffle(x)
+print(x)
+
+# ------------------------------------------------------------  # 60個
+
+import os
+
+path = os.getcwd()  # 得到當前路徑
+print(path)
+
+# os.rename:更改檔案名
+# os.rename('test/a.txt','test/abc.txt')
+# os.remove :刪除檔案
+os.remove("test/b.txt")
+
+# os.rmdir:刪除檔案夾(需要是空目錄)
+os.rmdir("test")
+
+# ------------------------------------------------------------  # 60個
+
+# python中非常重要的檔案管理套件，叫做os。它可以用來幫助你管理資料夾中的檔案，當然也可以做到一次更動檔名或資料的功能，
+
+import os
+
+# 創建一個資料夾，利用os.mkdir這個指令，mkdir是MakeDictionaries的意思，顧名思義就是創建一個資料夾。
+
+
+# os.mkdir('./test')
+
+
+# after commanding 可以使用os.rmdir(RemoveDictionaries)來刪除指定資料夾。
+# 檔案管理套件，當然可以取得檔案的資料，就先從取得檔名開始講起，取得路徑下檔名非常的簡單，只要使用os.listdir就好了，例如我在剛剛的test資料夾中放了兩個檔案，a.txt跟b.txt，然後使用os.listdir:
+
+
+list = os.listdir("./test")
+print(list)
+# 以串列(list) 形式顯示
+
+
+# two way to open files
+##　os.open  There are three parameters that can be placed in open, which are the file path, the reading and writing method, and the encoding method.
+
+f = open("./test/a.txt", "r", encoding="utf-8")
+print(f.read())
+
+f = open("./test/a.txt", "w", encoding="utf-8")
+f.write("這是測試 w 的功能，更改檔案")
+f.close()  # 檔案打開後，要close掉
+x = open("./test/a.txt", "r", encoding="utf-8")
+print(x.read())
+
+f = open("./test/b.txt", "a", encoding="utf-8")
+f.write("測試a 的功能，在文件後方輸入資料")
+f.close()
+y = open("./test/b.txt", "r", encoding="utf-8")
+print(y.read())
+
+# ------------------------------------------------------------  # 60個
 
 from collections import Counter
 
@@ -12,11 +149,7 @@ top_names = Counter(given_names).most_common(3)
 print(top_names)
 # 輸出: [('怡君', 3), ('雅婷', 2), ('志豪', 1)]
 
-
-
-
-6060
-
+# ------------------------------------------------------------  # 60個
 
 # 開啟CSV檔案寫入資料
 csvfile = "tmp_CompanySales222333.csv"
@@ -36,7 +169,7 @@ with open(csvfile, "w+", newline="", encoding="utf-8") as fp:
 
 !nvidia-smi
 
-6060
+# ------------------------------------------------------------  # 60個
 
 是想問 Parallel.For 跟 Parallel.ForEach 差在哪裡 嗎？
 
@@ -329,9 +462,7 @@ CPU3
         " 秒");
 }
     
-    
-//6060
-
+# ------------------------------------------------------------  # 60個
 
 # 取得目前所在行號
 
@@ -362,12 +493,7 @@ logging.basicConfig(
 
 logging.debug("這裡會自動印出檔名和行號")
 
-
-
-
-6060
-
-
+# ------------------------------------------------------------  # 60個
 
 方法二：直接組合 Yahoo 字典固定音檔網址（最快、免開瀏覽器）
 

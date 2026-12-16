@@ -1,17 +1,11 @@
-#Tkinter python build GUI
-#建立視窗
-
 import tkinter as tk
 from tkinter.constants import *
 
-
-window = tk.Tk() #建立架構
-window.title('Esther') #建立視窗名稱
-window.geometry('380x400') #建立視窗大小
-window.resizable(False,False) #定義不可以被放大縮小
-window.iconbitmap('../images/tree/favicon.ico') #視窗圖標
-
-
+window = tk.Tk()  # 建立架構
+window.title("Esther")  # 建立視窗名稱
+window.geometry("380x400")  # 建立視窗大小
+window.resizable(False, False)  # 定義不可以被放大縮小
+window.iconbitmap("favicon.ico")  # 視窗圖標
 
 ###布局{pack,grid,place}
 ## pack
@@ -31,7 +25,7 @@ window.iconbitmap('../images/tree/favicon.ico') #視窗圖標
 
 # window = ANCHOR()#anchor : 用來設定元件起始位置(錨定位置)，有E,W,S,N,CENTER,NE,SE,SW,NW
 
-## grid 
+## grid
 # #  row and column
 # window = tk.Button(text="column1")
 # window.grid(row=10,column=10)
@@ -46,24 +40,8 @@ window.iconbitmap('../images/tree/favicon.ico') #視窗圖標
 # 絕對位置
 
 test = tk.Button(text="testing")
-test.place(x=190,y=300,anchor=CENTER)
+test.place(x=190, y=300, anchor=CENTER)
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-window.mainloop() #重要!使城市常駐執行
+window.mainloop()  # 重要!使城市常駐執行
 
 # test = tk.Button(text="testbutton")
