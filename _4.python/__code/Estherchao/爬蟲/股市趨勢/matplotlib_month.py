@@ -55,11 +55,7 @@ date.head()
 
 fig, ax = plt.subplots()
 
-# # 設定中文字體
-plt.rcParams["font.sans-serif"] = ["Microsoft JhengHei"]
-
 # # 繪圖
-
 ax.plot(
     date,
     high_price,
@@ -80,8 +76,11 @@ ax.set_title("111年0056股市趨勢圖", fontsize="medium")
 ax.grid(True)
 
 plt.plot()
+
 # 存成圖片
 os.makedirs("./matplotlib_year", exist_ok=True)
 plt.savefig("./matplotlib_year/2022-0056_matplotlib_chat.png")
-# # 顯示圖片
+
+# 顯示圖片
 plt.show()
+

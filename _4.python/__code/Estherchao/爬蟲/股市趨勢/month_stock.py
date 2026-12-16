@@ -4,9 +4,12 @@ https://www.twse.com.tw
 
 """
 
+import os
 import re
 import sys
 import json
+import time
+import datetime
 import requests
 import pandas as pd
 from bs4 import BeautifulSoup
@@ -212,9 +215,6 @@ https://mops.twse.com.tw/mops/web/index
 from fake_useragent import UserAgent
 from io import StringIO
 
-
-# df = get_monthly_report(0, 109, 1)
-
 def get_monthly_report(s_type, year, month, delay=5):
     print("type :", s_type)
     print("年 :", year)
@@ -246,7 +246,6 @@ def get_monthly_report(s_type, year, month, delay=5):
     time.sleep(delay)
 
     return df
-
 
 df = get_monthly_report(0, 109, 1)
 print(df.shape)
@@ -291,10 +290,6 @@ def get_monthly_report(s_type, year, month, delay=5):
 
     return df
 
-
-import datetime
-
-# from monthlyReport import get_monthly_report
 
 data = []
 now = datetime.datetime.now()
@@ -398,14 +393,9 @@ df.to_html("tmp_5_month_stock.html")
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
-import requests
-import json
-import pandas as pd
-import os
 from fake_useragent import UserAgent
 import socket
 import random
-
  
 socket.setdefaulttimeout(10) 
 
@@ -480,10 +470,7 @@ for proxyIp in range(2):
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
-import requests
-import datetime
 import sqlite3
-import time
 
 db_filename = 'D:/_git/vcs/_big_files/data.sqlite3'
 
@@ -571,12 +558,18 @@ def update_db(date_from, date_to):
         time.sleep(3)  # 放慢爬蟲速度
 
 
-if __name__ == '__main__':
-    db_from, db_to = get_date_range_from_db(db_filename)
-    print('資料庫日期: {} 到 {}'.format(db_from.strftime('%Y-%m-%d'), db_to.strftime('%Y-%m-%d')))
-    #date_from = db_to + datetime.timedelta(days=1)
-    #date_to = datetime.datetime.today()
-    #update_db(date_from, date_to)
+db_from, db_to = get_date_range_from_db(db_filename)
+print('資料庫日期: {} 到 {}'.format(db_from.strftime('%Y-%m-%d'), db_to.strftime('%Y-%m-%d')))
+#date_from = db_to + datetime.timedelta(days=1)
+#date_to = datetime.datetime.today()
+#update_db(date_from, date_to)
+
+print("------------------------------------------------------------")  # 60個
+
+print("------------------------------------------------------------")  # 60個
+
+
+print("------------------------------------------------------------")  # 60個
 
 print("------------------------------------------------------------")  # 60個
 print("作業完成")

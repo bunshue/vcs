@@ -5217,6 +5217,208 @@ print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
 
+
+
+# 翔泳社, 取得RSS的標籤
+url = "https://www.shoeisha.co.jp/rss/book/index.xml"
+response = requests.get(url)  # 取得URL的資料
+response.encoding = response.apparent_encoding  # 自動辨識字元編碼
+print(response.text)  # HTML網頁內容
+
+tag = "title"
+soup = BeautifulSoup(response.text, "lxml")  # 剖析XML資料
+for i, element in enumerate(soup.findAll(tag)):
+    print("第", i, "筆 :", element.text)
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+print("------------------------------------------------------------")  # 60個
+
+""" fail
+# proxies 設置代理IP
+from fake_useragent import UserAgent
+
+ua = UserAgent()
+def proxyGenerator():
+   headers = {'user-agent': ua.random}
+   res = requests.get('https://free-proxy-list.net/', headers=headers)
+   soup = BeautifulSoup(res.text, 'lxml') 
+   proxies_table = soup.find(id='proxylisttable')
+   proxies = [] 
+   for row in proxies_table.tbody.find_all('tr'):
+     proxies.append({  
+       'http': "http://" + row.find_all('td')[0].string + ":" +
+               row.find_all('td')[1].string, 
+       'https': "https://" + row.find_all('td')[0].string + ":" +
+               row.find_all('td')[1].string        
+     })   
+   return random.choice(proxies)
+
+while True:
+   proxy = proxyGenerator()
+   print("目前使用的代理伺服器: ", proxy)
+   try:
+      headers = {'user-agent': ua.random}
+      url = "http://httpbin.org/ip"
+      response = requests.get(url, headers=headers, proxies=proxy, verify=False)
+      print("HTTP狀態碼 :", response.status_code)
+      print(response.text)  # HTML網頁內容
+      break
+   except:
+      print("連線錯誤! 搜尋其他的代理伺服器!")
+      pass 
+"""
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+url = "http://jigsaw.w3.org/HTTP/connection.html"
+response = requests.get(url)
+# 指定html.parser作為解析器
+soup = BeautifulSoup(response.text, "html.parser")
+# 把排版後的html印出來，因為未排版前有很多網頁語法缺乏換行符號，不易閱讀
+# 必須借助於Beautiful Shop套件
+print(soup.prettify())
+# find_all()回傳的格式是串列list
+# 而且contens的內容也是串列list
+a_tags = soup.find_all("title")
+for a_tag in a_tags:
+    for b in a_tag.contents:
+        print(str(b).strip())
+a_tags = soup.find_all("h1")
+for a_tag in a_tags:
+    cc = ""
+    for b in a_tag.contents:
+        b = (
+            str(b)
+            .replace("<i>", "")
+            .replace("</i>", "")
+            .replace("\n", "")
+            .replace("\r", "")
+        )
+        cc = cc + b
+    print(cc.strip())
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+url = "https://www.dcard.tw/f/stock/p/237123381"
+response = requests.get(url)
+# 指定html.parser作為解析器
+soup = BeautifulSoup(response.text, "html.parser")
+# 把排版後的html印出來，因為未排版前有很多網頁語法缺乏換行符號，不易閱讀
+# 必須借助於Beautiful Shop套件
+print(soup.prettify())
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+url = "https://www.dcard.tw/f/stock/p/237123381"
+
+headers = {
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.9",
+    "Accept-Encoding": "gzip, deflate, br",
+    "Accept-Language": "zh-TW,zh;q=0.9",
+    "Sec-Fetch-Dest": "document",
+    "Sec-Fetch-Mode": "navigate",
+    "Sec-Fetch-Site": "none",
+    "Upgrade-Insecure-Requests": "1",
+    "User-Agent": "Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/85.0.4183.102 Safari/537.36",  # 使用者代理
+}
+
+# response = requests.get(url="https://example.com", headers=headers)
+response = requests.get(url, headers=headers)
+# 指定html.parser作為解析器
+soup = BeautifulSoup(response.text, "html.parser")
+# 把排版後的html印出來
+# print(soup.prettify())
+a_tags = soup.find_all("h1")
+
+print("文章標題 :", a_tags[0].contents[0])
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+url = "https://www.dcard.tw/f/stock/p/237123381"
+res = requests.get(url)
+# 指定html.parser作為解析器
+soup = BeautifulSoup(res.text, "html.parser")
+# 把排版後的html印出來
+# print(soup.prettify())
+a_tags = soup.find_all("h1")
+
+print("文章標題 :", a_tags[0].contents[0])
+
+a_tags = soup.find_all("div", limit=1)
+a_tag = a_tags[0]
+cc = ""
+for b in a_tag.contents:
+    if str(b).find("gFINpq") >= 0:
+        b = str(b).replace("\n", "").replace("\r", "")
+        cc = cc + b
+print(cc.strip())
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+url = "https://www.dcard.tw/f/stock/p/237123381"
+res = requests.get(url)
+# 指定html.parser作為解析器
+soup = BeautifulSoup(res.text, "html.parser")
+# 把排版後的html印出來
+# print(soup.prettify())
+a_tags = soup.find_all("h1")
+
+print("文章標題 :", a_tags[0].contents[0])
+
+a_tags = soup.find_all("div", limit=1)
+a_tag = a_tags[0]
+cc = ""
+for b in a_tag.contents:
+    if str(b).find("gFINpq") >= 0:
+        b = str(b)
+        cc = cc + b
+cc = cc.strip()
+
+data = "原Po文章\n"
+
+# 尋找前四筆，第一個是原Po文章，後三個則為熱門留言
+for j in range(4):
+    # 尋找最附近的<div class>有gFINpq
+    datapos1 = cc.find("gFINpq")
+    # 只保留這個字串以後的文字
+    cc = cc[datapos1:]
+    while True:
+        # 尋找最附近的<span
+        datapos1 = cc.find("<span")
+        # 只保留<span以後的文字
+        cc = cc[datapos1:]
+        # 尋找最附近的>
+        datapos1 = cc.find(">")
+        # 尋找最附近的</span>
+        datapos2 = cc.find("</span>")
+        # 如果<span></span>中間出現了enUbOQ，表示這個步驟該結束了
+        if cc[:datapos2].find("enUbOQ") >= 0:
+            break
+        # 如果<span></span>有資料，就合併在data字串裡
+        if datapos1 + 1 < datapos2:
+            # 但是<span></span>的資料，如果還有span就不行了
+            if cc[datapos1 + 1 : datapos2].find("span") < 0:
+                data = data + cc[datapos1 + 1 : datapos2] + "\n"
+        # 只保留</span>之後的文字
+        cc = cc[datapos2 + 7 :]
+    # 後三個是熱門留言
+    if j < 3:
+        data = data + "\n*******熱門留言" + str(j + 1) + ":\n"
+print(data)
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+
+
+
 print("------------------------------------------------------------")  # 60個
 
 
