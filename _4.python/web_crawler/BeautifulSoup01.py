@@ -72,6 +72,7 @@ def read_local_html_file(html_filename):
 def get_html_data1(url):
     # print("取得網頁資料 :", url)
     html_data = requests.get(url)  # 用 requests 的 get 方法把網頁抓下來
+    html_data.raise_for_status()  # 如果發生錯誤的話, 會丟出 exception
 
     # 檢查 HTTP 回應碼是否為 requests.codes.ok(200)
     if html_data.status_code != requests.codes.ok:
@@ -2544,14 +2545,10 @@ print("網頁程式碼：%s" % (html_data.text))
 # json 轉 字典
 data = json.loads(html_data.text)
 
-jsonfilename = "tmp_json.json"
-with open(jsonfilename, "w") as fp:
-    json.dump(data, fp)
-    print("json 存檔完成, 檔案 :", jsonfilename)
-
 song_list = data["data"]["charts"]["newrelease"]
 
-print("印10筆資料")
+print("共 :", len(song_list), "個, 分別是 :")
+
 cnt = 0
 # 取得每首歌的排名、曲名、連結、作者、時間
 for song in song_list:
@@ -2567,24 +2564,27 @@ for song in song_list:
     print("歌名:", song_name)
     print("作者:", song_artist, end="\t")
     print("發行日期:", song_date)
-    # print("連結:", song_url)
+    print("連結:", song_url)
 
     # 從歌曲連結取得歌詞, 使用 bs4
-    # html_data = requests.get(song_url)
-    # soup = BeautifulSoup(html_data.text, "html.parser")
-    # print("找下一個內容分區元素<div> + 條件")
-    # lyric = soup.find("div", class_="lyrics").text
-    # print("共 :", len(lyric), "個, 分別是 :")
-    # print("歌詞:", lyric)
+    """ 抓歌詞，但是抓不到
+    # html_data = requests.get(song_url)  # 取得網頁內容
+    html_data = requests.get(song_url, headers=headers)  # 取得網頁內容
+    soup = BeautifulSoup(html_data.text, "html.parser")
+    print(soup.prettify())  # 把排版後的 html 印出來
+    print("找下一個內容分區元素<div> + 條件")
+    lyric = soup.find("div", class_="lyrics").text
+    print("共 :", len(lyric), "個, 分別是 :")
+    print("歌詞:", lyric)
+    """
     print("------------------------------")  # 30個
     cnt += 1
-    if cnt == 10:
+    if cnt == 5:
         break
 
 print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
 
-print("BeautifulSoup 測試 15 KKBOX by esther")
+print("BeautifulSoup 測試 15 KKBOX")
 
 url = "https://kma.kkbox.com/charts/api/v1/daily?category=390&date=2023-07-18&lang=tc&limit=50&terr=tw&type=newrelease"
 response = requests.get(url)
@@ -2592,46 +2592,16 @@ response = requests.get(url)
 data = json.loads(response.text)  ##JSON 轉 python
 # print(data)
 
-songlist = data["data"]["charts"]["newrelease"]
-
-csv_filename = "tmp_songs-utf-8-sig.csv"
-with open(csv_filename, "w", newline="", encoding="UTF-8-sig") as csvfile:
-    # create csv.write
-    write = csv.writer(csvfile)
-    write.writerow(["排名", "歌名", "連結", "作者", "發行日期"])
-    # write the first row
-    for song in songlist:
-        song_rank = song["rankings"]["this_period"]
-        song_name = song["song_name"]
-        song_url = song["song_url"]
-        song_artist = song["artist_name"]
-
-        song_timestamp = int(song["release_date"])
-
-        song_date = time.strftime("%Y-%m-%d", time.localtime(song_timestamp))
-
-        # print("排名",song_rank)
-        # print("歌名",song_name)
-        # print("連結",song_url)
-        # print("作者",song_artist)
-        # print("發行日期",song_date)
-
-        # 透過ajas爬蟲得到的結果寫入
-        write.writerow([song_rank, song_name, song_url, song_artist, song_date])
-
-    # # 從歌曲連結取得歌詞
-    # song_response = requests.get(song_url)
-    # soup = BeautifulSoup(song_response.text,"html.parser")
-    # lyric = soup.find('div',{'class':"lyrics"}).text
-    # print("歌詞:", lyric)
-
 print("------------------------------------------------------------")  # 60個
+
+print("BeautifulSoup 測試 15 KKBOX")
 
 url = "https://kma.kkbox.com/charts/daily/newrelease?cate=390&lang=tc&terr=tw#"
 response = requests.get(url)
 
 soup = BeautifulSoup(response.text, "html.parser")
-print(soup.prettify())
+
+print(soup.prettify())  # 把排版後的 html 印出來
 
 """
 ## newrelease on the web, which is in f12>Network>newrelease,is like url of web.it shows nothing at preview,and it just an empty shell,so it cannot fetch data from the server 
@@ -3179,69 +3149,6 @@ for photo in photos:  # 迴圈下載圖片與儲存
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
-print("BeautifulSoup 測試 42")
-
-print("臺灣證交所本國上市證券")
-# 查詢台灣證交所本國上市證券國際證券辨識號碼一覽表
-# https://isin.twse.com.tw/isin/C_public.jsp?strMode=2
-
-
-# 讀取本地檔案
-html_filename = "data/C_public.htm"
-
-df = pd.read_html(html_filename, header=0, encoding="big5")
-# 無法整個html資料, 資料很多, 但是df只能讀到 291 X 7 ??
-# df 是 <class 'list'>
-
-"""
-# NG, 無法直接讀取, 但是可以網頁瀏覽
-url = "https://isin.twse.com.tw/isin/C_public.jsp?strMode=2"
-df = pd.read_html(url, header=0,)
-"""
-
-print("type :", type(df))
-print("len  :", len(df))
-
-print(df)
-
-print("------------------------------")  # 30個
-
-# 選取資料內 "產業別" >0 的資料
-newdf = df[0][df[0]["產業別"] > "0"]  # 產業別資料大於0
-
-print("newdf :", newdf)
-
-# 刪除不需要的欄位
-# del newdf["國際證券辨識號碼(ISIN Code)"], newdf["CFICode"], newdf["備註"]
-del newdf["CFICode"], newdf["備註"]  # 刪除兩個不需要欄位
-
-print("newdf :", newdf)
-
-df2 = newdf["有價證券代號及名稱"].str.split(" ", expand=True)  # 分成兩個欄位回存
-print("df2 :", df2)
-
-df2 = df2.reset_index(drop=True)  # 重設索引值
-newdf = newdf.reset_index(drop=True)  # 重設索引值
-
-print("df2 :", df2)
-
-for i in df2.index:
-    if " " in df2.iat[i, 0]:  # 將有價證券代號及名稱
-        df2.iat[i, 1] = df2.iat[i, 0].split(" ")[1]  # 欄位資料內容分割為2，回存df2物件中。
-        df2.iat[i, 0] = df2.iat[i, 0].split(" ")[0]  # 回存df2物件中。
-
-newdf = df2.join(newdf)  # 將df2合併到newdf物件
-newdf = newdf.rename(columns={0: "股票代號", 1: "股票名稱"})  # 修改欄位名稱
-del newdf["有價證券代號及名稱"]  # 將"有價證券代號及名稱"欄位刪除
-
-filename = "tmp_stock_222.xlsx"
-newdf.to_excel(filename, sheet_name="Sheet1", index=False)  # df 轉 excel
-
-print("已存檔到 :", filename)
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
 # 全球貨幣匯率
 url = "http://www.stockq.org/market/currency.php"
 tables = pd.read_html(url)  # 讀取全球匯率行情表
@@ -3327,47 +3234,6 @@ print("刪除不要的東西")
 data.drop(labels=["污染等级"], axis="columns")  # 沒效, 也不是簡體字, 英文也不行
 
 print(data)
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-"""
-臺灣證券交易所 取得股票資料
-1. 先到首頁 F12→Network→Fetch/XHR→找到API網址→直接抓API
-2. https://mis.twse.com.tw/stock/api/getStockInfo.jsp?ex_ch=tse_2330.tw&json=1&delay=0&_=1796630896733&lang=zh_tw
-3. 分析URL
-"""
-url = "https://mis.twse.com.tw/stock/api/getStockInfo.jsp"
-
-params = {
-    "ex_ch": "tse_2330.tw",  # 交易所_股票代號.市場, 上市(TSE)
-    "json": "1",  # 請回傳JSON格式
-    "delay": "0",  # 即時資料
-    "lang": "zh_tw",
-}
-
-# ex_ch=tse_0050.tw
-
-print("------------------------------")  # 30個
-
-r = requests.get(url, params=params)
-print(r.text)
-
-print("------------------------------")  # 30個
-
-data = requests.get(url, params=params).json()
-print(type(data))
-print("全部")
-print(data)
-print("---------------")  # 15個
-print("msgArray")
-print(data["msgArray"])
-print("---------------")  # 15個
-print("referer")
-print(data["referer"])
-print("---------------")  # 15個
-print("queryTime")
-print(data["queryTime"])
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -4397,7 +4263,7 @@ print("網頁程式碼：%s" % (html_data.text))
 
 # NG 會遇到機器人檢查
 soup = BeautifulSoup(html_data.text, "html.parser")
-print(soup.prettify())  # prettify()這個函數可以將DOM tree以比較美觀的方式印出。
+print(soup.prettify())  # 把排版後的 html 印出來
 
 sel = "li.item"
 ranking = soup.select(sel)
@@ -4502,7 +4368,7 @@ url = "http://www.books.com.tw/web/books_nbtopm_"
 
 html = requests.get(homeurl).text
 soup = BeautifulSoup(html, "html.parser")
-print(soup.prettify())  # prettify()這個函數可以將DOM tree以比較美觀的方式印出。
+print(soup.prettify())  # 把排版後的 html 印出來
 
 # 中文書新書分類，算出共有多少分類
 res = soup.find("div", {"class": "mod_b type02_l001-1 clearfix"})
@@ -4930,7 +4796,7 @@ response = requests.get(url, headers=my_headers)  # 放在headers欄位中傳送
 print("網頁程式碼：%s" % (html_data.text))  # HTML網頁內容
 
 soup = BeautifulSoup(response.text, "html.parser")  # 解析原始碼
-print(soup.prettify())
+print(soup.prettify())  # 把排版後的 html 印出來
 
 # 找<div>, class是"title"
 # <div class="title"><a href="/bbs/Gossiping/M.1797398057.A.87A.html">[問卦] 有沒有小米義式咖啡機的八卦</a></div>
@@ -5062,7 +4928,7 @@ for i in range(2):
     # print(url)
     response = rs.get(url)
     soup = BeautifulSoup(response.text, "html.parser")
-    # print(soup.prettify())
+    # print(soup.prettify())  # 把排版後的 html 印出來
 
     # 找出每篇文章的連結
     titles = soup.find_all("div", class_="title")
@@ -5076,7 +4942,7 @@ for i in range(2):
             # 進入文章頁面
             response = rs.get(page_url)
             result = BeautifulSoup(response.text, "html.parser")
-            # print(soup.prettify())
+            # print(soup.prettify())  # 把排版後的 html 印出來
 
             # 找出作者、標題、時間、留言
             main_content = result.find("div", id="main-content")  # 唯一識別碼(id)
@@ -5166,10 +5032,6 @@ for i in range(2):
     print("---------------")  # 15個
 
 # print(data)
-
-# 輸出JSON檔案
-with open("tmp_data.json", "w", encoding="utf-8") as fp:
-    json.dump(data, fp)
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -5419,70 +5281,6 @@ HTML <title> 元素定義了顯示在瀏覽器標題欄或頁面標籤上的文�
 <span>: The Content Span element
 <td>: The Table Data Cell element
 """
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-print("抓取網頁 分析 12")
-
-url = "https://mis.twse.com.tw/stock/index?lang=zhHant"
-
-html_data = requests.get(url)
-html_data.encoding = "utf8"
-
-print("網頁程式碼：%s" % (html_data.text))
-
-soup = BeautifulSoup(html_data.text, "lxml")
-
-img = soup.find("img")
-
-# 取出Logo圖片的正規運算式
-match = re.search(r"(/[^/#?]+)+\.(?:jpg|gif|png)", str(img))
-print(match.group())
-
-url = url + str(match.group())
-print(url)
-
-html_data = requests.get(url, stream=True)
-
-print("網頁程式碼：%s" % (html_data.text))
-
-if html_data.status_code == 200:
-    path = "tmp_logoaaaaaa.png"
-    with open(path, "wb") as fp:
-        for chunk in html_data:
-            fp.write(chunk)
-    print("圖檔logo.png已經下載")
-else:
-    print("錯誤! HTTP請求失敗...")
-
-
-url = "http://www.google.com.tw"
-
-html_data = requests.get(url)
-html_data.encoding = "utf8"
-
-print("網頁程式碼：%s" % (html_data.text))
-
-soup = BeautifulSoup(html_data.text, "lxml")
-img = soup.find("img")
-
-img_url = img["src"]  # = img.get("src")
-# print("全部 :", img)
-print("網址 :", img_url)
-
-html_data = requests.get(url + img_url, stream=True)
-
-print("網頁程式碼：%s" % (html_data.text))
-
-if html_data.status_code == 200:
-    path = "tmp_logo2222.png"
-    with open(path, "wb") as fp:
-        for chunk in html_data:
-            fp.write(chunk)
-    print("圖檔logo.png已經下載")
-else:
-    print("錯誤! HTTP請求失敗...")
-
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
@@ -6354,10 +6152,6 @@ else:
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
-html_data = requests.get(url)
-html_data.raise_for_status()  # 如果發生錯誤的話, 會丟出 exception
-
-
 animals = []
 
 animals.append("鼠")
@@ -6384,17 +6178,6 @@ unique_list = list(set(link_list) - set(exist_url))
 # 取得<img>標籤中的src屬性值：
 
 print("------------------------------------------------------------")  # 60個
-
-url = "https://mis.twse.com.tw/stock/assets/index-DiSnUU2W.js"
-
-text = requests.get(url).text
-
-print("jpg" in text)
-print("png" in text)
-print("webp" in text)
-
-print("------------------------------------------------------------")  # 60個
-
 
 """
 print("本地檔案 :", img_filename)
@@ -6432,7 +6215,6 @@ imglist = soup.find_all("img", {"class": "cover"})
 
 books = soup.find_all("li", {"class": "item"})
 
-
 print("多重取得")
 imglist = soup.find_all(["a", "img"])  # 多重取得, 找全部的 超連結<a> 或 影像<img>
 
@@ -6461,23 +6243,12 @@ for img in imglist:
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
-news_title = ""
-news_content = ""
 filename = "tmp_cna_news.txt"
 
-print("標題 :", news_title)
-
-news_content = article.text
-
 with open(filename, "w", encoding="utf-8") as fp:
-    fp.write(news_title + "\n")
-    fp.write(news_content)
+    fp.write("AAAAAAA\n")
+    fp.write("BBBBBBB\n")
     print("已存檔 :", filename)
-
-print("標題")
-print(news_title)
-print("內容")
-print(news_content)
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -6492,7 +6263,6 @@ select_one = find
 select     = find_all
 
 """
-
 
 # html_data = requests.get(url) 的屬性
 
@@ -6513,8 +6283,6 @@ status_code 取得網頁的連線狀態
     404伺服器找不到請求資源, 可能是連接的url錯誤
 url 取得網頁的網址
 """
-
-print(soup.prettify())  # 把排版後的 html 印出來
 
 # CDA-A6
 # raspberry
@@ -6562,16 +6330,13 @@ with open(file, "w+", newline="", encoding="utf-8") as fp:
     for word in eng_words:
         writer.writerow(word)
 
-
 siteurl = rooturl + itemurl  # 組成完整網址
-
 
 items = soup.select(
     ".grid-restaurants__item__inner"
 )  # 有點 尋找class="grid-restaurants__item__inner"
 itemurl = item.select(".resto-inner-title a")[0]["href"]  # 網址
 soup.find("input", {"class": "form-control"})["data-max_page"]
-
 
 # 分類
 kind = soup.select(".content-header-desc__detail")[1].text.strip()
@@ -6612,7 +6377,7 @@ print("地址:", addr)  # 地址
 print("說明:", desc)  # 說明
 print("營業時間:", working_hours + "\n")  # 營業時間
 
-
+# 找出 下一頁按鈕指向的網址
 path = soup.find("a", {"class": "page-arrow"})  # 「>」 下一頁按鈕
 fullurl = path["href"]  # 讀取 href 內容
 
@@ -6635,7 +6400,6 @@ for title in titles:
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
-"""
 from urllib.parse import urljoin
 
 url = "http://www.majortests.com/word-lists/word-list-01.html"
@@ -6656,15 +6420,13 @@ for item in catalog:
     url = urljoin(PTT, "../{0}/index.html".format(item))
     print(url)
     print("---------------")  # 15個
-"""
+
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
 # soup = BeautifulSoup(html_data.text, "html5lib")  # 使用 html5lib 解析器
 
-
 # class_ 的"_"符號是因為class是保留字，所以加上_符號作區別
-
 
 # 靜態爬蟲 套件 bs4 (BeautifulSoup4)
 # 需要對HTTP 做出請求的庫，叫做request
@@ -6677,3 +6439,26 @@ r = requests.get(a)
 os.makedirs(folder_path, exist_ok=True)  # 創建 folder_path 這個變數當中的資料路徑的資料夾，並且卻仁存在
 with open(img_name, "wb") as f:  # 打開檔案名(img_name)，透過二進制寫入(wb)，
     f.write(r.content)  # 寫入r讀到的所有資料(request.get(a))
+
+
+# 輸出JSON檔案
+jsonfilename = "tmp_json.json"
+with open(jsonfilename, "w") as fp:
+    json.dump(data, fp)
+
+with open(jsonfilename, "w", encoding="utf-8") as fp:
+    json.dump(data, fp)
+
+
+csv_filename = "tmp_songs-utf-8-sig.csv"
+with open(csv_filename, "w", newline="", encoding="UTF-8-sig") as csvfile:
+    write = csv.writer(csvfile)
+    write.writerow(["排名", "歌名", "連結", "作者", "發行日期"])
+    # 透過ajas爬蟲得到的結果寫入
+    write.writerow([song_rank, song_name, song_url, song_artist, song_date])
+
+
+# same
+lyric = soup.find("div", class_="lyrics").text
+lyric = soup.find('div',{'class':"lyrics"}).text
+

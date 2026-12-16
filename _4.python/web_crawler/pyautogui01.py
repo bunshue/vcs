@@ -365,23 +365,22 @@ print("------------------------------------------------------------")  # 60個
 print("PyAutoGUI，鍵盤滑鼠自動化, 自動控制滑鼠與鍵盤 SP")
 print("------------------------------------------------------------")  # 60個
 
-# #用1.5秒移動x=100,y=100的距離
+# 用1.5秒移動x=100,y=100的距離
 pyautogui.move(100, 100, duration=1.5)
-# #用1.5秒移動到x=100,y=100的位置
+
+# 用1.5秒移動到x=100,y=100的位置
 pyautogui.moveTo(100, 100, duration=1.5)
 
-# #用2秒移動x=100,y=100的距離後，點右鍵
+# 用2秒移動x=100,y=100的距離後，點右鍵
 pyautogui.drag(100, 100, duration=2, button="right")
-# #用2秒移動到x=100,y=100的位置，點右鍵
+
+# 用2秒移動到x=100,y=100的位置，點右鍵
 pyautogui.dragTo(220, 150, duration=2, button="right")
 
-# #點擊兩下，間隔0.5秒，按右鍵
+# 點擊兩下，間隔0.5秒，按右鍵
 pyautogui.click(clicks=2, interval=0.5, button="left")
 
-# 模擬滑鼠滾輪
-# pyautogui.scroll(500)## not working
-
-##鍵盤控制
+# 鍵盤控制
 pyautogui.press("enter")
 pyautogui.press("alt")
 
@@ -429,7 +428,6 @@ pyautogui.dragTo(x, y, duration=0..5, button="left", tween=pyautogui.easeInOutQu
 
 """
 
-
 # locateOnScreen() 匹配的基准空间
 
 # L3	图像匹配坐标	pyautogui.locateOnScreen('btn.png') 返回值
@@ -449,6 +447,5 @@ for mm in matches:
 
 # print(f"找到{len(matches)}个匹配点，置信度均值：{np.mean([m.confidence for m in matches]):.3f}")
 # 若均值0.82但标准差0.15，说明环境噪声大，需降confidence
-
 
 pyautogui.doubleClick()
