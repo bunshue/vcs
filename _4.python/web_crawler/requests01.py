@@ -678,42 +678,6 @@ print(f"{a}{b}，{weather[a][b]}。")  # 顯示結果
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
-""" fail
-
-# 測試 requests.post()
-url = "https://notify-api.line.me/api/notify"
-token = "剛剛複製的權杖"
-headers = {"Authorization": "Bearer " + token}  # 設定權杖
-data = {"message": "測試一下！"}  # 設定要發送的訊息
-data = requests.post(url, headers=headers, data=data)  # 使用 POST 方法
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-# 測試 requests.post()
-url = "https://notify-api.line.me/api/notify"
-token = "剛剛複製的權杖"
-headers = {"Authorization": "Bearer " + token}
-data = {"message": "測試一下！", "stickerPackageId": "446", "stickerId": "1989"}
-data = requests.post(url, headers=headers, data=data)
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-# 測試 requests.post()
-url = "https://notify-api.line.me/api/notify"
-token = "剛剛複製的權杖"
-headers = {"Authorization": "Bearer " + token}
-data = {
-    "message": "測試一下！",
-    "imageThumbnail": "https://steam.oxxostudio.tw/downlaod/python/line-notify-demo.png",
-    "imageFullsize": "https://steam.oxxostudio.tw/downlaod/python/line-notify-demo.png",
-}
-data = requests.post(url, headers=headers, data=data)
-"""
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
 print("檢查錯誤碼")
 
 url = "http://example.com"
@@ -1680,23 +1644,6 @@ def email_alert(first, second=None, third=None):
 email_alert("測試值2", 150, 200)
 
 print("------------------------------------------------------------")  # 60個
-
-# 測試 requests.post()
-""" fail
-token = "<存取權杖>"
-headers = {
-    "Authorization": "Bearer " + token,
-    "Content-Type": "application/x-www-form-urlencoded"
-}
-params = {"message": "Python程式送出測試通知訊息"}
-response = requests.post("https://notify-api.line.me/api/notify",
-                   headers=headers, params=params)  
-if response.status_code == 200:
-    print("已經送出通知訊息...")
-else:
-    print("錯誤! 寄送通知訊息失敗...")
-"""
-print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
 url = "https://fchart.github.io/json/Example.json"
@@ -1855,7 +1802,6 @@ print("------------------------------------------------------------")  # 60個
 print("------------------------------")  # 30個
 # 1515
 print("---------------")  # 15個
-
 
 
 # 讀取網頁上的 csv 檔
@@ -2502,4 +2448,3 @@ print(df.head())
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
-

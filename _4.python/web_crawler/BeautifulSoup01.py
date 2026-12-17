@@ -5217,8 +5217,6 @@ print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
 
-
-
 # 翔泳社, 取得RSS的標籤
 url = "https://www.shoeisha.co.jp/rss/book/index.xml"
 response = requests.get(url)  # 取得URL的資料
@@ -5415,8 +5413,6 @@ print(data)
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
-
-
 
 
 print("------------------------------------------------------------")  # 60個
@@ -6660,5 +6656,4 @@ with open(csv_filename, "w", newline="", encoding="UTF-8-sig") as csvfile:
 
 # same
 lyric = soup.find("div", class_="lyrics").text
-lyric = soup.find('div',{'class':"lyrics"}).text
-
+lyric = soup.find("div", {"class": "lyrics"}).text

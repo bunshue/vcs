@@ -3,9 +3,87 @@
 # 中央氣象署 Central Weather Administration
 
 import sys
+import time
+import json
 import requests
+
+
+import requests
+import time
 import json
 
+
+def get_weather_data():
+    url = "https://opendata.cwa.gov.tw/api/v1/rest/datastore/F-C0032-001"
+
+    params = {
+        "Authorization": "CWB-6991B53F-ABFF-4CFE-A16D-4E689066F1DE",
+        "format": "JSON",
+        "locationName": "新北市",
+    }
+    response = requests.get(url, params=params)
+
+    # print(response.text) #跟官方取得的json資料一樣
+    # print(response.status_code)
+
+    if response.status_code == 200:
+        data = json.loads(response.text)
+
+        location = data["records"]["location"][0]["locationName"]
+        weather_elements = data["records"]["location"][0]["weatherElement"]
+        start_time = weather_elements[0]["time"][0]["startTime"]
+        start_time_d = time.strftime("%m/%d")
+        end_time = weather_elements[0]["time"][0]["endTime"]
+        weather_stat = weather_elements[0]["time"][0]["parameter"][
+            "parameterName"
+        ]  # 天氣狀況
+        rain_pos = weather_elements[1]["time"][0]["parameter"]["parameterName"]  # 下雨機率
+        min_tem = weather_elements[2]["time"][0]["parameter"]["parameterName"]  # 最低溫度
+        comfort = weather_elements[3]["time"][0]["parameter"]["parameterName"]  # 舒適度
+        max_tem = weather_elements[4]["time"][0]["parameter"]["parameterName"]  # 最高溫度
+        # print(location, start_time_d, weather_stat, rain_pos, min_tem, comfort, max_tem)
+        return location, start_time_d, weather_stat, rain_pos, min_tem, comfort, max_tem
+    else:
+        print("error:cannot get data")
+        return None
+
+
+def line_notify(data):
+    token = "gTDR3X2Qn6RJ2kdpFI0DQSBKKfC0Qs6pUWGKLN1E0G2"
+    message = "may you have a wonderful day!"
+
+    print("取得資料")
+    print(data)
+
+    if len(data) == 0:
+        message += "\n [ERROR] 無法取得天氣資訊"
+    else:
+        message += f"今天{data[1]}，\n{data[0]}天氣:{data[2]}\n"
+        message += f"降雨機率: {data[3]}%\n"
+        message += f"舒適度: {data[5]}\n"
+        message += f"溫度: {data[4]}°C~{data[6]}°C\n"
+        print(message)
+
+        if int(data[3]) > 60:
+            message += f"帶把傘吧！有可能會下雨喔"
+        if int(data[4]) < 15:
+            message += f"今天會很冷，要穿暖一點"
+        if int(data[6]) > 30:
+            message += f"今天會超熱，喝杯飲料解渴吧!"
+
+    print("LINE傳送訊息")
+    print(message)
+
+
+weather_data = get_weather_data()
+print(weather_data)
+
+line_notify(weather_data)
+
+sys.exit()
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
 
 def get_cwa_key():
     filename = "D:/_git/vcs/_1.data/______test_files1/_key/cwa_key.txt"
@@ -29,7 +107,7 @@ def get_cwa_key():
     return cwa_key
 
 
-def get_data():
+def get_weather_data():
     cwa_key = get_cwa_key()
     length = len(cwa_key)
     if length != 40:
@@ -43,7 +121,7 @@ def get_data():
     }
 
     response = requests.get(url, params=params)
-    # print(response.status_code)
+    print(response.status_code)
 
     if response.status_code == 200:
         # print(response.text)
@@ -53,24 +131,27 @@ def get_data():
 
         weather_elements = data["records"]["location"][0]["weatherElement"]
         start_time = weather_elements[0]["time"][0]["startTime"]
+        start_time_d = time.strftime("%m/%d")
         end_time = weather_elements[0]["time"][0]["endTime"]
-        weather_state = weather_elements[0]["time"][0]["parameter"]["parameterName"]
-        rain_prob = weather_elements[1]["time"][0]["parameter"]["parameterName"]
-        min_tem = weather_elements[2]["time"][0]["parameter"]["parameterName"]
-        comfort = weather_elements[3]["time"][0]["parameter"]["parameterName"]
-        max_tem = weather_elements[4]["time"][0]["parameter"]["parameterName"]
+        weather_stat = weather_elements[0]["time"][0]["parameter"]["parameterName"]  # 天氣狀況
+        rain_pos = weather_elements[1]["time"][0]["parameter"]["parameterName"]  # 下雨機率
+        min_tem = weather_elements[2]["time"][0]["parameter"]["parameterName"]  # 最低溫度
+        comfort = weather_elements[3]["time"][0]["parameter"]["parameterName"]  # 舒適度
+        max_tem = weather_elements[4]["time"][0]["parameter"]["parameterName"]  # 最高溫度
+        # print(location, start_time_d, weather_stat, rain_pos, min_tem, comfort, max_tem)
+        return location, start_time_d, weather_stat, rain_pos, min_tem, comfort, max_tem
 
         """
         print('地點 : ')
         print(location)
         print('預測時間啟始 : ')
-        print(start_time)
+        print(start_time_d)
         print('預測時間結束 : ')
         print(end_time)
         print('天氣現象 : ')
-        print(weather_state)
+        print(weather_stat)
         print('降雨機率 : ')
-        print(rain_prob)
+        print(rain_pos)
         print('最低溫度 : ')
         print(min_tem)
         print('最高溫度 : ')
@@ -83,10 +164,10 @@ def get_data():
             tuple(
                 [
                     location,
-                    start_time,
+                    start_time_d,
                     end_time,
-                    weather_state,
-                    rain_prob,
+                    weather_stat,
+                    rain_pos,
                     min_tem,
                     comfort,
                     max_tem,
@@ -95,8 +176,8 @@ def get_data():
         )
 
     else:
-        print("Can't get data!")
-        line_notify(tuple())
+        print("error:cannot get data")
+        return None
 
 
 def get_line_key():
@@ -134,37 +215,36 @@ def line_notify(data):
     if len(data) == 0:
         message += "\n[Error] 無法取得天氣資訊"
     else:
-        message += f"\n今天{data[0]}的天氣: {data[3]}\n"
-        message += f"溫度: {data[5]}°C - {data[7]}°C\n"
-        message += f"降雨機率: {data[4]}%\n"
-        message += f"舒適度: {data[6]}\n"
+        #    0         1              2             3     4    5       6
+        # ('新竹市', '12/17', '陰時多雲短暫陣雨', '30', '21', '舒適', '24')
+        message += f"\n今天{data[0]}的天氣: {data[2]}\n"
+        message += f"溫度: {data[4]}°C - {data[6]}°C\n"
+        message += f"降雨機率: {data[3]}%\n"
+        message += f"舒適度: {data[5]}\n"
 
-        if int(data[4]) > 70:
+        if int(data[3]) > 70:
             message += "提醒您，今天很有可能會下雨，出門記得帶把傘哦!\n"
-        elif int(data[7]) > 33:
+        elif int(data[6]) > 33:
             message += "提醒您，今天很熱，外出要小心中暑哦~\n"
-        elif int(data[5]) < 10:
+        elif int(data[4]) < 10:
             message += "提醒您，今天很冷，記得穿暖一點再出門哦~\n"
 
         message += f"時間: {data[1]} ~ {data[2]}"
 
     # line notify所需資料
-    line_url = "https://notify-api.line.me/api/notify"
-    line_header = {
-        "Authorization": "Bearer " + token,
-        "Content-Type": "application/x-www-form-urlencoded",
-    }
+    
     line_data = {"message": message}
+    # LINE 送出訊息
+    print("LINE 送出訊息")
+    print(message)
 
-    x = requests.post(url=line_url, headers=line_header, data=line_data)
-    # print(x.status_code)
 
+weather_data = get_weather_data()
+print(weather_data)
 
-"""
-# line_notify(tuple(["台南市", "2021-08-31", "2021-09-01", "晴", "10", "20", "舒適", "25"]))
-get_data()
-"""
+line_notify(weather_data)
 
+print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
 """
@@ -195,8 +275,8 @@ api_link = "https://opendata.cwa.gov.tw/fileapi/v1/opendataapi/%s?Authorization=
 report = requests.get(api_link).text
 print(report)
 
-print('------------------------------------------------------------')	#60個
-
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
 
 print('下載氣象局資料')
 
@@ -227,6 +307,23 @@ f.close()
 """
 
 print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+
+
 
 
 print("------------------------------------------------------------")  # 60個
+print("作業完成")
+print("------------------------------------------------------------")  # 60個
+sys.exit()
+
+# 6060
+print("------------------------------------------------------------")  # 60個
+# 3030
+print("------------------------------")  # 30個
+# 1515
+print("---------------")  # 15個
+
+
+

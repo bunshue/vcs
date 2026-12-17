@@ -1162,55 +1162,8 @@ if realdata["success"]:
 else:
     print("錯誤：" + realdata["rtmessage"])
 
-msg = "這是 LINE Notify 發送的訊息。"
-token = "你的 LINE ifNoty 權杖"  # 權杖
-headers = {
-    "Authorization": "Bearer " + token,
-    "Content-Type": "application/x-www-form-urlencoded",
-}
-payload = {"message": msg}
-notify = requests.post(
-    "https://notify-api.line.me/api/notify", headers=headers, params=payload
-)
-if notify.status_code == 200:
-    print("發送 LINE Notify 成功！")
-else:
-    print("發送 LINE Notify 失敗！")
 
-
-def lineNotify(token, msg):
-    headers = {
-        "Authorization": "Bearer " + token,
-        "Content-Type": "application/x-www-form-urlencoded",
-    }
-
-    payload = {"message": msg}
-    notify = requests.post(
-        "https://notify-api.line.me/api/notify", headers=headers, params=payload
-    )
-    return notify.status_code
-
-
-def sendline(mode, realprice, counterLine, token):
-    print("目前股價：" + str(realprice))
-    if mode == 1:
-        message = "現在股價為 " + str(realprice) + "元，可以賣出股票了！"
-    else:
-        message = "現在股價為 " + str(realprice) + "元，可以買入股票了！"
-    code = lineNotify(token, message)
-    if code == 200:
-        counterLine = counterLine + 1
-        print("第 " + str(counterLine) + " 次發送 LINE 訊息。")
-    else:
-        print("發送 LINE 訊息失敗！")
-    return counterLine
-
-
-token = "你的 LINE ifNoty 權杖"  # 權杖
-counterLine = 0  # 儲存發送次數
-counterError = 0  # 儲存錯誤次數
-
-print("程式開始執行！")
+print("監控即時股價")
 
 stock_id = "2317"  # 2317鴻海
 
@@ -1218,52 +1171,10 @@ while True:
     realdata = twstock.realtime.get(stock_id)  # 即時資料
     if realdata["success"]:
         realprice = realdata["realtime"]["latest_trade_price"]  # 目前股價
-        if float(realprice) >= 80:
-            counterLine = sendline(1, realprice, counterLine, token)
-        elif float(realprice) <= 60:
-            counterLine = sendline(2, realprice, counterLine, token)
-        if counterLine >= 3:  # 最多發送3次就結束程式
-            print("程式結束！")
-            break
+        print("目前股價：" + str(realprice))
     else:
         print("錯誤：" + realdata["rtmessage"])
-        counterError = counterError + 1
-        if counterError >= 3:  # 最多錯誤3次
-            print("程式結束！")
-            break
-    for i in range(300):  # 每5分鐘讀一次
-        time.sleep(1)
 
-print("------------------------------------------------------------")  # 60個
-
-print("應用：使用LINE監控即時股價")
-
-token = "你的 LINE Notify 權杖"  # 權杖
-counterLine = 0  # 儲存發送次數
-counterError = 0  # 儲存錯誤次數
-
-print("程式開始執行！")
-
-stock_id = "2317"  # 2317鴻海
-
-while True:
-    realdata = twstock.realtime.get(stock_id)  # 即時資料
-    if realdata["success"]:
-        realprice = realdata["realtime"]["latest_trade_price"]  # 目前股價
-        if realprice != "-":
-            if float(realprice) >= 40:
-                counterLine = sendline(1, realprice, counterLine, token)
-            elif float(realprice) <= 20:
-                counterLine = sendline(2, realprice, counterLine, token)
-            if counterLine >= 3:  # 最多發送3次就結束程式
-                print("程式結束！")
-                break
-    else:
-        print("錯誤：" + realdata["rtmessage"])
-        counterError = counterError + 1
-        if counterError >= 3:  # 最多錯誤3次
-            print("程式結束！")
-            break
     for i in range(300):  # 每5分鐘讀一次
         time.sleep(1)
 
@@ -2393,10 +2304,6 @@ show()
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
-print("------------------------------------------------------------")  # 60個
-
-print("------------------------------------------------------------")  # 60個
-
 
 def twodigit(n):  # 將數值轉為二位數字串
     if n < 10:
@@ -2435,7 +2342,6 @@ for i in range(len(pdstock["日期"])):  # 轉換日期式為西元年格式
     pdstock["日期"][i] = convertDate(pdstock["日期"][i])
 pdstock["日期"] = pd.to_datetime(pdstock["日期"])  # 轉換日期欄位為日期格式
 pdstock.plot(kind="line", figsize=(12, 6), x="日期", y=["收盤價", "最低價", "最高價"])  # 繪製統計圖
-
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -2486,7 +2392,6 @@ with open(csvfile, "w+", newline="", encoding="utf8") as fp:
     writer.writerow(["證券商代號", "證券商名稱", "開業日", "地址", "電話"])
     for item in items:
         writer.writerow(item)
-
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -3367,26 +3272,6 @@ req = urllib.request.Request(
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
-msg = "這是 LINE Notify 發送的訊息。"
-token = "你的 LINE Notify 權杖"  # 權杖
-headers = {
-    "Authorization": "Bearer " + token,
-    "Content-Type": "application/x-www-form-urlencoded",
-}
-payload = {"message": msg}
-notify = requests.post(
-    "https://notify-api.line.me/api/notify", headers=headers, params=payload
-)
-
-if notify.status_code == 200:
-    print("發送 LINE Notify 成功！")
-else:
-    print("發送 LINE Notify 失敗！")
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-
 """ 目前網站有擋，改成讀取本地檔案
 headers = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
@@ -3448,4 +3333,6 @@ print(df)
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
+
+
 

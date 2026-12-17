@@ -6653,6 +6653,8 @@ namespace vcs_DiskDirectoryFile1
 
         private void bt_search_pattern_vcs_Click(object sender, EventArgs e)
         {
+            bt_clear2_Click(sender, e);
+
             // 搜尋 VCS 關鍵字, 搜尋文字
             bt_search_pattern_vcs.BackgroundImage = null;
             this.BackColor = Color.Pink;
@@ -6669,6 +6671,8 @@ namespace vcs_DiskDirectoryFile1
 
         private void bt_search_pattern_python_Click(object sender, EventArgs e)
         {
+            bt_clear2_Click(sender, e);
+
             // 搜尋 python 關鍵字, 搜尋文字
             bt_search_pattern_python.BackgroundImage = null;
             this.BackColor = Color.Pink;
