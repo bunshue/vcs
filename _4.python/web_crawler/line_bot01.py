@@ -7,12 +7,10 @@ import requests
 
 print("------------------------------------------------------------")  # 60個
 
-filename = "D:/_git/vcs/_4.python/_data/picture1.jpg"
-
 
 def line_notify():
-    token = "xxxx"
-    user_id = "xxxx"
+    token = "你的 Channel Access Token"
+    user_id = "你的 User ID"
 
     message = "Hello David! Python LINE Test!"
 
@@ -35,7 +33,41 @@ def line_notify():
     print(response.status_code)
 
 
-line_notify()
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+sys.exit()
+
+
+def line_notify2():
+    token = "你的 Channel Access Token"
+    user_id = "你的 User ID"
+
+    image_url = "https://cdntwrunning.biji.co/800_9c12018f95360645a89da7ae4a2d01ca.jpg"
+
+    url = "https://api.line.me/v2/bot/message/push"
+
+    payload = {
+        "to": user_id,
+        "messages": [
+            {
+                "type": "image",
+                "originalContentUrl": image_url,
+                "previewImageUrl": image_url,
+            }
+        ],
+    }
+
+    headers = {"Content-Type": "application/json", "Authorization": "Bearer " + token}
+
+    response = requests.post(url, headers=headers, json=payload, timeout=15)
+
+    print(response.status_code)
+    print(response.text)
+
+
+line_notify2()
+
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -82,27 +114,41 @@ print("------------------------------")  # 30個
 print("---------------")  # 15個
 
 
-"""
-一本精通 - LINE BOT 開發技巧
-
-
-- [Chapter 03 - 開發環境設定＆串接 LINE BOT](ch3)
-- [Chapter 04 - 解析 LINE 訊息](ch4)
-- [Chapter 05 - 傳送 LINE 訊息的方法](ch5)
-- [Chapter 06 - 傳送不同類型的 LINE 訊息](ch6)
-- [Chapter 07 - 實作 LINE 氣象機器人](ch7)
-- [Chapter 08 - 串接 Dialogflow 打造聊天機器人](ch8)
-- [Chapter 09 - 使用 LINE Notify 推播通知](ch9)
-- [Chapter 10 - 使用 Google Clud Functions](ch10)
-
-
-"""
-
 print("------------------------------------------------------------")  # 60個
 
 from flask import Flask
+from flask import request
+from linebot import LineBotApi
+from linebot import WebhookHandler
+from linebot.exceptions import InvalidSignatureError
+from linebot.models import MessageEvent
+from linebot.models import TextMessage
+from linebot.models import TextSendMessage
+from linebot.models import ImageSendMessage
+from linebot.models import LocationSendMessage
+from linebot.models import StickerSendMessage
+from flask_ngrok import run_with_ngrok
 
-app = Flask(__name__)
+from linebot.models import (
+    TextSendMessage,
+    StickerSendMessage,
+    ImageSendMessage,
+    LocationSendMessage,
+    MessageAction,
+    TemplateSendMessage,
+    CarouselTemplate,
+    CarouselColumn,
+    ImageCarouselTemplate,
+    ImageCarouselColumn,
+    PostbackAction,
+    URIAction,
+    ButtonsTemplate,
+)
+
+# 共同
+access_token = "你的 LINE Channel access token"
+channel_secret = "你的 LINE Channel secret"
+line_bot_api = LineBotApi("你的 Channel access token")
 
 
 @app.route("/<name>")
@@ -113,28 +159,16 @@ def home(name):
 app.run()
 
 print("------------------------------------------------------------")  # 60個
-
-from flask import Flask, request
-
-# 載入 LINE Message API 相關函式庫
-from linebot import LineBotApi, WebhookHandler
-from linebot.exceptions import InvalidSignatureError
-from linebot.models import MessageEvent, TextMessage, TextSendMessage
-
-app = Flask(__name__)
+print("------------------------------------------------------------")  # 60個
 
 
-@app.route("/", methods=["POST"])
 def linebot():
     # 取得收到的訊息內容
     body = request.get_data(as_text=True)
     try:
         # json 格式化訊息內容
         json_data = json.loads(body)
-        access_token = "你的 LINE Channel access token"
         secret = "你的 LINE Channel secret"
-        # 確認 token 是否正確
-        line_bot_api = LineBotApi(access_token)
         # 確認 secret 是否正確
         handler = WebhookHandler(secret)
         # 加入回傳的 headers
@@ -167,45 +201,16 @@ if __name__ == "__main__":
     app.run()
 
 print("------------------------------------------------------------")  # 60個
-
-from flask import Flask
-from flask_ngrok import run_with_ngrok
-
-app = Flask(__name__)
-run_with_ngrok(app)
-
-
-@app.route("/<name>")
-def home(name):
-    return f"<h1>hello {name}</h1>"
-
-
-app.run()
-
 print("------------------------------------------------------------")  # 60個
 
-from flask_ngrok import run_with_ngrok
-from flask import Flask, request
 
-# 載入 LINE Message API 相關函式庫
-from linebot import LineBotApi, WebhookHandler
-from linebot.exceptions import InvalidSignatureError
-from linebot.models import MessageEvent, TextMessage, TextSendMessage
-
-app = Flask(__name__)
-
-
-@app.route("/", methods=["POST"])
 def linebot():
     # 取得收到的訊息內容
     body = request.get_data(as_text=True)
     try:
         # json 格式化訊息內容
         json_data = json.loads(body)
-        access_token = "你的 LINE Channel access token"
         secret = "你的 LINE Channel secret"
-        # 確認 token 是否正確
-        line_bot_api = LineBotApi(access_token)
         # 確認 secret 是否正確
         handler = WebhookHandler(secret)
         # 加入回傳的 headers
@@ -227,25 +232,15 @@ def linebot():
     return "OK"
 
 
-if __name__ == "__main__":
-    # 串連 ngrok 服務
-    run_with_ngrok(app)
-    app.run()
-
 print("------------------------------------------------------------")  # 60個
-
-from linebot import LineBotApi, WebhookHandler
-from linebot.exceptions import InvalidSignatureError
-from linebot.models import MessageEvent, TextMessage, TextSendMessage
+print("------------------------------------------------------------")  # 60個
 
 
 def linebot(request):
     try:
-        access_token = "你的 LINE Channel access token"
         secret = "你的 LINE Channel secret"
         body = request.get_data(as_text=True)
         json_data = json.loads(body)
-        line_bot_api = LineBotApi(access_token)
         handler = WebhookHandler(secret)
         signature = request.headers["X-Line-Signature"]
         handler.handle(body, signature)
@@ -259,16 +254,9 @@ def linebot(request):
 
 
 print("------------------------------------------------------------")  # 60個
-
-# 如果是本機環境不用 flask_ngrok
-from flask_ngrok import run_with_ngrok
-
-from flask import Flask, request
-
-app = Flask(__name__)
+print("------------------------------------------------------------")  # 60個
 
 
-@app.route("/", methods=["POST"])
 def linebot():
     # 讀取資料 json_data
     body = request.get_data(as_text=True)
@@ -278,30 +266,15 @@ def linebot():
     return "OK"
 
 
-if __name__ == "__main__":
-    # 如果是本機環境不用 run_with_ngrok(app)
-    run_with_ngrok(app)
-    app.run()
-
+print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
-from flask_ngrok import run_with_ngrok
-from flask import Flask, request
-from linebot import LineBotApi, WebhookHandler
 
-# 載入 TextSendMessage 模組
-from linebot.models import TextSendMessage
-
-app = Flask(__name__)
-
-
-@app.route("/", methods=["POST"])
 def linebot():
     body = request.get_data(as_text=True)
     json_data = json.loads(body)
     print(json_data)
     try:
-        line_bot_api = LineBotApi("你的 Channel access token")
         handler = WebhookHandler("你的 LINE Channel secret")
         signature = request.headers["X-Line-Signature"]
         handler.handle(body, signature)
@@ -318,30 +291,15 @@ def linebot():
     return "OK"
 
 
-if __name__ == "__main__":
-    # Colab 才需要，本機環境請刪除
-    run_with_ngrok(app)
-    app.run()
-
+print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
-from flask_ngrok import run_with_ngrok
-from flask import Flask, request
-from linebot import LineBotApi, WebhookHandler
 
-# 載入 StickerSendMessage 模組
-from linebot.models import StickerSendMessage
-
-app = Flask(__name__)
-
-
-@app.route("/", methods=["POST"])
 def linebot():
     body = request.get_data(as_text=True)
     json_data = json.loads(body)
     print(json_data)
     try:
-        line_bot_api = LineBotApi("你的 Channel access token")
         handler = WebhookHandler("你的 LINE Channel secret")
         signature = request.headers["X-Line-Signature"]
         handler.handle(body, signature)
@@ -360,30 +318,15 @@ def linebot():
     return "OK"
 
 
-if __name__ == "__main__":
-    # Colab 才需要，本機環境請刪除
-    run_with_ngrok(app)
-    app.run()
-
+print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
-from flask_ngrok import run_with_ngrok
-from flask import Flask, request
-from linebot import LineBotApi, WebhookHandler
 
-# 載入 TextSendMessage 和 ImageSendMessage 模組
-from linebot.models import TextSendMessage, ImageSendMessage
-
-app = Flask(__name__)
-
-
-@app.route("/", methods=["POST"])
 def linebot():
     body = request.get_data(as_text=True)
     json_data = json.loads(body)
     print(json_data)
     try:
-        line_bot_api = LineBotApi("你的 Channel access token")
         handler = WebhookHandler("你的 LINE Channel secret")
         signature = request.headers["X-Line-Signature"]
         handler.handle(body, signature)
@@ -420,29 +363,15 @@ def reply_img(text):
         return False
 
 
-if __name__ == "__main__":
-    run_with_ngrok(app)
-    app.run()
-
+print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
-from flask_ngrok import run_with_ngrok
-from flask import Flask, request
-from linebot import LineBotApi, WebhookHandler
 
-# 載入 TextSendMessage 和 LocationSendMessage 模組
-from linebot.models import TextSendMessage, LocationSendMessage
-
-app = Flask(__name__)
-
-
-@app.route("/", methods=["POST"])
 def linebot():
     body = request.get_data(as_text=True)
     json_data = json.loads(body)
     print(json_data)
     try:
-        line_bot_api = LineBotApi("你的 Channel access token")
         handler = WebhookHandler("你的 LINE Channel secret")
         signature = request.headers["X-Line-Signature"]
         handler.handle(body, signature)
@@ -492,22 +421,8 @@ def reply_location(text):
         return False
 
 
-if __name__ == "__main__":
-    # Colab 才需要，本機環境請刪除
-    run_with_ngrok(app)
-    app.run()
-
 print("------------------------------------------------------------")  # 60個
-
-from linebot import LineBotApi, WebhookHandler
-
-# 載入對應的函式庫
-from linebot.models import (
-    TextSendMessage,
-    StickerSendMessage,
-    ImageSendMessage,
-    LocationSendMessage,
-)
+print("------------------------------------------------------------")  # 60個
 
 
 def linebot(request):
@@ -515,7 +430,6 @@ def linebot(request):
         body = request.get_data(as_text=True)
         # json 格式化收到的訊息
         json_data = json.loads(body)
-        line_bot_api = LineBotApi("你的 Channel access token")
         handler = WebhookHandler("你的 Channel secret")
         signature = request.headers["X-Line-Signature"]
         handler.handle(body, signature)
@@ -608,18 +522,10 @@ def reply_msg(text):
 
 
 print("------------------------------------------------------------")  # 60個
-
-from flask_ngrok import run_with_ngrok
-from flask import Flask, request
-from linebot import LineBotApi, WebhookHandler
-from linebot.models import TextSendMessage
-
-app = Flask(__name__)
+print("------------------------------------------------------------")  # 60個
 
 
-@app.route("/")
 def home():
-    line_bot_api = LineBotApi("你的 access token")
     try:
         # 取得網址的 msg 參數
         msg = request.args.get("msg")
@@ -633,31 +539,11 @@ def home():
         print("error")
 
 
-if __name__ == "__main__":
-    # Colab 才需要，本機環境請刪除
-    run_with_ngrok(app)
-    app.run()
-
+print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
-from flask_ngrok import run_with_ngrok
-from flask import Flask, request
-from linebot import LineBotApi, WebhookHandler
 
-# 載入對應的函式庫
-from linebot.models import (
-    TextSendMessage,
-    StickerSendMessage,
-    ImageSendMessage,
-    LocationSendMessage,
-)
-
-app = Flask(__name__)
-
-
-@app.route("/")
 def home():
-    line_bot_api = LineBotApi("你的 access token")
     try:
         msg = request.args.get("msg")
         if msg == "1":
@@ -693,24 +579,11 @@ def home():
         print("error")
 
 
-if __name__ == "__main__":
-    # Colab 才需要，本機環境請刪除
-    run_with_ngrok(app)
-    app.run()
-
 print("------------------------------------------------------------")  # 60個
-
-from linebot import LineBotApi, WebhookHandler
-from linebot.models import (
-    TextSendMessage,
-    StickerSendMessage,
-    ImageSendMessage,
-    LocationSendMessage,
-)
+print("------------------------------------------------------------")  # 60個
 
 
 def pushmsg(request):
-    line_bot_api = LineBotApi("你的 access token")
     try:
         msg = request.args.get("msg")
         if msg == "1":
@@ -784,18 +657,6 @@ print(req.text)
 
 print("------------------------------------------------------------")  # 60個
 
-from linebot import LineBotApi, WebhookHandler
-
-# 需要額外載入對應的函示庫
-from linebot.models import (
-    PostbackAction,
-    URIAction,
-    MessageAction,
-    TemplateSendMessage,
-    ButtonsTemplate,
-)
-
-line_bot_api = LineBotApi("你的 Channel access token")
 line_bot_api.push_message(
     "你的 user ID",
     TemplateSendMessage(
@@ -815,12 +676,9 @@ line_bot_api.push_message(
 
 print("------------------------------------------------------------")  # 60個
 
-from linebot import LineBotApi, WebhookHandler
-
 # 需要額外載入對應的函示庫
 from linebot.models import MessageAction, TemplateSendMessage, ConfirmTemplate
 
-line_bot_api = LineBotApi("你的 Channel access token")
 line_bot_api.push_message(
     "你的 user ID",
     TemplateSendMessage(
@@ -837,17 +695,6 @@ line_bot_api.push_message(
 
 print("------------------------------------------------------------")  # 60個
 
-from linebot import LineBotApi, WebhookHandler
-
-# 需要額外載入對應的函示庫
-from linebot.models import (
-    MessageAction,
-    TemplateSendMessage,
-    CarouselTemplate,
-    CarouselColumn,
-)
-
-line_bot_api = LineBotApi("你的 Channel access token")
 line_bot_api.push_message(
     "你的 user ID",
     TemplateSendMessage(
@@ -883,17 +730,6 @@ line_bot_api.push_message(
 
 print("------------------------------------------------------------")  # 60個
 
-from linebot import LineBotApi, WebhookHandler
-
-# 需要額外載入對應的函示庫
-from linebot.models import (
-    MessageAction,
-    TemplateSendMessage,
-    ImageCarouselTemplate,
-    ImageCarouselColumn,
-)
-
-line_bot_api = LineBotApi("你的 Channel access token")
 line_bot_api.push_message(
     "你的 user ID",
     TemplateSendMessage(
@@ -914,14 +750,11 @@ line_bot_api.push_message(
 )
 
 print("------------------------------------------------------------")  # 60個
-
-
-from linebot import LineBotApi, WebhookHandler
+print("------------------------------------------------------------")  # 60個
 
 # 載入對應的函式庫
 from linebot.models import FlexSendMessage, BubbleContainer, ImageComponent
 
-line_bot_api = LineBotApi("你的 Access Token")
 # 剛剛 Flex Message 的 JSON 檔案就貼在下方
 line_bot_api.push_message(
     "你的 User ID",
@@ -1133,12 +966,8 @@ req = requests.request(
 # 印出得到的結果
 print(req.text)
 
-
 print("------------------------------------------------------------")  # 60個
-
-from linebot import LineBotApi, WebhookHandler
-
-line_bot_api = LineBotApi("你的 Access Token")
+print("------------------------------------------------------------")  # 60個
 
 # 開啟對應的圖片
 with open("demo.jpg", "rb") as f:
@@ -1198,10 +1027,7 @@ req = requests.request(
 print(req.text)
 
 print("------------------------------------------------------------")  # 60個
-
-from linebot import LineBotApi, WebhookHandler
-
-line_bot_api = LineBotApi("你的 Access Token")
+print("------------------------------------------------------------")  # 60個
 
 # 開啟對應的圖片
 with open("line-rich-menu-switch-demo-a.jpg", "rb") as f:
@@ -1277,10 +1103,7 @@ req = requests.request(
 print(req.text)
 
 print("------------------------------------------------------------")  # 60個
-
-from linebot import LineBotApi, WebhookHandler
-
-line_bot_api = LineBotApi("你的 Access Token")
+print("------------------------------------------------------------")  # 60個
 
 # 開啟對應的圖片
 with open("line-rich-menu-switch-demo-b.jpg", "rb") as f:
@@ -1345,10 +1168,7 @@ req = requests.request(
 print(req.text)
 
 print("------------------------------------------------------------")  # 60個
-
-from linebot import LineBotApi, WebhookHandler
-
-line_bot_api = LineBotApi("你的 Access Token")
+print("------------------------------------------------------------")  # 60個
 
 # 開啟對應的圖片
 with open("line-rich-menu-switch-demo-c.jpg", "rb") as f:
@@ -1372,26 +1192,11 @@ print(req.text)
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
-"""
-一本精通 - LINE BOT 開發技巧
-"""
 
-from flask_ngrok import run_with_ngrok
-from flask import Flask, request
-
-# 載入 LINE Message API 相關函式庫
-from linebot import LineBotApi, WebhookHandler
-from linebot.models import MessageEvent, TextMessage, TextSendMessage
-
-app = Flask(__name__)
-
-
-@app.route("/", methods=["POST"])
 def linebot():
     # 取得收到的訊息內容
     body = request.get_data(as_text=True)
     try:
-        line_bot_api = LineBotApi("你的 LINE Channel access token")
         handler = WebhookHandler("你的 LINE Channel secret")
         signature = request.headers["X-Line-Signature"]
         handler.handle(body, signature)
@@ -1403,33 +1208,14 @@ def linebot():
     return "OK"
 
 
-if __name__ == "__main__":
-    # Colab 使用，本機環境請刪除
-    run_with_ngrok(app)
-    app.run()
-
+print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
-from flask_ngrok import run_with_ngrok
 
-from flask import Flask, request
-
-# 載入 LINE Message API 相關函式庫
-from linebot import LineBotApi, WebhookHandler
-from linebot.models import MessageEvent, TextMessage, TextSendMessage
-
-app = Flask(__name__)
-
-access_token = "你的 LINE Channel access token"
-channel_secret = "你的 LINE Channel secret"
-
-
-@app.route("/", methods=["POST"])
 def linebot():
     # 取得收到的訊息內容
     body = request.get_data(as_text=True)
     try:
-        line_bot_api = LineBotApi(access_token)
         handler = WebhookHandler(channel_secret)
         signature = request.headers["X-Line-Signature"]
         handler.handle(body, signature)
@@ -1462,10 +1248,8 @@ def linebot():
     return "OK"
 
 
-if __name__ == "__main__":
-    # Colab 使用，本機環境請刪除
-    run_with_ngrok(app)
-    app.run()
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
 
 
 # LINE 回傳圖片函式
@@ -1501,21 +1285,10 @@ for i in eq:
 
 print("------------------------------------------------------------")  # 60個
 
-from flask import Flask, request
-from linebot import LineBotApi, WebhookHandler
-from linebot.models import MessageEvent, TextMessage, TextSendMessage
 
-app = Flask(__name__)
-
-access_token = "你的 LINE Channel access token"
-channel_secret = "你的 LINE Channel secret"
-
-
-@app.route("/", methods=["POST"])
 def linebot():
     body = request.get_data(as_text=True)
     try:
-        line_bot_api = LineBotApi(access_token)
         handler = WebhookHandler(channel_secret)
         signature = request.headers["X-Line-Signature"]
         handler.handle(body, signature)
@@ -1548,10 +1321,8 @@ def linebot():
     return "OK"
 
 
-if __name__ == "__main__":
-    # Colab 使用，本機環境請刪除
-    run_with_ngrok(app)
-    app.run()
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
 
 
 # 地震資訊函式
@@ -1625,25 +1396,12 @@ def reply_image(msg, rk, token):
 
 
 print("------------------------------------------------------------")  # 60個
-
-# Colab 使用，本機環境請刪除
-from flask_ngrok import run_with_ngrok
-
-from flask import Flask, request
-from linebot import LineBotApi, WebhookHandler
-from linebot.models import MessageEvent, TextMessage, TextSendMessage
-
-app = Flask(__name__)
-
-access_token = "你的 LINE Channel access token"
-channel_secret = "你的 LINE Channel secret"
+print("------------------------------------------------------------")  # 60個
 
 
-@app.route("/", methods=["POST"])
 def linebot():
     body = request.get_data(as_text=True)
     try:
-        line_bot_api = LineBotApi(access_token)
         handler = WebhookHandler(channel_secret)
         signature = request.headers["X-Line-Signature"]
         handler.handle(body, signature)
@@ -1681,10 +1439,8 @@ def linebot():
     return "OK"
 
 
-if __name__ == "__main__":
-    # Colab 使用，本機環境請刪除
-    run_with_ngrok(app)
-    app.run()
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
 
 
 # 地震資訊函式
@@ -1758,27 +1514,14 @@ def reply_image(msg, rk, token):
 
 
 print("------------------------------------------------------------")  # 60個
-
-# Colab 使用，本機環境請刪除
-from flask_ngrok import run_with_ngrok
-
-from flask import Flask, request
-from linebot import LineBotApi, WebhookHandler
-from linebot.models import MessageEvent, TextMessage, TextSendMessage
+print("------------------------------------------------------------")  # 60個
 
 import statistics  # import statistics 函式庫
 
-app = Flask(__name__)
 
-access_token = "你的 LINE Channel access token"
-channel_secret = "你的 LINE Channel secret"
-
-
-@app.route("/", methods=["POST"])
 def linebot():
     body = request.get_data(as_text=True)
     try:
-        line_bot_api = LineBotApi(access_token)
         handler = WebhookHandler(channel_secret)
         signature = request.headers["X-Line-Signature"]
         handler.handle(body, signature)
@@ -1822,10 +1565,8 @@ def linebot():
     return "OK"
 
 
-if __name__ == "__main__":
-    # Colab 使用，本機環境請刪除
-    run_with_ngrok(app)
-    app.run()
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
 
 
 # 地震資訊函式
@@ -1975,27 +1716,14 @@ def current_weather(address):
 
 
 print("------------------------------------------------------------")  # 60個
-
-# Colab 使用，本機環境請刪除
-from flask_ngrok import run_with_ngrok
-
-from flask import Flask, request
-from linebot import LineBotApi, WebhookHandler
-from linebot.models import MessageEvent, TextMessage, TextSendMessage
+print("------------------------------------------------------------")  # 60個
 
 import statistics  # import statistics 函式庫
 
-app = Flask(__name__)
 
-access_token = "你的 LINE Channel access token"
-channel_secret = "你的 LINE Channel secret"
-
-
-@app.route("/", methods=["POST"])
 def linebot():
     body = request.get_data(as_text=True)
     try:
-        line_bot_api = LineBotApi(access_token)
         handler = WebhookHandler(channel_secret)
         signature = request.headers["X-Line-Signature"]
         handler.handle(body, signature)
@@ -2039,10 +1767,8 @@ def linebot():
     return "OK"
 
 
-if __name__ == "__main__":
-    # Colab 使用，本機環境請刪除
-    run_with_ngrok(app)
-    app.run()
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
 
 
 # 地震資訊函式
@@ -2266,28 +1992,14 @@ def forecast(address):
 
 
 print("------------------------------------------------------------")  # 60個
-
-
-# Colab 使用，本機環境請刪除
-from flask_ngrok import run_with_ngrok
-
-from flask import Flask, request
-from linebot import LineBotApi, WebhookHandler
-from linebot.models import MessageEvent, TextMessage, TextSendMessage
+print("------------------------------------------------------------")  # 60個
 
 import statistics
 
-app = Flask(__name__)
 
-access_token = "你的 LINE Channel access token"
-channel_secret = "你的 LINE Channel secret"
-
-
-@app.route("/", methods=["POST"])
 def linebot():
     body = request.get_data(as_text=True)
     try:
-        line_bot_api = LineBotApi(access_token)
         handler = WebhookHandler(channel_secret)
         signature = request.headers["X-Line-Signature"]
         handler.handle(body, signature)
@@ -2324,10 +2036,8 @@ def linebot():
     return "OK"
 
 
-if __name__ == "__main__":
-    # Colab 使用，本機環境請刪除
-    run_with_ngrok(app)
-    app.run()
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
 
 
 # 地震資訊函式
@@ -2610,11 +2320,7 @@ req = requests.request(
 print(req.text)
 
 print("------------------------------------------------------------")  # 60個
-
-
-from linebot import LineBotApi, WebhookHandler
-
-line_bot_api = LineBotApi("你的 access token")
+print("------------------------------------------------------------")  # 60個
 
 # 開啟對應的圖片
 with open("line-bot-weather-demo.jpg", "rb") as f:
@@ -2635,24 +2341,13 @@ print(req.text)
 
 print("------------------------------------------------------------")  # 60個
 
-from linebot import LineBotApi, WebhookHandler
-from linebot.models import (
-    TextSendMessage,
-    StickerSendMessage,
-    ImageSendMessage,
-    LocationSendMessage,
-)
 import statistics
-
-access_token = "你的 access token"
-channel_secret = "你的 channel_secret"
 
 
 def linebot(request):
     body = request.get_data(as_text=True)
     try:
         json_data = json.loads(body)  # json 格式化訊息內容
-        line_bot_api = LineBotApi(access_token)  # 確認 token 是否正確
         handler = WebhookHandler(channel_secret)
         signature = request.headers["X-Line-Signature"]  # 加入回傳的 headers
         handler.handle(body, signature)  # 綁定訊息回傳的相關資訊
@@ -2985,21 +2680,9 @@ def push_image(msg, uid, token):
 
 
 print("------------------------------------------------------------")  # 60個
-
-
-print("------------------------------------------------------------")  # 60個
-
 print("------------------------------------------------------------")  # 60個
 
 
-print("------------------------------------------------------------")  # 60個
-
-from flask import Flask, request
-
-app = Flask(__name__)
-
-
-@app.route("/")
 def home():
     return "<h1>hello world</h1>"
 
@@ -3019,15 +2702,9 @@ def webhook():
 app.run()
 
 print("------------------------------------------------------------")  # 60個
-
-from flask import Flask, request
-from flask_ngrok import run_with_ngrok
-
-app = Flask(__name__)
-run_with_ngrok(app)  # 連結 ngrok
+print("------------------------------------------------------------")  # 60個
 
 
-@app.route("/")
 def home():
     return "<h1>hello world</h1>"
 
@@ -3061,7 +2738,6 @@ def webhook(request):
 print("------------------------------------------------------------")  # 60個
 
 import google.cloud.dialogflow_v2 as dialogflow
-from flask import Flask, request
 
 # 讀取下載的金鑰 json
 os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = "dialogflow_key.json"
@@ -3095,10 +2771,10 @@ def dialogflowFn(text):
         return "error"
 
 
-app = Flask(__name__)
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
 
 
-@app.route("/")
 def home():
     # 取得輸入的文字
     text = request.args.get("text")
@@ -3109,6 +2785,7 @@ def home():
 
 app.run()
 
+print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
 import google.cloud.dialogflow_v2 as dialogflow
@@ -3152,15 +2829,9 @@ def webhook(request):
 
 
 print("------------------------------------------------------------")  # 60個
-
-from flask_ngrok import run_with_ngrok
-
-from flask import Flask, request
-
-app = Flask(__name__)
+print("------------------------------------------------------------")  # 60個
 
 
-@app.route("/")
 def home():
     return "<h1>hello world</h1>"
 
@@ -3174,18 +2845,10 @@ def webhook():
     return {"fulfillmentText": f"{reText} ( webhook )", "source": "webhookdata"}
 
 
-run_with_ngrok(app)
-
-app.run()
-
+print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
-from flask import Flask, request
 
-app = Flask(__name__)
-
-
-@app.route("/")
 def home():
     return "<h1>hello world</h1>"
 
@@ -3234,14 +2897,9 @@ def webhook():
 app.run()
 
 print("------------------------------------------------------------")  # 60個
-
-from flask import Flask, request
-from flask_ngrok import run_with_ngrok
-
-app = Flask(__name__)
+print("------------------------------------------------------------")  # 60個
 
 
-@app.route("/")
 def home():
     return "<h1>hello world</h1>"
 
@@ -3287,9 +2945,7 @@ def webhook():
         return {"fulfillmentText": f"{reText} ( webhook )"}
 
 
-run_with_ngrok(app)  # 啟用 ngrok
-app.run()
-
+print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
 
@@ -3329,12 +2985,6 @@ def webhook(request):
 print("------------------------------------------------------------")  # 60個
 
 import google.cloud.dialogflow_v2 as dialogflow
-from flask import Flask, request
-
-# 載入 LINE Message API 相關函式庫
-from linebot import LineBotApi, WebhookHandler
-from linebot.exceptions import InvalidSignatureError
-from linebot.models import MessageEvent, TextMessage, TextSendMessage
 
 os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = "dialogflow_key.json"  # 金鑰 json
 project_id = "XXXX"  # dialogflow project id
@@ -3361,10 +3011,10 @@ def dialogflowFn(text):
         return "error"
 
 
-app = Flask(__name__)
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
 
 
-@app.route("/", methods=["POST"])
 def linebot():
     # 取得收到的訊息內容
     body = request.get_data(as_text=True)
@@ -3373,8 +3023,6 @@ def linebot():
         json_data = json.loads(body)
         access_token = "Access Token"
         secret = "Channel Secret"
-        # 確認 token 是否正確
-        line_bot_api = LineBotApi(access_token)
         # 確認 secret 是否正確
         handler = WebhookHandler(secret)
         # 加入回傳的 headers
@@ -3407,12 +3055,9 @@ if __name__ == "__main__":
     app.run()
 
 print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
 
 import google.cloud.dialogflow_v2 as dialogflow
-
-from linebot import LineBotApi, WebhookHandler
-from linebot.exceptions import InvalidSignatureError
-from linebot.models import MessageEvent, TextMessage, TextSendMessage
 
 # 剛剛下載的金鑰 json
 os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = "dialogflow_key.json"
@@ -3452,8 +3097,6 @@ def webhook(request):
         json_data = json.loads(body)
         access_token = "Access Token"
         secret = "Channel Secret"
-        # 確認 token 是否正確
-        line_bot_api = LineBotApi(access_token)
         # 確認 secret 是否正確
         handler = WebhookHandler(secret)
         # 加入回傳的 headers
@@ -3482,10 +3125,12 @@ def webhook(request):
 
 
 print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
 
 url = "https://notify-api.line.me/api/notify"
 token = "剛剛複製的權杖"
 headers = {"Authorization": "Bearer " + token}  # 設定權杖
+
 data = {"message": "測試一下！"}  # 設定要發送的訊息
 # 使用 POST 方法發送訊息
 data = requests.post(url, headers=headers, data=data)
@@ -3495,6 +3140,7 @@ print("------------------------------------------------------------")  # 60個
 url = "https://notify-api.line.me/api/notify"
 token = "剛剛複製的權杖"
 headers = {"Authorization": "Bearer " + token}
+
 data = {"message": "測試一下！", "stickerPackageId": "446", "stickerId": "1989"}
 data = requests.post(url, headers=headers, data=data)
 
@@ -3539,6 +3185,7 @@ data = {
 }
 data = requests.post(url, headers=headers, data=data)
 
+print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
 
@@ -3619,3 +3266,5 @@ response = requests.post(url, headers=headers, params=params)
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
+
+# line_data = {"message": message}
