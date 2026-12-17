@@ -6,47 +6,43 @@ import random
 import requests
 
 print("------------------------------------------------------------")  # 60個
+# LINE 參數
+token = "你的 Channel Access Token"
+user_id = "你的 User ID"
+
+url = "https://api.line.me/v2/bot/message/push"
+
+print("------------------------------------------------------------")  # 60個
 
 
+# 無圖片
 def line_notify():
-    token = "你的 Channel Access Token"
-    user_id = "你的 User ID"
-
     message = "Hello David! Python LINE Test!"
-
-    url = "https://api.line.me/v2/bot/message/push"
 
     payload = {"to": user_id, "messages": [{"type": "text", "text": message}]}
 
     headers = {"Content-Type": "application/json", "Authorization": "Bearer " + token}
-
-    # 無圖片
     response = requests.post(url, headers=headers, json=payload, timeout=15)
-
-    # 包含圖片 NG
-    image = open(filename, "rb")  # 以二進位方式開啟圖片
-    imageFile = {"imageFile": image}  # 設定圖片資訊
-    # 包含圖片
-    # response = requests.post(url, headers=headers, json=payload, timeout=15, files=imageFile)
-
-    print(response.text)
     print(response.status_code)
+    print(response.text)
 
+
+line_notify()
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
 sys.exit()
 
+# 包含圖片
+# 圖片必須先放在網路上。
+# 圖片必須有 HTTPS 網址。
+# Python 將圖片網址傳給 LINE。
+# LINE 再取得圖片並顯示給接收者
+
 
 def line_notify2():
-    token = "你的 Channel Access Token"
-    user_id = "你的 User ID"
-
     image_url = "https://cdntwrunning.biji.co/800_9c12018f95360645a89da7ae4a2d01ca.jpg"
-
-    url = "https://api.line.me/v2/bot/message/push"
-
     payload = {
         "to": user_id,
         "messages": [
@@ -59,9 +55,7 @@ def line_notify2():
     }
 
     headers = {"Content-Type": "application/json", "Authorization": "Bearer " + token}
-
     response = requests.post(url, headers=headers, json=payload, timeout=15)
-
     print(response.status_code)
     print(response.text)
 
@@ -75,9 +69,8 @@ print("------------------------------------------------------------")  # 60個
 sys.exit()
 
 
-def line_notify():
-    token = "XXXX"
-    user_id = "XXXX"
+# 舊的 LINE 寫法
+def line_notify_old():
     message = "Hello David! Python LINE Test!"
 
     url = "https://notify-api.line.me/api/notify"
@@ -95,11 +88,7 @@ def line_notify():
     print(response.status_code)
 
 
-if __name__ == "__main__":
-    line_notify()
-else:
-    print("not sending message")
-
+line_notify_old()
 
 print("------------------------------------------------------------")  # 60個
 print("作業完成")
@@ -969,12 +958,6 @@ print(req.text)
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
-# 開啟對應的圖片
-with open("demo.jpg", "rb") as f:
-    line_bot_api.set_rich_menu_image("你的圖文選單 ID", "image/jpeg", f)
-
-print("------------------------------------------------------------")  # 60個
-
 headers = {"Authorization": "Bearer 你的 Access Token"}
 
 req = requests.request(
@@ -1027,12 +1010,6 @@ req = requests.request(
 print(req.text)
 
 print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-# 開啟對應的圖片
-with open("line-rich-menu-switch-demo-a.jpg", "rb") as f:
-    line_bot_api.set_rich_menu_image("你的圖文選單 ID", "image/jpeg", f)
-
 print("------------------------------------------------------------")  # 60個
 
 headers = {
@@ -1105,12 +1082,6 @@ print(req.text)
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
-# 開啟對應的圖片
-with open("line-rich-menu-switch-demo-b.jpg", "rb") as f:
-    line_bot_api.set_rich_menu_image("你的圖文選單 ID", "image/jpeg", f)
-
-print("------------------------------------------------------------")  # 60個
-
 headers = {
     "Authorization": "Bearer 你的 access token",
     "Content-Type": "application/json",
@@ -1168,12 +1139,6 @@ req = requests.request(
 print(req.text)
 
 print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-# 開啟對應的圖片
-with open("line-rich-menu-switch-demo-c.jpg", "rb") as f:
-    line_bot_api.set_rich_menu_image("你的圖文選單 ID", "image/jpeg", f)
-
 print("------------------------------------------------------------")  # 60個
 
 headers = {
@@ -2322,12 +2287,6 @@ print(req.text)
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
-# 開啟對應的圖片
-with open("line-bot-weather-demo.jpg", "rb") as f:
-    line_bot_api.set_rich_menu_image("你的圖文選單 ID", "image/jpeg", f)
-
-print("------------------------------------------------------------")  # 60個
-
 headers = {
     "Authorization": "Bearer 你的 access token",
     "Content-Type": "application/json",
@@ -3231,9 +3190,7 @@ def sendLineNotify(msg):
     token = "你的權杖"
     headers = {"Authorization": "Bearer " + token}
     data = {"message": msg}
-    image = open("./test.png", "rb")
-    imageFile = {"imageFile": image}
-    data = requests.post(url, headers=headers, data=data, files=imageFile)
+    data = requests.post(url, headers=headers, data=data)
 
 
 # 抓資料並從LINE傳送
@@ -3268,3 +3225,7 @@ print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
 # line_data = {"message": message}
+
+# 開啟對應的圖片
+with open("line-rich-menu-switch-demo-a.jpg", "rb") as f:
+    line_bot_api.set_rich_menu_image("你的圖文選單 ID", "image/jpeg", f)

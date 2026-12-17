@@ -5625,61 +5625,10 @@ print("取得網頁標題", soup.title.text)
 
 # ------------------------------------------------------------  # 60個
 
-'''
 list [] append
 files = ['da1.c','da2.py','da3.py','da4.java']
 py = []
 squares = []                     # 建立空串列
-
-'''
-
-
-import requests
-
-user_key = "你的氣象API授權碼"
-doc_name = "F-C0032-001"
-
-cities = ["臺北","新北","桃園","臺中","臺南","高雄","基隆","新竹","嘉義"]  #市
-counties = ["苗栗","彰化","南投","雲林","嘉義","屏東","宜蘭","花蓮","臺東","澎湖","金門","連江"]  #縣
-
-def sendLUIS(event, mtext):  #LUIS
-    try:
-        r = requests.get('https://westus.api.cognitive.microsoft.com/luis/prediction/v3.0/apps/be857f50-efbf-4487-a8bb-b1ab1e4819b0/slots/production/predict?subscription-key=b70c437cffee487b9ab2aa9ed6faaac6&verbose=true&show-all-intents=true&log=true&query=' + mtext)
-        result = r.json()
-        city = ''
-        if result["prediction"]['topIntent'] == '縣市天氣':
-            city = result["prediction"]['entities']['地點'][0]
-
-        if city != '':  #天氣類地點存在
-            flagcity = False  #檢查是否為縣市名稱
-            city = city.replace('台', '臺')  #氣象局資料使用「臺」
-            if city in cities:  #加上「市」
-                city += '市'
-                flagcity = True
-            elif city in counties:  #加上「縣」
-                city += '縣'
-                flagcity = True
-            if flagcity:  #是縣市名稱
-                weather = city + '天氣資料：\n'             
-                api_link = "https://opendata.cwa.gov.tw/fileapi/v1/opendataapi/%s?Authorization=%s&downloadType=WEB&format=JSON" % (doc_name,user_key)
-                datas = requests.get(api_link).json()
-                column = ['天氣狀況','最高溫','最低溫','舒適度','降雨機率(%)']
-                for data in datas['cwbopendata']['dataset']['location']:
-                    if data['locationName'] == city:
-                        for i in range(len(data['weatherElement'])):
-                            weather += column[i] + ':'
-                            weather += data['weatherElement'][i]['time'][0]['parameter']['parameterName'] + '\n'
-                        weather = weather[:-1]  #移除最後一個換行
-                        break                       
-                line_bot_api.reply_message(event.reply_token, TextSendMessage(text=weather))
-            else:
-                line_bot_api.reply_message(event.reply_token, TextSendMessage(text='無此地點天氣資料！'))
-        else:  #其他未知輸入
-            text = '無法了解你的意思，請重新輸入！'
-            line_bot_api.reply_message(event.reply_token, TextSendMessage(text=text))            
-    except:
-       line_bot_api.reply_message(event.reply_token, TextSendMessage(text='執行時產生錯誤！'))
-
 
 # ------------------------------------------------------------  # 60個
 

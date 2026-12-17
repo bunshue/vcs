@@ -81,4 +81,3 @@ plt.plot()
 plt.savefig("tmp_2022-0056_matplotlib_chat.png")
 
 plt.show()
-

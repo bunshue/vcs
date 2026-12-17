@@ -2,10 +2,14 @@
 
 # 中央氣象署 Central Weather Administration
 
+import re
 import sys
 import time
 import json
+import pandas
+import datetime
 import requests
+from bs4 import BeautifulSoup
 
 
 def get_weather_data():
@@ -76,9 +80,54 @@ print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
 
+user_key = "CWB-6991B53F-ABFF-4CFE-A16D-4E689066F1DE"
+doc_name = "F-C0032-001"
+
+cities = ["臺北", "新北", "桃園", "臺中", "臺南", "高雄", "基隆", "新竹", "嘉義"]  # 市
+counties = ["苗栗", "彰化", "南投", "雲林", "嘉義", "屏東", "宜蘭", "花蓮", "臺東", "澎湖", "金門", "連江"]  # 縣
+
+result = ""
+city = "新竹"
+counties = "雲林"
+
+flagcity = False  # 檢查是否為縣市名稱
+city = city.replace("台", "臺")  # 氣象局資料使用「臺」
+if city in cities:  # 加上「市」
+    city += "市"
+    flagcity = True
+elif city in counties:  # 加上「縣」
+    city += "縣"
+    flagcity = True
+if flagcity:  # 是縣市名稱
+    weather = city + "天氣資料：\n"
+    api_link = (
+        "https://opendata.cwa.gov.tw/fileapi/v1/opendataapi/%s?Authorization=%s&downloadType=WEB&format=JSON"
+        % (doc_name, user_key)
+    )
+    datas = requests.get(api_link).json()
+    print(datas)
+    column = ["天氣狀況", "最高溫", "最低溫", "舒適度", "降雨機率(%)"]
+    for data in datas["cwaopendata"]["dataset"]["location"]:
+        if data["locationName"] == city:
+            for i in range(len(data["weatherElement"])):
+                weather += column[i] + ":"
+                weather += (
+                    data["weatherElement"][i]["time"][0]["parameter"]["parameterName"]
+                    + "\n"
+                )
+            weather = weather[:-1]  # 移除最後一個換行
+            break
+    print(weather)
+else:
+    print("無此地點天氣資料！")
+
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+"""
 print("下載氣象局資料 NG")
 
 import zipfile
@@ -103,7 +152,7 @@ for filename in ["63_72hr_CH.xml", "63_72hr_EN.xml"]:
     except:
         break
 f.close()
-
+"""
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
@@ -121,8 +170,8 @@ print("------------------------------")  # 30個
 print("---------------")  # 15個
 
 
-import sys
-import requests
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
 
 cwa_key = "CWB-6991B53F-ABFF-4CFE-A16D-4E689066F1DE"
 
@@ -157,7 +206,6 @@ for data in datas["cwaopendata"]["dataset"]["location"]:
         break
 else:
     print("沒有相關資料！")
-
 
 
 print("------------------------------------------------------------")  # 60個
@@ -251,12 +299,6 @@ def createDF():
     """
 
 
-import requests
-from bs4 import BeautifulSoup
-import pandas
-import re
-import datetime
-
 print("抓取中央氣象局網頁資料 用 BeautifulSoup 解讀")
 
 global df
@@ -274,12 +316,6 @@ columns = [
 ]  # 欄位名稱
 df = pandas.DataFrame(columns=columns)  # 建立DataFrame
 createDF()  # 擷取天氣資料
-
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-
 
 
 print("------------------------------------------------------------")  # 60個
