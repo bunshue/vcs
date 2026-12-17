@@ -4,7 +4,7 @@ import json
 
 
 def get_data():
-    url = "https://opendata.cwb.gov.tw/api/v1/rest/datastore/F-C0032-001"
+    url = "https://opendata.cwa.gov.tw/api/v1/rest/datastore/F-C0032-001"
 
     params = {
         "Authorization": "CWB-6991B53F-ABFF-4CFE-A16D-4E689066F1DE",
@@ -20,13 +20,10 @@ def get_data():
         data = json.loads(response.text)
 
         location = data["records"]["location"][0]["locationName"]
-
         weather_elements = data["records"]["location"][0]["weatherElement"]
-
         start_time = weather_elements[0]["time"][0]["startTime"]
         start_time_d = time.strftime("%m/%d")
         end_time = weather_elements[0]["time"][0]["endTime"]
-
         weather_stat = weather_elements[0]["time"][0]["parameter"][
             "parameterName"
         ]  # 天氣狀況
@@ -35,9 +32,8 @@ def get_data():
         confort = weather_elements[3]["time"][0]["parameter"]["parameterName"]  # 舒適度
         max_tem = weather_elements[4]["time"][0]["parameter"]["parameterName"]  # 最高溫度
 
-        print(
-            location, start_time_d, weather_stat, rain_pos, min_tem, confort, max_tem
-        )  # testing
+        print(location, start_time_d, weather_stat, rain_pos, min_tem, confort, max_tem)
+
         line_notify(
             tuple(
                 [
@@ -88,14 +84,13 @@ def line_notify(data):
     }
 
     response = requests.request("POST", url, headers=headers, data=payload)
-
     # print(response.text)
-
     # print(response.status_code)
 
 
 if __name__ == "__main__":
     get_data()
+    """
     line_notify(
         [
             "新北市",
@@ -109,5 +104,6 @@ if __name__ == "__main__":
             "33",
         ]
     )
+    """
 else:
     print("not sending message")

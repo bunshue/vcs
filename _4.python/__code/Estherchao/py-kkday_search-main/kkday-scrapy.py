@@ -1,11 +1,6 @@
-# -*- coding: utf-8 -*-
 """
-@File  : kkday-scrapy.py
-@Author: EstherChao
-@Date  : 2023/7/31 17:15
 @Desc  : 透過seleniun爬蟲kkday
 """
-
 from bs4 import BeautifulSoup
 import time
 from selenium import webdriver

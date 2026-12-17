@@ -1,3 +1,5 @@
+# 透過爬蟲8891網站取得二手車的相關數據
+
 from selenium.webdriver.chrome.options import Options
 import requests
 import random

@@ -4,7 +4,7 @@ import json
 
 def get_data():
 
-  url = "https://opendata.cwb.gov.tw/api/v1/rest/datastore/F-C0032-001"
+  url = "https://opendata.cwa.gov.tw/api/v1/rest/datastore/F-C0032-001"
 
   params = {
       "Authorization":"CWB-6991B53F-ABFF-4CFE-A16D-4E689066F1DE",
@@ -59,9 +59,6 @@ def line_notify(data):
      if int(data[8]) > 30:
         message += f"今天會超熱，喝杯飲料解渴吧!"
        
-
-      
- 
   
 
   url = "https://notify-api.line.me/api/notify"

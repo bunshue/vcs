@@ -27,6 +27,7 @@ print("------------------------------------------------------------")  # 60個
 print(time.ctime())
 print("------------------------------------------------------------")  # 60個
 
+
 def show():
     # return
     # plt.tight_layout()
@@ -365,8 +366,8 @@ print("------------------------------------------------------------")  # 60個
 
 from opencc import OpenCC
 
-print('簡中轉正中')
-cc = OpenCC('s2t')
+print("簡中轉正中")
+cc = OpenCC("s2t")
 
 text = "正体中文转换成简体中文范例"
 print("簡中 :", text)
@@ -376,8 +377,8 @@ print("正中 :", text)
 
 print("---------------")  # 15個
 
-print('正中轉簡中')
-cc = OpenCC('t2s')
+print("正中轉簡中")
+cc = OpenCC("t2s")
 
 text = "正體中文轉換成簡體中文範例"
 print("正中 :", text)
@@ -422,7 +423,7 @@ I am David.
 result = ""
 
 for ch in text:
-    if '\u4e00' <= ch <= '\u9fff':
+    if "\u4e00" <= ch <= "\u9fff":
         result += ch
 
 print(result)
@@ -437,7 +438,8 @@ def get_text():
     with open(filename, "r", encoding="big5") as f:
         text = f.read()
         return text
-    
+
+
 print("------------------------------")  # 30個
 
 text = "我愛台灣"
@@ -449,13 +451,13 @@ for i in range(len(text) - 1):
 
 print("------------------------------")  # 30個
 
-print('統計單字出現頻率')
+print("統計單字出現頻率")
 
 from collections import Counter
 import jieba
 import re
 
-text ="""
+text = """
 PotPlayer
 
 視頻/視頻渲染器/ [選] 內置Direct3D 11 視頻渲染器
@@ -495,7 +497,7 @@ print("字頻統計, 不使用 re")
 chars = []
 
 for ch in text:
-    if '\u4e00' <= ch <= '\u9fff':
+    if "\u4e00" <= ch <= "\u9fff":
         chars.append(ch)
 
 # print(chars)
@@ -517,7 +519,7 @@ counter = Counter(words)
 for word, count in counter.most_common(10):
     print(f"[{word}] {count} 次")
 
-    
+
 print("------------------------------------------------------------")  # 60個
 
 text = "我要吃飯我要睡覺"
@@ -526,8 +528,10 @@ text = get_text()
 
 data = {}  # 建立一個字典儲存字頻的結果
 
+
 def is_chinese(ch):
-    return '\u4e00' <= ch <= '\u9fff'
+    return "\u4e00" <= ch <= "\u9fff"
+
 
 for ch in text:
     # 清除空白與標點符號 same
@@ -545,11 +549,7 @@ for ch in text:
 # print(data)
 
 # 排序
-result = sorted(
-    data.items(),
-    key=lambda x: x[1],
-    reverse=True
-)
+result = sorted(data.items(), key=lambda x: x[1], reverse=True)
 
 # print(result)
 
@@ -568,7 +568,6 @@ text = re.sub(r"[^\u4e00-\u9fff]", " ", text)
 
 
 for i in range(len(text) - 1):
-
     word = text[i] + text[i + 1]
 
     if word not in data:
@@ -579,11 +578,7 @@ for i in range(len(text) - 1):
 # print(data)
 
 # 排序
-result = sorted(
-    data.items(),
-    key=lambda x: x[1],
-    reverse=True
-)
+result = sorted(data.items(), key=lambda x: x[1], reverse=True)
 
 # print(result)
 
@@ -628,15 +623,16 @@ for i in range(len(text) - 1):
     data[word] += 1
 """
 
+
 def is_chinese(ch):
-    return '\u4e00' <= ch <= '\u9fff'
+    return "\u4e00" <= ch <= "\u9fff"
+
 
 data = {}  # 建立一個字典儲存字頻的結果
 
-for i in range(len(text)-1):
-
+for i in range(len(text) - 1):
     ch1 = text[i]
-    ch2 = text[i+1]
+    ch2 = text[i + 1]
 
     if not is_chinese(ch1):
         continue
@@ -650,13 +646,9 @@ for i in range(len(text)-1):
         data[word] = 0
 
     data[word] += 1
-    
+
 # 依照次數排序
-result = sorted(
-    data.items(),
-    key=lambda x: x[1],
-    reverse=True
-)
+result = sorted(data.items(), key=lambda x: x[1], reverse=True)
 
 for word, count in result:
     print(word, count)
@@ -666,14 +658,15 @@ print("------------------------------")  # 30個
 text = get_text()
 # print(text)
 
+
 def is_chinese(ch):
-    return '\u4e00' <= ch <= '\u9fff'
+    return "\u4e00" <= ch <= "\u9fff"
+
 
 data = {}  # 建立一個字典儲存字頻的結果
 
 for i in range(len(text) - 1):
-
-    word = text[i:i + 2]
+    word = text[i : i + 2]
 
     ok = True
 
@@ -691,11 +684,7 @@ for i in range(len(text) - 1):
     data[word] += 1
 
 
-result = sorted(
-    data.items(),
-    key=lambda x: x[1],
-    reverse=True
-)
+result = sorted(data.items(), key=lambda x: x[1], reverse=True)
 
 for word, count in result[:10]:
     print(f"[{word}] {count} 次")
@@ -710,17 +699,16 @@ print("------------------------------")  # 30個
 
 # N 字頻
 
+
 def is_chinese(ch):
-    return '\u4e00' <= ch <= '\u9fff'
+    return "\u4e00" <= ch <= "\u9fff"
 
 
 def count_ngram(text, n):
-
     data = {}
 
     for i in range(len(text) - n + 1):
-
-        word = text[i:i+n]
+        word = text[i : i + n]
 
         ok = True
 
@@ -750,22 +738,14 @@ result3 = count_ngram(text, 3)
 
 print("===== 二字頻率 =====")
 
-for word, count in sorted(
-        result2.items(),
-        key=lambda x: x[1],
-        reverse=True)[:10]:
-
+for word, count in sorted(result2.items(), key=lambda x: x[1], reverse=True)[:10]:
     print(word, count)
 
 print()
 
 print("===== 三字頻率 =====")
 
-for word, count in sorted(
-        result3.items(),
-        key=lambda x: x[1],
-        reverse=True)[:10]:
-
+for word, count in sorted(result3.items(), key=lambda x: x[1], reverse=True)[:10]:
     print(word, count)
 
 print("------------------------------------------------------------")  # 60個
@@ -774,8 +754,6 @@ print("------------------------------------------------------------")  # 60個
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
-
-
 
 
 print("------------------------------------------------------------")  # 60個

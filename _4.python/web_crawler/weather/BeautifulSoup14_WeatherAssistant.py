@@ -191,7 +191,7 @@ doc_name = "F-C0032-001"
 #response = requests.get(url, params=params)
 #print(response.status_code)
 
-api_link = "https://opendata.cwb.gov.tw/fileapi/v1/opendataapi/%s?Authorization=%s" % (doc_name, cwa_key)
+api_link = "https://opendata.cwa.gov.tw/fileapi/v1/opendataapi/%s?Authorization=%s" % (doc_name, cwa_key)
 report = requests.get(api_link).text
 print(report)
 
@@ -210,9 +210,9 @@ if length != 40:
     sys.exit()
 
 #doc_name = 'F-A0012-001'
-#res = "https://opendata.cwb.gov.tw/fileapi/v1/opendataapi/%s?Authorization=%s&format=XML" % (doc_name, cwa_key)
+#res = "https://opendata.cwa.gov.tw/fileapi/v1/opendataapi/%s?Authorization=%s&format=XML" % (doc_name, cwa_key)
 doc_name = 'F-D0047-093'
-res = "https://opendata.cwb.gov.tw/fileapi/v1/opendataapi/%s?Authorization=%s" % (doc_name, cwa_key)
+res = "https://opendata.cwa.gov.tw/fileapi/v1/opendataapi/%s?Authorization=%s" % (doc_name, cwa_key)
 
 urllib.request.urlretrieve(res,"F-D0047-093.zip")
 f=zipfile.ZipFile('F-D0047-093.zip')

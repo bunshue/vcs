@@ -1,7 +1,6 @@
 """
 TWSE 臺灣證券交易所
 https://www.twse.com.tw
-
 """
 
 import os
@@ -456,11 +455,9 @@ for proxyIp in range(2):
         # # 將資料轉成dataframe export to csv
         # # # use Pandas
         year_df = pd.DataFrame(data,columns=fields0)
-        print("2022 stock df")
-        # 轉成csv檔
-        os.makedirs('./2022',exist_ok=True)
-        year_df.to_csv("./2022/2022_year_stock.csv",encoding="utf-8-sig")
-        p = pd.read_csv('./2022/2022_year_stock.csv')  
+        print("df轉csv")
+        year_df.to_csv("_tmp_2022_year_stock.csv",encoding="utf-8-sig")
+        # 讀取 p = pd.read_csv("_tmp_2022_year_stock.csv")
         # print(p)
 
     except:
@@ -582,3 +579,4 @@ print("------------------------------------------------------------")  # 60個
 print("------------------------------")  # 30個
 # 1515
 print("---------------")  # 15個
+

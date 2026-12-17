@@ -93,9 +93,6 @@ image.thumbnail(size, filter=None)
 im.thumbnail((200,200),Image.BILINEAR)
 im.thumbnail((200,200), Image.BICUBIC)
 im.thumbnail((200,200), Image.ANTIALIAS)
-
-
-
 """
 
 print("------------------------------------------------------------")  # 60個
@@ -132,7 +129,6 @@ print("------------------------------------------------------------")  # 60個
 # 檔案轉換, webp 轉 png
 
 from pathlib import Path
-from PIL import Image
 
 foldername = "./data/webp"
 
@@ -149,7 +145,6 @@ print("------------------------------")  # 30個
 # 檔案轉換, webp 轉 jpg
 
 from pathlib import Path
-from PIL import Image
 
 foldername = "./data/webp"
 
@@ -348,7 +343,7 @@ print("------------------------------------------------------------")  # 60個
 
 filename = "D:/_git/vcs/_1.data/______test_files1/picture1.jpg"
 
-from PIL import Image, ImageEnhance
+from PIL import ImageEnhance
 
 """
 二、ImageEnhance模塊的Color類
@@ -391,7 +386,7 @@ ImageEnhance.Brightness(image)⇒ Brightnessenhancer instance
 """
 # ImageEnhance.Brightness類的實例：
 
-from PIL import Image, ImageEnhance
+from PIL import ImageEnhance
 
 image = Image.open(filename)
 plt.imshow(image)
@@ -429,7 +424,7 @@ ImageEnhance.Contrast(image) ⇒ Contrast enhancer instance
 
 # ImageEnhance.Contrast類的實例：
 
-from PIL import Image, ImageEnhance
+from PIL import ImageEnhance
 
 image = Image.open(filename)
 plt.imshow(image)
@@ -466,7 +461,7 @@ ImageEnhance.Sharpness(image) ⇒ Sharpness enhancer instance
 """
 # ImageEnhance.Sharpness類的實例：
 
-from PIL import Image, ImageEnhance
+from PIL import ImageEnhance
 
 image = Image.open(filename)
 plt.imshow(image)
@@ -504,8 +499,6 @@ print("------------------------------------------------------------")  # 60個
 filename1 = "D:/_git/vcs/_4.python/_data/elephant.jpg"
 filename2 = "D:/_git/vcs/_4.python/_data/picture1.jpg"
 
-from PIL import Image
-
 # 合成照片
 
 imageA = Image.open(filename1)
@@ -527,7 +520,6 @@ resultPicture.save(img_name)
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
-from PIL import Image
 from PIL import ImageDraw
 from PIL import ImageFont
 
@@ -569,6 +561,23 @@ img.save(img_name)
 
 # newImg.save(img_name,"jpg")
 
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+# 簡單去除浮水印的程式
+
+from itertools import product
+
+img = Image.open("data/watermark.jpg")
+width, height = img.size
+for pos in product(range(width), range(height)):
+    if sum(img.getpixel(pos)[:3]) > 550:
+        img.putpixel(pos, (255, 255, 255))
+img.save("tmp_removewatermark.png")
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
 
 print("------------------------------------------------------------")  # 60個
 print("作業完成")
@@ -602,8 +611,6 @@ plt.show()
 print("------------------------------------------------------------")  # 60個
 """
 filename = 'D:/_git/vcs/_4.python/_data/picture1.jpg'
-
-from PIL import Image
 
 chiling = Image.open(filename)
 chiling.show()
@@ -645,8 +652,6 @@ frame.show()
 """
 print("------------------------------------------------------------")  # 60個
 
-from PIL import Image
-
 filename = (
     "D:/_git/vcs/_1.data/______test_files1/__pic/_image_processing/pic6_childrenb.png"
 )
@@ -669,8 +674,6 @@ print("------------------------------------------------------------")  # 60個
 import glob
 import os
 import threading
-
-from PIL import Image
 
 PREFIX = 'thumbnails'
 
@@ -695,18 +698,12 @@ def main():
 				args=(infile, (size, size))
 			).start()
 			
-
-if __name__ == '__main__':
-	main()
-
+main()
 """
-
 print("------------------------------------------------------------")  # 60個
 
 filename = "D:/_git/vcs/_4.python/_data/picture1.jpg"
 # filename = 'D:/_git/vcs/_1.data/______test_files1/__pic/_gif/SpongeBob.gif'
-
-from PIL import Image
 
 img = Image.open(filename)
 print(img.mode)

@@ -1,8 +1,4 @@
-# -*- coding: utf-8 -*-
 """
-@File  : testfind_json.py
-@Author: EstherChao
-@Date  : 2023/7/31 17:15
 @Desc  : 透過城市名 在script 中找出對應name (正確版本)
 # python find data in json
 """
@@ -12,8 +8,6 @@ e = "台南"
 f = u"我"
 g = e.encode('unicode_escape')
 uni_city_name = e.encode('unicode_escape').decode('utf-8')
-
-
 
 
 with open("./search.json") as all_script:

@@ -203,7 +203,7 @@ def earth_quake():
     msg = ["找不到地震資訊", "https://example.com/demo.jpg"]
     try:
         code = "你的氣象資料授權碼"
-        url = f"https://opendata.cwb.gov.tw/api/v1/rest/datastore/E-A0016-001?Authorization={code}"
+        url = f"https://opendata.cwa.gov.tw/api/v1/rest/datastore/E-A0016-001?Authorization={code}"
         # 爬取地震資訊網址
         e_data = requests.get(url)
         # json 格式化訊息內容
@@ -337,7 +337,7 @@ def earth_quake():
     msg = ["找不到地震資訊", "https://example.com/demo.jpg"]
     try:
         code = "你的氣象資料授權碼"
-        url = f"https://opendata.cwb.gov.tw/api/v1/rest/datastore/E-A0016-001?Authorization={code}"
+        url = f"https://opendata.cwa.gov.tw/api/v1/rest/datastore/E-A0016-001?Authorization={code}"
         # 爬取地震資訊網址
         e_data = requests.get(url)
         # json 格式化訊息內容
@@ -477,7 +477,7 @@ def earth_quake():
     msg = ["找不到地震資訊", "https://example.com/demo.jpg"]
     try:
         code = "你的氣象資料授權碼"
-        url = f"https://opendata.cwb.gov.tw/api/v1/rest/datastore/E-A0016-001?Authorization={code}"
+        url = f"https://opendata.cwa.gov.tw/api/v1/rest/datastore/E-A0016-001?Authorization={code}"
         # 爬取地震資訊網址
         e_data = requests.get(url)
         # json 格式化訊息內容
@@ -596,10 +596,10 @@ def current_weather(address):
         # 因為目前天氣有兩組網址，兩組都爬取
         code = "你的氣象資料授權碼"
         get_data(
-            f"https://opendata.cwb.gov.tw/fileapi/v1/opendataapi/O-A0001-001?Authorization={code}&downloadType=WEB&format=JSON"
+            f"https://opendata.cwa.gov.tw/fileapi/v1/opendataapi/O-A0001-001?Authorization={code}&downloadType=WEB&format=JSON"
         )
         get_data(
-            f"https://opendata.cwb.gov.tw/fileapi/v1/opendataapi/O-A0003-001?Authorization={code}&downloadType=WEB&format=JSON"
+            f"https://opendata.cwa.gov.tw/fileapi/v1/opendataapi/O-A0003-001?Authorization={code}&downloadType=WEB&format=JSON"
         )
 
         for i in city_list:
@@ -693,7 +693,7 @@ def earth_quake():
     msg = ["找不到地震資訊", "https://example.com/demo.jpg"]
     try:
         code = "你的氣象資料授權碼"
-        url = f"https://opendata.cwb.gov.tw/api/v1/rest/datastore/E-A0016-001?Authorization={code}"
+        url = f"https://opendata.cwa.gov.tw/api/v1/rest/datastore/E-A0016-001?Authorization={code}"
         # 爬取地震資訊網址
         e_data = requests.get(url)
         # json 格式化訊息內容
@@ -812,10 +812,10 @@ def current_weather(address):
         # 因為目前天氣有兩組網址，兩組都爬取
         code = "你的氣象資料授權碼"
         get_data(
-            f"https://opendata.cwb.gov.tw/fileapi/v1/opendataapi/O-A0001-001?Authorization={code}&downloadType=WEB&format=JSON"
+            f"https://opendata.cwa.gov.tw/fileapi/v1/opendataapi/O-A0001-001?Authorization={code}&downloadType=WEB&format=JSON"
         )
         get_data(
-            f"https://opendata.cwb.gov.tw/fileapi/v1/opendataapi/O-A0003-001?Authorization={code}&downloadType=WEB&format=JSON"
+            f"https://opendata.cwa.gov.tw/fileapi/v1/opendataapi/O-A0003-001?Authorization={code}&downloadType=WEB&format=JSON"
         )
 
         for i in city_list:
@@ -864,7 +864,7 @@ def forecast(address):
     msg = "找不到天氣預報資訊。"  # 預設回傳訊息
     try:
         code = "你的氣象開放平台授權碼"
-        url = f"https://opendata.cwb.gov.tw/fileapi/v1/opendataapi/F-C0032-001?Authorization={code}&downloadType=WEB&format=JSON"
+        url = f"https://opendata.cwa.gov.tw/fileapi/v1/opendataapi/F-C0032-001?Authorization={code}&downloadType=WEB&format=JSON"
         f_data = requests.get(url)  # 取得主要縣市預報資料
         f_data_json = f_data.json()  # json 格式化訊息內容
         # 取得縣市的預報內容
@@ -890,7 +890,7 @@ def forecast(address):
             if i in address:  # 如果使用者的地址包含縣市名稱
                 msg = area_list[i]  # 將 msg 換成對應的預報資訊
                 # 將進一步的預報網址換成對應的預報網址
-                url = f"https://opendata.cwb.gov.tw/api/v1/rest/datastore/{json_api[i]}?Authorization={code}&elementName=WeatherDescription"
+                url = f"https://opendata.cwa.gov.tw/api/v1/rest/datastore/{json_api[i]}?Authorization={code}&elementName=WeatherDescription"
                 f_data = requests.get(url)  # 取得主要縣市裡各個區域鄉鎮的氣象預報
                 f_data_json = f_data.json()  # json 格式化訊息內容
                 # 取得預報內容
@@ -977,7 +977,7 @@ def earth_quake():
     msg = ["找不到地震資訊", "https://example.com/demo.jpg"]
     try:
         code = "你的氣象資料授權碼"
-        url = f"https://opendata.cwb.gov.tw/api/v1/rest/datastore/E-A0016-001?Authorization={code}"
+        url = f"https://opendata.cwa.gov.tw/api/v1/rest/datastore/E-A0016-001?Authorization={code}"
         e_data = requests.get(url)
         e_data_json = e_data.json()
         eq = e_data_json["records"]["earthquake"]
@@ -1082,10 +1082,10 @@ def current_weather(address):
     try:
         code = "你的氣象資料授權碼"
         get_data(
-            f"https://opendata.cwb.gov.tw/fileapi/v1/opendataapi/O-A0001-001?Authorization={code}&downloadType=WEB&format=JSON"
+            f"https://opendata.cwa.gov.tw/fileapi/v1/opendataapi/O-A0001-001?Authorization={code}&downloadType=WEB&format=JSON"
         )
         get_data(
-            f"https://opendata.cwb.gov.tw/fileapi/v1/opendataapi/O-A0003-001?Authorization={code}&downloadType=WEB&format=JSON"
+            f"https://opendata.cwa.gov.tw/fileapi/v1/opendataapi/O-A0003-001?Authorization={code}&downloadType=WEB&format=JSON"
         )
 
         for i in city_list:
@@ -1131,7 +1131,7 @@ def forecast(address):
     msg = "找不到天氣預報資訊。"
     try:
         code = "你的氣象開放平台授權碼"
-        url = f"https://opendata.cwb.gov.tw/fileapi/v1/opendataapi/F-C0032-001?Authorization={code}&downloadType=WEB&format=JSON"
+        url = f"https://opendata.cwa.gov.tw/fileapi/v1/opendataapi/F-C0032-001?Authorization={code}&downloadType=WEB&format=JSON"
         f_data = requests.get(url)
         f_data_json = f_data.json()
         location = f_data_json["cwbopendata"]["dataset"]["location"]
@@ -1146,7 +1146,7 @@ def forecast(address):
         for i in area_list:
             if i in address:
                 msg = area_list[i]
-                url = f"https://opendata.cwb.gov.tw/api/v1/rest/datastore/{json_api[i]}?Authorization={code}&elementName=WeatherDescription"
+                url = f"https://opendata.cwa.gov.tw/api/v1/rest/datastore/{json_api[i]}?Authorization={code}&elementName=WeatherDescription"
                 f_data = requests.get(url)
                 f_data_json = f_data.json()
                 location = f_data_json["records"]["locations"][0]["location"]
@@ -1380,7 +1380,7 @@ def forecast(address):
     msg = "找不到天氣預報資訊。"  # 預設回傳訊息
     try:
         code = "你的氣象資料授權碼"
-        url = f"https://opendata.cwb.gov.tw/fileapi/v1/opendataapi/F-C0032-001?Authorization={code}&downloadType=WEB&format=JSON"
+        url = f"https://opendata.cwa.gov.tw/fileapi/v1/opendataapi/F-C0032-001?Authorization={code}&downloadType=WEB&format=JSON"
         f_data = requests.get(url)  # 取得主要縣市預報資料
         f_data_json = f_data.json()  # json 格式化訊息內容
         location = f_data_json["cwbopendata"]["dataset"]["location"]  # 取得縣市的預報內容
@@ -1406,7 +1406,7 @@ def forecast(address):
             if i in address:  # 如果使用者的地址包含縣市名稱
                 msg = area_list[i]  # 將 msg 換成對應的預報資訊
                 # 將進一步的預報網址換成對應的預報網址
-                url = f"https://opendata.cwb.gov.tw/api/v1/rest/datastore/{json_api[i]}?Authorization={code}&elementName=WeatherDescription"
+                url = f"https://opendata.cwa.gov.tw/api/v1/rest/datastore/{json_api[i]}?Authorization={code}&elementName=WeatherDescription"
                 f_data = requests.get(url)  # 取得主要縣市裡各個區域鄉鎮的氣象預報
                 f_data_json = f_data.json()  # json 格式化訊息內容
                 location = f_data_json["records"]["locations"][0]["location"]  # 取得預報內容
@@ -1478,10 +1478,10 @@ def current_weather(address):
         # 因為目前天氣有兩組網址，兩組都爬取
         code = "你的氣象資料授權碼"
         get_data(
-            f"https://opendata.cwb.gov.tw/fileapi/v1/opendataapi/O-A0001-001?Authorization={code}&downloadType=WEB&format=JSON"
+            f"https://opendata.cwa.gov.tw/fileapi/v1/opendataapi/O-A0001-001?Authorization={code}&downloadType=WEB&format=JSON"
         )
         get_data(
-            f"https://opendata.cwb.gov.tw/fileapi/v1/opendataapi/O-A0003-001?Authorization={code}&downloadType=WEB&format=JSON"
+            f"https://opendata.cwa.gov.tw/fileapi/v1/opendataapi/O-A0003-001?Authorization={code}&downloadType=WEB&format=JSON"
         )
 
         for i in city_list:
@@ -1553,7 +1553,7 @@ def earth_quake():
     msg = ["找不到地震資訊", "https://example.com/demo.jpg"]
     try:
         code = "你的氣象資料授權碼"
-        url = f"https://opendata.cwb.gov.tw/api/v1/rest/datastore/E-A0016-001?Authorization={code}"
+        url = f"https://opendata.cwa.gov.tw/api/v1/rest/datastore/E-A0016-001?Authorization={code}"
         e_data = requests.get(url)  # 爬取地震資訊網址
         e_data_json = e_data.json()  # json 格式化訊息內容
         eq = e_data_json["records"]["earthquake"]  # 取出地震資訊

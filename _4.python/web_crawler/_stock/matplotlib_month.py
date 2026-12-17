@@ -32,8 +32,8 @@ import matplotlib.cbook as cbook
 
 print("------------------------------------------------------------")  # 60個
 
-# 轉成csv檔
-df = pd.read_csv("./2022_0056_stock/2022_0056_stock.csv")
+# 讀取csv檔成df
+df = pd.read_csv("data/2022_0056_stock.csv")
 
 # #趨勢圖需要 日期、價格、標題、最高價、最低價、收盤價
 date = df["日期"]
@@ -77,10 +77,8 @@ ax.grid(True)
 
 plt.plot()
 
-# 存成圖片
-os.makedirs("./matplotlib_year", exist_ok=True)
-plt.savefig("./matplotlib_year/2022-0056_matplotlib_chat.png")
+# 存圖
+plt.savefig("tmp_2022-0056_matplotlib_chat.png")
 
-# 顯示圖片
 plt.show()
 

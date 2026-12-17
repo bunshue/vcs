@@ -1,3 +1,25 @@
+
+
+
+# ------------------------------------------------------------  # 60個
+
+os.makedirs("./matplotlib_year", exist_ok=True)
+
+os.makedirs('./2022',exist_ok=True)
+
+
+
+# ------------------------------------------------------------  # 60個
+
+
+
+s = "That I ever did see. Dusty as the handle on the door"
+
+index = s.find("Dusty")
+print(index)
+
+# ------------------------------------------------------------  # 60個
+
 import os
 
 a = "../maxine/侖新科技/精密儀器室"
@@ -5664,7 +5686,7 @@ def sendLUIS(event, mtext):  #LUIS
                 flagcity = True
             if flagcity:  #是縣市名稱
                 weather = city + '天氣資料：\n'             
-                api_link = "https://opendata.cwb.gov.tw/fileapi/v1/opendataapi/%s?Authorization=%s&downloadType=WEB&format=JSON" % (doc_name,user_key)
+                api_link = "https://opendata.cwa.gov.tw/fileapi/v1/opendataapi/%s?Authorization=%s&downloadType=WEB&format=JSON" % (doc_name,user_key)
                 datas = requests.get(api_link).json()
                 column = ['天氣狀況','最高溫','最低溫','舒適度','降雨機率(%)']
                 for data in datas['cwbopendata']['dataset']['location']:

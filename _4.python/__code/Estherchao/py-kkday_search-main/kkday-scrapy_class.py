@@ -1,8 +1,4 @@
-# -*- coding: utf-8 -*-
 """
-@File  : kkday-scrapy_class.py
-@Author: EstherChao
-@Date  : 2023/8/3 12:15
 @Desc  : 輸入城市名找出kkday的一日遊行程
 """
 from bs4 import BeautifulSoup
@@ -106,3 +102,4 @@ a = input("city_name")
 
 demo = Kkday(a) 
 print(demo.scrape())  
+

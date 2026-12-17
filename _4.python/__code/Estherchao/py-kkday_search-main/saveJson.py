@@ -1,11 +1,3 @@
-# -*- coding: utf-8 -*-
-"""
-@File  : kkday-scrapy.py
-@Author: EstherChao
-@Date  : 2023/7/31 17:15
-@Desc  : 爬蟲
-"""
-
 from bs4 import BeautifulSoup
 import random
 import time
@@ -48,3 +40,4 @@ if __name__ == '__main__':
     time.sleep(5)
     write_data_json(all_scripts)
     browser.close()
+

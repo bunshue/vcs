@@ -1,8 +1,7 @@
-# /coding/python/py-kkday_klook
-# -*- coding: utf-8 -*-
 # python3中文轉unicode
 
 import sys
+
 print(sys.getdefaultencoding())
 # city = input('city name')
 # print(city.format(city.decode()),type(city))
@@ -18,7 +17,6 @@ g = e.encode('unicode_escape')
 h = e.encode('unicode_escape').decode('utf-8')
 
 # 将中文字符串转换成 Unicode 编码
-
 
 print(type(a), a) ## 'str' 我
 print(type(b), b) ## 'str' в
