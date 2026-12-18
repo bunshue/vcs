@@ -1386,12 +1386,140 @@ print(later_utc.astimezone(central))
 # 根据ISO 3166国家代码查找时区名称
 print(pytz.country_timezones["IN"])
 
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+date_string = datetime.date.today().strftime("%Y-%m-%d")
+print(date_string)
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+now = datetime.datetime.now().strftime("%Y/%m/%d %H:%M:%S")
+print("現在時間 :", now)
+
+now = datetime.datetime.now().strftime("%Y/%m/%d %H:%M:%S")
+print("現在時間 :", now)
+
+now = datetime.date(2011, 12, 9)
+cc = (now - datetime.date(2011, 1, 18)).days == 325
+print(cc)
+
+a = datetime.datetime.now()
+print(a)  # 输出：2021-12-01 19:43:11.598313
+
+today = datetime.date.today()
+print("Day is", today)
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+# UTC时间
+
+# 创建一个时间戳（以秒为单位）
+timestamp = 22
+# 带UTC时区时间
+dt_with_timezone = datetime.datetime.fromtimestamp(timestamp, tz=datetime.timezone.utc)
+print("带UTC时区时间:", dt_with_timezone)
+# 不带UTC时区时间
+dt_without_timezone = datetime.datetime.fromtimestamp(timestamp)
+print("不带UTC时区时间", dt_without_timezone)
+
+# 时间戳
+print(time.time())
+print(time.localtime())  # 获取到当前时间的元组
+print(time.mktime(time.localtime()))
+# 一周的第几天(周一是0,0-6)、一年的第几天(从1开始，1-366)、夏时令(是夏时令1，不是0，未知-1)。
+
+# 字符串和时间转换
+
+# 字符串和时间转换
+# 利用time模块的strftime()函数可以将时间戳转换成系统时间。
+time_str = time.strftime(("%Y-%m-%d %H:%M:%S"), time.localtime())
+print(time_str)
+
+# 可以用strptime函数将日期字符串转换为datetime数据类型，
+
+print(datetime.datetime.strptime("2022-01-15", "%Y-%m-%d"))
+
+# 可以用Pandas的to_datetime()函数将日期字符串转换为datetime数据类型。
+# to_datetime()函数转化后的时间是精准到时分秒精度的
+
+print(pd.to_datetime("2022/01/15"))
+
+# 时间差
+
+# 3. 时间运算--时间差
+# 利用datetime将时间类型数据进行转换，然后利用减法运算计算时间的不同之处
+# 默认输出结果转换为用（“天”，“秒”）表达
+
+delta = datetime.datetime(2022, 1, 16) - datetime.datetime(2021, 1, 1, 9, 15)
+print(delta)
+print(delta.days)
+print(delta.seconds)
+
+print("------------------------------------------------------------")  # 60個
+
+# 获取当前日期
+# datetime模块date类的today()方法获取当前日期
+
+print(datetime.date.min)
+print(datetime.date.max)
+print(datetime.date.today())
+print(datetime.date.today().year)
+print(datetime.date.today().month)
+print(datetime.date.today().day)
+
+# datetime模块datetime类的today()方法获取当前日期和时间
+
+print(datetime.datetime.now())
+print(datetime.datetime.min)
+print(datetime.datetime.max)
+print(datetime.datetime.today())
+print(datetime.datetime.today().year)
+print(datetime.datetime.today().month)
+print(datetime.datetime.today().day)
+print(datetime.datetime.today().hour)
+print(datetime.datetime.today().hour)
+
+# UTC时间
+
+# 创建一个时间戳（以秒为单位）
+timestamp = 22
+# 带UTC时区时间
+dt_with_timezone = datetime.datetime.fromtimestamp(timestamp, tz=datetime.timezone.utc)
+print("带UTC时区时间:", dt_with_timezone)
+# 不带UTC时区时间
+dt_without_timezone = datetime.datetime.fromtimestamp(timestamp)
+print("不带UTC时区时间", dt_without_timezone)
+
+print("------------------------------------------------------------")  # 60個
+
+# 可以用strptime函数将日期字符串转换为datetime数据类型，
+
+print(datetime.datetime.strptime("2022-01-15", "%Y-%m-%d"))
+
+# 时间差
+# 3. 时间运算--时间差
+# 利用datetime将时间类型数据进行转换，然后利用减法运算计算时间的不同之处
+# 默认输出结果转换为用（“天”，“秒”）表达
+
+delta = datetime.datetime(2022, 1, 16) - datetime.datetime(2021, 1, 1, 9, 15)
+print(delta)
+print(delta.days)
+print(delta.seconds)
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
 
+
+
 print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+
+
 print("------------------------------------------------------------")  # 60個
 
 
@@ -1400,11 +1528,14 @@ print("作業完成")
 print("------------------------------------------------------------")  # 60個
 sys.exit()
 
-
+# 6060
 print("------------------------------------------------------------")  # 60個
-
 # 3030
 print("------------------------------")  # 30個
+# 1515
+print("---------------")  # 15個
+
+
 
 
 sec = 12345

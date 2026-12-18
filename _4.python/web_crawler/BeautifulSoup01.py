@@ -2526,100 +2526,6 @@ print(contents)
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
-print("BeautifulSoup 測試 15 KKBOX")
-
-# KKBOX華語新歌日榜
-
-# 舊版 OK
-url = "https://kma.kkbox.com/charts/api/v1/daily?category=390&lang=tc&limit=50&terr=tw&type=newrelease"
-
-# 新版NG
-# url = "https://kma.kkbox.com/charts/daily/newrelease?cate=390&lang=tc&terr=tw"
-
-# 取得歌曲資訊json檔
-html_data = requests.get(url)
-print("HTTP狀態碼 :", html_data.status_code)
-print("網頁程式碼：%s" % (html_data.text))
-
-# 將json字串轉為Python的字典型態
-# json 轉 字典
-data = json.loads(html_data.text)
-
-song_list = data["data"]["charts"]["newrelease"]
-
-print("共 :", len(song_list), "個, 分別是 :")
-
-cnt = 0
-# 取得每首歌的排名、曲名、連結、作者、時間
-for song in song_list:
-    song_rank = song["rankings"]["this_period"]
-    song_name = song["song_name"]
-    song_url = song["song_url"]
-    song_artist = song["artist_name"]
-    song_timestamp = int(song["release_date"])
-    # 從timestamp轉為日期格式
-    song_date = time.strftime("%Y-%m-%d", time.localtime(song_timestamp))
-
-    print("排名:", song_rank, end="\t\t")
-    print("歌名:", song_name)
-    print("作者:", song_artist, end="\t")
-    print("發行日期:", song_date)
-    print("連結:", song_url)
-
-    # 從歌曲連結取得歌詞, 使用 bs4
-    """ 抓歌詞，但是抓不到
-    # html_data = requests.get(song_url)  # 取得網頁內容
-    html_data = requests.get(song_url, headers=headers)  # 取得網頁內容
-    soup = BeautifulSoup(html_data.text, "html.parser")
-    print(soup.prettify())  # 把排版後的 html 印出來
-    print("找下一個內容分區元素<div> + 條件")
-    lyric = soup.find("div", class_="lyrics").text
-    print("共 :", len(lyric), "個, 分別是 :")
-    print("歌詞:", lyric)
-    """
-    print("------------------------------")  # 30個
-    cnt += 1
-    if cnt == 5:
-        break
-
-print("------------------------------------------------------------")  # 60個
-
-print("BeautifulSoup 測試 15 KKBOX")
-
-url = "https://kma.kkbox.com/charts/api/v1/daily?category=390&date=2023-07-18&lang=tc&limit=50&terr=tw&type=newrelease"
-response = requests.get(url)
-
-data = json.loads(response.text)  ##JSON 轉 python
-# print(data)
-
-print("------------------------------------------------------------")  # 60個
-
-print("BeautifulSoup 測試 15 KKBOX")
-
-url = "https://kma.kkbox.com/charts/daily/newrelease?cate=390&lang=tc&terr=tw#"
-response = requests.get(url)
-
-soup = BeautifulSoup(response.text, "html.parser")
-
-print(soup.prettify())  # 把排版後的 html 印出來
-
-"""
-## newrelease on the web, which is in f12>Network>newrelease,is like url of web.it shows nothing at preview,and it just an empty shell,so it cannot fetch data from the server 
-## where is the data?
-# http is designed to transfer information between networked devices and provides a framework for client/server communication.
-#http request contains the HTTP method (mostly get),target url, http request headers,and additional url parameters.
-# http response includes information on the request's status (200),the requested content (html,JSON,image...) and optional http headers on how to interpret this content.
-
-AJAX 爬蟲
-kkbox give us an empty shell of html framework,and they fill data by js.
-
-#要找到傳遞資料的api
-daily?category=.... >preview 
-裡面有我們要抓的資料(歌手、歌名、日期等等)
-"""
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
 print("BeautifulSoup 測試 16 好樂迪")
 
 # 好樂迪 K歌排行
@@ -3946,124 +3852,7 @@ print("已存檔 :", csv_filename)
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
-import ssl
-import urllib.request
 
-"""
-政府資料開放平台（https://data.gov.tw/）
-到 AQI 資料集網頁
-https://data.gov.tw/dataset/40448
-複製 下載JSON格式 的 網址
-"""
-url = "https://data.moenv.gov.tw/api/v2/aqx_p_432?api_key=846e44e1-8cc5-4893-ad87-c79d2d383706&limit=1000&sort=ImportDate%20desc&format=JSON"
-
-context = ssl._create_unverified_context()
-
-with urllib.request.urlopen(url, context=context) as jsondata:
-    # 將JSON進行UTF-8的BOM解碼，並把解碼後的資料載入JSON陣列中
-    # json 轉 字典
-    data = json.loads(jsondata.read().decode("utf-8-sig"))
-
-print(type(data))
-print(data)
-
-
-"""
-<class 'dict'>
-{'sitename': '三義', 'county': '苗栗縣', 'aqi': '30', 'pollutant': '',
- 'status': '良好', 'so2': '1.3', 'co': '0.26', 'o3': '37', 'o3_8hr': '32',
- 'pm10': '12', 'pm2.5': '6', 'no2': '6', 'nox': '8.6', 'no': '2.2',
- 'wind_speed': '5.7', 'wind_direc': '13', 'publishtime': '2026/12/15 13:00:00',
- 'co_8hr': '0.2', 'pm2.5_avg': '5.1', 'pm10_avg': '9', 'so2_avg': '1',
- 'longitude': '120.75957', 'latitude': '24.382484', 'siteid': '27'}
-"""
-print("共 :", len(data), "個, 分別是 :")
-
-for d in data:
-    # print(type(d))
-    # print(d)
-    print(d["sitename"], " AQI=", d["aqi"], " 狀態=", d["status"])
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-# xml_parse.py
-
-# 政府資料開放平臺 XML格式資料擷取與應用
-
-# 職業訓練課程資訊
-
-url = "https://apiservice.mol.gov.tw/OdService/download/A17000000J-000007-yrg"
-url = "https://apiservice.mol.gov.tw/OdService/download/A17000000J-020057-rpR"
-
-"""
-import urllib.request as ur
-with ur.urlopen(url) as response:
-    get_xml = response.read()
-"""
-
-# 無資料
-html_data = requests.get(url)  # 取得網頁內容
-html_data.encoding = "utf-8"  # 因為該網頁編碼為 utf-8，加上 .encoding 避免亂碼
-
-print("網頁程式碼：%s" % (html_data.text))
-
-# data = BeautifulSoup(html_data.text, "html.parser")  # 轉換成標籤樹
-
-data = BeautifulSoup(html_data.text, "xml")
-print(data.prettify())  # 把排版後的 html 印出來
-
-# 主要欄位說明:
-# 辦理單位、開班單位、訓練期間、訓練時段、訓練時數、
-# 訓練地點、訓練位置、報名日期、甄試日期、負擔費用、
-# 聯絡人、聯絡電話、課程名稱、期別、課程代碼、訓練概要、課程內容
-
-HandlingUnit = data.find_all("辦理單位")
-ContactPerson = data.find_all("聯絡人")
-DuringTraining = data.find_all("訓練期間")
-ContactNumber = data.find_all("聯絡電話")
-CourseTitle = data.find_all("課程名稱")
-
-csv_str = ""
-for i in range(0, len(HandlingUnit)):
-    print("AAAAAAA")
-    csv_str += "{},{},{},{},{}\n".format(
-        HandlingUnit[i].get_text(),
-        ContactPerson[i].get_text(),
-        ContactNumber[i].get_text(),
-        DuringTraining[i].get_text(),
-        CourseTitle[i].get_text(),
-    )
-
-csv_filename = "tmp_course_xml.csv"
-with open(csv_filename, "w") as fp:
-    story = fp.write(csv_str)  # 寫入檔案
-
-print("已存檔 :", csv_filename)
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-
-print("------------------------------------------------------------")  # 60個
-print("使用 key ST")
-print("------------------------------------------------------------")  # 60個
-
-"""
-會用到 KEY 的
-氣象署 / 環境部
-
-"""
-
-
-print("------------------------------------------------------------")  # 60個
-
-print("------------------------------------------------------------")  # 60個
-
-
-print("------------------------------------------------------------")  # 60個
-print("使用 key SP")
-print("------------------------------------------------------------")  # 60個
 
 print("------------------------------------------------------------")  # 60個
 print("example ST")
@@ -5841,8 +5630,6 @@ if html_data.status_code == 200:
 else:
     print("API 查詢失敗，狀態碼：", html_data.status_code)
     print("HTTP狀態碼 :", html_data.status_code)
-
-
 """
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -6657,3 +6444,126 @@ with open(csv_filename, "w", newline="", encoding="UTF-8-sig") as csvfile:
 # same
 lyric = soup.find("div", class_="lyrics").text
 lyric = soup.find("div", {"class": "lyrics"}).text
+
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+
+URL = "https://movies.yahoo.com.tw/movie_intheaters.html/?page={0}"
+
+ua = UserAgent()
+headers = {"user-agent": ua.random}
+
+all_movies = [["中文片名", "英文片名", "期待度", "海報圖片", "上映日"]]
+for page in range(1, 11):
+    url = URL.format(page)
+    print(url)
+
+
+from fake_useragent import UserAgent
+
+URL = "https://movies.yahoo.com.tw/movie_intheaters.html/?page={0}"
+
+ua = UserAgent()
+headers = {"user-agent": ua.random}
+r = requests.get(url, headers=headers)
+if r.status_code == requests.codes.ok:
+    soup = BeautifulSoup(r.text, "lxml")
+    print(soup.prettify())  # 把排版後的 html 印出來
+
+
+with open("movies.csv", "w+", newline="", encoding="utf-8") as fp:
+    writer = csv.writer(fp)
+    for item in all_movies:
+        writer.writerow(item)
+
+# ------------------------------------------------------------  # 60個
+# ------------------------------------------------------------  # 60個
+
+from fake_useragent import UserAgent
+
+url = "https://movies.yahoo.com.tw/movie_intheaters.html/?page=1"
+ua = UserAgent()
+headers = {"user-agent": ua.random}
+
+all_movies = [["中文片名", "英文片名", "期待度", "海報圖片", "上映日"]]
+page = 1
+while True:
+    print("抓取: 第" + str(page) + "頁 網路資料中...")
+    page = page + 1
+    r = requests.get(url, headers=headers)
+    if r.status_code == requests.codes.ok:
+        soup = BeautifulSoup(r.text, "lxml")
+        
+with open("movies2.csv", "w+", newline="", encoding="utf-8") as fp:
+    writer = csv.writer(fp)
+    for item in all_movies:
+        writer.writerow(item)
+
+# ------------------------------------------------------------  # 60個
+# ------------------------------------------------------------  # 60個
+
+import sys
+import requests
+import re
+from bs4 import BeautifulSoup
+
+def get_html_data1(url):
+    print('取得網頁資料: ', url)
+    resp = requests.get(url)
+    # 檢查 HTTP 回應碼是否為 requests.codes.ok(200)
+    if resp.status_code != requests.codes.ok:
+        print('讀取網頁資料錯誤, url: ', resp.url)
+        return None
+    else:
+        return resp
+
+print('BeautifulSoup 測試 1')
+
+url = 'https://pornav.co/'
+html_data = get_html_data1(url)
+if html_data:
+        soup = BeautifulSoup(html_data.text, 'html.parser')
+        #print(soup.prettify())  #prettify()這個函數可以將DOM tree以比較美觀的方式印出。
+
+        print("取得網頁標題", soup.title)
+
+        print('搜尋網頁中的 jpg圖片連結')
+        regex = re.compile('.*\.jpg')
+        imglist = soup.find_all("img", {"src":regex})
+        for img in imglist:
+            print(img["src"])
+        
+else:
+        print('無法取得網頁資料')
+
+
+
+print('BeautifulSoup 測試 作業完成')
+
+# ------------------------------------------------------------  # 60個
+# ------------------------------------------------------------  # 60個
+
+# post 與 payload的寫法 目前不能用
+import requests
+url = 'http://www.ibon.com.tw/retail_inquiry_ajax.aspx'
+payload = {'strTargetField': 'COUNTY', 'strKeyWords': '南投縣'}
+html = requests.post(url, data=payload)
+html.encoding='utf-8'
+
+url = 'http://www.ibon.com.tw/retail_inquiry.aspx#gsc.tab=0'
+r = requests.get(url)
+r.encoding = 'utf-8'
+html = BeautifulSoup(r.text, 'html.parser')
+
+# ------------------------------------------------------------  # 60個
+# ------------------------------------------------------------  # 60個
+
+html_data.encoding = 'UTF-8'    # 設定讀取編碼(預設 UTF-8)
+soup = BeautifulSoup(html_data.text, 'html.parser')
+
+print("取得網頁標題", soup.title)
+print("取得網頁標題", soup.title.text)
+                     
+

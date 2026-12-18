@@ -1,7 +1,6 @@
 """
 準備清除
 
-
 準備撈出
 
 def
@@ -15,7 +14,6 @@ pppp 打印 字串相關
 llll 字典 集合 串列 元組 dslt
 
 """
-
 
 print("------------------------------------------------------------")  # 60個
 
@@ -38,10 +36,14 @@ plt.rcParams["font.sans-serif"] = "Microsoft JhengHei"  # 將字體換成 Micros
 plt.rcParams["axes.unicode_minus"] = False  # 讓負號可正常顯示
 plt.rcParams["font.size"] = 12  # 設定字型大小
 
+# 也可以
+# plt.rcParams["font.sans-serif"] = "mingliu"
+# plt.rcParams["font.sans-serif"] = "Microsoft JhengHei"  # 也可設 mingliu 或 DFKai-SB
+
 print("------------------------------------------------------------")  # 60個
 print(time.ctime())
 print("------------------------------------------------------------")  # 60個
-
+'''
 
 def show():
     # return
@@ -6788,6 +6790,87 @@ try:
 except KeyboardInterrupt:
     print("Digital Clock, by Al Sweigart al@inventwithpython.com")
     sys.exit()  # When Ctrl-C is pressed, end the program.
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+PAUSE = 0.02
+
+print("無限迴圈進行中..... 按 Ctrl+C離開 ")
+
+try:
+    while True:
+        print("A", end = " ")
+        time.sleep(PAUSE)  # Pause for PAUSE number of seconds.
+
+    print('XXXXXXXXXXXXXXXXXXXXXXXXXX')
+   
+except KeyboardInterrupt:
+    print('你按了 Ctrl+C 離開')
+    sys.exit()  # When Ctrl-C is pressed, end the program.
+
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+# If this program was run (instead of imported), run the game:
+if __name__ == "__main__":
+    try:
+        main()
+    except KeyboardInterrupt:
+        sys.exit()  # When Ctrl-C is pressed, end the program.
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+print("按Ctrl-C 可以中斷本程式")
+try:
+    while True:
+    	do_something()
+        time.sleep(1)
+except KeyboardInterrupt:
+    print("\nBye")
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+#攔截ctrl-C
+import math, time, sys, os
+
+LINE_CHAR = chr(9608)  # Character 9608 is a solid block.
+print(LINE_CHAR, end='', flush=False)
+
+
+try:
+    while True:
+
+        print('Press Ctrl-C to quit.', end='', flush=True)
+
+        print('a')
+
+        time.sleep(1)  # Pause for a bit.
+
+except KeyboardInterrupt:
+    print('Rotating Cube, by Al Sweigart al@inventwithpython.com')
+    sys.exit()  # When Ctrl-C is pressed, end the program.
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+# If this program was run (instead of imported), run the game:
+if __name__ == '__main__':
+    try:
+        main()
+    except KeyboardInterrupt:
+        sys.exit()  # When Ctrl-C is pressed, end the program.
+
+
+# If this program was run (instead of imported), run the game:
+if __name__ == '__main__':
+    try:
+        main()
+    except KeyboardInterrupt:
+        sys.exit()  # When Ctrl-C is pressed, end the program.
 """
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -6897,10 +6980,6 @@ def menu(**options):
             print("選項不存在!")
 
     return menu_selector
-
-
-# 主程式
-# from menu import menu
 
 
 def func_a():
@@ -7283,52 +7362,13 @@ total = 123
 print(f"{year}年{month}月{day}日是{year}年的第{total}天")
 
 print("------------------------------------------------------------")  # 60個
-
-"""
-PAUSE = 0.02
-
-print("無限迴圈進行中..... 按 Ctrl+C離開 ")
-
-try:
-    while True:
-        print("A", end = " ")
-        time.sleep(PAUSE)  # Pause for PAUSE number of seconds.
-
-    print('XXXXXXXXXXXXXXXXXXXXXXXXXX')
-   
-except KeyboardInterrupt:
-    print('你按了 Ctrl+C 離開')
-    sys.exit()  # When Ctrl-C is pressed, end the program.
-"""
-
 print("------------------------------------------------------------")  # 60個
-"""
+
 for i in range(5, 0, -1):
     print("\r", "倒计时{}秒！".format(i), end="", flush=True)
-    time.sleep(1)
-"""
+    # time.sleep(1)
 
 print("------------------------------------------------------------")  # 60個
-"""
-print('目前的全螢幕截圖')
-
-from PIL import ImageGrab
-
-image = ImageGrab.grab()
-filename = 'Image_' + time.strftime("%Y%m%d_%H%M%S", time.localtime()) + '.jpg'
-image.save(filename)
-
-image = ImageGrab.grab().convert('L')  
-data = image.load()
-print(type(data))
-#print(data.size)
-if data[260, 300] > 150:
-    #isCollision_day(data)
-    print("aaaaaaa")
-else:
-    #isCollision_night(data)
-    print("bbbbbbb")
-"""
 print("------------------------------------------------------------")  # 60個
 
 ##預設是取到整數位，根據小數第一位(如果是5要看個位數，奇進偶捨)判別
@@ -8690,40 +8730,6 @@ print("執行一百萬次浮點數運算的時間：" + str(timeend - timestart)
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
-import time
-
-week = ["一", "二", "三", "四", "五", "六", "日"]
-dst = ["無日光節約時間", "有日光節約時間"]
-time1 = time.localtime()
-mesg = "現在時刻：民國 " + str(int(time1.tm_year) - 1911) + " 年 "
-mesg += str(time1.tm_mon) + " 月 " + str(time1.tm_mday) + " 日 "
-mesg += str(time1.tm_hour) + " 點 " + str(time1.tm_min) + " 分 "
-mesg += str(time1.tm_sec) + " 秒 星期" + week[time1.tm_wday] + "\n"
-mesg += "今天是今年的第 " + str(time1.tm_yday) + " 天，此地" + dst[time1.tm_isdst]
-print(mesg)
-
-print("------------------------------------------------------------")  # 60個
-
-import time
-
-timestart = time.perf_counter()
-for i in range(0, 1000):
-    for j in range(0, 1000):
-        n = i * j
-timeend = time.perf_counter()
-print("執行一百萬次 整數 運算的時間：" + str(timeend - timestart) + " 秒")
-
-import time
-
-timestart = time.perf_counter()
-for i in range(0, 1000):
-    for j in range(0, 1000):
-        n = float(i) * float(j)
-timeend = time.perf_counter()
-print("執行一百萬次 浮點數 運算的時間：" + str(timeend - timestart) + " 秒")
-
-print("------------------------------------------------------------")  # 60個
-
 date1 = "2017-8-23"
 date1 = "西元 " + date1
 date1 = date1.replace("-", " 年 ", 1)
@@ -8732,17 +8738,6 @@ date1 += " 日"
 print(date1)
 
 print("------------------------------------------------------------")  # 60個
-
-import time
-
-time1 = time.localtime()
-mesg = "今天是今年的第 " + str(time1.tm_yday) + " 天，屬於"
-if time1.tm_yday < 184:
-    mesg += "上半年。"
-else:
-    mesg += "下半年。"
-print(mesg)
-
 print("------------------------------------------------------------")  # 60個
 
 time1 = "10:23:41"
@@ -8750,22 +8745,6 @@ time1 = time1.replace(":", " 點 ", 1)
 time1 = time1.replace(":", " 分 ", 1)
 time1 += " 秒"
 print(time1)
-
-print("------------------------------------------------------------")  # 60個
-
-import time
-
-time1 = time.localtime()
-mesg = "現在時刻："
-if time1.tm_hour < 12:
-    mesg += "上午 "
-    hour = time1.tm_hour
-else:
-    mesg += "下午 "
-    hour = time1.tm_hour - 12
-mesg += str(hour) + " 點 " + str(time1.tm_min) + " 分 "
-mesg += str(time1.tm_sec) + " 秒"
-print(mesg)
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -9573,56 +9552,6 @@ print(fpath)
 """
 print("------------------------------------------------------------")  # 60個
 
-# UTC时间
-
-import datetime
-
-# 创建一个时间戳（以秒为单位）
-timestamp = 22
-# 带UTC时区时间
-dt_with_timezone = datetime.datetime.fromtimestamp(timestamp, tz=datetime.timezone.utc)
-print("带UTC时区时间:", dt_with_timezone)
-# 不带UTC时区时间
-dt_without_timezone = datetime.datetime.fromtimestamp(timestamp)
-print("不带UTC时区时间", dt_without_timezone)
-
-# 时间戳
-print(time.time())
-print(time.localtime())  # 获取到当前时间的元组
-print(time.mktime(time.localtime()))
-# 一周的第几天(周一是0,0-6)、一年的第几天(从1开始，1-366)、夏时令(是夏时令1，不是0，未知-1)。
-
-# 字符串和时间转换
-
-# 字符串和时间转换
-# 利用time模块的strftime()函数可以将时间戳转换成系统时间。
-time_str = time.strftime(("%Y-%m-%d %H:%M:%S"), time.localtime())
-print(time_str)
-
-# 可以用strptime函数将日期字符串转换为datetime数据类型，
-import datetime
-
-print(datetime.datetime.strptime("2022-01-15", "%Y-%m-%d"))
-
-# 可以用Pandas的to_datetime()函数将日期字符串转换为datetime数据类型。
-# to_datetime()函数转化后的时间是精准到时分秒精度的
-
-print(pd.to_datetime("2022/01/15"))
-
-# 时间差
-
-# 3. 时间运算--时间差
-# 利用datetime将时间类型数据进行转换，然后利用减法运算计算时间的不同之处
-# 默认输出结果转换为用（“天”，“秒”）表达
-import datetime
-
-delta = datetime.datetime(2022, 1, 16) - datetime.datetime(2021, 1, 1, 9, 15)
-print(delta)
-print(delta.days)
-print(delta.seconds)
-
-print("------------------------------------------------------------")  # 60個
-
 x = np.array([1, 2, 3, 4, 1, 2, 3, 4, 5]).reshape(3, 3)
 y = np.arange(9).reshape(3, 3)
 print(x)
@@ -9841,8 +9770,6 @@ for _ in range(10):
     DownloadHanlder(_).start()
 
 print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
 print("------------------------------------------------------------")  # 60個
 
 N = 100
@@ -10160,27 +10087,6 @@ for i in range(len(animals)):
 
 print("------------------------------------------------------------")  # 60個
 
-import datetime
-
-now = datetime.datetime.now().strftime("%Y/%m/%d %H:%M:%S")
-print("現在時間 :", now)
-
-now = datetime.datetime.now().strftime("%Y/%m/%d %H:%M:%S")
-print("現在時間 :", now)
-
-now = datetime.date(2011, 12, 9)
-cc = (now - datetime.date(2011, 1, 18)).days == 325
-print(cc)
-
-a = datetime.datetime.now()
-print(a)  # 输出：2021-12-01 19:43:11.598313
-
-today = datetime.date.today()
-print("Day is", today)
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
 """
 start = time()
 # do something
@@ -10265,49 +10171,6 @@ def pwd_input():
 
 
 # pwd_input()
-
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-
-print("------------------------------------------------------------")  # 60個
-
-
-print("------------------------------------------------------------")  # 60個
-print("作業完成")
-print("------------------------------------------------------------")  # 60個
-sys.exit()
-
-# 6060
-print("------------------------------------------------------------")  # 60個
-# 3030
-print("------------------------------")  # 30個
-# 1515
-print("---------------")  # 15個
-
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-print("------------------------------------------------------------")  # 60個
-# snippet 片段
-# Code Snippet
-print("------------------------------------------------------------")  # 60個
-
-print("------------------------------------------------------------")  # 60個
 
 
 print("------------------------------------------------------------")  # 60個
@@ -11181,6 +11044,7 @@ function
 tk做一個公版的離開按鈕
 tk之button如何做到Enable = false?
 """
+
 # for語法
 for rcs_dir in (".svn", ".git", ".hg", "build"):
     print("取得特定資料夾:", rcs_dir)
@@ -12569,14 +12433,6 @@ print(f"從大排到小的排序串列結果 = {nums_sorted}")
 print(f"原先串列num內容不變 = {nums}")
 
 print("------------------------------------------------------------")  # 60個
-
-# If this program was run (instead of imported), run the game:
-if __name__ == "__main__":
-    try:
-        main()
-    except KeyboardInterrupt:
-        sys.exit()  # When Ctrl-C is pressed, end the program.
-
 print("------------------------------------------------------------")  # 60個
 
 ans = 0  # 讀者心中的數字
@@ -12738,9 +12594,7 @@ def iterate_simul():
     for name, val in zip(headers, values):
         print(name, "=", val)
 
-
-if __name__ == "__main__":
-    iterate_simul()
+iterate_simul()
 
 print("------------------------------------------------------------")  # 60個
 
@@ -12761,12 +12615,11 @@ def dict_to_xml(tag, d):
     return elem
 
 
-if __name__ == "__main__":
-    r = dict_to_xml("root", {"鼠": "mouse", "牛": "ox"})
-    print(r)
-    print(tostring(r))
-    r.set("虎", "tiger")
-    print(tostring(r))
+r = dict_to_xml("root", {"鼠": "mouse", "牛": "ox"})
+print(r)
+print(tostring(r))
+r.set("虎", "tiger")
+print(tostring(r))
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -12850,35 +12703,6 @@ for pwd in ("aaabbbccc", "aaa", "aaabbb"):  # 測試系列密碼值
         print("密碼長度檢查異常發生: ", str(err))
 
 print("------------------------------------------------------------")  # 60個
-
-# PIL
-
-from PIL import Image, ImageOps
-import numpy as np
-
-filename = "D:/_git/vcs/_1.data/______test_files1/picture1.jpg"
-
-# Disable scientific notation for clarity
-np.set_printoptions(suppress=True)
-
-image = Image.open(filename)
-
-size = (224, 224)
-image = ImageOps.fit(image, size, Image.ANTIALIAS)
-
-# display the resized image
-image.show()
-print("------------------------------------------------------------")  # 60個
-
-# 設定中文字型及負號正確顯示
-plt.rcParams["font.sans-serif"] = "Microsoft JhengHei"  # 將字體換成 Microsoft JhengHei
-
-也可以
-
-# 設定中文字型及負號正確顯示
-plt.rcParams["font.sans-serif"] = "mingliu"
-
-
 print("------------------------------------------------------------")  # 60個
 
 # pip freeze > requirements.txt
@@ -12888,8 +12712,6 @@ from pathlib import Path
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# plt.rcParams["font.sans-serif"] = "Microsoft JhengHei"  # 也可設mingliu或DFKai-SB
-plt.rcParams["font.sans-serif"] = "Microsoft JhengHei"  # 也可設 mingliu 或 DFKai-SB
 """
 一個df可以將多筆資料畫在多圖
 一個df可以將多筆資料畫在一圖
@@ -13566,7 +13388,6 @@ print("ASCII碼41(Hex):\x41")  # 顯示字串「ASCII碼41(Hex):A」
 
 print("------------------------------------------------------------")  # 60個
 
-
 print("姓名    成績")
 print("%-4s  %3d" % (name1, score1))
 print("%-4s  %3d" % (name2, score2))
@@ -13595,97 +13416,6 @@ plt.axis([xmin, xmax, ymin, ymax])  # 設定各軸顯示範圍
 show()
 
 print("------------------------------------------------------------")  # 60個
-
-print(time.time(), " 秒")
-print(time.time_ns(), " 微秒")
-
-"""
-time.ctime 本地時間
-time.localtime() 轉換為struct_time格式的本地時間
-time.gmtime() 回傳UTC時間
-
-time.mktime(t) 將struct_time格式的時間轉換回秒數
-time.asctime() 將struct_time格式的時間轉換為文字顯示
-time.strftime() 將時間轉換為特定格式字串
-time.strptime() 將特定格式的字串轉換為struct_time格式的時間
-"""
-
-print("------------------------------------------------------------")  # 60個
-
-
-print(time.time())  # 输出：1638348236.3917518
-print(time.sleep(2))  # 括号里是2，程序睡两秒再执行，打印会显示None
-print(time.time_ns())  # 输出：1638348716267450500
-print(
-    time.gmtime()
-)  # 输出：time.struct_time(tm_year=1974, tm_mon=12, tm_mday=15, tm_hour=1, tm_min=6, tm_sec=0, tm_wday=6, tm_yday=349, tm_isdst=0)
-print(
-    time.gmtime(10000000)
-)  #  输出： time.struct_time(tm_year=1970, tm_mon=4, tm_mday=26, tm_hour=17, tm_min=46, tm_sec=40, tm_wday=6, tm_yday=116, tm_isdst=0)
-print(time.ctime(123123))  # 输出：Fri Jan  2 18:12:03 1970
-print(time.ctime())  # 输出：Wed Dec  1 18:53:33 2021
-print(time.strptime("2021-12-1", "%Y-%m-%d"))  # 将其转化为机构化时间，前后必须对应
-a = time.strptime("2021-12-1", "%Y-%m-%d")
-print(a.tm_year)  # 可以通过这种方式去取
-# 输出：2025
-
-print(time.localtime())  # 返回结构化时间，里面加参数，就从计算机元年开始算
-a = time.localtime()
-print(a.tm_year)  # 可以通过这种方式去取
-# 输出：2021
-print(time.mktime(time.localtime()))  # 输出： 1638358856.0
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-week = [" 一", " 二", " 三", " 四", " 五", " 六", " 日"]
-dst = [" 無日光節約時間", " 有日光節約時間"]
-time1 = time.localtime()
-mesg = "現在時刻：中華民國 " + str(int(time1.tm_year) - 1911) + " 年 "
-mesg += str(time1.tm_mon) + " 月 " + str(time1.tm_mday) + " 日 "
-mesg += str(time1.tm_hour) + " 點 " + str(time1.tm_min) + " 分 "
-mesg += str(time1.tm_sec) + " 秒 星期" + week[time1.tm_wday] + "\n"
-mesg += "今天是今年的第 " + str(time1.tm_yday) + " 天，此地" + dst[time1.tm_isdst]
-print(mesg)
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-# 量測經歷時間
-
-start = time.time()  # 開始執行時間
-print("開始時間：{}".format(start))
-for i in range(100):
-    time.sleep(0.001)
-end = time.time()  # 結束執行時間
-print("結束時間：{}".format(end))
-print("使用時間：%7.3f 秒" % (end - start))
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-# Get the current time from the computer's clock:
-currentTime = time.localtime()
-# % 12 so we use a 12-hour clock, not 24:
-hours = str(currentTime.tm_hour % 12)
-if hours == "0":
-    hours = "12"  # 12-hour clocks show 12:00, not 00:00.
-minutes = str(currentTime.tm_min)
-seconds = str(currentTime.tm_sec)
-
-print(hours, minutes, seconds)
-
-print("------------------------------------------------------------")  # 60個
-
-currentTime = time.time()  # Get current time
-
-# Obtain the total seconds since midnight, Jan 1, 1970
-totalSeconds = int(currentTime)
-
-print(totalSeconds)
-
-print("------------------------------------------------------------")  # 60個
-
 
 """
 def batch_resize_images(input_folder, output_folder, size=(300, 300)):
@@ -13933,6 +13663,7 @@ print("------------------------------------------------------------")  # 60個
 foldername = "D:/_git/vcs/_1.data/______test_files3/DrAP_test"
 
 # This would print all the files and directories
+
 if __name__ == "__main__":
     print(foldername)
     if os.path.isdir(foldername):
@@ -14083,6 +13814,1026 @@ print(cc)
 print(df.shape)
 
 print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+'''
+
+import tkinter as tk
+
+window = tk.Tk()
+window.title("Monsters Inc.")
+window.geometry('500x300') #寬度*高度, 設定視窗大小
+# window.minsize(width=500, height=500) #  設定最小視窗大小, 視窗可拉大, 不可縮小
+# window.resizable(width=False, height=False)  # 設定不能調整大小
+label_1 = tk.Label(window, text='Welcome to the United States of America', bg='yellow', fg='#bd34eb', font=('Arial', 12))
+#label_1.grid(column=0, row=0)
+label_1.pack() # 預設位置’top’來配置標籤
+window.mainloop()
+
+
+import tkinter as tk
+
+window = tk.Tk()
+window.attributes("-topmost", True)
+
+label = tk.Label(window,text="起床啦~~~~",font=("Microsoft JhengHei", 24))
+label.pack(padx=50, pady=50)
+
+window.mainloop()
+
+
+# 取得 Entry 的資料
+
+import tkinter
+
+def add_num():
+    result.set(num1.get() + num2.get())
+    
+win = tkinter.Tk()
+win.title('加法視窗程式')
+num1=tkinter.DoubleVar()
+num2=tkinter.DoubleVar()
+result=tkinter.DoubleVar()
+
+item1=tkinter.Entry(win, width=10, textvariable=num1)
+label1=tkinter.Label(win, width=5, text='+')
+item2=tkinter.Entry(win, width=10, textvariable=num2)
+btn=tkinter.Button(win, width=5, text='=', command=add_num)
+label2=tkinter.Label(win, width=10, textvariable=result)
+item1.pack(side='left')
+label1.pack(side='left')
+item2.pack(side='left')
+btn.pack(side='left')
+label2.pack(side='left')
+win.mainloop()
+
+
+import tkinter as tk
+
+win = tk.Tk()
+win.geometry("200x100")
+radioValue = tk.IntVar()
+rdioOne = tk.Radiobutton(win, text="January", variable=radioValue, value=0)
+rdioTwo = tk.Radiobutton(win, text="Febuary", variable=radioValue, value=1)
+rdioThree = tk.Radiobutton(win, text="March", variable=radioValue, value=2)
+rdioOne.grid(column=0, row=0, sticky="W")
+rdioTwo.grid(column=0, row=1, sticky="W")
+rdioThree.grid(column=0, row=2, sticky="W")
+labelValue = tk.Label(win, textvariable=radioValue)
+labelValue.grid(column=2, row=0, sticky="E", padx=40)
+win.mainloop()
+
+
+
+sys.exit()
+
+
+
+# 建立資料的寫法
+
+cc = np.arange(-5, 5, 0.1)
+
+MIN = -5
+MAX = 5
+N = 21
+print("從", MIN, "到", MAX, "平均分成", N, "點")
+cc = np.linspace(MIN, MAX, N)
+print("共", len(cc), "點")
+print(cc)
+
+print("------------------------------------------------------------")  # 60個
+
+"""
+cc = np.mgrid[0 : 2.0 * np.pi : 20j]
+print('共', len(cc), '點')
+print(cc)
+"""
+MIN = -5
+MAX = 5
+N = 21
+print("從", MIN, "到", MAX, "平均分成", N, "點")
+
+cc = np.mgrid[0 : 2.0 * np.pi : 21j]  # 要多一個j => 複數
+print("共", len(cc), "點")
+print(cc)
+
+
+cc = np.mgrid[0:10:11j]
+print("共", len(cc), "點")
+print(cc)
+
+print("------------------------------------------------------------")  # 60個
+
+print("np.mgrid : mesh-grid")
+print("mesh結構")
+cc = np.mgrid[0:5, 0:5]
+print(cc)
+print(cc.shape)
+
+MIN = -5
+MAX = 5
+N = 21
+print("從", MIN, "到", MAX, "平均分成", N, "點")
+cc = np.mgrid[MIN:MAX:21j]
+print(cc)
+print(cc.shape)
+
+cc = np.mgrid[0:4]
+print(cc)
+print(cc.shape)
+
+print("mesh結構")
+cc = np.mgrid[0:4, 0:5, 0:6]
+# print(cc)
+print(cc.shape)
+
+# (3, 4, 5, 6)
 
 
 print("------------------------------------------------------------")  # 60個
+
+z = np.linspace(0, 1, 300)
+r = np.linspace(0, 1.2, 40)
+x = np.linspace(0, 10, 100)
+y = np.sin(x)
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+# 取得 CPU 個數 3個方法
+
+import psutil
+
+"""有psutil，使用psutil.cpu_count计算cpu个数"""
+g_cpu_cnt = psutil.cpu_count(logical=True) * 1
+print("g_cpu_cnt =", g_cpu_cnt)
+
+g_cpu_cnt = os.cpu_count()
+print("g_cpu_cnt =", g_cpu_cnt)
+
+import multiprocessing as mp
+
+g_cpu_cnt = mp.cpu_count()
+print("g_cpu_cnt =", g_cpu_cnt)
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+import re
+import platform
+import warnings
+from enum import Enum
+from os import path
+
+
+# ＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊ 数据目录 start ＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊
+"""
+    abu 文件目录根目录
+    windows应该使用磁盘空间比较充足的盘符，比如：d://, e:/, f:///
+
+    eg:
+    root_drive = 'd://'
+    root_drive = 'e://'
+    root_drive = 'f://'
+"""
+print("ddddddddd")
+
+root_drive = path.expanduser("~")
+
+print("root_drive =", root_drive)
+
+print("__file__ :", __file__)
+
+new_path = os.path.abspath(
+    os.path.join(os.path.dirname(os.path.realpath(str(__file__))), os.path.pardir)
+)
+# 改变路径
+root_drive = new_path
+print("root_drive is change to {}".format(root_drive))
+
+"""abu数据缓存主目录文件夹"""
+g_project_root = path.join(root_drive, "abu")
+
+"""abu数据文件夹 ~/abu/data"""
+g_project_data_dir = path.join(g_project_root, "data")
+
+"""abu日志文件夹 ~/abu/log"""
+g_project_log_dir = path.join(g_project_root, "log")
+
+"""abu数据库文件夹 ~/abu/db"""
+g_project_db_dir = path.join(g_project_root, "db")
+
+"""abu缓存文件夹 ~/abu/cache"""
+g_project_cache_dir = path.join(g_project_data_dir, "cache")
+
+"""abu项目数据主文件目录，即项目中的RomDataBu位置"""
+g_project_rom_data_dir = path.join(
+    path.dirname(path.abspath(path.realpath(__file__))), "../RomDataBu"
+)
+
+"""abu日志文件 ~/abu/log/info.log"""
+g_project_log_info = path.join(g_project_log_dir, "info.log")
+
+"""hdf5做为金融时间序列存储的路径"""
+g_project_kl_df_data = path.join(g_project_data_dir, "df_kl.h5")
+
+_p_dir = os.path.abspath(
+    os.path.join(os.path.dirname(os.path.realpath(__file__)), os.path.pardir)
+)
+
+# 不再使用hdf5做为默认，有windows用户的hdf5环境有问题
+"""使用书中相同的沙盒数据环境，RomDataBu/csv内置的金融时间序列文件"""
+g_project_kl_df_data_example = os.path.join(_p_dir, "RomDataBu/tmp_csv")
+print(g_project_kl_df_data_example)
+
+#  ＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊ 日志 end ＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊＊
+
+g_plt_figsize = (14, 7)
+
+
+def init_plot_set():
+    # 全局plot设置
+    import seaborn as sns
+
+    sns.set_context("notebook", rc={"figure.figsize": g_plt_figsize})
+    sns.set_style("darkgrid")
+
+
+init_plot_set()
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+import tempfile
+from gtts import gTTS
+from pygame import mixer
+
+mixer.init()  # 初始化 mixer 物件
+
+text = "找不到相關的維基百科資料"
+lang = "zh-tw"
+
+
+with tempfile.NamedTemporaryFile() as ntf:
+    tts = gTTS(text=text, lang=lang)
+    tts.save(f"{ntf.name}.mp3")
+    mixer.music.load(f"{ntf.name}.mp3")
+    mixer.music.play()
+    while mixer.music.get_busy():
+        pass
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+aa = 120 * 1.78 + 210 * 2.55 + 170 * 3.80 + 200 * 5.14 + 300 * 6.44
+aa = aa + 75
+print("一次1000度 : ", aa)
+print(aa / 1000)
+
+aa = 100 * 1.78
+aa = aa + 75
+print("一次100度 : ", aa)
+print(aa / 100)
+
+
+# 假設每戶用電300度
+aa = 120 * 1.78 + 180 * 2.55 + 75
+print(aa)
+print(aa * 2)
+print(aa * 2 / 600)
+
+# 假設一戶用電600度
+aa = 120 * 1.78 + 210 * 2.55 + 170 * 3.80 + 100 * 5.14 + 75
+print(aa)
+print(aa / 600)
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+import ctypes
+import requests
+
+
+def show_message(title, text):
+    # Windows 彈出訊息框
+    ctypes.windll.user32.MessageBoxW(0, text, title, 1)
+
+
+def check_internet():
+    try:
+        # 嘗試連線 Google
+        requests.get("https://www.google.com", timeout=3)
+        return True
+    except requests.RequestException:
+        return False
+
+
+def test_network_connection():
+    last_status = None
+    while True:
+        status = check_internet()
+        if status and last_status == False:
+            print("✅ 網路已恢復連線")
+            show_message("網路狀態", "✅ 網路已恢復連線")
+        elif not status and last_status == True:
+            print("⚠️ 網路斷線")
+            show_message("網路狀態", "⚠️ 網路斷線")
+        elif last_status is None:
+            # 第一次檢查
+            print("目前網路狀態:", "連線中" if status else "已斷線")
+        last_status = status
+        time.sleep(5)  # 每 5 秒檢查一次
+
+test_network_connection()
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+from opencc import OpenCC
+
+print("簡中轉正中")
+cc = OpenCC("s2t")
+
+text = "正体中文转换成简体中文范例"
+print("簡中 :", text)
+
+text = cc.convert(text)
+print("正中 :", text)
+
+print("---------------")  # 15個
+
+print("正中轉簡中")
+cc = OpenCC("t2s")
+
+text = "正體中文轉換成簡體中文範例"
+print("正中 :", text)
+
+text = cc.convert(text)
+print("簡中 :", text)
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+# 用 str.isalpha() 篩選文字
+
+text = "大家好，我今年30歲! Hello 123"
+
+result = ""
+
+for ch in text:
+    if ch.isalpha():
+        result += ch
+
+print(result)
+
+# 直接指定要刪除的符號
+text = "大家好，我是David。"
+
+punctuation = "，。！？；：、"
+punctuation = "，。！？；：、（）【】《》〈〉「」『』,.!?;:()[]{}\"'"
+
+for p in punctuation:
+    text = text.replace(p, "")
+
+print(text)
+
+
+# 只保留中文
+text = """
+大家好！
+I am David.
+今天股票上漲123點。
+"""
+
+result = ""
+
+for ch in text:
+    if "\u4e00" <= ch <= "\u9fff":
+        result += ch
+
+print(result)
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+
+def get_text():
+    # filename = "D:/_git/vcs/_ok_program/小朋友讀唐詩/data/article.txt"
+    filename = "D:/_git/vcs/_ok_program/小朋友讀唐詩/data/poetry.txt"
+    with open(filename, "r", encoding="big5") as f:
+        text = f.read()
+        return text
+
+
+print("------------------------------")  # 30個
+
+text = "我愛台灣"
+
+for i in range(len(text) - 1):
+    word = text[i] + text[i + 1]
+    print(word)
+
+
+print("------------------------------")  # 30個
+
+print("統計單字出現頻率")
+
+from collections import Counter
+import jieba
+import re
+
+text = """
+PotPlayer
+
+視頻/視頻渲染器/ [選] 內置Direct3D 11 視頻渲染器
+
+聲音/規格化-混響/[取消勾選] 播放時開啟規格化
+
+右鍵 / 播放 / [勾選] 鼠標指向進度條時顯示縮略圖
+
+播放 / [勾選] 記憶播放位置
+
+右鍵 / 字幕 / 在線字幕搜索 / 在線字幕搜索設置
+"""
+
+# print(text)
+
+text = get_text()
+# print(text)
+
+print("------------------------------")  # 30個
+
+print("字頻統計, 使用 re")
+
+# 去除標點符號, 只保留中文字
+text = re.sub(r"[^\u4e00-\u9fff]", "", text)
+text = re.sub(r"[^\u4e00-\u9fff]", " ", text)
+# print(text)
+
+counter = Counter(text)
+
+# 前10名
+for char, count in counter.most_common(10):
+    print(f"[{char}] {count} 次")
+
+print("------------------------------")  # 30個
+
+print("字頻統計, 不使用 re")
+chars = []
+
+for ch in text:
+    if "\u4e00" <= ch <= "\u9fff":
+        chars.append(ch)
+
+# print(chars)
+
+# 前10名
+counter = Counter(chars)
+
+for ch, count in counter.most_common(10):
+    print(f"[{ch}] {count} 次")
+
+print("------------------------------")  # 30個
+
+print("詞頻統計")
+words = jieba.cut(text)
+
+counter = Counter(words)
+
+# 前10名
+for word, count in counter.most_common(10):
+    print(f"[{word}] {count} 次")
+
+
+print("------------------------------------------------------------")  # 60個
+
+text = "我要吃飯我要睡覺"
+text = get_text()
+# print(text)
+
+data = {}  # 建立一個字典儲存字頻的結果
+
+
+def is_chinese(ch):
+    return "\u4e00" <= ch <= "\u9fff"
+
+
+for ch in text:
+    # 清除空白與標點符號 same
+    # if ch in " ，。！？；：「」『』（）()":
+    #    continue
+    if not is_chinese(ch):
+        continue
+
+    if ch not in data:
+        data[ch] = 0
+
+    data[ch] += 1
+
+# print(type(data))
+# print(data)
+
+# 排序
+result = sorted(data.items(), key=lambda x: x[1], reverse=True)
+
+# print(result)
+
+for ch, count in result[:10]:
+    print(ch, count)
+
+
+print("------------------------------")  # 30個
+
+data = {}  # 建立一個字典儲存 雙字頻 的結果
+
+# 去除標點符號, 只保留中文字
+text = re.sub(r"[^\u4e00-\u9fff]", "", text)
+text = re.sub(r"[^\u4e00-\u9fff]", " ", text)
+# print(text)
+
+
+for i in range(len(text) - 1):
+    word = text[i] + text[i + 1]
+
+    if word not in data:
+        data[word] = 0
+
+    data[word] += 1
+
+# print(data)
+
+# 排序
+result = sorted(data.items(), key=lambda x: x[1], reverse=True)
+
+# print(result)
+
+for ch, count in result[:10]:
+    print(ch, count)
+
+
+"""
+# 三字(Trigram)
+
+for i in range(len(text) - 2):
+    word = text[i] + text[i+1] + text[i+2]
+"""
+
+# word = text[i:i+3]   # 三字
+# word = text[i:i+4]   # 四字
+# word = text[i:i+5]   # 五字
+
+print("------------------------------------------------------------")  # 60個
+
+# 加上去除空白與標點
+
+data = {}  # 建立一個字典儲存字頻的結果
+
+text = """
+離婚後我成了首富！
+重生後，我嫁給了首富。
+戰神歸來。
+"""
+""" 使用 all()
+for i in range(len(text) - 1):
+
+    word = text[i:i+2]
+
+    # 只保留兩個都是中文字的組合
+    if not all('\u4e00' <= ch <= '\u9fff' for ch in word):
+        continue
+
+    if word not in data:
+        data[word] = 0
+
+    data[word] += 1
+"""
+
+
+def is_chinese(ch):
+    return "\u4e00" <= ch <= "\u9fff"
+
+
+data = {}  # 建立一個字典儲存字頻的結果
+
+for i in range(len(text) - 1):
+    ch1 = text[i]
+    ch2 = text[i + 1]
+
+    if not is_chinese(ch1):
+        continue
+
+    if not is_chinese(ch2):
+        continue
+
+    word = ch1 + ch2
+
+    if word not in data:
+        data[word] = 0
+
+    data[word] += 1
+
+# 依照次數排序
+result = sorted(data.items(), key=lambda x: x[1], reverse=True)
+
+for word, count in result:
+    print(word, count)
+
+print("------------------------------")  # 30個
+
+text = get_text()
+# print(text)
+
+
+def is_chinese(ch):
+    return "\u4e00" <= ch <= "\u9fff"
+
+
+data = {}  # 建立一個字典儲存字頻的結果
+
+for i in range(len(text) - 1):
+    word = text[i : i + 2]
+
+    ok = True
+
+    for ch in word:
+        if not is_chinese(ch):
+            ok = False
+            break
+
+    if not ok:
+        continue
+
+    if word not in data:
+        data[word] = 0
+
+    data[word] += 1
+
+
+result = sorted(data.items(), key=lambda x: x[1], reverse=True)
+
+for word, count in result[:10]:
+    print(f"[{word}] {count} 次")
+
+
+""" 若是三字頻
+for i in range(len(text) - 2):
+    word = text[i:i + 3]
+"""
+
+print("------------------------------")  # 30個
+
+# N 字頻
+
+
+def is_chinese(ch):
+    return "\u4e00" <= ch <= "\u9fff"
+
+
+def count_ngram(text, n):
+    data = {}
+
+    for i in range(len(text) - n + 1):
+        word = text[i : i + n]
+
+        ok = True
+
+        for ch in word:
+            if not is_chinese(ch):
+                ok = False
+                break
+
+        if not ok:
+            continue
+
+        if word not in data:
+            data[word] = 0
+
+        data[word] += 1
+
+    return data
+
+
+text = get_text()
+
+# 二字頻率
+result2 = count_ngram(text, 2)
+
+# 三字頻率
+result3 = count_ngram(text, 3)
+
+print("===== 二字頻率 =====")
+
+for word, count in sorted(result2.items(), key=lambda x: x[1], reverse=True)[:10]:
+    print(word, count)
+
+print()
+
+print("===== 三字頻率 =====")
+
+for word, count in sorted(result3.items(), key=lambda x: x[1], reverse=True)[:10]:
+    print(word, count)
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+s = "That I ever did see. Dusty as the handle on the door"
+
+index = s.find("Dusty")
+print(index)
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+a = "D:/_git/vcs/_4.python/___new"
+# a = "../maxine/侖新科技/精密儀器室"
+files = os.listdir(a)
+g = len(a)
+print(g)
+
+"""
+for i in range(0, g):
+    os.rename(f"../maxine/侖新科技/精密儀器室/{files[i]}", f"../maxine/侖新科技/有機/{i}.jpg")
+"""
+# 將路徑存到ａ　變數當中，透過os.listdir 將a 當中所有檔案存到files，利用變數讀取a 裡面有多少檔案，也可以使用讀取files讀出檔案數量
+# 更換檔案名，從0開始到g ，一個一個檔案批次更改，更改後的檔案放在另外一個檔案家中，檔案名稱隨著i 變動
+
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+# 字串格式化:想要在字串內回傳變數的值，要用f 字串。 用法是在字串前加入f ，並在回傳直前加大括弧{}
+a = 10
+print(f"I　have {a} bananas")
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+import random
+
+# Generate a random integer between 1 and 10
+random_number = random.randint(1, 10)
+print(random_number)
+# 不能用random的檔案名!!
+
+import random
+
+print(random.randrange(1, 11, 3))  # random choose from 1,4,7,10
+
+# random.choice 從指定串列中抽出元素
+import random
+
+print(random.choice(["good morning", "good evening", "good night"]))
+
+# 字串形式，會獨立字元(character)抽選
+import random
+
+print(random.choice("abcdefg"))
+
+
+# random.choices 指定特定串列中抽出複數元素
+# 常用參數K:指定取出的數量& weights: 指定取出的機率
+import random
+
+a = ["good morning", "good evening", "good night"]
+print(random.choices(a, k=2))
+
+# ｒａｎｄｏｍ．ｓａｍｐｌｅ　:從指定的字串(string)中取出特定數量的值，並以串列(list)形式回傳
+
+import random
+
+print(random.sample("abcdefg", 3))
+
+# random.shuffle() 打亂元素順序
+import random
+
+x = ["a", "b", "c"]
+random.shuffle(x)
+print(x)
+
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+import os
+
+path = os.getcwd()  # 得到當前路徑
+print(path)
+
+# os.rename:更改檔案名
+# os.rename('test/a.txt','test/abc.txt')
+# os.remove :刪除檔案
+# os.remove("test/b.txt")
+
+# os.rmdir:刪除檔案夾(需要是空目錄)
+# os.rmdir("test")
+
+# ------------------------------------------------------------  # 60個
+
+# python中非常重要的檔案管理套件，叫做os。它可以用來幫助你管理資料夾中的檔案，當然也可以做到一次更動檔名或資料的功能，
+
+import os
+
+# 創建一個資料夾，利用os.mkdir這個指令，mkdir是MakeDictionaries的意思，顧名思義就是創建一個資料夾。
+
+
+# os.mkdir('./test')
+
+
+# after commanding 可以使用os.rmdir(RemoveDictionaries)來刪除指定資料夾。
+# 檔案管理套件，當然可以取得檔案的資料，就先從取得檔名開始講起，取得路徑下檔名非常的簡單，只要使用os.listdir就好了，例如我在剛剛的test資料夾中放了兩個檔案，a.txt跟b.txt，然後使用os.listdir:
+
+
+# list = os.listdir("./test")
+# print(list)  # 以串列(list) 形式顯示
+
+# two way to open files
+##　os.open  There are three parameters that can be placed in open, which are the file path, the reading and writing method, and the encoding method.
+
+"""
+f = open("./test/a.txt", "r", encoding="utf-8")
+print(f.read())
+
+f = open("./test/a.txt", "w", encoding="utf-8")
+f.write("這是測試 w 的功能，更改檔案")
+f.close()  # 檔案打開後，要close掉
+x = open("./test/a.txt", "r", encoding="utf-8")
+print(x.read())
+
+f = open("./test/b.txt", "a", encoding="utf-8")
+f.write("測試a 的功能，在文件後方輸入資料")
+f.close()
+y = open("./test/b.txt", "r", encoding="utf-8")
+print(y.read())
+"""
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+from collections import Counter
+
+# 模擬從網頁抓下來、清理掉全形空白後的考生名單
+raw_names = ["陳怡君", "林雅婷", "張志豪", "李怡君", "王冠宇", "黃雅婷", "周怡君"]
+
+# 去除第一個字（簡易取名字，若要更精準可先排除複姓如歐陽、司馬）
+given_names = [name[1:] for name in raw_names if len(name) >= 2]
+
+# 統計最常出現的前 3 個名字
+top_names = Counter(given_names).most_common(3)
+print(top_names)
+# 輸出: [('怡君', 3), ('雅婷', 2), ('志豪', 1)]
+
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+
+# 開啟CSV檔案寫入資料
+csvfile = "tmp_CompanySales222333.csv"
+with open(csvfile, "w+", newline="", encoding="utf-8") as fp:
+	writer = csv.writer(fp)
+	rowList = ["AAAA", "BBBB", "CCCC", "DDDD"]
+	writer.writerow(rowList)
+	writer.writerow(rowList)
+	writer.writerow(rowList)
+	writer.writerow(rowList)
+	writer.writerow(rowList)
+	writer.writerow(rowList)
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+# 取得目前所在行號
+
+import inspect
+
+def get_line_number():
+    # f_back 代表呼叫這個函式的那一行；若要取得當下行號則不用 .f_back
+    return inspect.currentframe().f_back.f_lineno
+
+print("目前行號:", inspect.currentframe().f_lineno)  # 直接取得這一行
+print("呼叫處行號:", get_line_number())             # 取得呼叫函式的這一行
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+import sys
+
+# 0 代表當前這一行，1 代表上一層呼叫者的行號
+print("目前行號:", sys._getframe(0).f_lineno)
+
+
+import logging
+
+logging.basicConfig(
+    level=logging.DEBUG,
+    format='%(filename)s:%(lineno)d - %(message)s'
+)
+
+logging.debug("這裡會自動印出檔名和行號")
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+import sys
+
+_ver = sys.version_info
+
+# print(hex(old_wndproc))
+
+# if os.path.exists("message.txt"):
+
+import os
+os.environ["PATH"] += os.pathsep + 'C:/Program Files (x86)/Graphviz2.38/bin/'
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+
+
+
+
+
+"""
+print('目前的全螢幕截圖')
+
+from PIL import ImageGrab
+
+image = ImageGrab.grab()
+filename = 'Image_' + time.strftime("%Y%m%d_%H%M%S", time.localtime()) + '.jpg'
+image.save(filename)
+
+image = ImageGrab.grab().convert('L')  
+data = image.load()
+print(type(data))
+#print(data.size)
+if data[260, 300] > 150:
+    #isCollision_day(data)
+    print("aaaaaaa")
+else:
+    #isCollision_night(data)
+    print("bbbbbbb")
+"""
+
+6060
+
+# PIL
+
+from PIL import Image, ImageOps
+import numpy as np
+
+filename = "D:/_git/vcs/_1.data/______test_files1/picture1.jpg"
+
+# Disable scientific notation for clarity
+np.set_printoptions(suppress=True)
+
+image = Image.open(filename)
+
+size = (224, 224)
+image = ImageOps.fit(image, size, Image.ANTIALIAS)
+
+# display the resized image
+image.show()
+
+
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+
+print("------------------------------------------------------------")  # 60個
+
+
+print("------------------------------------------------------------")  # 60個
+print("作業完成")
+print("------------------------------------------------------------")  # 60個
+sys.exit()
+
+# 6060
+print("------------------------------------------------------------")  # 60個
+# 3030
+print("------------------------------")  # 30個
+# 1515
+print("---------------")  # 15個
+
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+
+print("------------------------------------------------------------")  # 60個
+
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+
+
+# except KeyboardInterrupt:
+

@@ -1,5 +1,3 @@
-# Copyright © https://steam.oxxostudio.tw
-
 from PyQt6 import QtWidgets, QtGui   # 將 PyQt6 換成 PyQt5 就能改用 PyQt5
 import sys
 

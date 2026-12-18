@@ -1,669 +1,283 @@
 
 
+# ------------------------------------------------------------  # 60個
+
+video_filename = "C:/_git/vcs/_1.data/______test_files1/_video/spiderman.mp4"
+#video_filename = "D:/內視鏡影片/_ims影片2/180824-1025.mp4"
+
+cap = cv2.VideoCapture(video_filename)
+# cap = cv2.VideoCapture(0)
+
+while cap.isOpened():
+    ret, frame = cap.read()
+    frame = process(frame)
+    cv2.imshow("frame", frame)
+    k = cv2.waitKey(1)
+    if k == ESC:
+        break
+
+cap.release()
+cv2.destroyAllWindows()
 
 # ------------------------------------------------------------  # 60個
 
-os.makedirs("./matplotlib_year", exist_ok=True)
-
-os.makedirs('./2022',exist_ok=True)
-
-
+# 兩圖 alpha 疊合
+cv2.addWeighted(overlay, 0.1, draw, 1 - 0.1, 0, draw)
 
 # ------------------------------------------------------------  # 60個
 
+from pydub import AudioSegment  # 載入 pydub 的 AudioSegment 模組
 
-
-s = "That I ever did see. Dusty as the handle on the door"
-
-index = s.find("Dusty")
-print(index)
-
-# ------------------------------------------------------------  # 60個
-
-import os
-
-a = "../maxine/侖新科技/精密儀器室"
-files = os.listdir(a)
-g = len(a)
-print(g)
-
-for i in range(0, g):
-    os.rename(f"../maxine/侖新科技/精密儀器室/{files[i]}", f"../maxine/侖新科技/有機/{i}.jpg")
-
-# 將路徑存到ａ　變數當中，透過os.listdir 將a 當中所有檔案存到files，利用變數讀取a 裡面有多少檔案，也可以使用讀取files讀出檔案數量
-# 更換檔案名，從0開始到g ，一個一個檔案批次更改，更改後的檔案放在另外一個檔案家中，檔案名稱隨著i 變動
+mp3_filename = 'D:/_git/vcs/_1.data/______test_files1/_mp3/16.監獄風雲.mp3'
+song = AudioSegment.from_mp3(mp3_filename)  # 讀取 mp3 檔案
+song.export("aaaa.wav", format="wav")  # 轉換並儲存為 wav
 
 # ------------------------------------------------------------  # 60個
 
-import time
+W, H, D = 5, 4, 3
+image = np.random.randint(0, 256, size=[H, W], dtype=np.uint8)  # np.random之randint不含尾
 
-print(time.localtime())
-# print(time.sleep()) 寫法錯誤，讓程式停止指定秒數，在各種領域都會用到。像在爬蟲中就會為了避免太頻繁對伺服器發送要求而讓每一次的發送請求都加入time.sleep()，避免被伺服器偵測。單位是秒。
-print(time.time())
-
-a = time.localtime()
-print("今天是", a.tm_mon, "/", a.tm_mday)
-
-# time.gmtime() 回傳世界utc時間 並非本地時間
-# time.asctime() time.locaaltime()取出的時間轉成字串(list)的形式
-print(time.asctime())
-
-
-# time.strftime() 根據需求指定形式顯示
-print(time.strftime("%Y / %m / %d %H:%M:%S", a))
+W, H, D = 5, 5, 3
+image = np.zeros((H, W), dtype=np.uint8)
 
 # ------------------------------------------------------------  # 60個
 
-# 字串格式化:想要在字串內回傳變數的值，要用f 字串。 用法是在字串前加入f ，並在回傳直前加大括弧{}
-a = 10
-print(f"I　have {a} bananas")
+W = width
+H = height
+filename = "C:/_git//vcs/_4.python/opencv/data/_mask/mask1.png"
+image = cv2.imread(filename, cv2.IMREAD_UNCHANGED)
+
+image = cv2.resize(image, (W, H))  # 縮小尺寸，加快速度
+
+while True:
+    ret, frame = cap.read()  # 讀取影片的每一個影格
+    if not ret:
+        print("Cannot receive frame")
+        break
+
+    # 透過 for 迴圈合成影像
+    for i in range(W):
+        frame[:, i, 0] = frame[:, i, 0] * (1 - image[:, i, 3] / 255) + image[:, i, 0] * (image[:, i, 3] / 255)
+        # frame[:, i, 1] = frame[:, i, 1] * (1 - image[:, i, 3] / 255) + image[:, i, 1] * (image[:, i, 3] / 255)
+        # frame[:, i, 2] = frame[:, i, 2] * (1 - image[:, i, 3] / 255) + image[:, i, 2] * (image[:, i, 3] / 255)
+
+
+                    r = Marshal.ReadByte(ptr, lineIndex + x + 2);
+                    g = Marshal.ReadByte(ptr, lineIndex + x + 1);
+                    b = Marshal.ReadByte(ptr, lineIndex + x);
+                    Marshal.WriteByte(ptr, lineIndex + x + 2, (byte)(255 - r));
+                    Marshal.WriteByte(ptr, lineIndex + x + 1, (byte)(255 - g));
+                    Marshal.WriteByte(ptr, lineIndex + x, (byte)(255 - b));
+
+return Marshal.ReadInt32(ptr) >= 0;
+return Marshal.ReadInt32(ptr) >= 0;
+
+Marshal.WriteInt32(new IntPtr(Ptr.ToInt64() + (typeof(MCvSeq), "flags").ToInt64()), 
+Marshal.WriteInt32(new IntPtr(Ptr.ToInt64() + (typeof(MCvSeq), "flags").ToInt64()), 
+
+devType = (Win32Wrapper.DBTDEVTYP)Marshal.ReadInt32(LParam, 4);
+devType = (Win32Wrapper.DBTDEVTYP)Marshal.ReadInt32(LParam, 4);
+devType = (Win32Wrapper.DBTDEVTYP)Marshal.ReadInt32(LParam, 4);
 
 # ------------------------------------------------------------  # 60個
-
-import random
-
-# Generate a random integer between 1 and 10
-random_number = random.randint(1, 10)
-print(random_number)
-# 不能用random的檔案名!!
-
-import random
-
-print(random.randrange(1, 11, 3))  # random choose from 1,4,7,10
-
-# random.choice 從指定串列中抽出元素
-import random
-
-print(random.choice(["good morning", "good evening", "good night"]))
-
-# 字串形式，會獨立字元(character)抽選
-import random
-
-print(random.choice("abcdefg"))
-
-
-# random.choices 指定特定串列中抽出複數元素
-# 常用參數K:指定取出的數量& weights: 指定取出的機率
-import random
-
-a = ["good morning", "good evening", "good night"]
-print(random.choices(a, k=2))
-
-# ｒａｎｄｏｍ．ｓａｍｐｌｅ　:從指定的字串(string)中取出特定數量的值，並以串列(list)形式回傳
-
-import random
-
-print(random.sample("abcdefg", 3))
-
-# random.shuffle() 打亂元素順序
-import random
-
-x = ["a", "b", "c"]
-random.shuffle(x)
-print(x)
-
 # ------------------------------------------------------------  # 60個
 
-import os
+# 要用到 google sheet的
+def auth_gss_client(path, scopes):  # 建立憑證
+    credentials = ServiceAccountCredentials.from_json_keyfile_name(path, scopes)
+    return gspread.authorize(credentials)
 
-path = os.getcwd()  # 得到當前路徑
-print(path)
+import gspread
+from oauth2client.service_account import ServiceAccountCredentials
+from time import sleep
 
-# os.rename:更改檔案名
-# os.rename('test/a.txt','test/abc.txt')
-# os.remove :刪除檔案
-os.remove("test/b.txt")
+auth_json_path = "D:/_git/vcs/_1.data/______test_files1/_key/PythonUpload.json"
+gss_scopes = ["https://spreadsheets.google.com/feeds"]
+gss_client = auth_gss_client(auth_json_path, gss_scopes)  # 連線
 
-# os.rmdir:刪除檔案夾(需要是空目錄)
-os.rmdir("test")
+spreadsheet_key = "您自己的key"
+sheet = gss_client.open_by_key(spreadsheet_key).sheet1  # 開啟工作表
+sheet.clear()  # 清除工作表內容
 
+
+    """ skip
+    # 儲存 Google 試算表
+    print("資料寫入雲端 Google 試算表中，請等侯幾分鐘!")
+    listtitle = ["分類", "書名", "圖片網址", "作者", "出版社", "出版日期", "優惠價", "內容"]
+    sheet.append_row(listtitle)  # 標題
+    for item1 in list1:  # 資料
+        sheet.append_row(item1)
+        sleep(1)  # 必須加上適當的 delay
+    """
+# ------------------------------------------------------------  # 60個
 # ------------------------------------------------------------  # 60個
 
-# python中非常重要的檔案管理套件，叫做os。它可以用來幫助你管理資料夾中的檔案，當然也可以做到一次更動檔名或資料的功能，
-
-import os
-
-# 創建一個資料夾，利用os.mkdir這個指令，mkdir是MakeDictionaries的意思，顧名思義就是創建一個資料夾。
-
-
-# os.mkdir('./test')
-
-
-# after commanding 可以使用os.rmdir(RemoveDictionaries)來刪除指定資料夾。
-# 檔案管理套件，當然可以取得檔案的資料，就先從取得檔名開始講起，取得路徑下檔名非常的簡單，只要使用os.listdir就好了，例如我在剛剛的test資料夾中放了兩個檔案，a.txt跟b.txt，然後使用os.listdir:
-
-
-list = os.listdir("./test")
-print(list)
-# 以串列(list) 形式顯示
-
-
-# two way to open files
-##　os.open  There are three parameters that can be placed in open, which are the file path, the reading and writing method, and the encoding method.
-
-f = open("./test/a.txt", "r", encoding="utf-8")
-print(f.read())
-
-f = open("./test/a.txt", "w", encoding="utf-8")
-f.write("這是測試 w 的功能，更改檔案")
-f.close()  # 檔案打開後，要close掉
-x = open("./test/a.txt", "r", encoding="utf-8")
-print(x.read())
-
-f = open("./test/b.txt", "a", encoding="utf-8")
-f.write("測試a 的功能，在文件後方輸入資料")
-f.close()
-y = open("./test/b.txt", "r", encoding="utf-8")
-print(y.read())
+# randrange 過期
+    r = random.randrange(0, 256)  # 不含尾
+    g = random.randrange(0, 256)  # 不含尾
+    b = random.randrange(0, 256)  # 不含尾
 
 # ------------------------------------------------------------  # 60個
-
-from collections import Counter
-
-# 模擬從網頁抓下來、清理掉全形空白後的考生名單
-raw_names = ["陳怡君", "林雅婷", "張志豪", "李怡君", "王冠宇", "黃雅婷", "周怡君"]
-
-# 去除第一個字（簡易取名字，若要更精準可先排除複姓如歐陽、司馬）
-given_names = [name[1:] for name in raw_names if len(name) >= 2]
-
-# 統計最常出現的前 3 個名字
-top_names = Counter(given_names).most_common(3)
-print(top_names)
-# 輸出: [('怡君', 3), ('雅婷', 2), ('志豪', 1)]
-
 # ------------------------------------------------------------  # 60個
-
-# 開啟CSV檔案寫入資料
-csvfile = "tmp_CompanySales222333.csv"
-with open(csvfile, "w+", newline="", encoding="utf-8") as fp:
-	writer = csv.writer(fp)
-	rowList = ["AAAA", "BBBB", "CCCC", "DDDD"]
-	writer.writerow(rowList)
-	writer.writerow(rowList)
-	writer.writerow(rowList)
-	writer.writerow(rowList)
-	writer.writerow(rowList)
-	writer.writerow(rowList)
-
-
-
-看顯卡型號
-
-!nvidia-smi
-
-# ------------------------------------------------------------  # 60個
-
-是想問 Parallel.For 跟 Parallel.ForEach 差在哪裡 嗎？
-
-
-
-其實可以把它想成：
-
-for (...)
-對應：
-Parallel.For(...)
-
-
-而
-foreach (...)
-對應：
-Parallel.ForEach(...)
-
-Parallel.For(0, 100, i =>
-{
-    Console.WriteLine(i);
-});
-
-
-Parallel.ForEach(files, file =>
-{
-    Console.WriteLine(file);
-});
-
-
-
-
-
-你的檔案統計範例
-
-你之前常常寫：
-
-foreach (string filename in
-    Directory.GetFiles(
-        foldername,
-        "*.*",
-        SearchOption.AllDirectories))
-{
-    total_size +=
-        new FileInfo(filename).Length;
-}
-
-如果只是讀取：
-
-Parallel.ForEach(files, file =>
-{
-    long size =
-        new FileInfo(file).Length;
-});
-
-沒問題。
-
-using System.Threading;
-
-long total_size = 0;
-
-Parallel.ForEach(files, file =>
-{
-    long size =
-        new FileInfo(file).Length;
-
-    Interlocked.Add(
-        ref total_size,
-        size);
-});
-
-
-
-Parallel.ForEach(files,
-    new ParallelOptions
-    {
-        MaxDegreeOfParallelism = 4
-    },
-    file =>
-    {
-        Convert(file);
-    });
-
-以前的CPU
-Core i7-7700
-4 Core
-8 Thread
-4 顆真正的核心，但每個核心可以同時執行兩條執行緒：
-4 Core × 2 = 8 Thread
-=> Hyper-Threading
-
-    
-我有一個 CPU 是 Intel Core 5 120U，他說是:
-• 核心／執行緒：10 核 12 緒（2 個效能核心 P-core + 8 個效率核心 E-core）
-
-2 個 P-Core (效能核心, 支援 HyperThreading) 2 P-Core = 4 Thread
-8 個 E-Core (效率核心) 8 E-Core = 8 Thread
-10 Core
-12 Thread
-Environment.ProcessorCount = 12
-P-Core = 壯漢
-E-Core = 普通工人
-
-
-那先不說我的Core 5 120U，因為裡面還有P-Core和E-Core，
-
-我們先講 Core i7-7700，你說這個有 4 Core 8 Thread
-
-在我不知道 多核心平行轉換 時，我做一個很複雜的運算
-那是說，整個CPU就只有1個Core用1個Thread來做事，是這樣嗎?
-
-
-
-<br>
-關於你說的 多核心平行轉換, Parallel.ForEach(...)
-可否給我一個Visual C#範例，讓我見識一下這個東西的厲害?
-<br>
-<br>
-
-
-
-
-但如果單執行緒時 CPU 還能 Turbo 到很高時脈，
-
-例如：
-
-單核心 5GHz
-全核心 3GHz
-
-
-
-Windows 的排程器會自由調度。
-
-第1秒
-跑在 Core #1
-
-第2秒
-跑在 Core #3
-
-第3秒
-跑在 Core #0
-
-
-那我可以指定哪個Core來執行工作嗎?
-
-例如我有4 Core, 每個Core有兩個Thread
-
-我要
-Core  #1 做 do_something_1()
-Core  #2 做 do_something_2()
-Core  #3 做 do_something_3()
-Core  #4 做 do_something_4()
-
-這樣可以嗎?
-
-Processor Affinity
-處理器親和性 => 這個 Thread 偏好在哪些 CPU 上執行
-
-Core0 Thread0
-Core0 Thread1
-
-Core1 Thread0
-Core1 Thread1
-
-Core2 Thread0
-Core2 Thread1
-
-Core3 Thread0
-Core3 Thread1
-
-Windows 看到的是：
-CPU 0
-CPU 1
-CPU 2
-CPU 3
-CPU 4
-CPU 5
-CPU 6
-CPU 7
-共 8 個 Logical Processor。
-
-using System.Diagnostics;
-
-Process.GetCurrentProcess().ProcessorAffinity = (IntPtr)1;
-00000001
-只用 CPU0
-    
-Process.GetCurrentProcess().ProcessorAffinity = (IntPtr)15;
-00001111
-CPU0
-CPU1
-CPU2
-CPU3
-可以使用。
-
-
-如果我現在的 CPU 是 4 Core 8 Thread
-
-我寫了
-for(int i=0;i<800;i++)
-{
-    new Thread(Work).Start();
-}
-
-
-Affinity Mask 是什麼？
-
-0001
-CPU0
-
-0010
-CPU1
-
-0100
-CPU2
-
-1000
-CPU3
-
-
-(IntPtr)(1 << cpuNo)
-cpuNo=0 → 0001
-
-cpuNo=1 → 0010
-
-cpuNo=2 → 0100
-
-cpuNo=3 → 1000
-
-
-指定多個 CPU
-
-
-SetThreadAffinityMask(GetCurrentThread(),(IntPtr)3);
-0011
-CPU0 或 CPU1
-
-
-VS2010 時代更常看到的方法
-
-其實很多人不是綁 Thread。
-
-而是綁整個 Process：
-
-using System.Diagnostics;
- 
-Process p =
-    Process.GetCurrentProcess();
- 
-p.ProcessorAffinity =
-    (IntPtr)0x0F;
-
-代表：
-
-00001111
-
-只允許：
-
-CPU0
-CPU1
-CPU2
-CPU3
-
-使用。
-
-
-
-    
-    
-    
-
-    DateTime start = DateTime.Now;
-
-    Parallel.ForEach(files, file =>
-    {
-        string pngFile =
-            Path.ChangeExtension(
-                file,
-                ".png");
-
-        ConvertWebpToPng(
-            file,
-            pngFile);
-    });
-
-    MessageBox.Show(
-        "完成\r\n耗時：" +
-        (DateTime.Now - start)
-            .TotalSeconds
-            .ToString("0.0") +
-        " 秒");
-}
-    
-# ------------------------------------------------------------  # 60個
-
-# 取得目前所在行號
-
-import inspect
-
-def get_line_number():
-    # f_back 代表呼叫這個函式的那一行；若要取得當下行號則不用 .f_back
-    return inspect.currentframe().f_back.f_lineno
-
-print("目前行號:", inspect.currentframe().f_lineno)  # 直接取得這一行
-print("呼叫處行號:", get_line_number())             # 取得呼叫函式的這一行
-
-
-
-
-import sys
-
-# 0 代表當前這一行，1 代表上一層呼叫者的行號
-print("目前行號:", sys._getframe(0).f_lineno)
-
 
 import logging
 
-logging.basicConfig(
-    level=logging.DEBUG,
-    format='%(filename)s:%(lineno)d - %(message)s'
-)
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
+logger.info("sending %s = %s", metric_name, metric_value)
 
-logging.debug("這裡會自動印出檔名和行號")
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
+logger.info("sending %s = %s", metric_name, metric_value)
 
-# ------------------------------------------------------------  # 60個
+# Display progress logs on stdout
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 
-方法二：直接組合 Yahoo 字典固定音檔網址（最快、免開瀏覽器）
+logging.basicConfig()
+logger = logging.getLogger(__name__)
 
-大部分常見英文單字的美式發音檔都遵循固定路徑規則，你可以直接用 requests 測試下載，速度最快：
-                     https://s.yimg.com/bg/dict/dreye/live/m/computer.mp3
-• 美式發音路徑規則：https://s.yimg.com/bg/dict/dreye/live/m/{單字小寫}.mp3
-• 英式發音路徑規則：https://yimg.com{單字小寫}.mp3
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
 
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
 
-# ------------------------------------------------------------  # 60個
-html
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
 
-<div class="compText mr-10 d-ib">
-這是一個區塊容器，用來包住發音標籤與按鈕。
+        logger.info(
+            "Call: %s.__get__(%r, %r)",
+            self.__class__.__name__,
+            instance,
+            owner,
+        )
 
-<span class="fz-13 fc-2nd">美式</span>
-顯示「美式」兩個字。
-fz-13 設定字體大小為 13px，fc-2nd 設定次要文字顏色（通常是灰色）。
-
-# ------------------------------------------------------------  # 60個
-
-保留 html 語法
-
-	<section>
-		<h1 id="content">第一本書</h1>
-		<p>這是<strong>朱冶蕙</strong>老師寫的第二本書</p>
-		<img src="picture2.jpg" width="150"
-	</section>
-    
-	<section>
-		<h1 id="content">第二本書</h1>
-		<p>這是朱冶蕙老師寫的第二本書</p>
-		<img src="picture3.jpg" width="200">
-	</section>
-	
+logger = logging.getLogger(__name__)
 
 
-        <div class="content">
-		<div class="item1">
-			<a href="http://example.com/one" class="red" id="link1">超連結a</a>
-			<a href="http://example.com/two" class="red" id="link2">超連結b</a>
-		</div>
-        </div>
+        logger.debug("%s getting %s", self.__class__.__name__, item)
+        logger.info("Index %d: %s", index, result)
 
 
+        logger.debug(
+            "%s Producing next value: %r", self.__class__.__name__, value
+        )
 
-	<p class="header">
-		<h1>h1 : Perl學習手札</h1>
-	</p>
-
-	<h2 class="heading">h2 : 第一章 : 關於Perl</h2>
-	<h2 class="heading" id="this">h2 : 第二章 : 純量變數</h2>
-	<h2 class="heading">h2 : 第三章 : 串列與陣列</h2>
-	<div class="content">
-		<div class="item1">
-			<a href="https://easun.org/perl/perl-toc/ch04.html" class="red" id="link1">第四章 : 基本的控制結構</a><br>
-			<a href="https://easun.org/perl/perl-toc/ch05.html" class="red" id="link2">第五章 : 雜湊(Hash)</a>
-		</div>
-		<a href="https://easun.org/perl/perl-toc/ch06.html" class="blue" id="link3">第六章 : 副常式</a><br>
-	</div>
-	
-	<div class="main">
-		<div class="container">
-			<p>陣列正是解決這個問題的方案，也就是把一堆性質接近的變數放在同一個資料結構裡，這樣可以很方便的處理跟存取。</p>
-		</div>
-	</div>
-
-# ------------------------------------------------------------  # 60個
-
-# 直接寫 Python 腳本批量修改（大型專案推薦）
-
-from pathlib import Path
-
-for file in Path(".").rglob("*.py"):
-
-    text = file.read_text(
-        encoding="utf-8",
-        errors="ignore"
+    logger.info(
+        "\n\tEven records: %s\n\t Odd records: %s", show(even), show(odd)
     )
-
-    text = text.replace(
-        "pd.read_html(html)",
-        "pd.read_html(StringIO(html))"
-    )
-
-    file.write_text(
-        text,
-        encoding="utf-8"
-    )
-    
-# ------------------------------------------------------------  # 60個
-
-import tkinter as tk
-
-root = tk.Tk()
-root.attributes("-topmost", True)
-
-label = tk.Label(
-    root,
-    text="起床啦~~~~",
-    font=("Microsoft JhengHei", 24)
-)
-label.pack(padx=50, pady=50)
-
-root.mainloop()
-
-# ------------------------------------------------------------  # 60個
-
-import sys
-
-_ver = sys.version_info
-
-print(hex(old_wndproc))
-
-if os.path.exists("message.txt"):
-
-import os
-os.environ["PATH"] += os.pathsep + 'C:/Program Files (x86)/Graphviz2.38/bin/'
-
-# ------------------------------------------------------------  # 60個
 
 import datetime
-date_string = datetime.date.today().strftime("%Y-%m-%d")
-print(date_string)
+
+utc_timestamp = (
+    datetime.datetime.utcnow().replace(tzinfo=datetime.timezone.utc).isoformat()
+)
+
+logging.info("start")
+logging.info("aaaaaaaaaaa")
+logging.info("Python timer trigger function 執行時間： %s", utc_timestamp)
 
 # ------------------------------------------------------------  # 60個
 
-with open("message.txt","r",encoding="utf-8") as f:
-	text1.delete("1.0","end")
-	text1.insert("end",f.read())
+logger = logging.getLogger(__name__)
+logger.warning('Unable to symlink %r to %r', src, dst)
+logger.warning('unable to copy script %r, ''may be binary: %s', srcfile, e)
 
-# 執行程式
-import subprocess
-subprocess.run(["black", str(file)])
+
+"""
+HERE = os.path.abspath(os.getcwd())
+print(HERE)
+DEST_DIR = os.path.abspath(os.path.join(HERE, os.pardir, "openssl"))
+print(DEST_DIR)
+"""
+# ------------------------------------------------------------  # 60個
+# ------------------------------------------------------------  # 60個
+
+取得圖表的資料的範圍
+
+# 1. 取得當前的 axes 物件
+ax = plt.gca()  # gca 代表 Get Current Axes
+
+# 2. 獲取目前圖表的真實資料座標邊界
+x_min, x_max = ax.get_xlim()
+y_min, y_max = ax.get_ylim()
+
+print(f"目前圖表的 X 軸資料範圍是: {x_min} 到 {x_max}")
+print(f"目前圖表的 Y 軸資料範圍是: {y_min} 到 {y_max}")
 
 # ------------------------------------------------------------  # 60個
 
-統一修改
+Python 取得 套件位置
 
-FutureWarning。
+print(twder.__file__)
+C:\Users\070601\AppData\Local\Programs\Python\Python311\Lib\site-packages\twder\__init__.py
 
-舊：
-data = pd.read_html(html)
+Python 套件位置
+"C:\Users\070601\AppData\Local\Programs\Python\Python311\Lib\site-packages\twder\api.py"
 
-新：
-from io import StringIO
-data = pd.read_html(StringIO(html))
-# 新版要求你明確告訴 pandas：「這是一段字串，不是網址或檔案名稱」
+Python 套件其實就是程式碼。
+修改後只要存檔就好，執行時自然會用到新程式碼
+
+site-packages\twder\api.py
+看原始碼怎麼寫，甚至直接修改它。
+
+因為 Python 套件幾乎都是開放原始碼的，你安裝下來後就等於拿到了作者全部的程式。這也是為什麼 Python 特別適合研究別人是怎麼做出某個功能的。
+
+# ------------------------------------------------------------  # 60個
+
+# 應用：新台幣國際匯率查詢
+
+currencies = {
+    "美金": "USD",
+    "美元": "USD",
+    "港幣": "HKD",
+    "英鎊": "GBP",
+    "澳幣": "AUD",
+    "加拿大幣": "CAD",
+    "加幣": "CAD",
+    "新加坡幣": "SGD",
+    "新幣": "SGD",
+    "瑞士法郎": "CHF",
+    "瑞郎": "CHF",
+    "日圓": "JPY",
+    "日幣": "JPY",
+    "南非幣": "ZAR",
+    "瑞典幣": "SEK",
+    "紐元": "NZD",
+    "紐幣": "NZD",
+    "泰幣": "THB",
+    "泰銖": "THB",
+    "菲國比索": "PHP",
+    "菲律賓幣": "PHP",
+    "印尼幣": "IDR",
+    "歐元": "EUR",
+    "韓元": "KRW",
+    "韓幣": "KRW",
+    "越南盾": "VND",
+    "越南幣": "VND",
+    "馬來幣": "MYR",
+    "人民幣": "CNY",
+}  # 幣別字典
+keys = currencies.keys()
+tlist = ["現金買入", "現金賣出", "即期買入", "即期賣出"]
+currency = "美元"
+show = currency + "匯率：\n"
+print(show)
+
+keys = currencies.keys()
+tlist = ["現金買入", "現金賣出", "即期買入", "即期賣出"]
+currency = "\u52A0\u62FF\u5927\u5E63"  # @param ['美元', '港幣', '英鎊', '澳幣', '加拿大幣', '加幣', '新加坡幣', '瑞士法郎', '日幣', '南非幣', '瑞典幣' , '紐幣' ,'泰銖' ,'菲律賓幣' ,'印尼幣' ,'歐元' ,'韓元' , '越南盾' ,'越南幣' ,'馬來幣' ,'人民幣']
+show = currency + "匯率：\n"
+print(show)
+
+# ------------------------------------------------------------  # 60個
+# ------------------------------------------------------------  # 60個
+
+from time import localtime
+from time import strftime
+now_time = strftime("%Y-%m-%d %H:%M:%S", localtime())  # 記錄目前時間
+data = [["時間", "匯率"], [now_time, currency_rate]]  # 準備寫入檔案資料
+print("寫入資料 :", data)
 
 # ------------------------------------------------------------  # 60個
 
@@ -741,733 +355,6 @@ else:
 
 import platform
 print(platform.architecture())
-
-# ------------------------------------------------------------  # 60個
-
-https://blog.csdn.net/weixin_42527654/article/details/168493445
-
-# ------------------------------------------------------------  # 60個
-
-# 第一種方法：偽裝 User-Agent
-
-from selenium import webdriver
- 
-options = webdriver.ChromeOptions()
- 
-options.add_argument(
-    "--user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36"
-)
- 
-driver = webdriver.Chrome(options=options)
-
-
-
-
-第二種方法：移除 webdriver 特徵
-所以很多人會加：
-
-options = webdriver.ChromeOptions()
- 
-options.add_experimental_option(
-    "excludeSwitches",
-    ["enable-automation"]
-)
- 
-options.add_experimental_option(
-    "useAutomationExtension",
-    False
-)
- 
-driver = webdriver.Chrome(options=options)
- 
-driver.execute_script("""
-Object.defineProperty(
-    navigator,
-    'webdriver',
-    {
-        get: () => undefined
-    }
-)
-""")
-
-
-第三種方法：模擬真人打字
-
-不要：
-search_box.send_keys("人工智慧")
-
-改成：
-import time
-import random
- 
-for ch in "人工智慧":
-	search_box.send_keys(ch)
-	time.sleep(random.uniform(0.1, 0.4))
-
-
-第四種方法：使用 Cookie
-你手動登入 Google 一次。
-
-cookies = driver.get_cookies()
-
-
-下次：
-driver.get("https://www.google.com")
- 
-for cookie in cookies:
-    driver.add_cookie(cookie)
- 
-driver.refresh()
-
-這樣 Google 看到：
-有歷史 Cookie
-有登入紀錄
-通常比較不容易被認定成機器人。
-
-
-第五種方法：使用自己的 Chrome Profile
-這招最有效。
-
-不要開新的 Chrome。
-直接使用你平常在用的瀏覽器設定。
-
-from selenium import webdriver
- 
-options = webdriver.ChromeOptions()
- 
-options.add_argument(
-    r"--user-data-dir=C:\Users\David\AppData\Local\Google\Chrome\User Data"
-)
- 
-options.add_argument(
-    "--profile-directory=Default"
-)
- 
-driver = webdriver.Chrome(options=options)
-Google 會看到：
-
-搜尋歷史
-Cookie
-登入帳號
-書籤
-瀏覽紀錄
-比較接近真人。
-
-不過：
-
-執行程式前必須關閉所有 Chrome。
-
-否則會出現：
-
-
-
-session not created
-user data directory is already in use
-第六種方法：undetected-chromedriver
-目前 Selenium 圈子最常用。
-
-
-
-pip install undetected-chromedriver
-
-
-import undetected_chromedriver as uc
- 
-driver = uc.Chrome()
- 
-driver.get("https://www.google.com")
-它會自動：
-
-修正 webdriver 特徵
-修正瀏覽器指紋
-隱藏部分 Selenium 痕跡
-效果通常比原生 Selenium 好得多。
-
-第七種方法：不要用 Selenium 搜尋 Google
-如果你的目的只是：
-
-
-
-搜尋 關鍵字
-取得搜尋結果
-其實最好的做法是直接使用搜尋 API，而不是模擬真人操作瀏覽器。
-
-例如：
-
-SerpAPI
-ZenRows
-DataForSEO
-Google Custom Search API
-因為 Google 對 Selenium 搜尋特別敏感。
-
-以你目前這段程式而言，我認為最值得先試的是：
-
-更新到最新版 Selenium（你最近更新 Selenium 解決過問題）
-使用自己的 Chrome Profile
-改成真人打字速度
-如果還是不行，改用 undetected-chromedriver
-這四項通常就能把被檢查機器人的機率大幅降低。
-
-順便提醒一下，你貼的 URL：
-
-
-
-url = "<a href="https://www.google.com" ...>"
-這看起來是從網頁複製過來的 HTML，不是 Python 字串。實際程式應該要寫：
-
-
-
-url = "https://www.google.com"
-否則 driver.get(url) 會失敗。
-
-
-
-
-
-
-
-改用 Google 官方搜尋 API
-
-加入頻率限制與錯誤重試
-
-如何偵測驗證頁面並安全停止
-
-
-傳送訊息給 Copilot
-
-
-Copilot 是 AI，可能會出錯。
-
-# ------------------------------------------------------------  # 60個
-
-if 1 美元 = 30 NTD
-24萬顆 H100  H200   75億美元 =>　一顆  937500 NTD ~ 100萬
-
-13萬6000顆	46億美元     =>　一顆 1014705 NTD ~ 100萬
-
-300萬張 RTX PRO 5500  350億美元 => 一張 35萬 NTD
-
-
-print("按Ctrl-C 可以中斷本程式")
-try:
-    while True:
-    	do_something()
-        time.sleep(1)
-except KeyboardInterrupt:
-    print("\nBye")
-
-print("------------------------------------------------------------")  # 60個
-
-例如鏡子放在 8 公里外：
-
-t=160003×108t=\frac{16000}{3\times10^8}t=3×10816000​ =53 μs=53\ \mu s=53 μs
-
-在 19 世紀根本不可能直接拿計時器量 53 微秒。
-
-
-因為它最直觀，也最容易和「測量一台汽車的速度」做類比，而且它恰好暴露出一個關鍵問題：
-
-一個 8 公里外的往返路徑，光只花 50 多微秒，那 19 世紀的人到底怎麼有能力知道這件事？
-
-這才是整個光速測量史最精彩的地方。
-
-
-是啊~~~ 我說的這個方法是高中課本寫的，當時沒有深究。
-後來想起來，這個距離8公里的，今天也做不到嗎?今天雷射光可以跑8公里嗎?(在空氣中)
-量測50多微秒，今天要量測都還要特殊設備呢。更何況是100年前。
-有的有講到一個齒輪旋轉的，你看轉速要多少?當時真的能轉出那麼高速的東西嗎?
-
-
-
-
-
-學校換了校長，像是老皇帝駕崩、新皇帝登基，一切沒變。還是原來的學校。
-學校換了名字老師操場，例如XX工學院改成YY幼兒園，
-
-
-★★★☆☆
-
-
-發送光脈衝。
-
-
-
-
-
-
-
-
-# ------------------------------------------------------------  # 60個
-# ------------------------------------------------------------  # 60個
-
-
-
-記錄案例：
-
-現象：
-	driver = webdriver.Chrome()
-發生：
-	The chromedriver version cannot be discovered
-原因：
-	本機 Selenium 版本過舊。
-解法：
-	pip install -U selenium
-
-# ------------------------------------------------------------  # 60個
-
-有時網站沒回應，程式看起來像當掉。
-
-response = requests.get(url, timeout=10)
-這樣最多等 10 秒。
-
-
-
-Python IDLE 按鍵繼續的寫法
-
-input("按 Enter 繼續...")
-
-# ------------------------------------------------------------  # 60個
-
-from time import localtime
-from time import strftime
-now_time = strftime("%Y-%m-%d %H:%M:%S", localtime())  # 記錄目前時間
-data = [["時間", "匯率"], [now_time, currency_rate]]  # 準備寫入檔案資料
-print("寫入資料 :", data)
-
-# ------------------------------------------------------------  # 60個
-
-廢棄使用的套件
-
-twder
-yfinance
-
-但是可以去看他的程式
-
-# ------------------------------------------------------------  # 60個
-
-# 應用：新台幣國際匯率查詢
-
-currencies = {
-    "美金": "USD",
-    "美元": "USD",
-    "港幣": "HKD",
-    "英鎊": "GBP",
-    "澳幣": "AUD",
-    "加拿大幣": "CAD",
-    "加幣": "CAD",
-    "新加坡幣": "SGD",
-    "新幣": "SGD",
-    "瑞士法郎": "CHF",
-    "瑞郎": "CHF",
-    "日圓": "JPY",
-    "日幣": "JPY",
-    "南非幣": "ZAR",
-    "瑞典幣": "SEK",
-    "紐元": "NZD",
-    "紐幣": "NZD",
-    "泰幣": "THB",
-    "泰銖": "THB",
-    "菲國比索": "PHP",
-    "菲律賓幣": "PHP",
-    "印尼幣": "IDR",
-    "歐元": "EUR",
-    "韓元": "KRW",
-    "韓幣": "KRW",
-    "越南盾": "VND",
-    "越南幣": "VND",
-    "馬來幣": "MYR",
-    "人民幣": "CNY",
-}  # 幣別字典
-keys = currencies.keys()
-tlist = ["現金買入", "現金賣出", "即期買入", "即期賣出"]
-currency = "美元"
-show = currency + "匯率：\n"
-print(show)
-
-keys = currencies.keys()
-tlist = ["現金買入", "現金賣出", "即期買入", "即期賣出"]
-currency = "\u52A0\u62FF\u5927\u5E63"  # @param ['美元', '港幣', '英鎊', '澳幣', '加拿大幣', '加幣', '新加坡幣', '瑞士法郎', '日幣', '南非幣', '瑞典幣' , '紐幣' ,'泰銖' ,'菲律賓幣' ,'印尼幣' ,'歐元' ,'韓元' , '越南盾' ,'越南幣' ,'馬來幣' ,'人民幣']
-show = currency + "匯率：\n"
-print(show)
-
-# ------------------------------------------------------------  # 60個
-# ------------------------------------------------------------  # 60個
-
-找 User-Agent
-
-模擬瀏覽器發送請求。
-
-直接在網址列輸入：
-chrome://version/
-
-直接用網站查
-網址列輸入：
-https://whatismybrowser.com/detect/what-is-my-user-agent
-
-或
-https://httpbin.org/user-agent
-
-
-在 Chrome 要去哪裡找User-Agent？
-
-右鍵/檢查/Network
-(Filter要清空)
-按F5
-選Name下的第一項 看 Headers（標頭） 找 Request Headers（要求標頭）
-找：
-User-Agent: 
-Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36
-
-# ------------------------------  # 30個
-
-在 FireFox 要去哪裡找User-Agent？
-
-右鍵/檢測/網路
-(Filter要清空)
-按F5
-選第一項 看 檔頭 找 請求標頭
-找：
-User-Agent: 
-Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:159.0) Gecko/20100101 Firefox/159.0
-
-# ------------------------------------------------------------  # 60個
-
-pypi
-pypi網站可以看到目前套件的最新版本
-https://pypi.org/project/requests/
-https://pypi.org/project/hellohowareyou/0.0.1/
-https://pypi.org/project/mypythoncommon/
-https://pypi.org/project/mypythoncommon/0.0.1/
-
-# ------------------------------------------------------------  # 60個
-
-取得圖表的資料的範圍
-
-# 1. 取得當前的 axes 物件
-ax = plt.gca()  # gca 代表 Get Current Axes
-
-# 2. 獲取目前圖表的真實資料座標邊界
-x_min, x_max = ax.get_xlim()
-y_min, y_max = ax.get_ylim()
-
-print(f"目前圖表的 X 軸資料範圍是: {x_min} 到 {x_max}")
-print(f"目前圖表的 Y 軸資料範圍是: {y_min} 到 {y_max}")
-
-# ------------------------------------------------------------  # 60個
-
-Python 取得 套件位置
-
-print(twder.__file__)
-C:\Users\070601\AppData\Local\Programs\Python\Python311\Lib\site-packages\twder\__init__.py
-
-Python 套件位置
-"C:\Users\070601\AppData\Local\Programs\Python\Python311\Lib\site-packages\twder\api.py"
-
-Python 套件其實就是程式碼。
-修改後只要存檔就好，執行時自然會用到新程式碼
-
-site-packages\twder\api.py
-看原始碼怎麼寫，甚至直接修改它。
-
-因為 Python 套件幾乎都是開放原始碼的，你安裝下來後就等於拿到了作者全部的程式。這也是為什麼 Python 特別適合研究別人是怎麼做出某個功能的。
-
-# ------------------------------------------------------------  # 60個
-
-yolo 停車場車牌辨識
-https://ithelp.ithome.com.tw/articles/10343595
-
-词频（term frequency，TF）
-
-Http 狀態碼
-
-1xx : 資訊
-2xx : 成功
-3xx : 重新導向
-4xx : 前端請求錯誤
-5xx : 後端處理有問題
-
-python
-
-舊 : ix		新 loc iloc
-
-ix is deprecated in v0.20.0 and replaced by loc, iloc.
-
-# ------------------------------------------------------------  # 60個
-
-
-
-# ------------------------------------------------------------  # 60個
-# ------------------------------------------------------------  # 60個
-
-PyPI Package Author
-
-------------------------------
-[1. 準備檔案]
-------------------------------
-
-套件名稱：mypythoncommon, 資料夾放在 D:\_git\vcs\_4.python\import_module\_PyPI_Package_Author 之下
-
-建立資料夾：
-_PyPI_Package_Author/
-│
-├─ mypythoncommon/
-│  └─ __init__.py
-│
-├─ README.md
-├─ pyproject.toml
-└─ LICENSE
-
-檔案內容：
-mypythoncommon/__init__.py
-README.md
-pyproject.toml  // 這是現在 Python 套件的標準設定檔，若有改版，修改此檔即可，後續編譯上傳動作相同
-
-[build-system]
-requires = ["setuptools>=61"]
-build-backend = "setuptools.build_meta"
-
-[project]
-name = "mypythoncommon"
-version = "0.0.1"
-authors = [
-  { name="David" }
-]
-description = "My first Python package"
-readme = "README.md"
-requires-python = ">=3.8"
-
-classifiers = [
-    "Programming Language :: Python :: 3",
-    "Operating System :: OS Independent",
-]
-
-------------------------------
-[2. 編譯與上傳]
-------------------------------
-
-在 D:\_git\vcs\_4.python\import_module\_PyPI_Package_Author 之下
-
-指令1：pip install .  // 安裝目前資料夾的套件
-指令2：pip install build twine  // 安裝發布工具, build 負責打包, twine 負責上傳。
-指令3：python -m build  // 產生發布檔案
-
-在專案目錄產生：
-dist/
-│
-├─ mypythoncommon-0.0.1-py3-none-any.whl
-└─ mypythoncommon-0.0.1.tar.gz
-
-這兩個就是要上傳的套件。
-
-------------------------------
-[3. 在PYPI上建立API Token]
-------------------------------
-登入 PyPI。
-找到：
-Account Settings
-API Tokens
-Add API Token
-產生：
-pypi-xxxxxxxxxxxxxxxxxxxx
-
-------------------------------
-[4. 發布]
-------------------------------
-指令4：twine upload dist/*
-或者
-指令4：python -m twine upload dist/*
-或者
-指令4：python -m twine upload dist/* --verbose
-
-輸入 API token
-
-打開：
-https://pypi.org/project/mypythoncommon/
-https://pypi.org/project/mypythoncommon/0.0.1/
-https://pypi.org/project/mypythoncommon/0.0.2/
-https://pypi.org/project/mypythoncommon/0.0.3/
-就能看到了。
-
-------------------------------
-[5. 使用方法]
-------------------------------
-
-pip install mypythoncommon
-import mypythoncommon
-mypythoncommon.say()
-
-安裝後, 套件位置 :
-Tango
-C:\Users\bunsh\AppData\Roaming\Python\Python312\site-packages\mypythoncommon
-
-------------------------------
-[6. 其他]
-------------------------------
-
-我的建議
-你第一次不要直接發正式 PyPI。
-
-先發到：
-https://test.pypi.org
-這是 PyPI 官方測試站。
-流程幾乎一樣。
-但不會污染正式的 PyPI。
-
-等你成功完成：
-
-建立套件
-↓
-打包
-↓
-發布
-↓
-pip install
-↓
-import 使用
-整個流程跑通一次後，再發到正式 PyPI。
-
-這是大部分 Python 開發者第一次發布套件時採用的方式。這樣即使套件只有一句：
-
-print("Hello, how are you")
-你也已經完成了「成為 PyPI 套件作者」這件事。😄
-
-_PyPI_Package_Author\
-│
-├─ pyproject.toml
-├─ README.md
-│
-└─ mypythoncommon\
-    └─ __init__.py
-
-Processing d:\_git\vcs\_4.python\_PyPI_Package_Author
-Building wheel for mypythoncommon
-Successfully installed mypythoncommon-0.0.1
-
-# ------------------------------  # 30個
-
-------------------------------
-[6. 刪除 pypi 套件]
-------------------------------
-
-我在pypi上建了一個新套件，要如何把舊套件移除呢?
-
-刪除整個套件（Project）
-登入 PyPI
-點選 Your Projects
-找到要刪除的套件
-點 Manage
-點 Settings
-捲到最下面
-找到 Delete Project
-輸入套件名稱確認
-按下刪除
-
-Note : 之後重新建立同名套件時，也不能重複使用之前發過的檔名與版本號
-
-# ------------------------------------------------------------  # 60個
-# ------------------------------------------------------------  # 60個
-
-import sys
-import requests
-import re
-from bs4 import BeautifulSoup
-
-def get_html_data1(url):
-    print('取得網頁資料: ', url)
-    resp = requests.get(url)
-    # 檢查 HTTP 回應碼是否為 requests.codes.ok(200)
-    if resp.status_code != requests.codes.ok:
-        print('讀取網頁資料錯誤, url: ', resp.url)
-        return None
-    else:
-        return resp
-
-print('BeautifulSoup 測試 1')
-
-url = 'https://pornav.co/'
-html_data = get_html_data1(url)
-if html_data:
-        soup = BeautifulSoup(html_data.text, 'html.parser')
-        #print(soup.prettify())  #prettify()這個函數可以將DOM tree以比較美觀的方式印出。
-
-        print("取得網頁標題", soup.title)
-
-        print('搜尋網頁中的 jpg圖片連結')
-        regex = re.compile('.*\.jpg')
-        imglist = soup.find_all("img", {"src":regex})
-        for img in imglist:
-            print(img["src"])
-        
-else:
-        print('無法取得網頁資料')
-
-
-
-print('BeautifulSoup 測試 作業完成')
-
-# ------------------------------------------------------------  # 60個
-
-你遇到的錯誤是因為 google.colab 這個模組只存在於 Google Colab 的雲端環境，
-在本機的 Python (例如你用的 IDLE) 裡並沒有這個套件，所以會出現 ModuleNotFoundError。
-
-為什麼會這樣？
-Google Colab 是 Google 提供的雲端 Jupyter Notebook 平台，
-裡面內建了 google.colab 模組，讓你可以掛載 Google Drive (drive.mount('/content/drive'))。
-
-在本機 Python 環境下，這個模組不存在，因此不能直接 from google.colab import drive。
-
-如果你真的要用 google.colab：
-那就必須在 Google Colab 平台上執行程式，而不是在本機的 IDLE。
-
-
-如果你只是要在本機存取 Google Drive 檔案：
-安裝 PyDrive 或 gdown 套件。
-pip install pydrive gdown
-使用 PyDrive 進行 OAuth 驗證後存取檔案，或用 gdown 直接下載 Google Drive 上的檔案。
-
-# ------------------------------------------------------------  # 60個
-
-Matplotlib 內建的色系
-viridis	黃綠藍紫色系
-magna	橘紅紫色系
-Reds	紅色系
-Blues	藍色系
-Greens	綠色矽
-Greys	灰色系
-rainbow	彩色
-
-
-# ------------------------------------------------------------  # 60個
-
-plt.savefig('tmp_event.png', dpi=300) 	# 將圓餅圖出成圖片，檔名為event.png 
-
-# ------------------------------------------------------------  # 60個
-
-建立 Python虛擬環境
-
-Python venv(Virtual Environment)，用於建立及管理虛擬環境，
-虛擬環境可以讓你在同一台電腦上管理多個Python專案，
-每個專案都可以擁有獨立的套件和dependencies，避免不同專案之間的衝突。
-
-1.
-建立虛擬環境：
-打開終端機，使用以下命令建立一個名為 "venv_test1" 的虛擬環境
-python -m venv venv_test1
-這個命令會在當前目錄中創建一個新的虛擬環境。
-
-2.
-進入虛擬環境：
-在終端機中，使用以下命令進入虛擬環境：
-venv_test1\Scripts\activate
-成功之後你的終端機最前面會有一個（venv_test1)
-
-3.
-安裝套件：
-pip install xxxxxxx
-
-4.
-離開虛擬環境：
-deactivate
 
 # ------------------------------------------------------------  # 60個
 
@@ -1674,6 +561,990 @@ print("圓形的直徑 : ", A.getDiameter())
 
 
 
+
+# ------------------------------------------------------------  # 60個
+
+
+
+
+
+# ------------------------------------------------------------  # 60個
+
+os.makedirs("matplotlib_year", exist_ok=True)
+
+# ------------------------------------------------------------  # 60個
+
+看顯卡型號
+
+!nvidia-smi
+
+# ------------------------------------------------------------  # 60個
+
+是想問 Parallel.For 跟 Parallel.ForEach 差在哪裡 嗎？
+
+其實可以把它想成：
+
+for (...)
+對應：
+Parallel.For(...)
+
+
+而
+foreach (...)
+對應：
+Parallel.ForEach(...)
+
+Parallel.For(0, 100, i =>
+{
+    Console.WriteLine(i);
+});
+
+
+Parallel.ForEach(files, file =>
+{
+    Console.WriteLine(file);
+});
+
+
+
+
+
+你的檔案統計範例
+
+你之前常常寫：
+
+foreach (string filename in
+    Directory.GetFiles(
+        foldername,
+        "*.*",
+        SearchOption.AllDirectories))
+{
+    total_size +=
+        new FileInfo(filename).Length;
+}
+
+如果只是讀取：
+
+Parallel.ForEach(files, file =>
+{
+    long size =
+        new FileInfo(file).Length;
+});
+
+沒問題。
+
+using System.Threading;
+
+long total_size = 0;
+
+Parallel.ForEach(files, file =>
+{
+    long size =
+        new FileInfo(file).Length;
+
+    Interlocked.Add(
+        ref total_size,
+        size);
+});
+
+
+
+Parallel.ForEach(files,
+    new ParallelOptions
+    {
+        MaxDegreeOfParallelism = 4
+    },
+    file =>
+    {
+        Convert(file);
+    });
+
+以前的CPU
+Core i7-7700
+4 Core
+8 Thread
+4 顆真正的核心，但每個核心可以同時執行兩條執行緒：
+4 Core × 2 = 8 Thread
+=> Hyper-Threading
+
+    
+我有一個 CPU 是 Intel Core 5 120U，他說是:
+• 核心／執行緒：10 核 12 緒（2 個效能核心 P-core + 8 個效率核心 E-core）
+
+2 個 P-Core (效能核心, 支援 HyperThreading) 2 P-Core = 4 Thread
+8 個 E-Core (效率核心) 8 E-Core = 8 Thread
+10 Core
+12 Thread
+Environment.ProcessorCount = 12
+P-Core = 壯漢
+E-Core = 普通工人
+
+
+那先不說我的Core 5 120U，因為裡面還有P-Core和E-Core，
+
+我們先講 Core i7-7700，你說這個有 4 Core 8 Thread
+
+在我不知道 多核心平行轉換 時，我做一個很複雜的運算
+那是說，整個CPU就只有1個Core用1個Thread來做事，是這樣嗎?
+
+關於你說的 多核心平行轉換, Parallel.ForEach(...)
+可否給我一個Visual C#範例，讓我見識一下這個東西的厲害?
+
+但如果單執行緒時 CPU 還能 Turbo 到很高時脈，
+
+例如：
+
+單核心 5GHz
+全核心 3GHz
+
+Windows 的排程器會自由調度。
+
+第1秒
+跑在 Core #1
+
+第2秒
+跑在 Core #3
+
+第3秒
+跑在 Core #0
+
+
+那我可以指定哪個Core來執行工作嗎?
+
+例如我有4 Core, 每個Core有兩個Thread
+
+我要
+Core  #1 做 do_something_1()
+Core  #2 做 do_something_2()
+Core  #3 做 do_something_3()
+Core  #4 做 do_something_4()
+
+這樣可以嗎?
+
+Processor Affinity
+處理器親和性 => 這個 Thread 偏好在哪些 CPU 上執行
+
+Core0 Thread0
+Core0 Thread1
+
+Core1 Thread0
+Core1 Thread1
+
+Core2 Thread0
+Core2 Thread1
+
+Core3 Thread0
+Core3 Thread1
+
+Windows 看到的是：
+CPU 0
+CPU 1
+CPU 2
+CPU 3
+CPU 4
+CPU 5
+CPU 6
+CPU 7
+共 8 個 Logical Processor。
+
+using System.Diagnostics;
+
+Process.GetCurrentProcess().ProcessorAffinity = (IntPtr)1;
+00000001
+只用 CPU0
+    
+Process.GetCurrentProcess().ProcessorAffinity = (IntPtr)15;
+00001111
+CPU0
+CPU1
+CPU2
+CPU3
+可以使用。
+
+
+如果我現在的 CPU 是 4 Core 8 Thread
+
+我寫了
+for(int i=0;i<800;i++)
+{
+    new Thread(Work).Start();
+}
+
+
+Affinity Mask 是什麼？
+
+0001
+CPU0
+
+0010
+CPU1
+
+0100
+CPU2
+
+1000
+CPU3
+
+
+(IntPtr)(1 << cpuNo)
+cpuNo=0 → 0001
+
+cpuNo=1 → 0010
+
+cpuNo=2 → 0100
+
+cpuNo=3 → 1000
+
+
+指定多個 CPU
+
+
+SetThreadAffinityMask(GetCurrentThread(),(IntPtr)3);
+0011
+CPU0 或 CPU1
+
+
+VS2010 時代更常看到的方法
+
+其實很多人不是綁 Thread。
+
+而是綁整個 Process：
+
+using System.Diagnostics;
+ 
+Process p =
+    Process.GetCurrentProcess();
+ 
+p.ProcessorAffinity =
+    (IntPtr)0x0F;
+
+代表：
+
+00001111
+
+只允許：
+
+CPU0
+CPU1
+CPU2
+CPU3
+
+使用。
+
+    DateTime start = DateTime.Now;
+
+    Parallel.ForEach(files, file =>
+    {
+        string pngFile =
+            Path.ChangeExtension(
+                file,
+                ".png");
+
+        ConvertWebpToPng(
+            file,
+            pngFile);
+    });
+
+    MessageBox.Show(
+        "完成\r\n耗時：" +
+        (DateTime.Now - start)
+            .TotalSeconds
+            .ToString("0.0") +
+        " 秒");
+}
+    
+# ------------------------------------------------------------  # 60個
+
+方法二：直接組合 Yahoo 字典固定音檔網址（最快、免開瀏覽器）
+
+大部分常見英文單字的美式發音檔都遵循固定路徑規則，你可以直接用 requests 測試下載，速度最快：
+                     https://s.yimg.com/bg/dict/dreye/live/m/computer.mp3
+• 美式發音路徑規則：https://s.yimg.com/bg/dict/dreye/live/m/{單字小寫}.mp3
+• 英式發音路徑規則：https://yimg.com{單字小寫}.mp3
+
+
+# ------------------------------------------------------------  # 60個
+html
+
+<div class="compText mr-10 d-ib">
+這是一個區塊容器，用來包住發音標籤與按鈕。
+
+<span class="fz-13 fc-2nd">美式</span>
+顯示「美式」兩個字。
+fz-13 設定字體大小為 13px，fc-2nd 設定次要文字顏色（通常是灰色）。
+
+# ------------------------------------------------------------  # 60個
+
+保留 html 語法
+
+	<section>
+		<h1 id="content">第一本書</h1>
+		<p>這是<strong>朱冶蕙</strong>老師寫的第二本書</p>
+		<img src="picture2.jpg" width="150"
+	</section>
+    
+	<section>
+		<h1 id="content">第二本書</h1>
+		<p>這是朱冶蕙老師寫的第二本書</p>
+		<img src="picture3.jpg" width="200">
+	</section>
+	
+
+
+        <div class="content">
+		<div class="item1">
+			<a href="http://example.com/one" class="red" id="link1">超連結a</a>
+			<a href="http://example.com/two" class="red" id="link2">超連結b</a>
+		</div>
+        </div>
+
+
+
+	<p class="header">
+		<h1>h1 : Perl學習手札</h1>
+	</p>
+
+	<h2 class="heading">h2 : 第一章 : 關於Perl</h2>
+	<h2 class="heading" id="this">h2 : 第二章 : 純量變數</h2>
+	<h2 class="heading">h2 : 第三章 : 串列與陣列</h2>
+	<div class="content">
+		<div class="item1">
+			<a href="https://easun.org/perl/perl-toc/ch04.html" class="red" id="link1">第四章 : 基本的控制結構</a><br>
+			<a href="https://easun.org/perl/perl-toc/ch05.html" class="red" id="link2">第五章 : 雜湊(Hash)</a>
+		</div>
+		<a href="https://easun.org/perl/perl-toc/ch06.html" class="blue" id="link3">第六章 : 副常式</a><br>
+	</div>
+	
+	<div class="main">
+		<div class="container">
+			<p>陣列正是解決這個問題的方案，也就是把一堆性質接近的變數放在同一個資料結構裡，這樣可以很方便的處理跟存取。</p>
+		</div>
+	</div>
+
+# ------------------------------------------------------------  # 60個
+
+# 直接寫 Python 腳本批量修改（大型專案推薦）
+
+from pathlib import Path
+
+for file in Path(".").rglob("*.py"):
+
+    text = file.read_text(
+        encoding="utf-8",
+        errors="ignore"
+    )
+
+    text = text.replace(
+        "pd.read_html(html)",
+        "pd.read_html(StringIO(html))"
+    )
+
+    file.write_text(
+        text,
+        encoding="utf-8"
+    )
+    
+# ------------------------------------------------------------  # 60個
+
+with open("message.txt","r",encoding="utf-8") as f:
+	text1.delete("1.0","end")
+	text1.insert("end",f.read())
+
+# 執行程式
+import subprocess
+subprocess.run(["black", str(file)])
+
+# ------------------------------------------------------------  # 60個
+
+統一修改
+
+FutureWarning。
+
+舊：
+data = pd.read_html(html)
+
+新：
+from io import StringIO
+data = pd.read_html(StringIO(html))
+# 新版要求你明確告訴 pandas：「這是一段字串，不是網址或檔案名稱」
+
+# ------------------------------------------------------------  # 60個
+
+https://blog.csdn.net/weixin_42527654/article/details/168493445
+
+# ------------------------------------------------------------  # 60個
+
+# 第一種方法：偽裝 User-Agent
+
+from selenium import webdriver
+ 
+options = webdriver.ChromeOptions()
+ 
+options.add_argument(
+    "--user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36"
+)
+ 
+driver = webdriver.Chrome(options=options)
+
+
+
+
+第二種方法：移除 webdriver 特徵
+所以很多人會加：
+
+options = webdriver.ChromeOptions()
+ 
+options.add_experimental_option(
+    "excludeSwitches",
+    ["enable-automation"]
+)
+ 
+options.add_experimental_option(
+    "useAutomationExtension",
+    False
+)
+ 
+driver = webdriver.Chrome(options=options)
+ 
+driver.execute_script("""
+Object.defineProperty(
+    navigator,
+    'webdriver',
+    {
+        get: () => undefined
+    }
+)
+""")
+
+
+第三種方法：模擬真人打字
+
+不要：
+search_box.send_keys("人工智慧")
+
+改成：
+import time
+import random
+ 
+for ch in "人工智慧":
+	search_box.send_keys(ch)
+	time.sleep(random.uniform(0.1, 0.4))
+
+
+第四種方法：使用 Cookie
+你手動登入 Google 一次。
+
+cookies = driver.get_cookies()
+
+
+下次：
+driver.get("https://www.google.com")
+ 
+for cookie in cookies:
+    driver.add_cookie(cookie)
+ 
+driver.refresh()
+
+這樣 Google 看到：
+有歷史 Cookie
+有登入紀錄
+通常比較不容易被認定成機器人。
+
+
+第五種方法：使用自己的 Chrome Profile
+這招最有效。
+
+不要開新的 Chrome。
+直接使用你平常在用的瀏覽器設定。
+
+from selenium import webdriver
+ 
+options = webdriver.ChromeOptions()
+ 
+options.add_argument(
+    r"--user-data-dir=C:\Users\David\AppData\Local\Google\Chrome\User Data"
+)
+ 
+options.add_argument(
+    "--profile-directory=Default"
+)
+ 
+driver = webdriver.Chrome(options=options)
+Google 會看到：
+
+搜尋歷史
+Cookie
+登入帳號
+書籤
+瀏覽紀錄
+比較接近真人。
+
+不過：
+
+執行程式前必須關閉所有 Chrome。
+
+否則會出現：
+
+
+
+session not created
+user data directory is already in use
+第六種方法：undetected-chromedriver
+目前 Selenium 圈子最常用。
+
+
+
+pip install undetected-chromedriver
+
+
+import undetected_chromedriver as uc
+ 
+driver = uc.Chrome()
+ 
+driver.get("https://www.google.com")
+它會自動：
+
+修正 webdriver 特徵
+修正瀏覽器指紋
+隱藏部分 Selenium 痕跡
+效果通常比原生 Selenium 好得多。
+
+第七種方法：不要用 Selenium 搜尋 Google
+如果你的目的只是：
+
+
+
+搜尋 關鍵字
+取得搜尋結果
+其實最好的做法是直接使用搜尋 API，而不是模擬真人操作瀏覽器。
+
+例如：
+
+SerpAPI
+ZenRows
+DataForSEO
+Google Custom Search API
+因為 Google 對 Selenium 搜尋特別敏感。
+
+以你目前這段程式而言，我認為最值得先試的是：
+
+更新到最新版 Selenium（你最近更新 Selenium 解決過問題）
+使用自己的 Chrome Profile
+改成真人打字速度
+如果還是不行，改用 undetected-chromedriver
+這四項通常就能把被檢查機器人的機率大幅降低。
+
+順便提醒一下，你貼的 URL：
+
+
+
+url = "<a href="https://www.google.com" ...>"
+這看起來是從網頁複製過來的 HTML，不是 Python 字串。實際程式應該要寫：
+
+
+
+url = "https://www.google.com"
+否則 driver.get(url) 會失敗。
+
+
+# ------------------------------------------------------------  # 60個
+
+
+
+
+改用 Google 官方搜尋 API
+
+加入頻率限制與錯誤重試
+
+如何偵測驗證頁面並安全停止
+
+
+傳送訊息給 Copilot
+
+
+Copilot 是 AI，可能會出錯。
+
+# ------------------------------------------------------------  # 60個
+
+if 1 美元 = 30 NTD
+24萬顆 H100  H200   75億美元 =>　一顆  937500 NTD ~ 100萬
+
+13萬6000顆	46億美元     =>　一顆 1014705 NTD ~ 100萬
+
+300萬張 RTX PRO 5500  350億美元 => 一張 35萬 NTD
+
+# ------------------------------------------------------------  # 60個
+
+例如鏡子放在 8 公里外：
+
+t=160003×108t=\frac{16000}{3\times10^8}t=3×10816000​ =53 μs=53\ \mu s=53 μs
+
+在 19 世紀根本不可能直接拿計時器量 53 微秒。
+
+
+因為它最直觀，也最容易和「測量一台汽車的速度」做類比，而且它恰好暴露出一個關鍵問題：
+
+一個 8 公里外的往返路徑，光只花 50 多微秒，那 19 世紀的人到底怎麼有能力知道這件事？
+
+這才是整個光速測量史最精彩的地方。
+
+
+是啊~~~ 我說的這個方法是高中課本寫的，當時沒有深究。
+後來想起來，這個距離8公里的，今天也做不到嗎?今天雷射光可以跑8公里嗎?(在空氣中)
+量測50多微秒，今天要量測都還要特殊設備呢。更何況是100年前。
+有的有講到一個齒輪旋轉的，你看轉速要多少?當時真的能轉出那麼高速的東西嗎?
+
+★★★☆☆
+
+發送光脈衝。
+
+
+# ------------------------------------------------------------  # 60個
+# ------------------------------------------------------------  # 60個
+
+
+
+記錄案例：
+
+現象：
+	driver = webdriver.Chrome()
+發生：
+	The chromedriver version cannot be discovered
+原因：
+	本機 Selenium 版本過舊。
+解法：
+	pip install -U selenium
+
+# ------------------------------------------------------------  # 60個
+
+有時網站沒回應，程式看起來像當掉。
+
+response = requests.get(url, timeout=10)
+這樣最多等 10 秒。
+
+
+
+Python IDLE 按鍵繼續的寫法
+
+input("按 Enter 繼續...")
+
+# ------------------------------------------------------------  # 60個
+
+廢棄使用的套件
+
+twder
+yfinance
+
+但是可以去看他的程式
+
+# ------------------------------------------------------------  # 60個
+
+找 User-Agent
+
+模擬瀏覽器發送請求。
+
+直接在網址列輸入：
+chrome://version/
+
+直接用網站查
+網址列輸入：
+https://whatismybrowser.com/detect/what-is-my-user-agent
+
+或
+https://httpbin.org/user-agent
+
+
+在 Chrome 要去哪裡找User-Agent？
+
+右鍵/檢查/Network
+(Filter要清空)
+按F5
+選Name下的第一項 看 Headers（標頭） 找 Request Headers（要求標頭）
+找：
+User-Agent: 
+Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36
+
+# ------------------------------  # 30個
+
+在 FireFox 要去哪裡找User-Agent？
+
+右鍵/檢測/網路
+(Filter要清空)
+按F5
+選第一項 看 檔頭 找 請求標頭
+找：
+User-Agent: 
+Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:159.0) Gecko/20100101 Firefox/159.0
+
+# ------------------------------------------------------------  # 60個
+
+pypi
+pypi網站可以看到目前套件的最新版本
+https://pypi.org/project/requests/
+https://pypi.org/project/hellohowareyou/0.0.1/
+https://pypi.org/project/mypythoncommon/
+https://pypi.org/project/mypythoncommon/0.0.1/
+
+# ------------------------------------------------------------  # 60個
+
+yolo 停車場車牌辨識
+https://ithelp.ithome.com.tw/articles/10343595
+
+词频（term frequency，TF）
+
+Http 狀態碼
+
+1xx : 資訊
+2xx : 成功
+3xx : 重新導向
+4xx : 前端請求錯誤
+5xx : 後端處理有問題
+
+python
+
+舊 : ix		新 loc iloc
+
+ix is deprecated in v0.20.0 and replaced by loc, iloc.
+
+# ------------------------------------------------------------  # 60個
+
+
+
+# ------------------------------------------------------------  # 60個
+# ------------------------------------------------------------  # 60個
+
+PyPI Package Author
+
+------------------------------
+[1. 準備檔案]
+------------------------------
+
+套件名稱：mypythoncommon, 資料夾放在 D:\_git\vcs\_4.python\import_module\_PyPI_Package_Author 之下
+
+建立資料夾：
+_PyPI_Package_Author/
+│
+├─ mypythoncommon/
+│  └─ __init__.py
+│
+├─ README.md
+├─ pyproject.toml
+└─ LICENSE
+
+檔案內容：
+mypythoncommon/__init__.py
+README.md
+pyproject.toml  // 這是現在 Python 套件的標準設定檔，若有改版，修改此檔即可，後續編譯上傳動作相同
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mypythoncommon"
+version = "0.0.1"
+authors = [
+  { name="David" }
+]
+description = "My first Python package"
+readme = "README.md"
+requires-python = ">=3.8"
+
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+
+------------------------------
+[2. 編譯與上傳]
+------------------------------
+
+在 D:\_git\vcs\_4.python\import_module\_PyPI_Package_Author 之下
+
+指令1：pip install .  // 安裝目前資料夾的套件
+指令2：pip install build twine  // 安裝發布工具, build 負責打包, twine 負責上傳。
+指令3：python -m build  // 產生發布檔案
+
+在專案目錄產生：
+dist/
+│
+├─ mypythoncommon-0.0.1-py3-none-any.whl
+└─ mypythoncommon-0.0.1.tar.gz
+
+這兩個就是要上傳的套件。
+
+------------------------------
+[3. 在PYPI上建立API Token]
+------------------------------
+登入 PyPI。
+找到：
+Account Settings
+API Tokens
+Add API Token
+產生：
+pypi-xxxxxxxxxxxxxxxxxxxx
+
+------------------------------
+[4. 發布]
+------------------------------
+指令4：twine upload dist/*
+或者
+指令4：python -m twine upload dist/*
+或者
+指令4：python -m twine upload dist/* --verbose
+
+輸入 API token
+
+打開：
+https://pypi.org/project/mypythoncommon/
+https://pypi.org/project/mypythoncommon/0.0.1/
+https://pypi.org/project/mypythoncommon/0.0.2/
+https://pypi.org/project/mypythoncommon/0.0.3/
+就能看到了。
+
+------------------------------
+[5. 使用方法]
+------------------------------
+
+pip install mypythoncommon
+import mypythoncommon
+mypythoncommon.say()
+
+安裝後, 套件位置 :
+Tango
+C:\Users\bunsh\AppData\Roaming\Python\Python312\site-packages\mypythoncommon
+
+------------------------------
+[6. 其他]
+------------------------------
+
+我的建議
+你第一次不要直接發正式 PyPI。
+
+先發到：
+https://test.pypi.org
+這是 PyPI 官方測試站。
+流程幾乎一樣。
+但不會污染正式的 PyPI。
+
+等你成功完成：
+
+建立套件
+↓
+打包
+↓
+發布
+↓
+pip install
+↓
+import 使用
+整個流程跑通一次後，再發到正式 PyPI。
+
+這是大部分 Python 開發者第一次發布套件時採用的方式。這樣即使套件只有一句：
+
+print("Hello, how are you")
+你也已經完成了「成為 PyPI 套件作者」這件事。😄
+
+_PyPI_Package_Author\
+│
+├─ pyproject.toml
+├─ README.md
+│
+└─ mypythoncommon\
+    └─ __init__.py
+
+Processing d:\_git\vcs\_4.python\_PyPI_Package_Author
+Building wheel for mypythoncommon
+Successfully installed mypythoncommon-0.0.1
+
+# ------------------------------  # 30個
+
+------------------------------
+[6. 刪除 pypi 套件]
+------------------------------
+
+我在pypi上建了一個新套件，要如何把舊套件移除呢?
+
+刪除整個套件（Project）
+登入 PyPI
+點選 Your Projects
+找到要刪除的套件
+點 Manage
+點 Settings
+捲到最下面
+找到 Delete Project
+輸入套件名稱確認
+按下刪除
+
+Note : 之後重新建立同名套件時，也不能重複使用之前發過的檔名與版本號
+
+# ------------------------------------------------------------  # 60個
+# ------------------------------------------------------------  # 60個
+
+你遇到的錯誤是因為 google.colab 這個模組只存在於 Google Colab 的雲端環境，
+在本機的 Python (例如你用的 IDLE) 裡並沒有這個套件，所以會出現 ModuleNotFoundError。
+
+為什麼會這樣？
+Google Colab 是 Google 提供的雲端 Jupyter Notebook 平台，
+裡面內建了 google.colab 模組，讓你可以掛載 Google Drive (drive.mount('/content/drive'))。
+
+在本機 Python 環境下，這個模組不存在，因此不能直接 from google.colab import drive。
+
+如果你真的要用 google.colab：
+那就必須在 Google Colab 平台上執行程式，而不是在本機的 IDLE。
+
+
+如果你只是要在本機存取 Google Drive 檔案：
+安裝 PyDrive 或 gdown 套件。
+pip install pydrive gdown
+使用 PyDrive 進行 OAuth 驗證後存取檔案，或用 gdown 直接下載 Google Drive 上的檔案。
+
+# ------------------------------------------------------------  # 60個
+
+Matplotlib 內建的色系
+viridis	黃綠藍紫色系
+magna	橘紅紫色系
+Reds	紅色系
+Blues	藍色系
+Greens	綠色矽
+Greys	灰色系
+rainbow	彩色
+
+
+# ------------------------------------------------------------  # 60個
+
+plt.savefig('tmp_event.png', dpi=300) 	# 將圓餅圖出成圖片，檔名為event.png 
+
+# ------------------------------------------------------------  # 60個
+
+建立 Python虛擬環境
+
+Python venv(Virtual Environment)，用於建立及管理虛擬環境，
+虛擬環境可以讓你在同一台電腦上管理多個Python專案，
+每個專案都可以擁有獨立的套件和dependencies，避免不同專案之間的衝突。
+
+1.
+建立虛擬環境：
+打開終端機，使用以下命令建立一個名為 "venv_test1" 的虛擬環境
+python -m venv venv_test1
+這個命令會在當前目錄中創建一個新的虛擬環境。
+
+2.
+進入虛擬環境：
+在終端機中，使用以下命令進入虛擬環境：
+venv_test1\Scripts\activate
+成功之後你的終端機最前面會有一個（venv_test1)
+
+3.
+安裝套件：
+pip install xxxxxxx
+
+4.
+離開虛擬環境：
+deactivate
+
+# ------------------------------------------------------------  # 60個
+
 # ------------------------------------------------------------  # 60個
 
 
@@ -1813,24 +1684,7 @@ print(dir(random))
 
 # ------------------------------------------------------------  # 60個
 
-
-
 # ------------------------------------------------------------  # 60個
-
-
-# ------------------------------------------------------------  # 60個
-
-# post 與 payload的寫法 目前不能用
-import requests
-url = 'http://www.ibon.com.tw/retail_inquiry_ajax.aspx'
-payload = {'strTargetField': 'COUNTY', 'strKeyWords': '南投縣'}
-html = requests.post(url, data=payload)
-html.encoding='utf-8'
-
-url = 'http://www.ibon.com.tw/retail_inquiry.aspx#gsc.tab=0'
-r = requests.get(url)
-r.encoding = 'utf-8'
-html = BeautifulSoup(r.text, 'html.parser')
 
 # ------------------------------------------------------------  # 60個
 
@@ -1987,21 +1841,6 @@ plt.title(str(locs1) + "\n" + str(locs2))
 https://garageplay.tw/plus/news/2?cp=setn7d&tk=st-cpc-gpm-lk-2407191-vod
 
 # ------------------------------------------------------------  # 60個
-
-"""
-from pydub import AudioSegment  # 載入 pydub 的 AudioSegment 模組
-
-mp3_filename = 'D:/_git/vcs/_1.data/______test_files1/_mp3/16.監獄風雲.mp3'
-song = AudioSegment.from_mp3(mp3_filename)  # 讀取 mp3 檔案
-song.export("aaaa.wav", format="wav")  # 轉換並儲存為 wav
-"""
-
-
-
-
-
-
-
 
 chrome://version/
 
@@ -2169,6 +2008,7 @@ GET  爬蟲，取得網站的靜態資料
 POST 爬蟲，提出要求向對方索取資料
 
 
+# ------------------------------------------------------------  # 60個
 
        X0 1 2 3
       Y+-+-+-+-+
@@ -2236,8 +2076,6 @@ python+webcam+win10 OK
 
 python+webcam+win7 fail
 
-
-
 # ------------------------------------------------------------  # 60個
 
 /**********************************************************
@@ -2250,8 +2088,6 @@ Jupyter 前身叫做 IPython
 Jupyter。名稱的由來是
     Julia-Python-R 三種開放式的程式語言混合
     發音就是「木星」 (Jupiter), 取伽利略當時觀察木星衛星, 筆記完全開放那種精神。
-
-
 
 # ------------------------------------------------------------  # 60個
 
@@ -2274,15 +2110,12 @@ Jupyter。名稱的由來是
 匿名函式 lambda
 lambda 函式是「只有一行」的函式，可以用來處理一些小型函式，就可以不用為了一小段程式碼，額外新增一個有名稱的函式，這篇教學將會介紹 Python 的匿名函式。
 
-
 python運算
 /：除法
 //：整除法
 **：次方
 
-
 # ------------------------------------------------------------  # 60個
-
 
 Python - 知名
 
@@ -2740,12 +2573,9 @@ https://matplotlib.org/api/cbook_api.html#matplotlib.cbook.get_sample_data
 
 https://matplotlib.org/api/cbook_api.html#matplotlib.cbook.get_sample_data
 
-
-
-
 https://matplotlib.org/gallery/lines_bars_and_markers/simple_plot.html#sphx-glr-gallery-lines-bars-and-markers-simple-plot-py
 
-
+# ------------------------------------------------------------  # 60個
 
 有关Matplotlib的一些技巧
 
@@ -2778,7 +2608,6 @@ http://effbot.org/tkinterbook/tkinter-index.htm
 python教學
 
 https://sites.google.com/site/ezpythoncolorcourse/
-
 
 http://www.runoob.com/python/python-tutorial.html
 http://www.runoob.com/python/python-tutorial.html
@@ -2867,7 +2696,6 @@ https://github.com/pydicom
 https://pydicom.github.io/pydicom/dev/auto_examples/index.html
 https://pydicom.github.io/pydicom/dev/old/pydicom_user_guide.html
 
-
 ----------------Python Reserved 暫存 候用 SP----------------
 
 單底線 _ : 無名暫時變數
@@ -2933,60 +2761,7 @@ MXXXXX HIGH @ 16:32.33
 
 若未偵測，則其他timer來清掉???
 
-
 # ------------------------------------------------------------  # 60個
-# ------------------------------------------------------------  # 60個
-
-
-W, H, D = 5, 4, 3
-image = np.random.randint(0, 256, size=[H, W], dtype=np.uint8)  # np.random之randint不含尾
-
-W, H, D = 5, 5, 3
-image = np.zeros((H, W), dtype=np.uint8)
-
-
-
-
-W = width
-H = height
-filename = "C:/_git//vcs/_4.python/opencv/data/_mask/mask1.png"
-image = cv2.imread(filename, cv2.IMREAD_UNCHANGED)
-
-image = cv2.resize(image, (W, H))  # 縮小尺寸，加快速度
-
-while True:
-    ret, frame = cap.read()  # 讀取影片的每一個影格
-    if not ret:
-        print("Cannot receive frame")
-        break
-
-    # 透過 for 迴圈合成影像
-    for i in range(W):
-        frame[:, i, 0] = frame[:, i, 0] * (1 - image[:, i, 3] / 255) + image[:, i, 0] * (image[:, i, 3] / 255)
-        # frame[:, i, 1] = frame[:, i, 1] * (1 - image[:, i, 3] / 255) + image[:, i, 1] * (image[:, i, 3] / 255)
-        # frame[:, i, 2] = frame[:, i, 2] * (1 - image[:, i, 3] / 255) + image[:, i, 2] * (image[:, i, 3] / 255)
-
-
-                    r = Marshal.ReadByte(ptr, lineIndex + x + 2);
-                    g = Marshal.ReadByte(ptr, lineIndex + x + 1);
-                    b = Marshal.ReadByte(ptr, lineIndex + x);
-                    Marshal.WriteByte(ptr, lineIndex + x + 2, (byte)(255 - r));
-                    Marshal.WriteByte(ptr, lineIndex + x + 1, (byte)(255 - g));
-                    Marshal.WriteByte(ptr, lineIndex + x, (byte)(255 - b));
-
-return Marshal.ReadInt32(ptr) >= 0;
-return Marshal.ReadInt32(ptr) >= 0;
-
-Marshal.WriteInt32(new IntPtr(Ptr.ToInt64() + (typeof(MCvSeq), "flags").ToInt64()), 
-Marshal.WriteInt32(new IntPtr(Ptr.ToInt64() + (typeof(MCvSeq), "flags").ToInt64()), 
-
-devType = (Win32Wrapper.DBTDEVTYP)Marshal.ReadInt32(LParam, 4);
-devType = (Win32Wrapper.DBTDEVTYP)Marshal.ReadInt32(LParam, 4);
-devType = (Win32Wrapper.DBTDEVTYP)Marshal.ReadInt32(LParam, 4);
-
-# ------------------------------------------------------------  # 60個
-# ------------------------------------------------------------  # 60個
-
 
 
 要用 matplotlib 顯示圖片，要先透過 matplotlib.image 模組中的
@@ -3056,10 +2831,6 @@ array3 = np.array([0.12,0.18,0.24,0.29])
 np.allclose(array3,array2,0.1)
 # True
 
-
-# ------------------------------------------------------------  # 60個
-
-
 # ------------------------------------------------------------  # 60個
 
 save_name = "{}.abc".format(filename)
@@ -3080,35 +2851,6 @@ save_name = "{}.abc".format(filename)
 log : true/false
 
 plt.xlabel('Episodes (log scale)' if log else 'Episodes')
-
-# ------------------------------------------------------------  # 60個
-
-"""
-video_filename = "C:/_git/vcs/_1.data/______test_files1/_video/spiderman.mp4"
-#video_filename = "D:/內視鏡影片/_ims影片2/180824-1025.mp4"
-
-cap = cv2.VideoCapture(video_filename)
-# cap = cv2.VideoCapture(0)
-
-while cap.isOpened():
-    ret, frame = cap.read()
-    frame = process(frame)
-    cv2.imshow("frame", frame)
-    k = cv2.waitKey(1)
-    if k == ESC:
-        break
-
-cap.release()
-cv2.destroyAllWindows()
-"""
-
-
-
-
-"""
-兩圖 alpha 疊合
-cv2.addWeighted(overlay, 0.1, draw, 1 - 0.1, 0, draw)
-"""
 
 # ------------------------------------------------------------  # 60個
 
@@ -3189,6 +2931,7 @@ plt.scatter(X_0, X_1, marker="s", s=200, alpha=0.5)
 colors = {0: "red", 1: "blue", 2: "y"}
 group.plot(ax=ax, kind="scatter", x="x", y="y", label=key, color=colors[key])
 
+# ------------------------------------------------------------  # 60個
 
 詞雲直接存圖
 
@@ -3263,193 +3006,6 @@ cv2.imshow('image',image)
 opencv的應該盡量用 matplotlib顯示
 這樣才可以多個功能畫在一起    好像有問題
 
-
-vcs random color
-
-Random rand = new Random();
-
-Color.FromArgb(rand.Next(256), rand.Next(256), rand.Next(256))
-
-
-
-
-
-
-
-
-# ------------------------------------------------------------  # 60個
-# ------------------------------------------------------------  # 60個
-
-
-URL = "https://movies.yahoo.com.tw/movie_intheaters.html/?page={0}"
-
-ua = UserAgent()
-headers = {"user-agent": ua.random}
-
-all_movies = [["中文片名", "英文片名", "期待度", "海報圖片", "上映日"]]
-for page in range(1, 11):
-    url = URL.format(page)
-    print(url)
-
-
-from fake_useragent import UserAgent
-
-URL = "https://movies.yahoo.com.tw/movie_intheaters.html/?page={0}"
-
-ua = UserAgent()
-headers = {"user-agent": ua.random}
-r = requests.get(url, headers=headers)
-if r.status_code == requests.codes.ok:
-    soup = BeautifulSoup(r.text, "lxml")
-    print(soup.prettify())  # 把排版後的 html 印出來
-
-
-with open("movies.csv", "w+", newline="", encoding="utf-8") as fp:
-    writer = csv.writer(fp)
-    for item in all_movies:
-        writer.writerow(item)
-
-# ------------------------------------------------------------  # 60個
-# ------------------------------------------------------------  # 60個
-
-from fake_useragent import UserAgent
-
-url = "https://movies.yahoo.com.tw/movie_intheaters.html/?page=1"
-ua = UserAgent()
-headers = {"user-agent": ua.random}
-
-all_movies = [["中文片名", "英文片名", "期待度", "海報圖片", "上映日"]]
-page = 1
-while True:
-    print("抓取: 第" + str(page) + "頁 網路資料中...")
-    page = page + 1
-    r = requests.get(url, headers=headers)
-    if r.status_code == requests.codes.ok:
-        soup = BeautifulSoup(r.text, "lxml")
-        
-with open("movies2.csv", "w+", newline="", encoding="utf-8") as fp:
-    writer = csv.writer(fp)
-    for item in all_movies:
-        writer.writerow(item)
-
-# ------------------------------------------------------------  # 60個
-# ------------------------------------------------------------  # 60個
-
-# 要用到 google sheet的
-def auth_gss_client(path, scopes):  # 建立憑證
-    credentials = ServiceAccountCredentials.from_json_keyfile_name(path, scopes)
-    return gspread.authorize(credentials)
-
-import gspread
-from oauth2client.service_account import ServiceAccountCredentials
-from time import sleep
-
-auth_json_path = "D:/_git/vcs/_1.data/______test_files1/_key/PythonUpload.json"
-gss_scopes = ["https://spreadsheets.google.com/feeds"]
-gss_client = auth_gss_client(auth_json_path, gss_scopes)  # 連線
-
-spreadsheet_key = "您自己的key"
-sheet = gss_client.open_by_key(spreadsheet_key).sheet1  # 開啟工作表
-sheet.clear()  # 清除工作表內容
-
-
-    """ skip
-    # 儲存 Google 試算表
-    print("資料寫入雲端 Google 試算表中，請等侯幾分鐘!")
-    listtitle = ["分類", "書名", "圖片網址", "作者", "出版社", "出版日期", "優惠價", "內容"]
-    sheet.append_row(listtitle)  # 標題
-    for item1 in list1:  # 資料
-        sheet.append_row(item1)
-        sleep(1)  # 必須加上適當的 delay
-    """
-# ------------------------------------------------------------  # 60個
-# ------------------------------------------------------------  # 60個
-
-# randrange 過期
-    r = random.randrange(0, 256)  # 不含尾
-    g = random.randrange(0, 256)  # 不含尾
-    b = random.randrange(0, 256)  # 不含尾
-
-# ------------------------------------------------------------  # 60個
-# ------------------------------------------------------------  # 60個
-
-# ------------------------------------------------------------  # 60個
-# ------------------------------------------------------------  # 60個
-
-import logging
-
-logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger(__name__)
-logger.info("sending %s = %s", metric_name, metric_value)
-
-
-
-logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger(__name__)
-logger.info("sending %s = %s", metric_name, metric_value)
-
-
-
-import logging
-
-# Display progress logs on stdout
-logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
-
-import logging
-
-logging.basicConfig()
-logger = logging.getLogger(__name__)
-
-
-
-logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger(__name__)
-
-
-
-
-logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger(__name__)
-
-
-import logging
-
-logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger(__name__)
-
-
-
-        logger.info(
-            "Call: %s.__get__(%r, %r)",
-            self.__class__.__name__,
-            instance,
-            owner,
-        )
-
-import logging
-
-logger = logging.getLogger(__name__)
-
-
-        logger.debug("%s getting %s", self.__class__.__name__, item)
-        logger.info("Index %d: %s", index, result)
-
-
-        logger.debug(
-            "%s Producing next value: %r", self.__class__.__name__, value
-        )
-
-    logger.info(
-        "\n\tEven records: %s\n\t Odd records: %s", show(even), show(odd)
-    )
-
-"""
-HERE = os.path.abspath(os.getcwd())
-print(HERE)
-DEST_DIR = os.path.abspath(os.path.join(HERE, os.pardir, "openssl"))
-print(DEST_DIR)
-"""
-# ------------------------------------------------------------  # 60個
 # ------------------------------------------------------------  # 60個
 
 from . import aliases
@@ -3490,25 +3046,6 @@ pkg_dir = os.path.dirname(__file__)
 
 # ------------------------------------------------------------  # 60個
 # ------------------------------------------------------------  # 60個
-
-import datetime
-import logging
-
-utc_timestamp = (
-    datetime.datetime.utcnow().replace(tzinfo=datetime.timezone.utc).isoformat()
-)
-
-logging.info("start")
-logging.info("aaaaaaaaaaa")
-logging.info("Python timer trigger function 執行時間： %s", utc_timestamp)
-
-# ------------------------------------------------------------  # 60個
-
-import logging
-
-logger = logging.getLogger(__name__)
-logger.warning('Unable to symlink %r to %r', src, dst)
-logger.warning('unable to copy script %r, ''may be binary: %s', srcfile, e)
 
 import os
 
@@ -5317,25 +4854,6 @@ except:  # CTRL + C 中斷
             {"fee": 1000.0, "expiration_date": datetime(2020, 1, 4)},
 
 # ------------------------------------------------------------  # 60個
-#攔截ctrl-C
-import math, time, sys, os
-
-LINE_CHAR = chr(9608)  # Character 9608 is a solid block.
-print(LINE_CHAR, end='', flush=False)
-
-
-try:
-    while True:
-
-        print('Press Ctrl-C to quit.', end='', flush=True)
-
-        print('a')
-
-        time.sleep(1)  # Pause for a bit.
-
-except KeyboardInterrupt:
-    print('Rotating Cube, by Al Sweigart al@inventwithpython.com')
-    sys.exit()  # When Ctrl-C is pressed, end the program.
 
 # ------------------------------------------------------------  # 60個
 
@@ -5457,35 +4975,6 @@ print("query={}".format(up.query))   # area=1
 
 # ------------------------------------------------------------  # 60個
 
-import requests,json
-
-url="https://graph.facebook.com/v3.2/me/posts?fields=message%2Ccreated_time&until=2016-09-01&since=2016-01-01&access_token=EAADAqsBw2wsBAL9vAlc8YZBZBpIClS2c0xBs0CdCOK1wZBW8lZCISy2CY2qUyG6waEYTNQhSZB45zb5ky8B9mk4SdZC8qZBUUdHmJnpB1q7owbmOt0mIC0SGhAHBFEZBZAMqRvvTFfJcWSvkKjXiP3l9qZCrlPyadqO6JUYDpsTmEtPR59CtR9upr0HdHesJIEMLlCNg0xP5c04AZDZD"
-data = json.loads(requests.get(url).text) # 讀取資料並轉成 json 
-
-for d in data['data']: # 讀取 Key 名稱為 data 的定典資料 
-    if 'message' in d: # 確認 message 存在
-        print("message:{}".format(d['message']))
-        print("created_time:{}".format(d['created_time']))
-        print("id:{}".format(d['id']))
-        print()
-        
-
-print("{0:<15s}{1:<15s}{2:<15s}{3:<15s}".format(
-    "ASCII Code", "Character", "Frequency", "Code"))  
-    
-for i in range(10):
-    print("{0:<15d}{1:<15s}{2:<15d}{3:<15s}".format(i, chr(i), 123, 'abc'))
- 
-
-MAXIMUM_CAPACITY = 2 ** 30 
-
-
-'''
-text = open('result.txt').read().strip()
-print("驗證碼為 " + text)
-'''
-# ------------------------------------------------------------  # 60個
-
         def print_three_column(lst):
             lst.sort(key=str.lower)
             # guarantee zip() doesn't drop anything
@@ -5555,31 +5044,6 @@ text() 在Axes物件的任意位置增加文字
 
 分析網頁原始碼:按滑鼠右鍵，點選檢視網頁原始碼按鈕
 
-import requests
-#帳號密碼登入
-r = requests.get('https://irs.zuvio.com.tw/irs/login', auth=('jykuo@ntut.edu.tw', '????'))
-print(r.status_code)
-print(r.text)
-
-import requests
-#帳號密碼登入
-r = requests.get('http://bbs-mychat.com/login.php', auth=('bunshue', 'jp6rmp4'))
-print(r.status_code)
-print(r.text)
-
-
-import requests
-# 資料
-my_data = {'key1': 'value1', 'key2': 'value2'}
-# 將資料加入POST 請求中
-r = requests.post('http://httpbin.org/post', data = my_data)
-print(r.text)
-# 要上傳的檔案
-my_files = {'my_filename': open('A.py', 'rb')}
-# 將檔案加入POST 請求中
-r = requests.post('http://httpbin.org/post', files = my_files)
-print(r.status_code)
-
 # ------------------------------------------------------------  # 60個
 
 https://user.gamer.com.tw/login.php
@@ -5602,7 +5066,8 @@ while True:
     else:
         pass
 '''
-
+# ------------------------------------------------------------  # 60個
+# ------------------------------------------------------------  # 60個
 
 url = 'https://oldsiao.neocities.org/'
 
@@ -5610,19 +5075,9 @@ html_data = get_html_data1(url)
 if html_data == None:
     print('無法取得網頁資料')
     sys.exit(1)	#立刻退出程式
-
-html_data.encoding = 'UTF-8'    # 設定讀取編碼(預設 UTF-8)
-soup = BeautifulSoup(html_data.text, 'html.parser')
-
-print("使用 BeautifulSoup 分析網頁")
-print("取得網頁標題", soup.title)
-print("取得網頁標題", soup.title.text)
-                     
-                        
+                       
 
 # ------------------------------------------------------------  # 60個
-
-
 # ------------------------------------------------------------  # 60個
 
 list [] append
@@ -5807,17 +5262,6 @@ linspace
 random
 
 meshgrid
-
-# ------------------------------------------------------------  # 60個
-
-#將一個google drive檔案存成本地檔案
-
-import requests
-
-fontfile = requests.get("https://drive.google.com/uc?id=1QdaqR8Setf4HEulrIW79UEV_Lg_fuoWz&export=download")
-
-with open('taipei_sans_tc_beta.ttf', 'wb') as f:
-  f.write(fontfile.content)
 
 # ------------------------------------------------------------  # 60個
 
@@ -6181,23 +5625,6 @@ for i in range(1, 201, 2):
         for cx in range(CANVAS_WIDTH):
             print(canvas.get((cx, cy), ' '), end='')
         print()  # Print a newline.
-
-# ------------------------------------------------------------  # 60個
-
-# If this program was run (instead of imported), run the game:
-if __name__ == '__main__':
-    try:
-        main()
-    except KeyboardInterrupt:
-        sys.exit()  # When Ctrl-C is pressed, end the program.
-
-
-# If this program was run (instead of imported), run the game:
-if __name__ == '__main__':
-    try:
-        main()
-    except KeyboardInterrupt:
-        sys.exit()  # When Ctrl-C is pressed, end the program.
 
 # ------------------------------------------------------------  # 60個
 
@@ -6826,6 +6253,51 @@ import this
 import antigravity
 
 # ------------------------------------------------------------  # 60個
+用 PyInstaller 打包程式的方法
+# ------------------------------------------------------------  # 60個
+
+PyInstaller 本質上是打包工具，不是將 Python 程式完整轉換成原生機器碼的編譯器。
+
+pip install pyinstaller
+		
+py檔案
+/make_exe_file/my_clock.py
+
+在 /make_exe_file/ 下，按：
+# 單檔
+python -m PyInstaller --onefile --windowed my_clock.py
+
+--onefile	打包成單一 EXE 檔案
+--windowed	執行時不顯示黑色命令提示字元視窗
+
+python -m PyInstaller --onefile test.py
+不使用 --windowed，因為我們要看到程式輸出的文字
+
+產出檔案在
+/make_exe_file/dist/my_clock.exe
+  
+改用資料夾模式打包(也沒比較好用)
+python -m PyInstaller --onedir --clean --noconfirm --name test_folder my_clock.py
+
+--onedir：將執行檔與相依檔案分開存放。
+--clean：清除 PyInstaller 的快取後重新打包。
+--name test_folder：指定輸出名稱，避免覆蓋原來的 my_clock.exe。
+
+故意少打包一些套件, 意思是告訴 PyInstaller，在分析相依模組時排除 _hashlib
+# 資料夾
+python -m PyInstaller --onedir  --windowed --clean --noconfirm --exclude-module _hashlib --name test_small my_clock.py
+# 單檔
+python -m PyInstaller --onefile --windowed --clean --noconfirm --exclude-module _hashlib --name my_clock_small my_clock.py
+
+xref-test_folder.html	模組相依關係報告
+
+# ------------------------------------------------------------  # 60個
+# ------------------------------------------------------------  # 60個
+
+
+
+
+
 
 ----------------tkinter ST tktk----------------
 
@@ -6863,6 +6335,8 @@ pip install -r requirements.txt
 pip install -U -r requirements.txt
 
 ----------------安裝 反安裝 更新----------------
+
+pip install pyqt6
 
 更新pip程式
 python.exe -m pip install --upgrade pip
@@ -7176,4 +6650,5 @@ print("------------------------------------------------------------")  # 60個
 
 用半連線分隔主題內之分支
 print("------------------------------")  # 30個
+
 

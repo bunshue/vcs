@@ -2448,3 +2448,66 @@ print(df.head())
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
+
+url="https://graph.facebook.com/v3.2/me/posts?fields=message%2Ccreated_time&until=2016-09-01&since=2016-01-01&access_token=EAADAqsBw2wsBAL9vAlc8YZBZBpIClS2c0xBs0CdCOK1wZBW8lZCISy2CY2qUyG6waEYTNQhSZB45zb5ky8B9mk4SdZC8qZBUUdHmJnpB1q7owbmOt0mIC0SGhAHBFEZBZAMqRvvTFfJcWSvkKjXiP3l9qZCrlPyadqO6JUYDpsTmEtPR59CtR9upr0HdHesJIEMLlCNg0xP5c04AZDZD"
+data = json.loads(requests.get(url).text) # 讀取資料並轉成 json 
+
+for d in data['data']: # 讀取 Key 名稱為 data 的定典資料 
+    if 'message' in d: # 確認 message 存在
+        print("message:{}".format(d['message']))
+        print("created_time:{}".format(d['created_time']))
+        print("id:{}".format(d['id']))
+        print()
+        
+
+print("{0:<15s}{1:<15s}{2:<15s}{3:<15s}".format(
+    "ASCII Code", "Character", "Frequency", "Code"))  
+    
+for i in range(10):
+    print("{0:<15d}{1:<15s}{2:<15d}{3:<15s}".format(i, chr(i), 123, 'abc'))
+ 
+
+MAXIMUM_CAPACITY = 2 ** 30 
+
+
+'''
+text = open('result.txt').read().strip()
+print("驗證碼為 " + text)
+'''
+# ------------------------------------------------------------  # 60個
+# ------------------------------------------------------------  # 60個
+
+#將一個google drive檔案存成本地檔案
+
+fontfile = requests.get("https://drive.google.com/uc?id=1QdaqR8Setf4HEulrIW79UEV_Lg_fuoWz&export=download")
+
+with open('taipei_sans_tc_beta.ttf', 'wb') as f:
+  f.write(fontfile.content)
+
+# ------------------------------------------------------------  # 60個
+
+#帳號密碼登入
+r = requests.get('https://irs.zuvio.com.tw/irs/login', auth=('jykuo@ntut.edu.tw', '????'))
+print(r.status_code)
+print(r.text)
+
+#帳號密碼登入
+r = requests.get('http://bbs-mychat.com/login.php', auth=('bunshue', 'jp6rmp4'))
+print(r.status_code)
+print(r.text)
+
+# 資料
+my_data = {'key1': 'value1', 'key2': 'value2'}
+# 將資料加入POST 請求中
+r = requests.post('http://httpbin.org/post', data = my_data)
+print(r.text)
+# 要上傳的檔案
+my_files = {'my_filename': open('A.py', 'rb')}
+# 將檔案加入POST 請求中
+r = requests.post('http://httpbin.org/post', files = my_files)
+print(r.status_code)
+
+
+
+
+

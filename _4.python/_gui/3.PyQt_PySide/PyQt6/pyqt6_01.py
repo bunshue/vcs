@@ -1,5 +1,5 @@
 import sys
-from PyQt5 import QtWidgets
+from PyQt6 import QtWidgets
 
 app = QtWidgets.QApplication(sys.argv)
 screen = QtWidgets.QApplication.desktop()

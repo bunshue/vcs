@@ -1,5 +1,3 @@
-# Copyright © https://steam.oxxostudio.tw
-
 from PyQt6 import QtWidgets
 import sys
 
@@ -15,8 +13,7 @@ class MyWidget(QtWidgets.QWidget):
         self.label = QtWidgets.QLabel(self) # 在 Form 裡加入標籤
         self.label.setText('hello world')   # 設定標籤文字
 
-if __name__ == '__main__':
-    app = QtWidgets.QApplication(sys.argv)
-    Form = MyWidget()                       # 建立視窗元件
-    Form.show()                             # 顯示視窗
-    sys.exit(app.exec())
+app = QtWidgets.QApplication(sys.argv)
+Form = MyWidget()                       # 建立視窗元件
+Form.show()                             # 顯示視窗
+sys.exit(app.exec())

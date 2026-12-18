@@ -45,7 +45,7 @@ def get_weather_data():
         # print(location, start_time_d, weather_stat, rain_pos, min_tem, comfort, max_tem)
         return location, start_time_d, weather_stat, rain_pos, min_tem, comfort, max_tem
     else:
-        print("error:cannot get data")
+        print("找不到資料")
         return None
 
 

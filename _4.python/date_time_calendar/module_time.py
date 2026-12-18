@@ -665,11 +665,25 @@ for _ in range(10):
 
 
 print("------------------------------------------------------------")  # 60個
+
+
+
+print("------------------------------------------------------------")  # 60個
+
+
+print("------------------------------------------------------------")  # 60個
 print("作業完成")
 print("------------------------------------------------------------")  # 60個
 sys.exit()
 
+# 6060
 print("------------------------------------------------------------")  # 60個
+# 3030
+print("------------------------------")  # 30個
+# 1515
+print("---------------")  # 15個
+
+
 
 
 """
@@ -685,45 +699,7 @@ print("------------------------------------------------------------")  # 60個
 """
 
 
-# 获取当前日期
-# datetime模块date类的today()方法获取当前日期
-import datetime
-
-print(datetime.date.min)
-print(datetime.date.max)
-print(datetime.date.today())
-print(datetime.date.today().year)
-print(datetime.date.today().month)
-print(datetime.date.today().day)
-
-# datetime模块datetime类的today()方法获取当前日期和时间
-import datetime
-
-print(datetime.datetime.now())
-print(datetime.datetime.min)
-print(datetime.datetime.max)
-print(datetime.datetime.today())
-print(datetime.datetime.today().year)
-print(datetime.datetime.today().month)
-print(datetime.datetime.today().day)
-print(datetime.datetime.today().hour)
-print(datetime.datetime.today().hour)
-
-# UTC时间
-import datetime
-
-# 创建一个时间戳（以秒为单位）
-timestamp = 22
-# 带UTC时区时间
-dt_with_timezone = datetime.datetime.fromtimestamp(timestamp, tz=datetime.timezone.utc)
-print("带UTC时区时间:", dt_with_timezone)
-# 不带UTC时区时间
-dt_without_timezone = datetime.datetime.fromtimestamp(timestamp)
-print("不带UTC时区时间", dt_without_timezone)
-
 # 时间戳
-import time
-
 print(time.time())
 print(time.localtime())  # 获取到当前时间的元组
 print(time.mktime(time.localtime()))
@@ -731,15 +707,11 @@ print(time.mktime(time.localtime()))
 
 # 字符串和时间转换
 # 利用time模块的strftime()函数可以将时间戳转换成系统时间。
-import time
+
+print("------------------------------------------------------------")  # 60個
 
 time_str = time.strftime(("%Y-%m-%d %H:%M:%S"), time.localtime())
 print(time_str)
-
-# 可以用strptime函数将日期字符串转换为datetime数据类型，
-import datetime
-
-print(datetime.datetime.strptime("2022-01-15", "%Y-%m-%d"))
 
 # 可以用Pandas的to_datetime()函数将日期字符串转换为datetime数据类型。
 # to_datetime()函数转化后的时间是精准到时分秒精度的
@@ -747,19 +719,172 @@ import pandas as pd
 
 print(pd.to_datetime("2022/01/15"))
 
-# 时间差
-# 3. 时间运算--时间差
-# 利用datetime将时间类型数据进行转换，然后利用减法运算计算时间的不同之处
-# 默认输出结果转换为用（“天”，“秒”）表达
-import datetime
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
 
-delta = datetime.datetime(2022, 1, 16) - datetime.datetime(2021, 1, 1, 9, 15)
-print(delta)
-print(delta.days)
-print(delta.seconds)
+week = ["一", "二", "三", "四", "五", "六", "日"]
+dst = ["無日光節約時間", "有日光節約時間"]
+time1 = time.localtime()
+mesg = "現在時刻：民國 " + str(int(time1.tm_year) - 1911) + " 年 "
+mesg += str(time1.tm_mon) + " 月 " + str(time1.tm_mday) + " 日 "
+mesg += str(time1.tm_hour) + " 點 " + str(time1.tm_min) + " 分 "
+mesg += str(time1.tm_sec) + " 秒 星期" + week[time1.tm_wday] + "\n"
+mesg += "今天是今年的第 " + str(time1.tm_yday) + " 天，此地" + dst[time1.tm_isdst]
+print(mesg)
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
+
+timestart = time.perf_counter()
+for i in range(0, 1000):
+    for j in range(0, 1000):
+        n = i * j
+timeend = time.perf_counter()
+print("執行一百萬次 整數 運算的時間：" + str(timeend - timestart) + " 秒")
+
+print("------------------------------------------------------------")  # 60個
+
+timestart = time.perf_counter()
+for i in range(0, 1000):
+    for j in range(0, 1000):
+        n = float(i) * float(j)
+timeend = time.perf_counter()
+print("執行一百萬次 浮點數 運算的時間：" + str(timeend - timestart) + " 秒")
+
+print("------------------------------------------------------------")  # 60個
+
+time1 = time.localtime()
+mesg = "今天是今年的第 " + str(time1.tm_yday) + " 天，屬於"
+if time1.tm_yday < 184:
+    mesg += "上半年。"
+else:
+    mesg += "下半年。"
+print(mesg)
+
+print("------------------------------------------------------------")  # 60個
+
+time1 = time.localtime()
+mesg = "現在時刻："
+if time1.tm_hour < 12:
+    mesg += "上午 "
+    hour = time1.tm_hour
+else:
+    mesg += "下午 "
+    hour = time1.tm_hour - 12
+mesg += str(hour) + " 點 " + str(time1.tm_min) + " 分 "
+mesg += str(time1.tm_sec) + " 秒"
+print(mesg)
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+print(time.time(), " 秒")
+print(time.time_ns(), " 微秒")
+
+"""
+time.ctime 本地時間
+time.localtime() 轉換為struct_time格式的本地時間
+time.gmtime() 回傳UTC時間
+
+time.mktime(t) 將struct_time格式的時間轉換回秒數
+time.asctime() 將struct_time格式的時間轉換為文字顯示
+time.strftime() 將時間轉換為特定格式字串
+time.strptime() 將特定格式的字串轉換為struct_time格式的時間
+"""
+
+print("------------------------------------------------------------")  # 60個
+
+
+print(time.time())  # 输出：1638348236.3917518
+print(time.sleep(2))  # 括号里是2，程序睡两秒再执行，打印会显示None
+print(time.time_ns())  # 输出：1638348716267450500
+print(
+    time.gmtime()
+)  # 输出：time.struct_time(tm_year=1974, tm_mon=12, tm_mday=15, tm_hour=1, tm_min=6, tm_sec=0, tm_wday=6, tm_yday=349, tm_isdst=0)
+print(
+    time.gmtime(10000000)
+)  #  输出： time.struct_time(tm_year=1970, tm_mon=4, tm_mday=26, tm_hour=17, tm_min=46, tm_sec=40, tm_wday=6, tm_yday=116, tm_isdst=0)
+print(time.ctime(123123))  # 输出：Fri Jan  2 18:12:03 1970
+print(time.ctime())  # 输出：Wed Dec  1 18:53:33 2021
+print(time.strptime("2021-12-1", "%Y-%m-%d"))  # 将其转化为机构化时间，前后必须对应
+a = time.strptime("2021-12-1", "%Y-%m-%d")
+print(a.tm_year)  # 可以通过这种方式去取
+# 输出：2025
+
+print(time.localtime())  # 返回结构化时间，里面加参数，就从计算机元年开始算
+a = time.localtime()
+print(a.tm_year)  # 可以通过这种方式去取
+# 输出：2021
+print(time.mktime(time.localtime()))  # 输出： 1638358856.0
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+week = [" 一", " 二", " 三", " 四", " 五", " 六", " 日"]
+dst = [" 無日光節約時間", " 有日光節約時間"]
+time1 = time.localtime()
+mesg = "現在時刻：中華民國 " + str(int(time1.tm_year) - 1911) + " 年 "
+mesg += str(time1.tm_mon) + " 月 " + str(time1.tm_mday) + " 日 "
+mesg += str(time1.tm_hour) + " 點 " + str(time1.tm_min) + " 分 "
+mesg += str(time1.tm_sec) + " 秒 星期" + week[time1.tm_wday] + "\n"
+mesg += "今天是今年的第 " + str(time1.tm_yday) + " 天，此地" + dst[time1.tm_isdst]
+print(mesg)
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+# 量測經歷時間
+
+start = time.time()  # 開始執行時間
+print("開始時間：{}".format(start))
+for i in range(100):
+    time.sleep(0.001)
+end = time.time()  # 結束執行時間
+print("結束時間：{}".format(end))
+print("使用時間：%7.3f 秒" % (end - start))
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+# Get the current time from the computer's clock:
+currentTime = time.localtime()
+# % 12 so we use a 12-hour clock, not 24:
+hours = str(currentTime.tm_hour % 12)
+if hours == "0":
+    hours = "12"  # 12-hour clocks show 12:00, not 00:00.
+minutes = str(currentTime.tm_min)
+seconds = str(currentTime.tm_sec)
+
+print(hours, minutes, seconds)
+
+print("------------------------------------------------------------")  # 60個
+
+currentTime = time.time()  # Get current time
+
+# Obtain the total seconds since midnight, Jan 1, 1970
+totalSeconds = int(currentTime)
+
+print(totalSeconds)
+
+print("------------------------------------------------------------")  # 60個
+
+print(time.localtime())
+# print(time.sleep()) 寫法錯誤，讓程式停止指定秒數，在各種領域都會用到。像在爬蟲中就會為了避免太頻繁對伺服器發送要求而讓每一次的發送請求都加入time.sleep()，避免被伺服器偵測。單位是秒。
+print(time.time())
+
+a = time.localtime()
+print("今天是", a.tm_mon, "/", a.tm_mday)
+
+# time.gmtime() 回傳世界utc時間 並非本地時間
+# time.asctime() time.locaaltime()取出的時間轉成字串(list)的形式
+print(time.asctime())
+
+# time.strftime() 根據需求指定形式顯示
+print(time.strftime("%Y / %m / %d %H:%M:%S", a))
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
 
 
 print("------------------------------------------------------------")  # 60個
