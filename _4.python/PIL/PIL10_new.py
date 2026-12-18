@@ -578,6 +578,41 @@ img.save("tmp_removewatermark.png")
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
+from PIL import ImageGrab
+
+image = ImageGrab.grab().convert("L")  # 全螢幕截圖並轉成灰階
+image.save('tmp_fullscreen.png')
+
+data = image.load()
+if data[260, 300] > 150:
+    print('亮')
+else:
+    print('暗')
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+from PIL import Image
+from PIL import ImageFilter
+
+filename = 'D:/_git/vcs/_4.python/_data/picture1.jpg'
+
+img = Image.open(filename)       #開啟檔案
+img.show()                           #顯示檔案
+
+blur_img = img.filter(ImageFilter.GaussianBlur)  #過濾波器
+blur_img.save("tmp_aaaaa.jpg")      #存檔
+blur_img.show()                     #顯示檔案
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+
 
 print("------------------------------------------------------------")  # 60個
 print("作業完成")
@@ -710,3 +745,4 @@ print(img.mode)
 
 # 01   Img_8 = img.convert("P")
 # 02   Img_8.save('xxx.png')
+

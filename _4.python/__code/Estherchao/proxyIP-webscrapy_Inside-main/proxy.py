@@ -43,5 +43,3 @@ end = time.time()
 print('total time : {}'.format(end-start))
 
 
-
-

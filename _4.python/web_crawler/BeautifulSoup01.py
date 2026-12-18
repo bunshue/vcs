@@ -6565,5 +6565,89 @@ soup = BeautifulSoup(html_data.text, 'html.parser')
 
 print("取得網頁標題", soup.title)
 print("取得網頁標題", soup.title.text)
+
+# ------------------------------------------------------------  # 60個
+# ------------------------------------------------------------  # 60個
+
+
+
+
+img = soup.find("img")
+
+# 取出Logo圖片的正規運算式
+match = re.search(r"(/[^/#?]+)+\.(?:jpg|gif|png)", str(img))
+print(match.group())
+
+url = url + str(match.group())
+print(url)
+
+html_data = requests.get(url, stream=True)
+
+print("網頁程式碼：%s" % (html_data.text))
+
+if html_data.status_code == 200:
+    path = "tmp_logoaaaaaa.png"
+    with open(path, "wb") as fp:
+        for chunk in html_data:
+            fp.write(chunk)
+    print("圖檔logo.png已經下載")
+else:
+    print("錯誤! HTTP請求失敗...")
+
+url = "http://www.google.com.tw"
+
+html_data = requests.get(url)
+html_data.encoding = "utf8"
+
+print("網頁程式碼：%s" % (html_data.text))
+
+soup = BeautifulSoup(html_data.text, "lxml")
+
+img = soup.find("img")
+
+img_url = img["src"]  # = img.get("src")
+# print("全部 :", img)
+print("網址 :", img_url)
+
+html_data = requests.get(url + img_url, stream=True)
+
+print("網頁程式碼：%s" % (html_data.text))
+
+if html_data.status_code == 200:
+    path = "tmp_logo2222.png"
+    with open(path, "wb") as fp:
+        for chunk in html_data:
+            fp.write(chunk)
+    print("圖檔logo.png已經下載")
+else:
+    print("錯誤! HTTP請求失敗...")
+
+
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+
+print("抓取網頁 分析 12")
+
+url = "https://mis.twse.com.tw/stock/index?lang=zhHant"
+
+html_data = requests.get(url)
+html_data.encoding = "utf8"
+
+print("網頁程式碼：%s" % (html_data.text))
+
+soup = BeautifulSoup(html_data.text, "lxml")
+print(soup.prettify())  # 把排版後的 html 印出來
+
+
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
                      
+
+
+
+
 

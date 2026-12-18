@@ -31,7 +31,7 @@ print("臺灣證交所本國上市證券")
 # https://isin.twse.com.tw/isin/C_public.jsp?strMode=2
 
 # 讀取本地檔案
-html_filename = "data/C_public.htm"
+html_filename = "data/C_public.jsp.htm"
 
 df = pd.read_html(html_filename, header=0, encoding="big5")
 # 無法整個html資料, 資料很多, 但是df只能讀到 291 X 7 ??
@@ -43,31 +43,30 @@ url = "https://isin.twse.com.tw/isin/C_public.jsp?strMode=2"
 df = pd.read_html(url, header=0,)
 """
 
-print("type :", type(df))
-print("len  :", len(df))
-
-print(df)
+print("type :", type(df[0]))
+print("len  :", len(df[0]))
+print("df :", df[0])
 
 print("------------------------------")  # 30個
 
 # 選取資料內 "產業別" >0 的資料
 newdf = df[0][df[0]["產業別"] > "0"]  # 產業別資料大於0
 
-print("newdf :", newdf)
+print("newdf1 :", newdf)
 
-# 刪除不需要的欄位
+print("刪除不需要的欄位")
 # del newdf["國際證券辨識號碼(ISIN Code)"], newdf["CFICode"], newdf["備註"]
 del newdf["CFICode"], newdf["備註"]  # 刪除兩個不需要欄位
 
-print("newdf :", newdf)
+print("newdf2 :", newdf)
 
 df2 = newdf["有價證券代號及名稱"].str.split(" ", expand=True)  # 分成兩個欄位回存
-print("df2 :", df2)
+print("df2a :", df2)
 
 df2 = df2.reset_index(drop=True)  # 重設索引值
 newdf = newdf.reset_index(drop=True)  # 重設索引值
 
-print("df2 :", df2)
+print("df2b :", df2)
 
 for i in df2.index:
     if " " in df2.iat[i, 0]:  # 將有價證券代號及名稱
@@ -81,11 +80,10 @@ del newdf["有價證券代號及名稱"]  # 將"有價證券代號及名稱"欄�
 filename = "tmp_stock_222.xlsx"
 newdf.to_excel(filename, sheet_name="Sheet1", index=False)  # df 轉 excel
 
-print("已存檔到 :", filename)
+print("已存檔 :", filename)
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
-
 """
 臺灣證券交易所 取得股票資料
 1. 先到首頁 F12→Network→Fetch/XHR→找到API網址→直接抓API
@@ -106,103 +104,37 @@ params = {
 print("------------------------------")  # 30個
 
 html_data = requests.get(url, params=params)
-print("網頁程式碼：%s" % (html_data.text))
+# print("網頁程式碼：%s" % (html_data.text))
 
 print("------------------------------")  # 30個
 
 html_data = requests.get(url, params=params).json()  # html_data轉成json格式
-print(type(html_data))
+print(type(html_data)) # 字典
 
 print("全部")
 print(html_data)
 
-print("---------------")  # 15個
-
-print("msgArray")
-print(html_data["msgArray"])
 cc = html_data["msgArray"]
-print(type(cc))
+print(type(cc)) # list
 print(len(cc))
+print("全部 :", cc)
+
 cc = html_data["msgArray"][0]
-print(type(cc))
+print(type(cc)) # dict
 print(len(cc))
-print(html_data["msgArray"][0]["n"])
-print(html_data["msgArray"][0]["nf"])
-print(html_data["msgArray"][0]["trade"])
+print("全部 :", cc)
+
+print("n :", cc["n"])
+print("nf :", cc["nf"])
+print("trade :", cc["trade"])
 
 print("---------------")  # 15個
 
 print("queryTime")
-print(html_data["queryTime"])
-print(html_data["queryTime"]["sysDate"])
-print(html_data["queryTime"]["sysTime"])
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-print("抓取網頁 分析 12")
-
-url = "https://mis.twse.com.tw/stock/index?lang=zhHant"
-
-html_data = requests.get(url)
-html_data.encoding = "utf8"
-
-print("網頁程式碼：%s" % (html_data.text))
-
-soup = BeautifulSoup(html_data.text, "lxml")
-print(soup.prettify())  # 把排版後的 html 印出來
-
-img = soup.find("img")
-"""
-# 取出Logo圖片的正規運算式
-match = re.search(r"(/[^/#?]+)+\.(?:jpg|gif|png)", str(img))
-print(match.group())
-
-url = url + str(match.group())
-print(url)
-
-html_data = requests.get(url, stream=True)
-
-print("網頁程式碼：%s" % (html_data.text))
-
-if html_data.status_code == 200:
-    path = "tmp_logoaaaaaa.png"
-    with open(path, "wb") as fp:
-        for chunk in html_data:
-            fp.write(chunk)
-    print("圖檔logo.png已經下載")
-else:
-    print("錯誤! HTTP請求失敗...")
-"""
-
-
-url = "http://www.google.com.tw"
-
-html_data = requests.get(url)
-html_data.encoding = "utf8"
-
-print("網頁程式碼：%s" % (html_data.text))
-
-soup = BeautifulSoup(html_data.text, "lxml")
-
-img = soup.find("img")
-
-img_url = img["src"]  # = img.get("src")
-# print("全部 :", img)
-print("網址 :", img_url)
-
-html_data = requests.get(url + img_url, stream=True)
-
-print("網頁程式碼：%s" % (html_data.text))
-
-if html_data.status_code == 200:
-    path = "tmp_logo2222.png"
-    with open(path, "wb") as fp:
-        for chunk in html_data:
-            fp.write(chunk)
-    print("圖檔logo.png已經下載")
-else:
-    print("錯誤! HTTP請求失敗...")
+cc = html_data["queryTime"]
+print("全部 :", cc)
+print("Date :", cc["sysDate"])
+print("Time :", cc["sysTime"])
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -230,8 +162,9 @@ def get_monthly_report(s_type, year, month, delay=5):
     headers = {"User-Agent": user_agent}
     print(url)
     r = requests.get(url, headers=headers)
-    r.encoding = "big5"
-    dfs = pd.read_html(StringIO(r.text), encoding="big5")
+    r.encoding = "utf8"
+    print(r.text)
+    dfs = pd.read_html(StringIO(r.text), encoding="utf8")
     items = []
     for item in dfs:
         if item.shape[1] <= 11 and item.shape[1] >= 10:
@@ -246,9 +179,11 @@ def get_monthly_report(s_type, year, month, delay=5):
 
     return df
 
+""" NG 抓不到資料
 df = get_monthly_report(0, 109, 1)
 print(df.shape)
 print(df.head())
+"""
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -401,7 +336,7 @@ socket.setdefaulttimeout(10)
 data =[]
 ua = UserAgent()
 
-pf = pd.read_csv('../../py-proxy/proxyIP.csv')
+pf = pd.read_csv('data/proxyIP.csv')
 proxyIps = pf['proxyIP']
 count = 0
 for proxyIp in range(2):
@@ -412,11 +347,10 @@ for proxyIp in range(2):
         # proxy ip 替換
 
         for m in range(1,13):
-            
             url =  "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=2022{:02d}01&stockNo=0056&response=json&_=1689749700657".format(m)
             #格式化字符函數 str.format()，透過 {} 和 format 來代替 %運算符號
             #  The format specification can be written after : in {}.
-            # print(url)
+            print(url)
                     
             headers = {
             "Content-Type" : "application/json/json;charset=UTF-8",
@@ -426,7 +360,7 @@ for proxyIp in range(2):
             "User-Agent": ua.random
             }
             response = requests.get(url,headers=headers,proxies={'https':proxyIp ,'https': proxyIp})
-            print(response``.request.headers)
+            print(response.request.headers)
 
             js_data = json.loads(response.text)
             # print(js_data)
@@ -447,9 +381,8 @@ for proxyIp in range(2):
                 change= stock[i][7]
                 NT= stock[i][8] #成交筆數 (Number of Transactions)
                 data.append([date,trading_volume,transaction,opening_price,highest_price,lowest_price,closing_price,change,NT])
-
-        
             # print(type(stock))
+
         # print(type(data),type(fields0))
         # print(data)
         # # 將資料轉成dataframe export to csv
@@ -462,7 +395,6 @@ for proxyIp in range(2):
 
     except:
         print("ERROR")
-
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -531,6 +463,7 @@ def bulk_insert(fname, bulk_data):
 
 
 def get_date_range_from_db(fname):
+    print('get_date_range_from_db')
     conn = sqlite3.connect(fname)
     c = conn.cursor()
     c.execute('select * from daily_price order by 日期 ASC LIMIT 1;')
@@ -579,4 +512,5 @@ print("------------------------------------------------------------")  # 60個
 print("------------------------------")  # 30個
 # 1515
 print("---------------")  # 15個
+
 

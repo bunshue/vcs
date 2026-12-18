@@ -1,4 +1,5 @@
 # 透過隨機換IP去爬inside網站的每篇文章的標題
+
 import requests
 from bs4 import BeautifulSoup
 import pandas as pd

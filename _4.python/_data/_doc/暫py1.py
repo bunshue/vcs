@@ -341,18 +341,6 @@ for i in range(5):
 
 # ------------------------------------------------------------  # 60個
 
-from PIL import ImageGrab
-image = ImageGrab.grab().convert("L")  # 全螢幕截圖並轉成灰階
-image.save('cccccccc.png')
-
-data = image.load()
-if data[260, 300] > 150:
-    print('亮')
-else:
-    print('暗')
-
-# ------------------------------------------------------------  # 60個
-
 import platform
 print(platform.architecture())
 
@@ -1141,28 +1129,8 @@ Google Custom Search API
 url = "<a href="https://www.google.com" ...>"
 這看起來是從網頁複製過來的 HTML，不是 Python 字串。實際程式應該要寫：
 
-
-
 url = "https://www.google.com"
 否則 driver.get(url) 會失敗。
-
-
-# ------------------------------------------------------------  # 60個
-
-
-
-
-改用 Google 官方搜尋 API
-
-加入頻率限制與錯誤重試
-
-如何偵測驗證頁面並安全停止
-
-
-傳送訊息給 Copilot
-
-
-Copilot 是 AI，可能會出錯。
 
 # ------------------------------------------------------------  # 60個
 
@@ -2355,17 +2323,6 @@ https://www.kancloud.cn/thinkphp/python-guide/39428
 http://www.codedata.com.tw/python/python-tutorial-the-1st-class-4-unicode-support-basic-input-output/
 http://www.runoob.com/python/python-chinese-encoding.html
 	
-# ------------------------------------------------------------  # 60個
-
-from PIL import Image, ImageFilter
-
-img = Image.open("ABP238.jpg")       #開啟檔案
-img.show()                           #顯示檔案
-
-blur_img = img.filter(ImageFilter.GaussianBlur)  #過濾波器
-blur_img.save("ABP238222.jpg")      #存檔
-blur_img.show()                     #顯示檔案
-
 # ------------------------------------------------------------  # 60個
 
 Python 傳送 email 的三種方式
