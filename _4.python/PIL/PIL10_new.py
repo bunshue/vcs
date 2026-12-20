@@ -7,7 +7,6 @@ PIL 新進
 
 pip install Pillow
 
-
 PIL中所涉及的基本概念有如下幾個：
 通道（bands）
 模式（mode）
@@ -384,6 +383,7 @@ plt.show()
 ImageEnhance.Brightness(image)⇒ Brightnessenhancer instance
 創建一個調整圖像亮度的增強對象。增強因子為0.0將產生黑色圖像；為1.0將保持原始圖像。
 """
+
 # ImageEnhance.Brightness類的實例：
 
 from PIL import ImageEnhance
@@ -459,6 +459,7 @@ plt.show()
 ImageEnhance.Sharpness(image) ⇒ Sharpness enhancer instance
 創建一個調整圖像銳度的增強對象。增強因子為0.0將產生模糊圖像；為1.0將保持原始圖像，為2.0將產生銳化過的圖像。
 """
+
 # ImageEnhance.Sharpness類的實例：
 
 from PIL import ImageEnhance

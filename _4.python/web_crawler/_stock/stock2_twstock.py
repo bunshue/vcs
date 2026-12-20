@@ -2525,15 +2525,33 @@ with open(csvfile, "w+", newline="", encoding="utf8") as fp:
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
-import pandas_datareader as pdr
+# 股票資料彙整_YahooFinance
+# 股票資料彙整_Yahoo股市
+
+import yfinance as yf
+
+start = datetime.datetime(2024, 1, 1)
+end = datetime.datetime(2024, 12, 31)
 
 start = datetime.datetime.now() - datetime.timedelta(days=60)
 end = datetime.date.today()
-""" NG
-df = pdr.DataReader("2330.TW", "yahoo", start, end)
+
+# 直接使用 yfinance 下載資料，不需要 pandas_datareader
+df = yf.download("2330.TW", start=start, end=end)
+print(df.head())
+
+# ❌ 原本報錯的寫法
+# import pandas_datareader as pdr
+# df = pdr.DataReader("2330.TW", "yahoo", start, end)
+
+# ✅ 修正後的寫法
+# 加上 multi_level_index=False 可讓欄位格式（Open, High, Low, Close, Volume）與舊版 pdr 完全一致
+# df = yf.download("2330.TW", start=start, end=end, multi_level_index=False)
+
+df = yf.download("2330.TW", start=start, end=end, multi_level_index=False)
 print(df.shape)
 print("檢視前幾行\n", df.head())
-"""
+
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
@@ -2973,53 +2991,6 @@ print("------------------------------")  # 30個
 # 1515
 print("---------------")  # 15個
 
-"""
-股票資料彙整_YahooFinance
-股票資料彙整_Yahoo股市
-
-#使用 pandas_datareader.data.DataReader 抓取 2356.TW, 1566.TWO 最近一個月的股價資料
-
-#股票資料彙整_YahooFinance
-
-import timeit
-from pandas_datareader import data, wb
-
-
-def getWebData(name, 
-               start = datetime.date(1970, 1, 1), 
-               end = datetime.date.today(), 
-               data_source = "yahoo", 
-               retry_count=3, 
-               pause=0.001):
-    
-    df = data.DataReader(name = name, 
-                         data_source = data_source,
-                         start = start,
-                         end = end,
-                         retry_count = retry_count,
-                         pause = pause
-                        ) 
-
-    df = df.to_frame()
-    df.index.names = ["Date", "Name"] 
-    
-    return df
-
-def fetchAndStoreStockData(stocks):
-    
-#     start = datetime.datetime(1965, 1, 1)
-#     end = datetime.datetime(2013, 1, 1)    
-    df = getWebData(stocks)     
-
-    # Write to files __________________________    
-    df.to_excel("Yahoo Finance{0}.xlsx".format(""))
-
-fetchAndStoreStockData(stocks = ["2356.TW", "1566.TWO"])
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-"""
 # 練習 - 股票資料彙整_Yahoo股市 - 問題
 
 page = 1
@@ -3465,3 +3436,6 @@ print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
 
+
+# df轉 excel
+df.to_excel("Yahoo Finance{0}.xlsx".format(""))

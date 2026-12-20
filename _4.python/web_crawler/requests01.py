@@ -2469,11 +2469,9 @@ for i in range(10):
 
 MAXIMUM_CAPACITY = 2 ** 30 
 
+# text = open('result.txt').read().strip()
+# print("驗證碼為 " + text)
 
-'''
-text = open('result.txt').read().strip()
-print("驗證碼為 " + text)
-'''
 # ------------------------------------------------------------  # 60個
 # ------------------------------------------------------------  # 60個
 
@@ -2506,6 +2504,195 @@ my_files = {'my_filename': open('A.py', 'rb')}
 # 將檔案加入POST 請求中
 r = requests.post('http://httpbin.org/post', files = my_files)
 print(r.status_code)
+
+# ------------------------------------------------------------  # 60個
+
+"""
+pandas_datareader 已經徹底停用並移除了內建的 yahoo 資料來源，
+所以只要呼叫 pdr.DataReader(..., "yahoo", ...)
+就會直接觸發 NotImplementedError。
+"""
+
+import yfinance as yf
+
+from pandas_datareader import data  # 抓股票資料
+from bokeh.plotting import figure, show, output_file  # 畫圖
+from bokeh.embed import components  # 獲取 bokeh plot 的 HTML components
+from bokeh.resources import CDN  # 獲取 BokehJS code、CSS resources
+
+start = datetime.datetime(2018, 8, 1)
+end = datetime.datetime(2019, 8, 7)
+
+# 廢棄使用
+# df = data.DataReader(name='0050.TW', data_source='yahoo', start=start, end=end)
+
+
+df = yf.download("0050.TW", start=start, end=end, multi_level_index=False)
+print(df.shape)
+print("檢視前幾行\n", df.head())
+
+
+def incr_decr(c, o):
+    if c > o:
+        value = 'Increase'
+    elif c < o:
+        value = 'Decrease'
+    else:
+        value = 'Equal'
+    return value
+
+
+df['Status'] = [incr_decr(c, o) for c, o in zip(df.Close, df.Open)]
+
+# 將 y 和 height 也分別新增一欄
+df['Middle'] = (df.Close+df.Open)/2
+df['Height'] = abs(df.Close-df.Open)
+
+# 新增季線、5日線
+df['mean_60'] = df['Close'].rolling(60).mean()
+df['mean_5'] = df['Close'].rolling(5).mean()
+
+
+p = figure(x_axis_type='datetime', width=1000,
+           height=300, sizing_mode='scale_width')
+p.title.text = 'CandleStick Chart'
+p.grid.grid_line_alpha = 0.3
+
+# 繪製長方體時 width 以毫秒 (ms) 為單位
+hours_12 = 12 * 60 * 60 * 1000
+
+# 畫上下影線: segment(X start, Y start, X end, Y end)
+p.segment(df.index, df.High, df.index, df.Low, color='black')
+
+# 畫橫線: 收盤開盤同價位
+p.dash(df.index[df.Status == 'Equal'], df.Middle[df.Status == 'Equal'],
+       size=12, line_color='black')
+
+# 畫 K 線: Taiwan style
+p.rect(df.index[df.Status == 'Increase'], df.Middle[df.Status == 'Increase'],
+       hours_12, df.Height[df.Status == 'Increase'],
+       line_color='black', fill_color='red')
+
+p.rect(df.index[df.Status == 'Decrease'], df.Middle[df.Status == 'Decrease'],
+       hours_12, df.Height[df.Status == 'Decrease'],
+       line_color='black', fill_color='green')
+
+# p.line(df.index, df.mean_60, color='green', legend='季線')
+# p.line(df.index, df.mean_5, color='brown', legend='周線')
+p.line(df.index, df.mean_60, color='green')
+p.line(df.index, df.mean_5, color='brown')
+
+show(p)
+
+sys.exit()
+
+6060
+
+import pandas_datareader.data as web
+from datetime import datetime
+from flask import Flask, render_template
+
+app = Flask(__name__)
+
+@app.route('/')
+def index():
+    df=web.DataReader("^DJI", 'yahoo', datetime(2016,1,1))
+    df.sort_index(ascending=False)
+    df[['Open','High','Low','Close','Volume']].to_csv("static/data.csv", date_format="%d-%b-%y")
+    return render_template('index.html', symbol="Dow Jones Index")
+
+@app.route('/<symbol>')
+def draw(symbol):
+    df=web.DataReader(symbol, 'yahoo', datetime(2016,1,1))
+    df.sort_index(ascending=False)
+    df[['Open','High','Low','Close','Volume']].to_csv("static/data.csv", date_format="%d-%b-%y")
+    return render_template('index.html', symbol=symbol)
+
+
+
+# ------------------------------------------------------------  # 60個
+
+import pandas_datareader.data as web
+from datetime import datetime
+from flask import Flask
+
+app = Flask(__name__)
+
+@app.route('/')
+def index():
+    df=web.DataReader("^DJI", 'yahoo', datetime(2016,1,1))
+    return df.to_html()
+
+@app.route('/<symbol>')
+def prices(symbol):
+    df=web.DataReader(symbol, 'yahoo', datetime(2016,1,1))
+    return df.to_html()
+
+
+
+# ------------------------------------------------------------  # 60個
+
+import pandas_datareader.data as web
+from datetime import datetime
+from bottle import route, run, template, get, static_file
+
+# Static Routes
+@get("/static/<filepath:re:.*\.csv>")
+def csv(filepath):
+    return static_file(filepath, root="static")
+
+@route('/')
+def index():
+    df=web.DataReader("^DJI", 'yahoo', datetime(2016,1,1))
+    df.sort_index(ascending=False)
+    df[['Open','High','Low','Close','Volume']].to_csv("static/data.csv", date_format="%d-%b-%y")
+    return template('index', name="Dow Jones Index")
+
+run(host='localhost', port='9999')
+
+# ------------------------------------------------------------  # 60個
+
+"""techanjs URL Configuration
+
+The `urlpatterns` list routes URLs to views. For more information please see:
+    https://docs.djangoproject.com/en/1.11/topics/http/urls/
+Examples:
+Function views
+    1. Add an import:  from my_app import views
+    2. Add a URL to urlpatterns:  url(r'^$', views.home, name='home')
+Class-based views
+    1. Add an import:  from other_app.views import Home
+    2. Add a URL to urlpatterns:  url(r'^$', Home.as_view(), name='home')
+Including another URLconf
+    1. Import the include() function: from django.conf.urls import url, include
+    2. Add a URL to urlpatterns:  url(r'^blog/', include('blog.urls'))
+"""
+from django.conf.urls import url
+from django.contrib import admin
+from django.shortcuts import render
+
+import pandas_datareader.data as web
+from datetime import datetime
+
+def index(request):
+    df=web.DataReader("^DJI", 'yahoo', datetime(2016,1,1))
+    df.sort_index(ascending=False)
+    df[['Open','High','Low','Close','Volume']].to_csv("static/data.csv", date_format="%d-%b-%y")
+    return render(request, 'index.html', {"symbol":"Dow Jones Index"})
+
+def draw(request, symbol):
+    df=web.DataReader(symbol, 'yahoo', datetime(2016,1,1))
+    df.sort_index(ascending=False)
+    df[['Open','High','Low','Close','Volume']].to_csv("static/data.csv", date_format="%d-%b-%y")
+    return render(request, 'index.html', locals())
+
+urlpatterns = [
+    url(r'^admin/', admin.site.urls),
+    url(r'^$', index),
+    url(r'^(?P<symbol>\w+)$', draw),
+]
+
+
 
 
 

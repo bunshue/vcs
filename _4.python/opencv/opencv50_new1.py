@@ -5,6 +5,310 @@ opencv 集合 新進1 及 零碎的code
 
 from opencv_common import *
 
+
+import cv2
+
+filename = "face.jpg"
+
+img = cv2.imread(filename)
+
+if img is None:
+    raise FileNotFoundError(filename)
+
+gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+
+# 載入分類器
+face_cascade = cv2.CascadeClassifier(
+    cv2.data.haarcascades +
+    "haarcascade_frontalface_default.xml"
+)
+
+if face_cascade.empty():
+    raise RuntimeError("無法載入分類器")
+
+# 取得分類分數
+faces, rejectLevels, levelWeights = \
+    face_cascade.detectMultiScale3(
+        gray,
+        scaleFactor=1.05,
+        minNeighbors=7,
+        minSize=(20, 20),
+        outputRejectLevels=True
+    )
+
+print("找到", len(faces), "張人臉")
+print("-" * 50)
+
+for i, (x, y, w, h) in enumerate(faces):
+
+    weight = float(levelWeights[i])
+    reject = int(rejectLevels[i])
+
+    print("Face", i)
+    print("位置:", x, y, w, h)
+    print("rejectLevel:", reject)
+    print("levelWeight:", weight)
+    print("-" * 50)
+
+    # 畫矩形框
+    cv2.rectangle(
+        img,
+        (x, y),
+        (x+w, y+h),
+        (0, 255, 0),
+        2
+    )
+
+    # 標示分數
+    cv2.putText(
+        img,
+        "Face%d: %.2f" % (i, weight),
+        (x, max(15, y-5)),
+        cv2.FONT_HERSHEY_SIMPLEX,
+        0.5,
+        (0, 255, 255),
+        2
+    )
+
+cv2.imshow("Face Detection", img)
+cv2.waitKey(0)
+cv2.destroyAllWindows()
+
+sys.exit()
+
+
+import cv2
+
+filename = "face.jpg"
+
+img = cv2.imread(filename)
+
+if img is None:
+    raise FileNotFoundError(filename)
+
+gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+
+face_cascade = cv2.CascadeClassifier(
+    cv2.data.haarcascades +
+    "haarcascade_frontalface_default.xml"
+)
+
+if face_cascade.empty():
+    raise RuntimeError("無法載入人臉偵測模型")
+
+for neighbors in [3, 4, 5, 6, 7, 8]:
+
+    faces = face_cascade.detectMultiScale(
+        gray,
+        scaleFactor=1.05,
+        minNeighbors=neighbors,
+        minSize=(20, 20)
+    )
+
+    print(
+        "minNeighbors =",
+        neighbors,
+        "找到",
+        len(faces),
+        "張人臉"
+    )
+
+    display = img.copy()
+
+    for x, y, w, h in faces:
+
+        cv2.rectangle(
+            display,
+            (x, y),
+            (x+w, y+h),
+            (0, 255, 0),
+            2
+        )
+
+    # 顯示測試結果
+    title = "minNeighbors = %d" % neighbors
+
+    cv2.imshow(title, display)
+
+cv2.waitKey(0)
+cv2.destroyAllWindows()
+
+
+sys.exit()
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+# 人臉辨識（Face Recognition）
+
+filename = "face.jpg"
+
+img = cv2.imread(filename)
+
+gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+
+# 載入人臉偵測模型
+face_cascade = cv2.CascadeClassifier(cv2.data.haarcascades +"haarcascade_frontalface_default.xml")
+
+# 偵測人臉
+faces = face_cascade.detectMultiScale(gray,scaleFactor=1.05,minNeighbors=6,minSize=(20, 20))
+"""
+參數		目前設定	用途
+scaleFactor	1.05		控制多尺度搜尋的縮放比例
+minNeighbors	3		控制候選偵測框需要多少鄰近支持
+minSize		(20,20)		最小偵測尺寸
+"""
+print("找到", len(faces), "張人臉")
+
+for i, (x, y, w, h) in enumerate(faces):
+    # 裁切人臉
+    face = img[y:y+h, x:x+w]
+    # 儲存人臉
+    cv2.imwrite("tmp_face_%d.jpg" % i, face)
+    # 畫出人臉位置
+    cv2.rectangle(img,(x, y),(x+w, y+h),(0, 255, 0),2)
+
+cv2.imshow("Face Detection", img)
+
+cv2.waitKey(0)
+cv2.destroyAllWindows()
+
+sys.exit()
+
+
+print("------------------------------------------------------------")  # 60個
+
+filename = "face.jpg"
+
+img = cv2.imread(filename)
+
+gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+
+# 載入人臉偵測模型
+face_cascade = cv2.CascadeClassifier(cv2.data.haarcascades +"haarcascade_frontalface_default.xml")
+
+# 偵測人臉
+faces = face_cascade.detectMultiScale(gray,scaleFactor=1.05,minNeighbors=3,minSize=(20, 20))
+
+print("找到", len(faces), "張人臉")
+
+# 顯示圖片
+display = img.copy()
+
+for i, (x, y, w, h) in enumerate(faces):
+    cv2.rectangle(display,(x, y),(x+w, y+h),(0, 255, 0),2)
+
+    cv2.putText(display,str(i),(x, max(15, y-5)),cv2.FONT_HERSHEY_SIMPLEX,0.6,(0, 255, 255),2)
+
+selected = []
+
+# 滑鼠事件
+def mouse_callback(event, mx, my, flags, param):
+    # print(event, mx, my, end="\t")
+    # event = 0 無案件
+    # event = 1 滑鼠左鍵
+    # event = 2 滑鼠右鍵
+    # event = 3 滑鼠中鍵
+
+    if event != cv2.EVENT_LBUTTONDOWN:
+        return
+
+    if len(selected) >= 2:
+        return
+
+    # 優先選取滑鼠位置內最小的偵測框
+    candidates = []
+    
+    for i, (x, y, w, h) in enumerate(faces):
+        if x <= mx < x+w and y <= my < y+h:
+            candidates.append((w*h, i))
+            print("你選了圖片 :",i, mx, my)
+        else:
+            print("沒點到圖片 :",i)
+
+    if not candidates:
+        return
+
+    i = min(candidates)[1]
+    # print(i)
+
+    if i in selected:
+        return
+
+    selected.append(i)
+
+    x, y, w, h = faces[i]
+
+    # 裁切原始人臉
+    face = img[y:y+h, x:x+w]
+
+    # 統一尺寸
+    face = cv2.resize(face,(200, 200),interpolation=cv2.INTER_CUBIC)
+
+    pic_filename = "selected_face_%d.jpg" % len(selected)
+
+    cv2.imwrite(pic_filename, face)
+
+    print("已存檔 :", pic_filename)
+
+    # 顯示裁切結果
+    cv2.imshow("Selected Face %d" % len(selected), face)
+
+    # 修改選中框的顏色
+    cv2.rectangle(display,(x, y),(x+w, y+h),(0, 0, 255),2)
+
+    cv2.imshow("Select Faces", display)
+
+
+cv2.namedWindow("Select Faces")
+
+cv2.setMouseCallback("Select Faces",mouse_callback)
+
+cv2.imshow("Select Faces", display)
+
+print("請用滑鼠選取兩張人臉")
+
+cv2.waitKey(0)
+cv2.destroyAllWindows()
+
+print("------------------------------------------------------------")  # 60個
+
+
+def calculate_sharpness(filename):
+
+    # 讀取圖片
+    img = cv2.imread(filename)
+
+    # 轉成灰階
+    gray = cv2.cvtColor(img,cv2.COLOR_BGR2GRAY)
+
+    # 計算 Laplacian
+    laplacian = cv2.Laplacian(gray,cv2.CV_64F)
+
+    # 計算變異數
+    sharpness = laplacian.var()
+
+    return sharpness
+
+
+# 第一張人臉
+score1 = calculate_sharpness("selected_face_1.jpg")
+
+# 第二張人臉
+score2 = calculate_sharpness("selected_face_2.jpg")
+
+print("Face 1 sharpness:", score1)
+print("Face 2 sharpness:", score2)
+
+if score1 > score2:
+    print("Face 1 的邊緣變化比較強")
+
+elif score2 > score1:
+    print("Face 2 的邊緣變化比較強")
+
+else:
+    print("兩張圖片的分數相同")
+
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
@@ -40,12 +344,13 @@ img = np.zeros((rows, cols, 3), dtype=np.uint8)
 
 # 畫出原始點
 for p in points:
-    cv2.circle(img, (int(p[0]), int(p[1])), 4, (0, 0, 255), -1)
+    cv2.circle(img, (int(p[0]), int(p[1])), 8, (0, 0, 255), -1)
 
 # 畫出擬合的直線
 cv2.line(img, pt1, pt2, (0, 255, 0), 2)
 
 cv2.imshow('FitLine Example', img)
+
 cv2.waitKey(0)
 cv2.destroyAllWindows()
 
@@ -72,16 +377,14 @@ output = np.zeros((768, 1024, 3), dtype="uint8")  # 設定合成的影像為一�
 x_st = 50
 y_st = 50
 w, h = image1.shape[1], image1.shape[0]
-output[y_st : y_st + h, x_st : x_st + w] = image1[
-    0:h, 0:w
-]  # 設定 output 的某個區域為即時影像 image 的某區域
+# 設定 output 的某個區域為即時影像 image 的某區域
+output[y_st : y_st + h, x_st : x_st + w] = image1[0:h, 0:w]
 
 x_st = 300
 y_st = 150
 w, h = image2.shape[1], image2.shape[0]
-output[y_st : y_st + h, x_st : x_st + w] = image2[
-    0:h, 0:w
-]  # 設定 output 的某個區域為即時影像 image 的某區域
+# 設定 output 的某個區域為即時影像 image 的某區域
+output[y_st : y_st + h, x_st : x_st + w] = image2[0:h, 0:w]
 
 x_st = 350
 y_st = 350
@@ -280,6 +583,7 @@ print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
 print("opencv 34")
+
 filename1t = "D:/_git/vcs/_4.python/opencv/data/RGB_R.png"
 filename2t = "D:/_git/vcs/_4.python/opencv/data/RGB_G.png"
 
@@ -299,7 +603,6 @@ for x in range(W):
         b = image[y, x, 0]  # 取得該像素的藍色值
         if r > 20 and r < 80 and g < 190 and g > 110 and b < 150 and b > 60:
             image[y, x] = bg[y, x]  # 如果在範圍內的顏色，換成背景圖的像素值
-
 
 plt.subplot(121)
 plt.imshow(cv2.cvtColor(bg, cv2.COLOR_BGR2RGB))
@@ -481,7 +784,7 @@ dst = cv2.imread("data/summer.jpg")  # 彩色讀取
 
 res, cdfs = histogram_match(src, dst)
 
-# %figonly=直方圖比對結果
+# 直方圖比對結果
 fig = plt.figure(figsize=(10, 6))
 fig.subplots_adjust(0, 0, 1, 1, 0, 0)
 ax1 = plt.subplot2grid((5, 6), (0, 0), 3, 3)
@@ -517,7 +820,7 @@ print("opencv 106")
 # scpy2.opencv.hough_demo：霍夫變換示範程式，可透過界面調節函數的所有參數。
 
 # 檢驗線段
-# %figonly=用r和θ表示的直線
+# 用r和θ表示的直線
 
 x = [-2, 5]
 y = [5, -1]
@@ -545,7 +848,7 @@ print("------------------------------------------------------------")  # 60個
 
 print("opencv 107")
 
-# %figonly=霍夫變換示意圖
+# 霍夫變換示意圖
 k = 1.2
 b = 3
 
@@ -671,9 +974,6 @@ occlusion = np.logical_not(mask[:, :, -1]).astype(np.uint8)
 # occlusion = np.logical_and(occlusion, np.logical_not(mask[:, :, i]))
 
 print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-print("------------------------------------------------------------")  # 60個
 print("-------------------- ----------------------------------------")  # 60個
 # OpenCV 運算
 print("------------------------------------------------------------")  # 60個
@@ -729,7 +1029,6 @@ px = [255, 255, 255]  # 修改 px 點
 print(f"更改後BGR = {px}")
 
 print("------------------------------------------------------------")  # 60個
-
 print("------------------------------------------------------------")  # 60個
 # OpenCV_06_影像處理
 print("------------------------------------------------------------")  # 60個
@@ -774,6 +1073,7 @@ cv2.imshow("Peony", img)
 w, h = 100, 70
 face = np.random.randint(0, 256, size=(h, w, 3))  # 馬賽克效果
 img[30 : 30 + h, 180 : 180 + w] = face  # ROI, 先高後寬
+
 cv2.imshow("Face", img)
 
 cv2.waitKey()
@@ -794,7 +1094,6 @@ cv2.imshow("Image", big)
 cv2.waitKey()
 cv2.destroyAllWindows()
 
-
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
@@ -812,9 +1111,7 @@ rect = (150, 50, 200, 480)  # 建立ROI區域
 # 呼叫grabCut()進行分割, 迭代 3 次, 回傳mask1
 
 # 其實mask1 = mask, 因為mask也會同步更新
-mask1, bgd, fgd = cv2.grabCut(
-    src, mask, rect, bgdModel, fgdModel, 3, cv2.GC_INIT_WITH_RECT
-)
+mask1, bgd, fgd = cv2.grabCut(src, mask, rect, bgdModel, fgdModel, 3, cv2.GC_INIT_WITH_RECT)
 
 # 將 0, 2設為0 --- 1, 3設為1
 mask2 = np.where((mask1 == 0) | (mask1 == 2), 0, 1).astype("uint8")
@@ -1347,6 +1644,7 @@ cv2.circle(mask, (150, 150), 100, WHITE, -1)  # 在畫布上中心點加入一�
 mask = cv2.GaussianBlur(mask, (35, 35), 0)  # 進行高斯模糊
 
 cv2.imshow("image", mask)
+
 cv2.waitKey()
 cv2.destroyAllWindows()
 
@@ -1369,6 +1667,7 @@ out = bg * (1 - mask) + img * mask  # 根據比例混合
 out = (out * 255).astype("uint8")  # 乘以 255 之後轉換成整數
 
 cv2.imshow("image", out)
+
 cv2.waitKey()
 cv2.destroyAllWindows()
 
@@ -1557,8 +1856,6 @@ test_avi_output("tmp_fmp4.avi", "fmp4")
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
-import cv2
-
 filename_lena_color = "D:/_git/vcs/_4.python/opencv/data/lena_color.jpg"
 
 image = cv2.imread(filename_lena_color)  # 讀取本機圖片
@@ -1575,7 +1872,6 @@ print("螢幕錄製")
 
 RECORD_SECONDS = 30  # 录制时间
 
-import cv2
 import pyautogui
 
 # 获取屏幕分辨率
@@ -1601,20 +1897,11 @@ while (time.time() - start_time) < RECORD_SECONDS:
 out.release()
 cv2.destroyAllWindows()
 
-print("done")
-
-
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
-
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
 
 """ fail
 import pyautogui
-import cv2
 import numpy as np
 import sounddevice as sd
 import wave
@@ -1668,7 +1955,6 @@ print(f"螢幕錄影已儲存為 {record_filename}")
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
-
 """ TBD
 #录制的音频与视频合成为带声音的视频
 #录制200帧，带音频的MP4视频，单线程
@@ -1678,7 +1964,6 @@ import wave
 from pyaudio import PyAudio,paInt16
 from PIL import ImageGrab
 import numpy as np
-import cv2
 from moviepy.editor import *
 from moviepy.audio.fx import all
 
@@ -1797,14 +2082,9 @@ cv.waitKey()
 #cv.circle(I, (px, py), 3, (0, 255, 0), thick)  wrong
 #cv.circle(I, (px, py), 3, (255, 0, 0), thick)  wrong
 cv.circle(I, (sv[i,0], sv[i,1]), 6, (128, 128, 128), thick)
-
 """
-
-
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
-
-import cv2
 
 filename = "data/captcha.jpg"
 
@@ -1812,6 +2092,7 @@ filename = "data/captcha.jpg"
 gray = cv2.imread(filename, 0)
 
 cv2.imshow("image0", gray)
+
 cv2.waitKey(0)
 cv2.destroyAllWindows()
 
@@ -1836,6 +2117,7 @@ for cnt in contours:
 
 
 cv2.imshow("image0", thresh1)
+
 cv2.waitKey(0)
 cv2.destroyAllWindows()
 
@@ -1918,6 +2200,7 @@ src = cv2.imread(filename2)  # 彩色讀取
 
 cv2.waitKey(3000)  # 等待3秒
 cv2.destroyWindow("Peony1")  # 刪除Peony1
+
 cv2.waitKey(8000)  # 等待8秒
 cv2.destroyAllWindows()
 
@@ -2193,3 +2476,18 @@ ax.set_ylim(image.shape[0], 0)
 ax.title("aaaaaaaaaaa")
 
 show()
+
+
+
+
+# raise 的用法
+
+if img is None:
+    raise FileNotFoundError(filename)
+
+if img is None:
+    raise FileNotFoundError(filename)
+
+if img is None:
+    raise FileNotFoundError(filename)
+
