@@ -1,7 +1,55 @@
 
 
+import cv2
+import numpy as np
+
+filename = "D:/_git/vcs/_4.python/_data/elephant.jpg"
+# img = cv2.cvtColor(filename, cv2.COLOR_BGR2RGB)
+img = cv2.imread(filename)  # 彩色讀取
+
+offsetx = np.zeros(img.shape[:2], dtype=np.float32)
+offsety = np.zeros(img.shape[:2], dtype=np.float32)
+gridy, gridx = np.mgrid[:img.shape[0], :img.shape[1]]
+gridx = gridx.astype(np.float32)
+gridy = gridy.astype(np.float32)
+
+offsetx.fill(0)
+offsety.fill(0)
+
+img2 = cv2.remap(img,
+                 offsetx + gridx,
+                 offsety + gridy, cv2.INTER_LINEAR)
+
+radius = 200
+sigma = 100
+
+sx, sy = 100, 100 #  self.source_pos
+tx, ty = 400, 200 # self.target_pos
+mask = ((gridx - sx)**2 + (gridy - sy)**2) < radius**2
+offsetx[mask] = tx - sx
+offsety[mask] = ty - sy
+cv2.GaussianBlur(offsetx, (0, 0), sigma, offsetx)    #執行高斯模糊化
+cv2.GaussianBlur(offsety, (0, 0), sigma, offsety)    #執行高斯模糊化
+
+cv2.imshow("Peony", img2)
+
+cv2.waitKey()
+cv2.destroyAllWindows()
+
+# ------------------------------------------------------------  # 60個
+
+像是讀寫 regedit
+
+import _winreg
+
+X264_KEY = r"Software\GNU\x264"
 
 
+def set_quantizer(value):
+    hkey = _winreg.OpenKey(_winreg.HKEY_CURRENT_USER, X264_KEY, 0, _winreg.KEY_ALL_ACCESS)
+    _winreg.SetValueEx(hkey, "quantizer", None, _winreg.REG_DWORD, value)
+
+# ------------------------------------------------------------  # 60個
 
 # raise 的用法
 
