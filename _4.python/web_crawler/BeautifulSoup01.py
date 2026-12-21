@@ -1940,6 +1940,42 @@ for row in cc:
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
+print("汽、柴、燃油歷史價格")
+
+url = "https://vipmbr.cpc.com.tw/mbwebs/showhistoryprice_oil.aspx"
+
+soup = get_soup_from_url(url)
+
+print(soup.prettify())  # 把排版後的 html 印出來
+
+print("------------------------------")  # 30個
+
+tables = soup.find_all("table")  # 找全部的表格<table>
+for table in tables:
+    # print("全部 :", table)
+    rows = table.findAll("tr")  # 找出所有<tr>  # <tr>：table的row
+    print("共 :", len(rows), "個, 分別是 :")
+    cnt = 0
+    for row in rows:
+        rowList = []
+        for cell in row.findAll(["td", "th"]):
+            rowList.append(cell.get_text().replace("\n", "").replace("\r", ""))
+        # print(rowList)
+        # print(type(rowList))
+        if rowList[1] != "":
+            print(
+                "日期 :",
+                rowList[0],
+                "無鉛汽油92",
+                rowList[1],
+                "無鉛汽油95",
+                rowList[2],
+                "無鉛汽油98",
+                rowList[3],
+            )
+        cnt += 1
+        if cnt > 20:
+            break
 
 print("------------------------------------------------------------")  # 60個
 print("統一發票")
@@ -3851,7 +3887,6 @@ print("已存檔 :", csv_filename)
 """
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
-
 
 
 print("------------------------------------------------------------")  # 60個
@@ -6495,7 +6530,7 @@ while True:
     r = requests.get(url, headers=headers)
     if r.status_code == requests.codes.ok:
         soup = BeautifulSoup(r.text, "lxml")
-        
+
 with open("movies2.csv", "w+", newline="", encoding="utf-8") as fp:
     writer = csv.writer(fp)
     for item in all_movies:
@@ -6509,67 +6544,67 @@ import requests
 import re
 from bs4 import BeautifulSoup
 
+
 def get_html_data1(url):
-    print('取得網頁資料: ', url)
+    print("取得網頁資料: ", url)
     resp = requests.get(url)
     # 檢查 HTTP 回應碼是否為 requests.codes.ok(200)
     if resp.status_code != requests.codes.ok:
-        print('讀取網頁資料錯誤, url: ', resp.url)
+        print("讀取網頁資料錯誤, url: ", resp.url)
         return None
     else:
         return resp
 
-print('BeautifulSoup 測試 1')
 
-url = 'https://pornav.co/'
+print("BeautifulSoup 測試 1")
+
+url = "https://pornav.co/"
 html_data = get_html_data1(url)
 if html_data:
-        soup = BeautifulSoup(html_data.text, 'html.parser')
-        #print(soup.prettify())  #prettify()這個函數可以將DOM tree以比較美觀的方式印出。
+    soup = BeautifulSoup(html_data.text, "html.parser")
+    # print(soup.prettify())  #prettify()這個函數可以將DOM tree以比較美觀的方式印出。
 
-        print("取得網頁標題", soup.title)
+    print("取得網頁標題", soup.title)
 
-        print('搜尋網頁中的 jpg圖片連結')
-        regex = re.compile('.*\.jpg')
-        imglist = soup.find_all("img", {"src":regex})
-        for img in imglist:
-            print(img["src"])
-        
+    print("搜尋網頁中的 jpg圖片連結")
+    regex = re.compile(".*\.jpg")
+    imglist = soup.find_all("img", {"src": regex})
+    for img in imglist:
+        print(img["src"])
+
 else:
-        print('無法取得網頁資料')
+    print("無法取得網頁資料")
 
 
-
-print('BeautifulSoup 測試 作業完成')
+print("BeautifulSoup 測試 作業完成")
 
 # ------------------------------------------------------------  # 60個
 # ------------------------------------------------------------  # 60個
 
 # post 與 payload的寫法 目前不能用
 import requests
-url = 'http://www.ibon.com.tw/retail_inquiry_ajax.aspx'
-payload = {'strTargetField': 'COUNTY', 'strKeyWords': '南投縣'}
+
+url = "http://www.ibon.com.tw/retail_inquiry_ajax.aspx"
+payload = {"strTargetField": "COUNTY", "strKeyWords": "南投縣"}
 html = requests.post(url, data=payload)
-html.encoding='utf-8'
+html.encoding = "utf-8"
 
-url = 'http://www.ibon.com.tw/retail_inquiry.aspx#gsc.tab=0'
+url = "http://www.ibon.com.tw/retail_inquiry.aspx#gsc.tab=0"
 r = requests.get(url)
-r.encoding = 'utf-8'
-html = BeautifulSoup(r.text, 'html.parser')
+r.encoding = "utf-8"
+html = BeautifulSoup(r.text, "html.parser")
 
 # ------------------------------------------------------------  # 60個
 # ------------------------------------------------------------  # 60個
 
-html_data.encoding = 'UTF-8'    # 設定讀取編碼(預設 UTF-8)
-soup = BeautifulSoup(html_data.text, 'html.parser')
+html_data.encoding = "UTF-8"  # 設定讀取編碼(預設 UTF-8)
+soup = BeautifulSoup(html_data.text, "html.parser")
 
 print("取得網頁標題", soup.title)
 print("取得網頁標題", soup.title.text)
 
 # ------------------------------------------------------------  # 60個
 # ------------------------------------------------------------  # 60個
-
-
 
 
 img = soup.find("img")
@@ -6623,7 +6658,6 @@ else:
     print("錯誤! HTTP請求失敗...")
 
 
-
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
@@ -6641,13 +6675,5 @@ soup = BeautifulSoup(html_data.text, "lxml")
 print(soup.prettify())  # 把排版後的 html 印出來
 
 
-
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
-
-                     
-
-
-
-
-

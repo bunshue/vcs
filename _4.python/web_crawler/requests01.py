@@ -413,7 +413,7 @@ print("擷取網頁圖片, 保存檔名, 只支持jpg檔")
 from io import BytesIO
 from PIL import Image
 
-url = "http://i.epochtimes.com/assets/uploads/2015/05/1502192113172483-600x400.jpg"
+url = "https://pimg.1px.tw/babywinru/1659868311-1613880828-g.png"
 
 response = requests.get(url)
 
@@ -439,40 +439,6 @@ json_data = json.loads(html_data_text)["prods"]
 for product in json_data:
     if product["price"] > 20000:
         print("NT$:{}, {}".format(product["price"], product["name"]))
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-print("requests 測試 21 中油油價 json 測試")
-
-url = "https://www.cpc.com.tw/historyprice.aspx?n=2890"
-response = requests.get(url)
-
-m = re.search("var pieSeries = (.*);", response.text)
-jsonstr = m.group(0).strip("var pieSeries = ").strip(";")
-json_data = json.loads(jsonstr)  # json轉串列, 串列由字典組成
-
-print(type(json_data))
-print("共有 :", len(json_data), "筆資料, 只看最新的10筆")
-print("第0筆資料 :", json_data[0], "看一下資料格式")
-
-# 分別是 '超級/高級柴油', '92/95/98 無鉛汽油' 各7筆資料
-
-print("==================")
-for item in reversed(json_data):  # 反向排序
-    # print(item)
-    for data in item["data"]:
-        if data["name"] == "超級/高級柴油":
-            continue
-        elif data["name"] == "95 無鉛汽油":
-            continue
-        elif data["name"] == "98 無鉛汽油":
-            continue
-        else:
-            print("日期 :", item["name"])  # 第一層的 name 為日期
-            print("品名 :", data["name"])  # 第二層的 data 為內容
-            print("單價 :", data["y"])  # 第二層的 data 為內容
-            print("==================")
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -722,9 +688,9 @@ print("讀取網頁的json資料")
 url = "https://www.oxxostudio.tw/json/pageList.json"
 response = requests.get(url)
 json_data = json.loads(response.text)  # 轉成 json 格式
-
+print(type(json_data))
 # print(json_data)#全部
-print("共有 :", len(json_data), "筆資料")
+print("共有 :", len(json_data), "筆資料, json格式")
 
 print("第0筆")
 print(json_data[0])
@@ -746,7 +712,7 @@ with open("tmp_json_data1.txt", "a+") as f:
 
 print("------------------------------")  # 30個
 
-print("json資料 轉 csv檔")
+print("將json資料存成csv檔")
 
 with open("tmp_json_data2.csv", "w") as csvfile:
     writer = csv.writer(csvfile)
@@ -2449,25 +2415,28 @@ print(df.head())
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
-url="https://graph.facebook.com/v3.2/me/posts?fields=message%2Ccreated_time&until=2016-09-01&since=2016-01-01&access_token=EAADAqsBw2wsBAL9vAlc8YZBZBpIClS2c0xBs0CdCOK1wZBW8lZCISy2CY2qUyG6waEYTNQhSZB45zb5ky8B9mk4SdZC8qZBUUdHmJnpB1q7owbmOt0mIC0SGhAHBFEZBZAMqRvvTFfJcWSvkKjXiP3l9qZCrlPyadqO6JUYDpsTmEtPR59CtR9upr0HdHesJIEMLlCNg0xP5c04AZDZD"
-data = json.loads(requests.get(url).text) # 讀取資料並轉成 json 
+url = "https://graph.facebook.com/v3.2/me/posts?fields=message%2Ccreated_time&until=2016-09-01&since=2016-01-01&access_token=EAADAqsBw2wsBAL9vAlc8YZBZBpIClS2c0xBs0CdCOK1wZBW8lZCISy2CY2qUyG6waEYTNQhSZB45zb5ky8B9mk4SdZC8qZBUUdHmJnpB1q7owbmOt0mIC0SGhAHBFEZBZAMqRvvTFfJcWSvkKjXiP3l9qZCrlPyadqO6JUYDpsTmEtPR59CtR9upr0HdHesJIEMLlCNg0xP5c04AZDZD"
+data = json.loads(requests.get(url).text)  # 讀取資料並轉成 json
 
-for d in data['data']: # 讀取 Key 名稱為 data 的定典資料 
-    if 'message' in d: # 確認 message 存在
-        print("message:{}".format(d['message']))
-        print("created_time:{}".format(d['created_time']))
-        print("id:{}".format(d['id']))
+for d in data["data"]:  # 讀取 Key 名稱為 data 的定典資料
+    if "message" in d:  # 確認 message 存在
+        print("message:{}".format(d["message"]))
+        print("created_time:{}".format(d["created_time"]))
+        print("id:{}".format(d["id"]))
         print()
-        
 
-print("{0:<15s}{1:<15s}{2:<15s}{3:<15s}".format(
-    "ASCII Code", "Character", "Frequency", "Code"))  
-    
+
+print(
+    "{0:<15s}{1:<15s}{2:<15s}{3:<15s}".format(
+        "ASCII Code", "Character", "Frequency", "Code"
+    )
+)
+
 for i in range(10):
-    print("{0:<15d}{1:<15s}{2:<15d}{3:<15s}".format(i, chr(i), 123, 'abc'))
- 
+    print("{0:<15d}{1:<15s}{2:<15d}{3:<15s}".format(i, chr(i), 123, "abc"))
 
-MAXIMUM_CAPACITY = 2 ** 30 
+
+MAXIMUM_CAPACITY = 2**30
 
 # text = open('result.txt').read().strip()
 # print("驗證碼為 " + text)
@@ -2475,34 +2444,38 @@ MAXIMUM_CAPACITY = 2 ** 30
 # ------------------------------------------------------------  # 60個
 # ------------------------------------------------------------  # 60個
 
-#將一個google drive檔案存成本地檔案
+# 將一個google drive檔案存成本地檔案
 
-fontfile = requests.get("https://drive.google.com/uc?id=1QdaqR8Setf4HEulrIW79UEV_Lg_fuoWz&export=download")
+fontfile = requests.get(
+    "https://drive.google.com/uc?id=1QdaqR8Setf4HEulrIW79UEV_Lg_fuoWz&export=download"
+)
 
-with open('taipei_sans_tc_beta.ttf', 'wb') as f:
-  f.write(fontfile.content)
+with open("taipei_sans_tc_beta.ttf", "wb") as f:
+    f.write(fontfile.content)
 
 # ------------------------------------------------------------  # 60個
 
-#帳號密碼登入
-r = requests.get('https://irs.zuvio.com.tw/irs/login', auth=('jykuo@ntut.edu.tw', '????'))
+# 帳號密碼登入
+r = requests.get(
+    "https://irs.zuvio.com.tw/irs/login", auth=("jykuo@ntut.edu.tw", "????")
+)
 print(r.status_code)
 print(r.text)
 
-#帳號密碼登入
-r = requests.get('http://bbs-mychat.com/login.php', auth=('bunshue', 'jp6rmp4'))
+# 帳號密碼登入
+r = requests.get("http://bbs-mychat.com/login.php", auth=("bunshue", "jp6rmp4"))
 print(r.status_code)
 print(r.text)
 
 # 資料
-my_data = {'key1': 'value1', 'key2': 'value2'}
+my_data = {"key1": "value1", "key2": "value2"}
 # 將資料加入POST 請求中
-r = requests.post('http://httpbin.org/post', data = my_data)
+r = requests.post("http://httpbin.org/post", data=my_data)
 print(r.text)
 # 要上傳的檔案
-my_files = {'my_filename': open('A.py', 'rb')}
+my_files = {"my_filename": open("A.py", "rb")}
 # 將檔案加入POST 請求中
-r = requests.post('http://httpbin.org/post', files = my_files)
+r = requests.post("http://httpbin.org/post", files=my_files)
 print(r.status_code)
 
 # ------------------------------------------------------------  # 60個
@@ -2534,59 +2507,71 @@ print("檢視前幾行\n", df.head())
 
 def incr_decr(c, o):
     if c > o:
-        value = 'Increase'
+        value = "Increase"
     elif c < o:
-        value = 'Decrease'
+        value = "Decrease"
     else:
-        value = 'Equal'
+        value = "Equal"
     return value
 
 
-df['Status'] = [incr_decr(c, o) for c, o in zip(df.Close, df.Open)]
+df["Status"] = [incr_decr(c, o) for c, o in zip(df.Close, df.Open)]
 
 # 將 y 和 height 也分別新增一欄
-df['Middle'] = (df.Close+df.Open)/2
-df['Height'] = abs(df.Close-df.Open)
+df["Middle"] = (df.Close + df.Open) / 2
+df["Height"] = abs(df.Close - df.Open)
 
 # 新增季線、5日線
-df['mean_60'] = df['Close'].rolling(60).mean()
-df['mean_5'] = df['Close'].rolling(5).mean()
+df["mean_60"] = df["Close"].rolling(60).mean()
+df["mean_5"] = df["Close"].rolling(5).mean()
 
 
-p = figure(x_axis_type='datetime', width=1000,
-           height=300, sizing_mode='scale_width')
-p.title.text = 'CandleStick Chart'
+p = figure(x_axis_type="datetime", width=1000, height=300, sizing_mode="scale_width")
+p.title.text = "CandleStick Chart"
 p.grid.grid_line_alpha = 0.3
 
 # 繪製長方體時 width 以毫秒 (ms) 為單位
 hours_12 = 12 * 60 * 60 * 1000
 
 # 畫上下影線: segment(X start, Y start, X end, Y end)
-p.segment(df.index, df.High, df.index, df.Low, color='black')
+p.segment(df.index, df.High, df.index, df.Low, color="black")
 
 # 畫橫線: 收盤開盤同價位
-p.dash(df.index[df.Status == 'Equal'], df.Middle[df.Status == 'Equal'],
-       size=12, line_color='black')
+p.dash(
+    df.index[df.Status == "Equal"],
+    df.Middle[df.Status == "Equal"],
+    size=12,
+    line_color="black",
+)
 
 # 畫 K 線: Taiwan style
-p.rect(df.index[df.Status == 'Increase'], df.Middle[df.Status == 'Increase'],
-       hours_12, df.Height[df.Status == 'Increase'],
-       line_color='black', fill_color='red')
+p.rect(
+    df.index[df.Status == "Increase"],
+    df.Middle[df.Status == "Increase"],
+    hours_12,
+    df.Height[df.Status == "Increase"],
+    line_color="black",
+    fill_color="red",
+)
 
-p.rect(df.index[df.Status == 'Decrease'], df.Middle[df.Status == 'Decrease'],
-       hours_12, df.Height[df.Status == 'Decrease'],
-       line_color='black', fill_color='green')
+p.rect(
+    df.index[df.Status == "Decrease"],
+    df.Middle[df.Status == "Decrease"],
+    hours_12,
+    df.Height[df.Status == "Decrease"],
+    line_color="black",
+    fill_color="green",
+)
 
 # p.line(df.index, df.mean_60, color='green', legend='季線')
 # p.line(df.index, df.mean_5, color='brown', legend='周線')
-p.line(df.index, df.mean_60, color='green')
-p.line(df.index, df.mean_5, color='brown')
+p.line(df.index, df.mean_60, color="green")
+p.line(df.index, df.mean_5, color="brown")
 
 show(p)
 
-sys.exit()
-
-6060
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
 
 import pandas_datareader.data as web
 from datetime import datetime
@@ -2594,20 +2579,25 @@ from flask import Flask, render_template
 
 app = Flask(__name__)
 
-@app.route('/')
+
+@app.route("/")
 def index():
-    df=web.DataReader("^DJI", 'yahoo', datetime(2016,1,1))
+    df = web.DataReader("^DJI", "yahoo", datetime(2016, 1, 1))
     df.sort_index(ascending=False)
-    df[['Open','High','Low','Close','Volume']].to_csv("static/data.csv", date_format="%d-%b-%y")
-    return render_template('index.html', symbol="Dow Jones Index")
+    df[["Open", "High", "Low", "Close", "Volume"]].to_csv(
+        "static/data.csv", date_format="%d-%b-%y"
+    )
+    return render_template("index.html", symbol="Dow Jones Index")
 
-@app.route('/<symbol>')
+
+@app.route("/<symbol>")
 def draw(symbol):
-    df=web.DataReader(symbol, 'yahoo', datetime(2016,1,1))
+    df = web.DataReader(symbol, "yahoo", datetime(2016, 1, 1))
     df.sort_index(ascending=False)
-    df[['Open','High','Low','Close','Volume']].to_csv("static/data.csv", date_format="%d-%b-%y")
-    return render_template('index.html', symbol=symbol)
-
+    df[["Open", "High", "Low", "Close", "Volume"]].to_csv(
+        "static/data.csv", date_format="%d-%b-%y"
+    )
+    return render_template("index.html", symbol=symbol)
 
 
 # ------------------------------------------------------------  # 60個
@@ -2618,16 +2608,17 @@ from flask import Flask
 
 app = Flask(__name__)
 
-@app.route('/')
+
+@app.route("/")
 def index():
-    df=web.DataReader("^DJI", 'yahoo', datetime(2016,1,1))
+    df = web.DataReader("^DJI", "yahoo", datetime(2016, 1, 1))
     return df.to_html()
 
-@app.route('/<symbol>')
+
+@app.route("/<symbol>")
 def prices(symbol):
-    df=web.DataReader(symbol, 'yahoo', datetime(2016,1,1))
+    df = web.DataReader(symbol, "yahoo", datetime(2016, 1, 1))
     return df.to_html()
-
 
 
 # ------------------------------------------------------------  # 60個
@@ -2636,19 +2627,24 @@ import pandas_datareader.data as web
 from datetime import datetime
 from bottle import route, run, template, get, static_file
 
+
 # Static Routes
 @get("/static/<filepath:re:.*\.csv>")
 def csv(filepath):
     return static_file(filepath, root="static")
 
-@route('/')
-def index():
-    df=web.DataReader("^DJI", 'yahoo', datetime(2016,1,1))
-    df.sort_index(ascending=False)
-    df[['Open','High','Low','Close','Volume']].to_csv("static/data.csv", date_format="%d-%b-%y")
-    return template('index', name="Dow Jones Index")
 
-run(host='localhost', port='9999')
+@route("/")
+def index():
+    df = web.DataReader("^DJI", "yahoo", datetime(2016, 1, 1))
+    df.sort_index(ascending=False)
+    df[["Open", "High", "Low", "Close", "Volume"]].to_csv(
+        "static/data.csv", date_format="%d-%b-%y"
+    )
+    return template("index", name="Dow Jones Index")
+
+
+run(host="localhost", port="9999")
 
 # ------------------------------------------------------------  # 60個
 
@@ -2674,27 +2670,27 @@ from django.shortcuts import render
 import pandas_datareader.data as web
 from datetime import datetime
 
+
 def index(request):
-    df=web.DataReader("^DJI", 'yahoo', datetime(2016,1,1))
+    df = web.DataReader("^DJI", "yahoo", datetime(2016, 1, 1))
     df.sort_index(ascending=False)
-    df[['Open','High','Low','Close','Volume']].to_csv("static/data.csv", date_format="%d-%b-%y")
-    return render(request, 'index.html', {"symbol":"Dow Jones Index"})
+    df[["Open", "High", "Low", "Close", "Volume"]].to_csv(
+        "static/data.csv", date_format="%d-%b-%y"
+    )
+    return render(request, "index.html", {"symbol": "Dow Jones Index"})
+
 
 def draw(request, symbol):
-    df=web.DataReader(symbol, 'yahoo', datetime(2016,1,1))
+    df = web.DataReader(symbol, "yahoo", datetime(2016, 1, 1))
     df.sort_index(ascending=False)
-    df[['Open','High','Low','Close','Volume']].to_csv("static/data.csv", date_format="%d-%b-%y")
-    return render(request, 'index.html', locals())
+    df[["Open", "High", "Low", "Close", "Volume"]].to_csv(
+        "static/data.csv", date_format="%d-%b-%y"
+    )
+    return render(request, "index.html", locals())
+
 
 urlpatterns = [
-    url(r'^admin/', admin.site.urls),
-    url(r'^$', index),
-    url(r'^(?P<symbol>\w+)$', draw),
+    url(r"^admin/", admin.site.urls),
+    url(r"^$", index),
+    url(r"^(?P<symbol>\w+)$", draw),
 ]
-
-
-
-
-
-
-
