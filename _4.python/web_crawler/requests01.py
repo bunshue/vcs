@@ -119,7 +119,6 @@ HTTP狀態碼    response.status_code
 if response.status_code == 403:
     print("403 Forbidden")
 
-
 1xx 資訊回應 – 請求已接收，正在繼續處理
 2xx 成功 – 請求已成功接收、理解並接受
 3xx 重新導向 – 需要採取進一步的措施以完成請求
@@ -209,9 +208,8 @@ params = {"wd": "python"}
 
 response = get_html_data2(url, params)
 
-print("111", response.url)
-print("222", response.text)  # 打印解码后的返回数据
-print("333", response)
+print("網址：", response.url)
+print(response.text)  # HTML網頁內容
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -1662,6 +1660,7 @@ url = "https://api.ipify.org"
 response = requests.get(url)
 
 print("我目前的IP是：", response.text)
+# print(response.text)  # HTML網頁內容
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -2105,8 +2104,10 @@ print("------------------------------------------------------------")  # 60個
 
 response = requests.put("https://httpbin.org/put", data={"key": "abc"})
 print(response.text)  # HTML網頁內容
+
 response = requests.patch("https://httpbin.org/patch", data={"key": "xyz"})
 print(response.text)  # HTML網頁內容
+
 response = requests.delete("https://httpbin.org/delete")
 print(response.text)  # HTML網頁內容
 
@@ -2149,7 +2150,7 @@ print("------------------------------------------------------------")  # 60個
 
 url_params = {"name": "陳會安", "score": 95}
 response = requests.get("http://httpbin.org/get", params=url_params)
-print(response.url)
+print("網址：", response.url)
 print(response.text)  # HTML網頁內容
 
 if response.status_code == 200:
@@ -2230,7 +2231,7 @@ url = "https://fchart.github.io/test.html"
 response = requests.get(url)
 
 if response.status_code == 200:
-    print("Text :\n", response.text)
+    print(response.text)  # HTML網頁內容
     print("編碼: ", response.encoding)
     print("HTTP狀態碼 :", response.status_code)
 else:
@@ -2256,7 +2257,7 @@ print("------------------------------------------------------------")  # 60個
 
 url = "https://www.dcard.tw/f/stock/p/237123381"
 response = requests.get(url)
-print(response.text)
+print(response.text)  # HTML網頁內容
 
 url = "https://www.dcard.tw/f/stock/p/237123381"
 res = requests.get(url)
@@ -2264,7 +2265,7 @@ print(res.text)
 
 url = "http://jigsaw.w3.org/HTTP/connection.html"
 response = requests.get(url)
-# print(response.text)
+# print(response.text)  # HTML網頁內容
 
 # 在<HEAD></HEAD>區塊中取得包圍網頁標題的指定字串<TITLE></TITLE>所在的位置
 # stripe()去除字串頭尾的'\n'(換行)、'\t'(跳格)、' '(空白)
@@ -2353,7 +2354,9 @@ for i in range(len(df)):
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
+# CDC 資料 https://data.cdc.gov.tw
 url = "https://od.cdc.gov.tw/eic/covid19/covid19_tw_stats.csv"
+
 # 方法1:下載檔案後儲存，再開啟檔案讀出
 # res = requests.get(url)
 # open('data.csv','wb').write(res.content)
@@ -2445,10 +2448,9 @@ MAXIMUM_CAPACITY = 2**30
 # ------------------------------------------------------------  # 60個
 
 # 將一個google drive檔案存成本地檔案
-
-fontfile = requests.get(
-    "https://drive.google.com/uc?id=1QdaqR8Setf4HEulrIW79UEV_Lg_fuoWz&export=download"
-)
+# TaipeiSansTCBeta-Light.ttf 19.3 MB
+url = "https://drive.google.com/uc?id=1QdaqR8Setf4HEulrIW79UEV_Lg_fuoWz&export=download"
+fontfile = requests.get(url)
 
 with open("taipei_sans_tc_beta.ttf", "wb") as f:
     f.write(fontfile.content)
@@ -2480,217 +2482,3 @@ print(r.status_code)
 
 # ------------------------------------------------------------  # 60個
 
-"""
-pandas_datareader 已經徹底停用並移除了內建的 yahoo 資料來源，
-所以只要呼叫 pdr.DataReader(..., "yahoo", ...)
-就會直接觸發 NotImplementedError。
-"""
-
-import yfinance as yf
-
-from pandas_datareader import data  # 抓股票資料
-from bokeh.plotting import figure, show, output_file  # 畫圖
-from bokeh.embed import components  # 獲取 bokeh plot 的 HTML components
-from bokeh.resources import CDN  # 獲取 BokehJS code、CSS resources
-
-start = datetime.datetime(2018, 8, 1)
-end = datetime.datetime(2019, 8, 7)
-
-# 廢棄使用
-# df = data.DataReader(name='0050.TW', data_source='yahoo', start=start, end=end)
-
-
-df = yf.download("0050.TW", start=start, end=end, multi_level_index=False)
-print(df.shape)
-print("檢視前幾行\n", df.head())
-
-
-def incr_decr(c, o):
-    if c > o:
-        value = "Increase"
-    elif c < o:
-        value = "Decrease"
-    else:
-        value = "Equal"
-    return value
-
-
-df["Status"] = [incr_decr(c, o) for c, o in zip(df.Close, df.Open)]
-
-# 將 y 和 height 也分別新增一欄
-df["Middle"] = (df.Close + df.Open) / 2
-df["Height"] = abs(df.Close - df.Open)
-
-# 新增季線、5日線
-df["mean_60"] = df["Close"].rolling(60).mean()
-df["mean_5"] = df["Close"].rolling(5).mean()
-
-
-p = figure(x_axis_type="datetime", width=1000, height=300, sizing_mode="scale_width")
-p.title.text = "CandleStick Chart"
-p.grid.grid_line_alpha = 0.3
-
-# 繪製長方體時 width 以毫秒 (ms) 為單位
-hours_12 = 12 * 60 * 60 * 1000
-
-# 畫上下影線: segment(X start, Y start, X end, Y end)
-p.segment(df.index, df.High, df.index, df.Low, color="black")
-
-# 畫橫線: 收盤開盤同價位
-p.dash(
-    df.index[df.Status == "Equal"],
-    df.Middle[df.Status == "Equal"],
-    size=12,
-    line_color="black",
-)
-
-# 畫 K 線: Taiwan style
-p.rect(
-    df.index[df.Status == "Increase"],
-    df.Middle[df.Status == "Increase"],
-    hours_12,
-    df.Height[df.Status == "Increase"],
-    line_color="black",
-    fill_color="red",
-)
-
-p.rect(
-    df.index[df.Status == "Decrease"],
-    df.Middle[df.Status == "Decrease"],
-    hours_12,
-    df.Height[df.Status == "Decrease"],
-    line_color="black",
-    fill_color="green",
-)
-
-# p.line(df.index, df.mean_60, color='green', legend='季線')
-# p.line(df.index, df.mean_5, color='brown', legend='周線')
-p.line(df.index, df.mean_60, color="green")
-p.line(df.index, df.mean_5, color="brown")
-
-show(p)
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-import pandas_datareader.data as web
-from datetime import datetime
-from flask import Flask, render_template
-
-app = Flask(__name__)
-
-
-@app.route("/")
-def index():
-    df = web.DataReader("^DJI", "yahoo", datetime(2016, 1, 1))
-    df.sort_index(ascending=False)
-    df[["Open", "High", "Low", "Close", "Volume"]].to_csv(
-        "static/data.csv", date_format="%d-%b-%y"
-    )
-    return render_template("index.html", symbol="Dow Jones Index")
-
-
-@app.route("/<symbol>")
-def draw(symbol):
-    df = web.DataReader(symbol, "yahoo", datetime(2016, 1, 1))
-    df.sort_index(ascending=False)
-    df[["Open", "High", "Low", "Close", "Volume"]].to_csv(
-        "static/data.csv", date_format="%d-%b-%y"
-    )
-    return render_template("index.html", symbol=symbol)
-
-
-# ------------------------------------------------------------  # 60個
-
-import pandas_datareader.data as web
-from datetime import datetime
-from flask import Flask
-
-app = Flask(__name__)
-
-
-@app.route("/")
-def index():
-    df = web.DataReader("^DJI", "yahoo", datetime(2016, 1, 1))
-    return df.to_html()
-
-
-@app.route("/<symbol>")
-def prices(symbol):
-    df = web.DataReader(symbol, "yahoo", datetime(2016, 1, 1))
-    return df.to_html()
-
-
-# ------------------------------------------------------------  # 60個
-
-import pandas_datareader.data as web
-from datetime import datetime
-from bottle import route, run, template, get, static_file
-
-
-# Static Routes
-@get("/static/<filepath:re:.*\.csv>")
-def csv(filepath):
-    return static_file(filepath, root="static")
-
-
-@route("/")
-def index():
-    df = web.DataReader("^DJI", "yahoo", datetime(2016, 1, 1))
-    df.sort_index(ascending=False)
-    df[["Open", "High", "Low", "Close", "Volume"]].to_csv(
-        "static/data.csv", date_format="%d-%b-%y"
-    )
-    return template("index", name="Dow Jones Index")
-
-
-run(host="localhost", port="9999")
-
-# ------------------------------------------------------------  # 60個
-
-"""techanjs URL Configuration
-
-The `urlpatterns` list routes URLs to views. For more information please see:
-    https://docs.djangoproject.com/en/1.11/topics/http/urls/
-Examples:
-Function views
-    1. Add an import:  from my_app import views
-    2. Add a URL to urlpatterns:  url(r'^$', views.home, name='home')
-Class-based views
-    1. Add an import:  from other_app.views import Home
-    2. Add a URL to urlpatterns:  url(r'^$', Home.as_view(), name='home')
-Including another URLconf
-    1. Import the include() function: from django.conf.urls import url, include
-    2. Add a URL to urlpatterns:  url(r'^blog/', include('blog.urls'))
-"""
-from django.conf.urls import url
-from django.contrib import admin
-from django.shortcuts import render
-
-import pandas_datareader.data as web
-from datetime import datetime
-
-
-def index(request):
-    df = web.DataReader("^DJI", "yahoo", datetime(2016, 1, 1))
-    df.sort_index(ascending=False)
-    df[["Open", "High", "Low", "Close", "Volume"]].to_csv(
-        "static/data.csv", date_format="%d-%b-%y"
-    )
-    return render(request, "index.html", {"symbol": "Dow Jones Index"})
-
-
-def draw(request, symbol):
-    df = web.DataReader(symbol, "yahoo", datetime(2016, 1, 1))
-    df.sort_index(ascending=False)
-    df[["Open", "High", "Low", "Close", "Volume"]].to_csv(
-        "static/data.csv", date_format="%d-%b-%y"
-    )
-    return render(request, "index.html", locals())
-
-
-urlpatterns = [
-    url(r"^admin/", admin.site.urls),
-    url(r"^$", index),
-    url(r"^(?P<symbol>\w+)$", draw),
-]
