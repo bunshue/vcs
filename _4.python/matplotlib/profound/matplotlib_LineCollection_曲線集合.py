@@ -31,6 +31,67 @@ def show():
 
 print("------------------------------------------------------------")  # 60個
 
+
+"""
+matplotlib.collections.PolyCollection
+可以用來一次繪製多個多邊形，
+並設定它們的顏色、邊框及透明度。
+"""
+
+# 使用matplotlib.collections顯示大量曲線
+from matplotlib import collections as mc
+
+
+# 定義三個多邊形
+lines = [
+    [(1, 1), (3, 1), (2, 3)],  # 三角形
+    [(4, 1), (6, 1), (6, 3), (4, 3)],  # 四邊形
+    [(7, 1), (9, 1), (10, 2), (9, 3), (7, 3)],  # 五邊形
+]
+
+# 每個多邊形對應的數值
+levels = [10, 50, 90]
+# 這三個數值分別對應三個多邊形
+
+# 建立 PolyCollection, PolyCollection 預設會自動封閉多邊形
+polys = mc.PolyCollection(
+    lines,
+    array=np.array(levels),
+    # facecolors="none",  # 表示不填充多邊形內部
+    cmap="viridis",
+    edgecolors="black",
+    linewidths=2,
+)
+
+# fig, ax = plt.subplots()
+fig, ax = plt.subplots(figsize=(8, 8))
+
+# 加入多邊形
+ax.add_collection(polys)
+
+# 設定顯示範圍
+ax.set_xlim(0, 11)
+ax.set_ylim(0, 4)
+ax.set_title("PolyCollection 範例")
+
+ax.set_aspect("equal")  # 設定座標比例
+
+plt.colorbar(polys, ax=ax)  # 顯示顏色對照表
+
+plt.show()
+
+"""
+# 執行後會看到三個多邊形，分別根據 levels 的數值顯示不同顏色。
+當指定：
+array=np.array(levels)
+再搭配：
+cmap="viridis"
+Matplotlib 就會依照數值與 colormap 決定各多邊形的填充顏色。
+"""
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
 lines = [
     [[100, 0], [195, 70], [158, 180], [42, 180], [5, 70], [100, 0]],
     [[300, 0], [395, 70], [358, 180], [242, 180], [205, 70], [300, 0]],
@@ -142,6 +203,53 @@ ax.add_collection(PolyCollection(tri(x, y)))
 ax.set_xlim([0, n])
 ax.set_ylim([0, n])
 show()
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+# 多邊形集合(PolyCollection)
+# 用PolyCollection繪制大量多邊形
+
+from numpy.random import randint
+from numpy.random import rand
+from numpy.random import uniform
+from matplotlib import collections as mc
+
+
+def star_polygon(x, y, r, theta, n, s):
+    angles = np.arange(0, 2 * np.pi, 2 * np.pi / 2 / n) + theta
+    xs = r * np.cos(angles)
+    ys = r * np.sin(angles)
+    xs[1::2] *= s
+    ys[1::2] *= s
+    xs += x
+    ys += y
+    return np.vstack([xs, ys]).T
+
+
+stars = []
+for i in range(200):
+    star = star_polygon(
+        randint(800),
+        randint(500),
+        uniform(5, 20),
+        uniform(0, 2 * np.pi),
+        randint(3, 9),
+        uniform(0.1, 0.7),
+    )
+    stars.append(star)
+
+fig, ax = plt.subplots(figsize=(10, 5))
+polygons = mc.PolyCollection(stars, alpha=0.5, array=np.random.rand(len(stars)))
+ax.add_collection(polygons)  # add_collection 只能用 ax
+ax.autoscale()
+ax.margins(0)
+ax.set_aspect("equal")
+
+show()
+
+print("length of facecolors:", len(polygons.get_facecolors()))
+print("length of edgecolors:", len(polygons.get_edgecolors()))
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -305,11 +413,25 @@ print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
+
+print("------------------------------------------------------------")  # 60個
+
+
 print("------------------------------------------------------------")  # 60個
 print("作業完成")
 print("------------------------------------------------------------")  # 60個
 sys.exit()
 
+# 6060
+print("------------------------------------------------------------")  # 60個
+# 3030
+print("------------------------------")  # 30個
+# 1515
+print("---------------")  # 15個
+
+print("------------------------------------------------------------")  # 60個
+
+print("------------------------------------------------------------")  # 60個
 
 print("------------------------------------------------------------")  # 60個
 

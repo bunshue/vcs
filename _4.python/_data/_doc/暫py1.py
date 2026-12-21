@@ -1,5 +1,15 @@
 
 
+
+
+
+# raise 的用法
+
+if img is None:
+    raise FileNotFoundError(filename)
+
+
+
 # ------------------------------------------------------------  # 60個
 
 video_filename = "C:/_git/vcs/_1.data/______test_files1/_video/spiderman.mp4"

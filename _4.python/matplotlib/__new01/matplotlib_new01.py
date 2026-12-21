@@ -1870,51 +1870,6 @@ show()
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
-# 多邊形集合(PolyCollection)
-
-# 用PolyCollection繪制大量多邊形
-from numpy.random import randint, rand, uniform
-from matplotlib import collections as mc
-
-
-def star_polygon(x, y, r, theta, n, s):
-    angles = np.arange(0, 2 * np.pi, 2 * np.pi / 2 / n) + theta
-    xs = r * np.cos(angles)
-    ys = r * np.sin(angles)
-    xs[1::2] *= s
-    ys[1::2] *= s
-    xs += x
-    ys += y
-    return np.vstack([xs, ys]).T
-
-
-stars = []
-for i in range(1000):
-    star = star_polygon(
-        randint(800),
-        randint(500),
-        uniform(5, 20),
-        uniform(0, 2 * np.pi),
-        randint(3, 9),
-        uniform(0.1, 0.7),
-    )
-    stars.append(star)
-
-fig, ax = plt.subplots(figsize=(10, 5))
-polygons = mc.PolyCollection(stars, alpha=0.5, array=np.random.rand(len(stars)))
-ax.add_collection(polygons)  # add_collection 只能用 ax
-ax.autoscale()
-ax.margins(0)
-ax.set_aspect("equal")
-
-show()
-
-print("length of facecolors:", len(polygons.get_facecolors()))
-print("length of edgecolors:", len(polygons.get_edgecolors()))
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
 # 路徑集合(PathCollection)
 
 N = 30
@@ -2719,17 +2674,19 @@ print("------------------------------------------------------------")  # 60個
 
 
 print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-
-print("------------------------------------------------------------")  # 60個
 print("作業完成")
 print("------------------------------------------------------------")  # 60個
 sys.exit()
+
+# 6060
+print("------------------------------------------------------------")  # 60個
+# 3030
+print("------------------------------")  # 30個
+# 1515
+print("---------------")  # 15個
+
+print("------------------------------------------------------------")  # 60個
+
 
 print("------------------------------------------------------------")  # 60個
 

@@ -49,7 +49,7 @@ from matplotlib.cm import viridis as colormap
 
 
 def show():
-    # pass
+    # return
     plt.tight_layout()
     plt.show()
 
@@ -102,7 +102,79 @@ fig = plt.figure()
 
 ax = fig.add_subplot(111, projection="3d")
 
-# 從(x, y, z)指向(dx,dy,dz)
+# 從(x, y, z)指向(x + dx, y + dy, z + dz)
+x, y, z = 0, 0, 0
+dx, dy, dz = 255, 255, 255
+ax.quiver(x, y, z, dx, dy, dz, color="r")
+
+ax.scatter(255, 0, 0, c="r", s=100)
+ax.scatter(0, 255, 0, c="g", s=100)
+ax.scatter(0, 0, 255, c="b", s=100)
+ax.scatter(0, 255, 255, c="c", s=100)
+ax.scatter(255, 0, 255, c="m", s=100)
+ax.scatter(255, 255, 0, c="y", s=100)
+ax.scatter(0, 0, 0, c="k", s=100)
+ax.scatter(255, 255, 255, c="w", s=100)
+
+elevation, azimuth = 10, 30  # 仰角 方位角
+ax.view_init(elev=elevation, azim=azimuth)  # 仰角(elevation), 方位角(azimuth)
+# 仰角(elevation), 看向原點, xy平面之夾角
+# 方位角(azimuth), 看向原點, 與+y軸之夾角
+
+ax.set_xlabel("R", color="r")
+ax.set_ylabel("G", color="g")
+ax.set_zlabel("B", color="b")
+
+ax.set_xlim3d(0, 280)
+ax.set_ylim3d(0, 280)
+ax.set_zlim3d(0, 280)
+
+# show()
+
+
+# 建立影像和 3D 軸物件
+fig = plt.figure()
+
+ax = fig.add_subplot(111, projection="3d")
+
+# 從(x, y, z)指向(x + dx, y + dy, z + dz)
+x, y, z = 0, 128, 128
+dx, dy, dz = 255, 0, 0
+ax.quiver(x, y, z, dx, dy, dz, color="r")
+
+ax.scatter(76, 84, 255, c="r", s=100)
+ax.scatter(149, 43, 21, c="g", s=100)
+ax.scatter(29, 255, 107, c="b", s=100)
+ax.scatter(178, 171, 0, c="c", s=100)
+ax.scatter(105, 212, 234, c="m", s=100)
+ax.scatter(225, 0, 148, c="y", s=100)
+ax.scatter(0, 128, 128, c="k", s=100)
+ax.scatter(255, 128, 128, c="w", s=100)
+
+
+elevation, azimuth = 10, 30  # 仰角 方位角
+ax.view_init(elev=elevation, azim=azimuth)  # 仰角(elevation), 方位角(azimuth)
+# 仰角(elevation), 看向原點, xy平面之夾角
+# 方位角(azimuth), 看向原點, 與+y軸之夾角
+
+ax.set_xlabel("Y", color="r")
+ax.set_ylabel("U", color="g")
+ax.set_zlabel("V", color="b")
+
+ax.set_xlim3d(0, 280)
+ax.set_ylim3d(0, 280)
+ax.set_zlim3d(0, 280)
+
+show()
+
+# ---------------------------------
+
+# 建立影像和 3D 軸物件
+fig = plt.figure()
+
+ax = fig.add_subplot(111, projection="3d")
+
+# 從(x, y, z)指向(x + dx, y + dy, z + dz)
 x, y, z = 0, 0, 0
 dx, dy, dz = 1, 1, 1
 ax.quiver(x, y, z, dx, dy, dz, color="r")
@@ -138,7 +210,6 @@ ax.set_ylabel('Y',color='b')
 ax.set_zlabel('Z',color='b')
 ax.set_title('繪製曲線表面',fontsize=14,color='b')
 ax.set_title('wireframe( )函數的實例',fontsize=16,color='b');
-
 """
 
 print("------------------------------------------------------------")  # 60個
@@ -784,7 +855,7 @@ print("------------------------------------------------------------")  # 60個
 
 ax = fig.add_subplot(231, projection="3d")
 
-# 從(x, y, z)指向(dx,dy,dz)
+# 從(x, y, z)指向(x + dx, y + dy, z + dz)
 x, y, z = 0, 0, -1
 dx, dy, dz = 0, 0, 1
 ax.quiver(x, y, z, dx, dy, dz, color="r", arrow_length_ratio=0.1)
@@ -1331,17 +1402,20 @@ print("------------------------------------------------------------")  # 60個
 
 
 print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
 
 
 print("------------------------------------------------------------")  # 60個
 print("作業完成")
 print("------------------------------------------------------------")  # 60個
 sys.exit()
+
+# 6060
+print("------------------------------------------------------------")  # 60個
+# 3030
+print("------------------------------")  # 30個
+# 1515
+print("---------------")  # 15個
+
 
 print("------------------------------------------------------------")  # 60個
 

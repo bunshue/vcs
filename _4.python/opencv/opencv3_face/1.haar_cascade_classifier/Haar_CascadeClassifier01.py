@@ -98,7 +98,7 @@ colors = [RED, GREEN, BLUE, CYAN, MAGENTA, YELLOW, BLACK, WHITE]
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
-
+'''
 # 偵測正面人臉 haarcascade_frontalface_default.xml
 xml_filename = "D:/_git/vcs/_4.python/opencv/data/_xml/haarcascades/haarcascade_frontalface_default.xml"
 
@@ -229,7 +229,6 @@ def detect_face(img):
     cv2.waitKey(0)
     cv2.destroyAllWindows()
 
-
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
@@ -238,9 +237,6 @@ print("人臉辨識 圖片")
 img = cv2.imread(filename)  # 彩色讀取
 
 detect_face(img)
-
-
-sys.exit()
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -749,18 +745,21 @@ print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
+
+print("------------------------------------------------------------")  # 60個
+
+
 print("------------------------------------------------------------")  # 60個
 print("作業完成")
 print("------------------------------------------------------------")  # 60個
 sys.exit()
 
-
+# 6060
 print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
+# 3030
+print("------------------------------")  # 30個
+# 1515
+print("---------------")  # 15個
 
 
 print("------------------------------------------------------------")  # 60個
@@ -1033,8 +1032,308 @@ haar_flags = 0
         t = cv.GetTickCount() - t
         print "detection time = %gms" % (t/(cv.GetTickFrequency()*1000.))
 
-
-
-
-
 """
+'''
+
+
+
+import cv2
+
+filename = "D:/_git/vcs/_4.python/opencv/data/_face/face03.jpg"
+
+img = cv2.imread(filename)
+
+gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+
+# 載入分類器
+face_cascade = cv2.CascadeClassifier(
+    cv2.data.haarcascades +
+    "haarcascade_frontalface_default.xml"
+)
+
+if face_cascade.empty():
+    raise RuntimeError("無法載入分類器")
+
+# 取得分類分數
+faces, rejectLevels, levelWeights = \
+    face_cascade.detectMultiScale3(
+        gray,
+        scaleFactor=1.05,
+        minNeighbors=10,
+        minSize=(20, 20),
+        outputRejectLevels=True
+    )
+
+print("找到", len(faces), "張人臉")
+print("-" * 50)
+
+for i, (x, y, w, h) in enumerate(faces):
+
+    weight = float(levelWeights[i])
+    reject = int(rejectLevels[i])
+
+    print("Face", i)
+    print("位置:", x, y, w, h)
+    print("rejectLevel:", reject)
+    print("levelWeight:", weight)
+    print("-" * 50)
+
+    # 畫矩形框
+    cv2.rectangle(
+        img,
+        (x, y),
+        (x+w, y+h),
+        (0, 255, 0),
+        2
+    )
+
+    # 標示分數
+    cv2.putText(
+        img,
+        "Face%d: %.2f" % (i, weight),
+        (x, max(15, y-5)),
+        cv2.FONT_HERSHEY_SIMPLEX,
+        0.5,
+        (0, 255, 255),
+        2
+    )
+
+cv2.imshow("Face Detection", img)
+cv2.waitKey(0)
+cv2.destroyAllWindows()
+
+sys.exit()
+
+
+import cv2
+
+filename = "face.jpg"
+
+img = cv2.imread(filename)
+
+gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+
+face_cascade = cv2.CascadeClassifier(
+    cv2.data.haarcascades +
+    "haarcascade_frontalface_default.xml"
+)
+
+if face_cascade.empty():
+    raise RuntimeError("無法載入人臉偵測模型")
+
+for neighbors in [3, 4, 5, 6, 7, 8]:
+
+    faces = face_cascade.detectMultiScale(
+        gray,
+        scaleFactor=1.05,
+        minNeighbors=neighbors,
+        minSize=(20, 20)
+    )
+
+    print(
+        "minNeighbors =",
+        neighbors,
+        "找到",
+        len(faces),
+        "張人臉"
+    )
+
+    display = img.copy()
+
+    for x, y, w, h in faces:
+
+        cv2.rectangle(
+            display,
+            (x, y),
+            (x+w, y+h),
+            (0, 255, 0),
+            2
+        )
+
+    # 顯示測試結果
+    title = "minNeighbors = %d" % neighbors
+
+    cv2.imshow(title, display)
+
+cv2.waitKey(0)
+cv2.destroyAllWindows()
+
+
+sys.exit()
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+# 人臉辨識（Face Recognition）
+
+filename = "face.jpg"
+
+img = cv2.imread(filename)
+
+gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+
+# 載入人臉偵測模型
+face_cascade = cv2.CascadeClassifier(cv2.data.haarcascades +"haarcascade_frontalface_default.xml")
+
+# 偵測人臉
+faces = face_cascade.detectMultiScale(gray,scaleFactor=1.05,minNeighbors=6,minSize=(20, 20))
+"""
+參數		目前設定	用途
+scaleFactor	1.05		控制多尺度搜尋的縮放比例
+minNeighbors	3		控制候選偵測框需要多少鄰近支持
+minSize		(20,20)		最小偵測尺寸
+"""
+print("找到", len(faces), "張人臉")
+
+for i, (x, y, w, h) in enumerate(faces):
+    # 裁切人臉
+    face = img[y:y+h, x:x+w]
+    # 儲存人臉
+    cv2.imwrite("tmp_face_%d.jpg" % i, face)
+    # 畫出人臉位置
+    cv2.rectangle(img,(x, y),(x+w, y+h),(0, 255, 0),2)
+
+cv2.imshow("Face Detection", img)
+
+cv2.waitKey(0)
+cv2.destroyAllWindows()
+
+sys.exit()
+
+
+print("------------------------------------------------------------")  # 60個
+
+filename = "face.jpg"
+
+img = cv2.imread(filename)
+
+gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+
+# 載入人臉偵測模型
+face_cascade = cv2.CascadeClassifier(cv2.data.haarcascades +"haarcascade_frontalface_default.xml")
+
+# 偵測人臉
+faces = face_cascade.detectMultiScale(gray,scaleFactor=1.05,minNeighbors=3,minSize=(20, 20))
+
+print("找到", len(faces), "張人臉")
+
+# 顯示圖片
+display = img.copy()
+
+for i, (x, y, w, h) in enumerate(faces):
+    cv2.rectangle(display,(x, y),(x+w, y+h),(0, 255, 0),2)
+
+    cv2.putText(display,str(i),(x, max(15, y-5)),cv2.FONT_HERSHEY_SIMPLEX,0.6,(0, 255, 255),2)
+
+selected = []
+
+# 滑鼠事件
+def mouse_callback(event, mx, my, flags, param):
+    # print(event, mx, my, end="\t")
+    # event = 0 無案件
+    # event = 1 滑鼠左鍵
+    # event = 2 滑鼠右鍵
+    # event = 3 滑鼠中鍵
+
+    if event != cv2.EVENT_LBUTTONDOWN:
+        return
+
+    if len(selected) >= 2:
+        return
+
+    # 優先選取滑鼠位置內最小的偵測框
+    candidates = []
+    
+    for i, (x, y, w, h) in enumerate(faces):
+        if x <= mx < x+w and y <= my < y+h:
+            candidates.append((w*h, i))
+            print("你選了圖片 :",i, mx, my)
+        else:
+            print("沒點到圖片 :",i)
+
+    if not candidates:
+        return
+
+    i = min(candidates)[1]
+    # print(i)
+
+    if i in selected:
+        return
+
+    selected.append(i)
+
+    x, y, w, h = faces[i]
+
+    # 裁切原始人臉
+    face = img[y:y+h, x:x+w]
+
+    # 統一尺寸
+    face = cv2.resize(face,(200, 200),interpolation=cv2.INTER_CUBIC)
+
+    pic_filename = "selected_face_%d.jpg" % len(selected)
+
+    cv2.imwrite(pic_filename, face)
+
+    print("已存檔 :", pic_filename)
+
+    # 顯示裁切結果
+    cv2.imshow("Selected Face %d" % len(selected), face)
+
+    # 修改選中框的顏色
+    cv2.rectangle(display,(x, y),(x+w, y+h),(0, 0, 255),2)
+
+    cv2.imshow("Select Faces", display)
+
+
+cv2.namedWindow("Select Faces")
+
+cv2.setMouseCallback("Select Faces",mouse_callback)
+
+cv2.imshow("Select Faces", display)
+
+print("請用滑鼠選取兩張人臉")
+
+cv2.waitKey(0)
+cv2.destroyAllWindows()
+
+print("------------------------------------------------------------")  # 60個
+
+
+def calculate_sharpness(filename):
+
+    # 讀取圖片
+    img = cv2.imread(filename)
+
+    # 轉成灰階
+    gray = cv2.cvtColor(img,cv2.COLOR_BGR2GRAY)
+
+    # 計算 Laplacian
+    laplacian = cv2.Laplacian(gray,cv2.CV_64F)
+
+    # 計算變異數
+    sharpness = laplacian.var()
+
+    return sharpness
+
+
+# 第一張人臉
+score1 = calculate_sharpness("selected_face_1.jpg")
+
+# 第二張人臉
+score2 = calculate_sharpness("selected_face_2.jpg")
+
+print("Face 1 sharpness:", score1)
+print("Face 2 sharpness:", score2)
+
+if score1 > score2:
+    print("Face 1 的邊緣變化比較強")
+
+elif score2 > score1:
+    print("Face 2 的邊緣變化比較強")
+
+else:
+    print("兩張圖片的分數相同")
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+

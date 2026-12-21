@@ -183,6 +183,7 @@ def show_images(image1, mesg1, image2, mesg2):
     show()
 
 
+'''
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
@@ -1624,6 +1625,61 @@ print(cc)
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
+'''
+from matplotlib.collections import PolyCollection
+
+
+def get_hierarchy_depth(parent):
+    depth = []
+    for p in parent:
+        d = 0
+        while p != -1:
+            p = parent[p]
+            d += 1
+        depth.append(d)
+    return np.array(depth)
+
+
+filename = "D:/_git/vcs/_4.python/opencv/data/_shape/shape01.png"
+
+image0 = cv2.imread(filename)  # 彩色讀取
+image1 = image0.copy()
+
+gray = cv2.cvtColor(image1, cv2.COLOR_BGR2GRAY)  # 轉灰階
+canny = cv2.Canny(gray, 50, 150)
+canny = cv2.dilate(canny, None, iterations=1)
+contours, hierarchy = cv2.findContours(
+    canny, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE
+)
+# contours, hierarchy = cv2.findContours(inary, mode, method)
+parents = hierarchy[0, :, -1]
+depth = get_hierarchy_depth(parents)
+poly_points = [c.squeeze() + (0.5, 0.5) for c in contours if len(c) > 1]
+polys = PolyCollection(poly_points, facecolors="none", array=depth, linewidths=2)
+
+"""
+self.axe.collections = []
+self.axe.add_collection(polys)
+self.draw_image(self.img)
+"""
+"""
+        img_gray = cv2.cvtColor(self.img, cv2.COLOR_BGR2GRAY)
+        img_binary = cv2.adaptiveThreshold(img_gray, 255,
+                              cv2.ADAPTIVE_THRESH_GAUSSIAN_C, cv2.THRESH_BINARY,
+                              51, 0)
+        kernel = np.ones((3, 3), "u8")
+        cv2.morphologyEx(img_binary, cv2.MORPH_OPEN, kernel,
+                         iterations=2, dst=img_binary)
+        cv2.dilate(img_binary, kernel, dst=img_binary, iterations=3)
+        self.img[:] = img_binary[:, :, None]
+        self.img_binary = img_binary
+"""
+
+MODES = ["RETR_EXTERNAL", "RETR_LIST", "RETR_CCOMP", "RETR_TREE"]
+METHODS = [name for name in dir(cv2) if name.startswith("CHAIN_APPROX_")]
+
+print(MODES)
+print(METHODS)
 
 
 print("------------------------------------------------------------")  # 60個
