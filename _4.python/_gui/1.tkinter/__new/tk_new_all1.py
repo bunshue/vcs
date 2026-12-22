@@ -104,8 +104,8 @@ label = tk.Label(
     height=3,
     anchor="nw",
     wraplength=80,
-    justify="left",
-)  # left / center / right
+    justify="left",  # left / center / right
+)
 label.pack()
 
 separator = tk.Frame(height=2, bd=1, relief=tk.SUNKEN).pack(
@@ -117,7 +117,7 @@ tk.Label(window, text="在視窗的右下方顯示兩個Label").pack()
 print("在視窗的右下方顯示兩個Label")
 oklabel = tk.Label(
     window,
-    text="OK",  # 標籤內容是OK
+    text="Yes",  # 標籤內容是Yes
     font="Times 20 bold",  # Times字型20粗體
     fg="white",
     bg="blue",
@@ -160,9 +160,9 @@ separator = tk.Frame(height=2, bd=1, relief=tk.SUNKEN).pack(
 )  # 分隔線
 print("------------------------------------------------------------")  # 60個
 
-
 window.mainloop()
 
+print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
 window = tk.Tk()
@@ -273,50 +273,6 @@ label1.pack()
 window.mainloop()
 
 print("------------------------------------------------------------")  # 60個
-
-
-"""
-
-    def processCheckbutton(self):
-        print("check button is " + ("checked " if self.v1.get() == 1 else "unchecked"))
-
-
-        self.v1 = tk.IntVar()
-        cbtBold = tk.Checkbutton(
-            frame1, text="Bold", variable=self.v1, command=self.processCheckbutton
-        )
-        cbtBold.grid(row=1, column=1)
-
-
------
-
-    def processRadiobutton(self):
-        print(("Red" if self.v2.get() == 1 else "Yellow") + " is selected ")
-
-
-        self.v2 = tk.IntVar()
-        rbRed = tk.Radiobutton(
-            frame1,
-            text="Red",
-            bg="red",
-            variable=self.v2,
-            value=1,
-            command=self.processRadiobutton,
-        )
-        rbYellow = tk.Radiobutton(
-            frame1,
-            text="Yellow",
-            bg="yellow",
-            variable=self.v2,
-            value=2,
-            command=self.processRadiobutton,
-        )
-
-        rbRed.grid(row=1, column=2)
-        rbYellow.grid(row=1, column=3)
-        
-
-"""
 print("------------------------------------------------------------")  # 60個
 
 window = tk.Tk()
@@ -337,8 +293,10 @@ for txt in btnText:
         tk.Button(f2, width=5, height=10, bg="black" if i % 2 == 0 else "white").pack(
             side="left"
         )
+
 window.mainloop()
 
+print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
 window = tk.Tk()
@@ -369,6 +327,7 @@ combobox5.current(0)  # 設置下拉列表默認顯示的值，0為combobox5["va
 
 window.mainloop()
 
+print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
 window = tk.Tk()
@@ -412,10 +371,9 @@ entry1.pack()
 button0 = tk.Button(window, text="Change111", command=changeString)
 button0.pack()
 
-
 window.mainloop()
 
-
+print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
 window = tk.Tk()
@@ -432,10 +390,9 @@ canvas1.create_window(
 label1 = tk.Label(window, text="Blue", bg="blue").pack()
 canvas1.create_window(500, 100, anchor="nw", window=label1)
 
-
 window.mainloop()
 
-
+print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
 
@@ -474,6 +431,7 @@ tk.Button(window, text="Login", command=printInfo).grid(
 window.mainloop()
 
 print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
 
 window = tk.Tk()
 window.geometry("640x480")
@@ -499,6 +457,7 @@ tk.Button(window, text="Login", command=printInfo).grid(
 
 window.mainloop()
 
+print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
 window = tk.Tk()
@@ -528,12 +487,11 @@ tk.Button(labelframe1, text="Login", command=printInfo).grid(
 window.mainloop()
 
 print("------------------------------------------------------------")  # 60個
-
+print("------------------------------------------------------------")  # 60個
 
 window = tk.Tk()
 window.geometry("600x800")
 window.title("new all 2")
-
 
 # Window下的第二個Frame
 # Add a button, a check button, and a radio button to frame1
@@ -548,10 +506,9 @@ label.grid(row=1, column=1)
 entryName.grid(row=1, column=2)
 btGetName.grid(row=1, column=3)
 
-
 window.mainloop()
 
-
+print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
 
@@ -611,7 +568,6 @@ class ChangeLabelDemo:
 
 
 ChangeLabelDemo()  # Create GUI
-
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -718,6 +674,7 @@ main = Main(window)
 window.mainloop()
 
 print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
 
 print("有用到 pickle")
 print("grid 範例")
@@ -799,7 +756,7 @@ class AddressBook:
                 print(self.addressList[i].state)
                 print(self.addressList[i].zip)
 
-        window.mainloop()  # Create an event loop
+        window.mainloop()
 
     def saveAddress(self):
         outfile = open("address.dat", "wb")
@@ -881,11 +838,12 @@ class GridManagerDemo:
     Entry(window).grid(row=2, column=4)
     Button(window, text="Get Name").grid(row=3, padx=5, pady=5, column=4, sticky=E)
 
-    window.mainloop()  # Create an event loop
+    window.mainloop()
 
 
 GridManagerDemo()  # Create GUI
 
+print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
 # PackManagerDemoWithSide
@@ -901,14 +859,12 @@ class PackManagerDemoWithSide:
     Label(window, text="Red", bg="red").pack(side=LEFT, fill=BOTH, expand=1)
     Label(window, text="Green", bg="green").pack(side=LEFT, fill=BOTH)
 
-    window.mainloop()  # Create an event loop
+    window.mainloop()
 
 
 PackManagerDemoWithSide()  # Create GUI
 
 print("------------------------------------------------------------")  # 60個
-
-
 print("------------------------------------------------------------")  # 60個
 
 window = tk.Tk()
@@ -934,21 +890,12 @@ tk.Checkbutton(window, text="Italic").pack(side=tk.LEFT)
 tk.Radiobutton(window, text="Red").pack(side=tk.LEFT)
 tk.Radiobutton(window, text="Yellow").pack(side=tk.LEFT)
 
-
 window.mainloop()
 
-
 print("------------------------------------------------------------")  # 60個
-
-
 print("------------------------------------------------------------")  # 60個
-
-
-print("------------------------------------------------------------")  # 60個
-
 
 """
-
 label1 = tk.Label(window, fg = "red", textvariable = labeltext)
 
 item1 = tk.Radiobutton(window, text="足球", value="足球", variable=choice, command=choose)
@@ -1039,16 +986,12 @@ def add_text():
 button3 = tk.Button(window, text="蓋過字串", command=add_text)
 button3.pack()
 
-
 比較
 button1.pack(padx=5, pady=5) #預設button大小
 #button1.pack(padx=5, pady=5, fill="x") # button大小 填滿 x 軸
 
-
-
 sticky 之解釋
 curRad.pack(column=col, row=5, sticky=tk.W)  # 參數sticky對應的值參考復選框的解釋
-
 
 print('寫讀 Entry 上的資料')
 
@@ -1090,7 +1033,6 @@ lb1.pack(side=tk.LEFT,padx=5,pady=10)
 lb2.pack(anchor=tk.N,side=tk.LEFT,padx=5,pady=10)
 button1.pack(side=tk.LEFT,padx=10,pady=5)
 cb.pack(side=tk.LEFT)
-
 
 print("------------------------------------------------------------")  # 60個
 
@@ -1154,13 +1096,10 @@ tk.Label(text = '測試測試測試').pack(anchor=tk.W)
 # window.columnconfigure(2, weight = 2)
 # window.rowconfigure(0, weight = 1)
 # window.rowconfigure(1, weight = 1)
-
 """
-
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
-import tkinter
 import tkinter.messagebox
 
 
@@ -1177,19 +1116,19 @@ def main():
     # 確認退出
     def confirm_to_quit():
         if tkinter.messagebox.askokcancel("溫馨提示", "確定要退出嗎?"):
-            top.quit()
+            window.quit()
 
     # 創建頂層窗口
-    top = tkinter.Tk()
+    window = tk.Tk()
     # 設置窗口大小
-    top.geometry("240x160")
+    window.geometry("240x160")
     # 設置窗口標題
-    top.title("小遊戲")
+    window.title("小遊戲")
     # 創建標籤對象並添加到頂層窗口
-    label = tkinter.Label(top, text="Hello, world!", font="Arial -32", fg="red")
+    label = tkinter.Label(window, text="Hello, world!", font="Arial -32", fg="red")
     label.pack(expand=1)
     # 創建一個裝按鈕的容器
-    panel = tkinter.Frame(top)
+    panel = tkinter.Frame(window)
     # 創建按鈕對象 指定添加到哪個容器中 通過command參數綁定事件回調函數
     button1 = tkinter.Button(panel, text="修改", command=change_label_text)
     button1.pack(side="left")
@@ -1199,13 +1138,46 @@ def main():
     # 開啟主事件循環
     tkinter.mainloop()
 
-
 if __name__ == "__main__":
     main()
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
+"""
+    def processCheckbutton(self):
+        print("check button is " + ("checked " if self.v1.get() == 1 else "unchecked"))
 
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
+        self.v1 = tk.IntVar()
+        cbtBold = tk.Checkbutton(
+            frame1, text="Bold", variable=self.v1, command=self.processCheckbutton
+        )
+        cbtBold.grid(row=1, column=1)
+-----
+
+    def processRadiobutton(self):
+        print(("Red" if self.v2.get() == 1 else "Yellow") + " is selected ")
+
+        self.v2 = tk.IntVar()
+        rbRed = tk.Radiobutton(
+            frame1,
+            text="Red",
+            bg="red",
+            variable=self.v2,
+            value=1,
+            command=self.processRadiobutton,
+        )
+        rbYellow = tk.Radiobutton(
+            frame1,
+            text="Yellow",
+            bg="yellow",
+            variable=self.v2,
+            value=2,
+            command=self.processRadiobutton,
+        )
+
+        rbRed.grid(row=1, column=2)
+        rbYellow.grid(row=1, column=3)
+"""
+
+

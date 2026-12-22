@@ -16,9 +16,63 @@ namespace StickyNotePrototype
         }
     }
 
+    // 自訂 RichTextBox
+    // 讓塗鴉繪製在文字上方
+    public class DrawingRichTextBox : RichTextBox
+    {
+        private Bitmap drawingBitmap;
+
+        public Bitmap DrawingBitmap
+        {
+            get { return drawingBitmap; }
+            set
+            {
+                drawingBitmap = value;
+                Invalidate();
+            }
+        }
+
+        public DrawingRichTextBox()
+        {
+            BorderStyle = BorderStyle.None;
+            DetectUrls = false;
+            WordWrap = true;
+            ScrollBars = RichTextBoxScrollBars.Vertical;
+        }
+
+        protected override void WndProc(ref Message m)
+        {
+            const int WM_PAINT = 0x000F;
+
+            base.WndProc(ref m);
+
+            if (m.Msg == WM_PAINT && drawingBitmap != null)
+            {
+                DrawOverlay();
+            }
+        }
+
+        private void DrawOverlay()
+        {
+            if (!IsHandleCreated || drawingBitmap == null)
+                return;
+
+            using (Graphics g = Graphics.FromHwnd(Handle))
+            {
+                g.DrawImageUnscaled(drawingBitmap, 0, 0);
+            }
+        }
+
+        public void RefreshDrawing()
+        {
+            Invalidate();
+        }
+    }
+
     public class NoteForm : Form
     {
-        private RichTextBox txt;
+        private DrawingRichTextBox txt;
+
         private Bitmap drawingBitmap;
 
         private bool drawingMode = false;
@@ -49,7 +103,7 @@ namespace StickyNotePrototype
             this.BackColor = Color.LightYellow;
             this.KeyPreview = true;
 
-            txt = new RichTextBox();
+            txt = new DrawingRichTextBox();
 
             txt.Dock = DockStyle.Fill;
             txt.BorderStyle = BorderStyle.None;
