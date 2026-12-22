@@ -20,6 +20,7 @@ print("------------------------------------------------------------")  # 60個
 # 共同
 import os
 import sys
+import csv
 import time
 import math
 import random
@@ -43,7 +44,7 @@ plt.rcParams["font.size"] = 12  # 設定字型大小
 print("------------------------------------------------------------")  # 60個
 print(time.ctime())
 print("------------------------------------------------------------")  # 60個
-'''
+
 
 def show():
     # return
@@ -12594,6 +12595,7 @@ def iterate_simul():
     for name, val in zip(headers, values):
         print(name, "=", val)
 
+
 iterate_simul()
 
 print("------------------------------------------------------------")  # 60個
@@ -12737,7 +12739,7 @@ plt.axes([0.55, 0.1, 0.2, 0.2])
 plt.title(label="Chart 2")
 plt.plot([1, 2, 3], "g--o")
 
-plt.show()
+show()
 
 print("------------------------------------------------------------")  # 60個
 
@@ -13815,18 +13817,23 @@ print(df.shape)
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
-'''
 
 import tkinter as tk
 
 window = tk.Tk()
 window.title("Monsters Inc.")
-window.geometry('500x300') #寬度*高度, 設定視窗大小
+window.geometry("500x300")  # 寬度*高度, 設定視窗大小
 # window.minsize(width=500, height=500) #  設定最小視窗大小, 視窗可拉大, 不可縮小
 # window.resizable(width=False, height=False)  # 設定不能調整大小
-label_1 = tk.Label(window, text='Welcome to the United States of America', bg='yellow', fg='#bd34eb', font=('Arial', 12))
-#label_1.grid(column=0, row=0)
-label_1.pack() # 預設位置’top’來配置標籤
+label_1 = tk.Label(
+    window,
+    text="Welcome to the United States of America",
+    bg="yellow",
+    fg="#bd34eb",
+    font=("Arial", 12),
+)
+# label_1.grid(column=0, row=0)
+label_1.pack()  # 預設位置’top’來配置標籤
 window.mainloop()
 
 
@@ -13835,7 +13842,7 @@ import tkinter as tk
 window = tk.Tk()
 window.attributes("-topmost", True)
 
-label = tk.Label(window,text="起床啦~~~~",font=("Microsoft JhengHei", 24))
+label = tk.Label(window, text="起床啦~~~~", font=("Microsoft JhengHei", 24))
 label.pack(padx=50, pady=50)
 
 window.mainloop()
@@ -13845,25 +13852,27 @@ window.mainloop()
 
 import tkinter
 
+
 def add_num():
     result.set(num1.get() + num2.get())
-    
-win = tkinter.Tk()
-win.title('加法視窗程式')
-num1=tkinter.DoubleVar()
-num2=tkinter.DoubleVar()
-result=tkinter.DoubleVar()
 
-item1=tkinter.Entry(win, width=10, textvariable=num1)
-label1=tkinter.Label(win, width=5, text='+')
-item2=tkinter.Entry(win, width=10, textvariable=num2)
-btn=tkinter.Button(win, width=5, text='=', command=add_num)
-label2=tkinter.Label(win, width=10, textvariable=result)
-item1.pack(side='left')
-label1.pack(side='left')
-item2.pack(side='left')
-btn.pack(side='left')
-label2.pack(side='left')
+
+win = tkinter.Tk()
+win.title("加法視窗程式")
+num1 = tkinter.DoubleVar()
+num2 = tkinter.DoubleVar()
+result = tkinter.DoubleVar()
+
+item1 = tkinter.Entry(win, width=10, textvariable=num1)
+label1 = tkinter.Label(win, width=5, text="+")
+item2 = tkinter.Entry(win, width=10, textvariable=num2)
+btn = tkinter.Button(win, width=5, text="=", command=add_num)
+label2 = tkinter.Label(win, width=10, textvariable=result)
+item1.pack(side="left")
+label1.pack(side="left")
+item2.pack(side="left")
+btn.pack(side="left")
+label2.pack(side="left")
 win.mainloop()
 
 
@@ -13883,10 +13892,29 @@ labelValue.grid(column=2, row=0, sticky="E", padx=40)
 win.mainloop()
 
 
-
 sys.exit()
 
 
+import tkinter as tk
+
+root = tk.Tk()
+root.title("PythonReceiver")
+
+text1 = tk.Text(root, width=60, height=20)
+text1.pack(fill="both", expand=True)
+
+hwnd = root.winfo_id()
+print("winfo_id =", hwnd)
+print(root.title())
+
+text1.insert("end", "AAAAAAA" + "\n")
+text1.see("end")
+
+root.mainloop()
+
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
 
 # 建立資料的寫法
 
@@ -13955,6 +13983,14 @@ z = np.linspace(0, 1, 300)
 r = np.linspace(0, 1.2, 40)
 x = np.linspace(0, 10, 100)
 y = np.sin(x)
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+# 看看有支援的類型
+from ctypes import wintypes
+
+print(dir(wintypes))
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -14142,6 +14178,7 @@ def test_network_connection():
             print("目前網路狀態:", "連線中" if status else "已斷線")
         last_status = status
         time.sleep(5)  # 每 5 秒檢查一次
+
 
 test_network_connection()
 
@@ -14689,14 +14726,14 @@ print("------------------------------------------------------------")  # 60個
 # 開啟CSV檔案寫入資料
 csvfile = "tmp_CompanySales222333.csv"
 with open(csvfile, "w+", newline="", encoding="utf-8") as fp:
-	writer = csv.writer(fp)
-	rowList = ["AAAA", "BBBB", "CCCC", "DDDD"]
-	writer.writerow(rowList)
-	writer.writerow(rowList)
-	writer.writerow(rowList)
-	writer.writerow(rowList)
-	writer.writerow(rowList)
-	writer.writerow(rowList)
+    writer = csv.writer(fp)
+    rowList = ["AAAA", "BBBB", "CCCC", "DDDD"]
+    writer.writerow(rowList)
+    writer.writerow(rowList)
+    writer.writerow(rowList)
+    writer.writerow(rowList)
+    writer.writerow(rowList)
+    writer.writerow(rowList)
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -14705,35 +14742,29 @@ print("------------------------------------------------------------")  # 60個
 
 import inspect
 
+
 def get_line_number():
     # f_back 代表呼叫這個函式的那一行；若要取得當下行號則不用 .f_back
     return inspect.currentframe().f_back.f_lineno
 
+
 print("目前行號:", inspect.currentframe().f_lineno)  # 直接取得這一行
-print("呼叫處行號:", get_line_number())             # 取得呼叫函式的這一行
+print("呼叫處行號:", get_line_number())  # 取得呼叫函式的這一行
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
-
-import sys
 
 # 0 代表當前這一行，1 代表上一層呼叫者的行號
 print("目前行號:", sys._getframe(0).f_lineno)
 
-
 import logging
 
-logging.basicConfig(
-    level=logging.DEBUG,
-    format='%(filename)s:%(lineno)d - %(message)s'
-)
+logging.basicConfig(level=logging.DEBUG, format="%(filename)s:%(lineno)d - %(message)s")
 
 logging.debug("這裡會自動印出檔名和行號")
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
-
-import sys
 
 _ver = sys.version_info
 
@@ -14742,16 +14773,11 @@ _ver = sys.version_info
 # if os.path.exists("message.txt"):
 
 import os
-os.environ["PATH"] += os.pathsep + 'C:/Program Files (x86)/Graphviz2.38/bin/'
+
+os.environ["PATH"] += os.pathsep + "C:/Program Files (x86)/Graphviz2.38/bin/"
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
-
-
-
-
-
-
 """
 print('目前的全螢幕截圖')
 
@@ -14772,13 +14798,13 @@ else:
     #isCollision_night(data)
     print("bbbbbbb")
 """
-
-6060
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
 
 # PIL
 
-from PIL import Image, ImageOps
-import numpy as np
+from PIL import Image
+from PIL import ImageOps
 
 filename = "D:/_git/vcs/_1.data/______test_files1/picture1.jpg"
 
@@ -14793,16 +14819,58 @@ image = ImageOps.fit(image, size, Image.ANTIALIAS)
 # display the resized image
 image.show()
 
-
-
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
+# 用 enumerate, 多得了序號
+
+# animals = {"鼠", "牛", "虎", "兔", "龍"}
+animals = ["鼠", "牛", "虎", "兔", "龍"]
+
+for index, animal in enumerate(animals):
+    print(index, animal)
+
+for animal in animals:
+    print(animal)
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
+"""
+os.startfile(OUTPUT_PATH)
+
+from os import path
+from os import path
+from glob import glob
+
+FOLDER = path.dirname(__file__)
+IMAGE_FOLDER = path.join(FOLDER, "images")
+SETTING_FOLDER = path.join(FOLDER, "settings")
+
+print(FOLDER)
+print(IMAGE_FOLDER)
+print(SETTING_FOLDER)
+
+def get_images(exts):
+    for ext in exts:
+        pattern = path.join(IMAGE_FOLDER, "*." + ext)
+        for fn in glob(pattern):
+            yield path.basename(fn)
+
+names = list(get_images(["png", "jpg"]))
+
+    def _current_filename_changed(self):
+        self.load_image()
+        self.draw()
+
+    def load_image(self):
+        self.img = cv2.imread(self.image_path)[:, :, ::-1].copy()
+
+os.makedirs("./GUI/screenshot", exist_ok=True)
 
 
+# 直接修改副檔名的方法
+string jpgfile =Path.ChangeExtension(file, ".jpg");
+"""
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
@@ -14834,6 +14902,4 @@ print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
 
-
 # except KeyboardInterrupt:
-

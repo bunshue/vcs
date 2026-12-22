@@ -40,33 +40,53 @@ class FaceDetector:
             for id, detection in enumerate(self.results.detections):
                 bboxC = detection.location_data.relative_bounding_box
                 ih, iw, ic = img.shape
-                bbox = int(bboxC.xmin * iw), int(bboxC.ymin * ih), \
-                       int(bboxC.width * iw), int(bboxC.height * ih)
-                cx, cy = bbox[0] + (bbox[2] // 2), \
-                         bbox[1] + (bbox[3] // 2)
-                bboxInfo = {"id": id, "bbox": bbox, "score": detection.score, "center": (cx, cy)}
+                bbox = (
+                    int(bboxC.xmin * iw),
+                    int(bboxC.ymin * ih),
+                    int(bboxC.width * iw),
+                    int(bboxC.height * ih),
+                )
+                cx, cy = bbox[0] + (bbox[2] // 2), bbox[1] + (bbox[3] // 2)
+                bboxInfo = {
+                    "id": id,
+                    "bbox": bbox,
+                    "score": detection.score,
+                    "center": (cx, cy),
+                }
                 bboxs.append(bboxInfo)
                 if draw:
                     img = cv2.rectangle(img, bbox, (255, 0, 255), 2)
 
-                    cv2.putText(img, f'{int(detection.score[0] * 100)}%',
-                                (bbox[0], bbox[1] - 20), cv2.FONT_HERSHEY_PLAIN,
-                                2, (255, 0, 255), 2)
+                    cv2.putText(
+                        img,
+                        f"{int(detection.score[0] * 100)}%",
+                        (bbox[0], bbox[1] - 20),
+                        cv2.FONT_HERSHEY_PLAIN,
+                        2,
+                        (255, 0, 255),
+                        2,
+                    )
         return img, bboxs
-    
-    def getFaceKeypoints(self, img, face_idx=0):        
+
+    def getFaceKeypoints(self, img, face_idx=0):
         detection = self.results.detections[face_idx]
         keypoints = []
         ih, iw, ic = img.shape
         for i in range(len(self.mpFaceDetection.FaceKeyPoint)):
-            px = detection.location_data.relative_keypoints[self.mpFaceDetection.FaceKeyPoint(i).value].x
-            py = detection.location_data.relative_keypoints[self.mpFaceDetection.FaceKeyPoint(i).value].y
-            keypoint = {"name": self.mpFaceDetection.FaceKeyPoint(i).name, 
-                        "keypoint" : (int(px*iw), int(py*ih))}
+            px = detection.location_data.relative_keypoints[
+                self.mpFaceDetection.FaceKeyPoint(i).value
+            ].x
+            py = detection.location_data.relative_keypoints[
+                self.mpFaceDetection.FaceKeyPoint(i).value
+            ].y
+            keypoint = {
+                "name": self.mpFaceDetection.FaceKeyPoint(i).name,
+                "keypoint": (int(px * iw), int(py * ih)),
+            }
             keypoints.append(keypoint)
-            
-        return keypoints    
-            
+
+        return keypoints
+
 
 def main():
     cap = cv2.VideoCapture(0)

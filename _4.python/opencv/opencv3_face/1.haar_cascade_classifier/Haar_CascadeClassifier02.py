@@ -163,23 +163,30 @@ eye_xml_filename = (
 
 face_cascade = cv2.CascadeClassifier(xml_filename)
 eye_cascade = cv2.CascadeClassifier(eye_xml_filename)
- 
+
+
 def detect(filename):
     img = cv2.imread(filename)
     gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
-    faces = face_cascade.detectMultiScale(gray,
-                                          scaleFactor=1.2,
-                                          minNeighbors=3,)
-    for (x,y,w,h) in faces:
-        roi_gray = gray[y:y+h, x:x+w]
-        eyes = eye_cascade.detectMultiScale(roi_gray,
-                                            scaleFactor=1.02,
-                                            minNeighbors=3,
-                                            minSize=(40,40),)
-        img = cv2.rectangle(img,(x,y),(x+w,y+h),(255,0,0),2)
-        for (ex,ey,ew,eh) in eyes:
-            img = cv2.rectangle(img,(x+ex,y+ey),(x+ex+ew,y+ey+eh),(0,255,0),2)
-    cv2.imwrite('tmp_get_face.jpg', img)
+    faces = face_cascade.detectMultiScale(
+        gray,
+        scaleFactor=1.2,
+        minNeighbors=3,
+    )
+    for x, y, w, h in faces:
+        roi_gray = gray[y : y + h, x : x + w]
+        eyes = eye_cascade.detectMultiScale(
+            roi_gray,
+            scaleFactor=1.02,
+            minNeighbors=3,
+            minSize=(40, 40),
+        )
+        img = cv2.rectangle(img, (x, y), (x + w, y + h), (255, 0, 0), 2)
+        for ex, ey, ew, eh in eyes:
+            img = cv2.rectangle(
+                img, (x + ex, y + ey), (x + ex + ew, y + ey + eh), (0, 255, 0), 2
+            )
+    cv2.imwrite("tmp_get_face.jpg", img)
 
 
 pic_filename = "D:/_git/vcs/_4.python/opencv/data/_face/5132324-PH.jpg"
@@ -189,40 +196,46 @@ detect(pic_filename)
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
-'''
+"""
 對臉部和眼睛進行辨識，至少辨識出兩隻眼睛(無論對錯)才進行儲存，輸出為 200x200的 png格式。
 沒有設定minSize，因為我的數據有點少解析度落差也很大，所以不想要太嚴格。
-'''
+"""
 face_cascade = cv2.CascadeClassifier(xml_filename)
 eye_cascade = cv2.CascadeClassifier(eye_xml_filename)
- 
+
 face_filename = 1
+
+
 def detect(filename):
     img = cv2.imread(filename)
     gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
-    faces = face_cascade.detectMultiScale(gray,
-                                          scaleFactor=1.2,
-                                          minNeighbors=3,)
-    for (x,y,w,h) in faces:
-        roi_gray = gray[y:y+h, x:x+w]
-        eyes = eye_cascade.detectMultiScale(roi_gray,
-                                            scaleFactor=1.02,
-                                            minNeighbors=3,)
-        if len(eyes)>=2:
-            f = cv2.resize(gray[y:y+h, x:x+w], (200, 200))
+    faces = face_cascade.detectMultiScale(
+        gray,
+        scaleFactor=1.2,
+        minNeighbors=3,
+    )
+    for x, y, w, h in faces:
+        roi_gray = gray[y : y + h, x : x + w]
+        eyes = eye_cascade.detectMultiScale(
+            roi_gray,
+            scaleFactor=1.02,
+            minNeighbors=3,
+        )
+        if len(eyes) >= 2:
+            f = cv2.resize(gray[y : y + h, x : x + w], (200, 200))
             global face_filename
-            name = './tmp_%d.png' % face_filename
+            name = "./tmp_%d.png" % face_filename
             cv2.imwrite(name, f)
             face_filename += 1
         else:
             pass
-    print('Working with %s' % filename)
+    print("Working with %s" % filename)
 
 
 pic_filename = "D:/_git/vcs/_4.python/opencv/data/_face/5132324-PH.jpg"
 
 detect(pic_filename)
-    
+
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -234,16 +247,16 @@ print("------------------------------------------------------------")  # 60個
 
 img_list = []
 for fileNames in os.walk("."):
-    filename_extension = ['.jpg', '.png', '.jpeg', '.JPG', '.gif']
+    filename_extension = [".jpg", ".png", ".jpeg", ".JPG", ".gif"]
     for fe in filename_extension:
         for fileName in fileNames[-1]:
             if fileName.endswith(fe):
                 img_list.append(fileName)
- 
+
 for img in img_list:
     detect(img)
 
-    
+
 print("------------------------------------------------------------")  # 60個
 print("作業完成")
 print("------------------------------------------------------------")  # 60個
@@ -256,4 +269,3 @@ print("------------------------------------------------------------")  # 60個
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
-

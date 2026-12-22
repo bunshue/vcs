@@ -1036,7 +1036,6 @@ haar_flags = 0
 '''
 
 
-
 import cv2
 
 filename = "D:/_git/vcs/_4.python/opencv/data/_face/face03.jpg"
@@ -1047,28 +1046,21 @@ gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
 
 # 載入分類器
 face_cascade = cv2.CascadeClassifier(
-    cv2.data.haarcascades +
-    "haarcascade_frontalface_default.xml"
+    cv2.data.haarcascades + "haarcascade_frontalface_default.xml"
 )
 
 if face_cascade.empty():
     raise RuntimeError("無法載入分類器")
 
 # 取得分類分數
-faces, rejectLevels, levelWeights = \
-    face_cascade.detectMultiScale3(
-        gray,
-        scaleFactor=1.05,
-        minNeighbors=10,
-        minSize=(20, 20),
-        outputRejectLevels=True
-    )
+faces, rejectLevels, levelWeights = face_cascade.detectMultiScale3(
+    gray, scaleFactor=1.05, minNeighbors=10, minSize=(20, 20), outputRejectLevels=True
+)
 
 print("找到", len(faces), "張人臉")
 print("-" * 50)
 
 for i, (x, y, w, h) in enumerate(faces):
-
     weight = float(levelWeights[i])
     reject = int(rejectLevels[i])
 
@@ -1079,23 +1071,17 @@ for i, (x, y, w, h) in enumerate(faces):
     print("-" * 50)
 
     # 畫矩形框
-    cv2.rectangle(
-        img,
-        (x, y),
-        (x+w, y+h),
-        (0, 255, 0),
-        2
-    )
+    cv2.rectangle(img, (x, y), (x + w, y + h), (0, 255, 0), 2)
 
     # 標示分數
     cv2.putText(
         img,
         "Face%d: %.2f" % (i, weight),
-        (x, max(15, y-5)),
+        (x, max(15, y - 5)),
         cv2.FONT_HERSHEY_SIMPLEX,
         0.5,
         (0, 255, 255),
-        2
+        2,
     )
 
 cv2.imshow("Face Detection", img)
@@ -1114,41 +1100,23 @@ img = cv2.imread(filename)
 gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
 
 face_cascade = cv2.CascadeClassifier(
-    cv2.data.haarcascades +
-    "haarcascade_frontalface_default.xml"
+    cv2.data.haarcascades + "haarcascade_frontalface_default.xml"
 )
 
 if face_cascade.empty():
     raise RuntimeError("無法載入人臉偵測模型")
 
 for neighbors in [3, 4, 5, 6, 7, 8]:
-
     faces = face_cascade.detectMultiScale(
-        gray,
-        scaleFactor=1.05,
-        minNeighbors=neighbors,
-        minSize=(20, 20)
+        gray, scaleFactor=1.05, minNeighbors=neighbors, minSize=(20, 20)
     )
 
-    print(
-        "minNeighbors =",
-        neighbors,
-        "找到",
-        len(faces),
-        "張人臉"
-    )
+    print("minNeighbors =", neighbors, "找到", len(faces), "張人臉")
 
     display = img.copy()
 
     for x, y, w, h in faces:
-
-        cv2.rectangle(
-            display,
-            (x, y),
-            (x+w, y+h),
-            (0, 255, 0),
-            2
-        )
+        cv2.rectangle(display, (x, y), (x + w, y + h), (0, 255, 0), 2)
 
     # 顯示測試結果
     title = "minNeighbors = %d" % neighbors
@@ -1173,10 +1141,14 @@ img = cv2.imread(filename)
 gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
 
 # 載入人臉偵測模型
-face_cascade = cv2.CascadeClassifier(cv2.data.haarcascades +"haarcascade_frontalface_default.xml")
+face_cascade = cv2.CascadeClassifier(
+    cv2.data.haarcascades + "haarcascade_frontalface_default.xml"
+)
 
 # 偵測人臉
-faces = face_cascade.detectMultiScale(gray,scaleFactor=1.05,minNeighbors=6,minSize=(20, 20))
+faces = face_cascade.detectMultiScale(
+    gray, scaleFactor=1.05, minNeighbors=6, minSize=(20, 20)
+)
 """
 參數		目前設定	用途
 scaleFactor	1.05		控制多尺度搜尋的縮放比例
@@ -1187,11 +1159,11 @@ print("找到", len(faces), "張人臉")
 
 for i, (x, y, w, h) in enumerate(faces):
     # 裁切人臉
-    face = img[y:y+h, x:x+w]
+    face = img[y : y + h, x : x + w]
     # 儲存人臉
     cv2.imwrite("tmp_face_%d.jpg" % i, face)
     # 畫出人臉位置
-    cv2.rectangle(img,(x, y),(x+w, y+h),(0, 255, 0),2)
+    cv2.rectangle(img, (x, y), (x + w, y + h), (0, 255, 0), 2)
 
 cv2.imshow("Face Detection", img)
 
@@ -1210,10 +1182,14 @@ img = cv2.imread(filename)
 gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
 
 # 載入人臉偵測模型
-face_cascade = cv2.CascadeClassifier(cv2.data.haarcascades +"haarcascade_frontalface_default.xml")
+face_cascade = cv2.CascadeClassifier(
+    cv2.data.haarcascades + "haarcascade_frontalface_default.xml"
+)
 
 # 偵測人臉
-faces = face_cascade.detectMultiScale(gray,scaleFactor=1.05,minNeighbors=3,minSize=(20, 20))
+faces = face_cascade.detectMultiScale(
+    gray, scaleFactor=1.05, minNeighbors=3, minSize=(20, 20)
+)
 
 print("找到", len(faces), "張人臉")
 
@@ -1221,11 +1197,20 @@ print("找到", len(faces), "張人臉")
 display = img.copy()
 
 for i, (x, y, w, h) in enumerate(faces):
-    cv2.rectangle(display,(x, y),(x+w, y+h),(0, 255, 0),2)
+    cv2.rectangle(display, (x, y), (x + w, y + h), (0, 255, 0), 2)
 
-    cv2.putText(display,str(i),(x, max(15, y-5)),cv2.FONT_HERSHEY_SIMPLEX,0.6,(0, 255, 255),2)
+    cv2.putText(
+        display,
+        str(i),
+        (x, max(15, y - 5)),
+        cv2.FONT_HERSHEY_SIMPLEX,
+        0.6,
+        (0, 255, 255),
+        2,
+    )
 
 selected = []
+
 
 # 滑鼠事件
 def mouse_callback(event, mx, my, flags, param):
@@ -1243,13 +1228,13 @@ def mouse_callback(event, mx, my, flags, param):
 
     # 優先選取滑鼠位置內最小的偵測框
     candidates = []
-    
+
     for i, (x, y, w, h) in enumerate(faces):
-        if x <= mx < x+w and y <= my < y+h:
-            candidates.append((w*h, i))
-            print("你選了圖片 :",i, mx, my)
+        if x <= mx < x + w and y <= my < y + h:
+            candidates.append((w * h, i))
+            print("你選了圖片 :", i, mx, my)
         else:
-            print("沒點到圖片 :",i)
+            print("沒點到圖片 :", i)
 
     if not candidates:
         return
@@ -1265,10 +1250,10 @@ def mouse_callback(event, mx, my, flags, param):
     x, y, w, h = faces[i]
 
     # 裁切原始人臉
-    face = img[y:y+h, x:x+w]
+    face = img[y : y + h, x : x + w]
 
     # 統一尺寸
-    face = cv2.resize(face,(200, 200),interpolation=cv2.INTER_CUBIC)
+    face = cv2.resize(face, (200, 200), interpolation=cv2.INTER_CUBIC)
 
     pic_filename = "selected_face_%d.jpg" % len(selected)
 
@@ -1280,14 +1265,14 @@ def mouse_callback(event, mx, my, flags, param):
     cv2.imshow("Selected Face %d" % len(selected), face)
 
     # 修改選中框的顏色
-    cv2.rectangle(display,(x, y),(x+w, y+h),(0, 0, 255),2)
+    cv2.rectangle(display, (x, y), (x + w, y + h), (0, 0, 255), 2)
 
     cv2.imshow("Select Faces", display)
 
 
 cv2.namedWindow("Select Faces")
 
-cv2.setMouseCallback("Select Faces",mouse_callback)
+cv2.setMouseCallback("Select Faces", mouse_callback)
 
 cv2.imshow("Select Faces", display)
 
@@ -1300,15 +1285,14 @@ print("------------------------------------------------------------")  # 60個
 
 
 def calculate_sharpness(filename):
-
     # 讀取圖片
     img = cv2.imread(filename)
 
     # 轉成灰階
-    gray = cv2.cvtColor(img,cv2.COLOR_BGR2GRAY)
+    gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
 
     # 計算 Laplacian
-    laplacian = cv2.Laplacian(gray,cv2.CV_64F)
+    laplacian = cv2.Laplacian(gray, cv2.CV_64F)
 
     # 計算變異數
     sharpness = laplacian.var()
@@ -1336,4 +1320,3 @@ else:
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
-

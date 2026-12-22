@@ -1,19 +1,13 @@
 
-
-self.img_gray = cv2.cvtColor(self.img, cv2.COLOR_BGR2GRAY)
-self.img_color = cv2.cvtColor(self.img_gray, cv2.COLOR_GRAY2RGB)
-self.img_show = np.concatenate([self.img_color, self.img_color], axis=1)
-self.size = self.img_color.shape[1], self.img_color.shape[0]
-
+    faces = face_cascade_classifier.detectMultiScale(
+        img, scaleFactor=1.1, minNeighbors=3, minSize=(20, 20)
+    )
 
 
 
 from matplotlib.collections import LineCollection, EllipseCollection
 
-
-
-
-6060
+# ------------------------------------------------------------  # 60個
 
 def get_nearest_index(x, y):
     # points = axe.transData.transform(points)
@@ -42,44 +36,6 @@ print()
 
 print(pointsy)
 
-# 6060
-
-import cv2
-import numpy as np
-
-filename = "D:/_git/vcs/_4.python/_data/elephant.jpg"
-# img = cv2.cvtColor(filename, cv2.COLOR_BGR2RGB)
-img = cv2.imread(filename)  # 彩色讀取
-
-offsetx = np.zeros(img.shape[:2], dtype=np.float32)
-offsety = np.zeros(img.shape[:2], dtype=np.float32)
-gridy, gridx = np.mgrid[:img.shape[0], :img.shape[1]]
-gridx = gridx.astype(np.float32)
-gridy = gridy.astype(np.float32)
-
-offsetx.fill(0)
-offsety.fill(0)
-
-img2 = cv2.remap(img,
-                 offsetx + gridx,
-                 offsety + gridy, cv2.INTER_LINEAR)
-
-radius = 200
-sigma = 100
-
-sx, sy = 100, 100 #  self.source_pos
-tx, ty = 400, 200 # self.target_pos
-mask = ((gridx - sx)**2 + (gridy - sy)**2) < radius**2
-offsetx[mask] = tx - sx
-offsety[mask] = ty - sy
-cv2.GaussianBlur(offsetx, (0, 0), sigma, offsetx)    #執行高斯模糊化
-cv2.GaussianBlur(offsety, (0, 0), sigma, offsety)    #執行高斯模糊化
-
-cv2.imshow("Peony", img2)
-
-cv2.waitKey()
-cv2.destroyAllWindows()
-
 # ------------------------------------------------------------  # 60個
 
 像是讀寫 regedit
@@ -100,32 +56,6 @@ def set_quantizer(value):
 if img is None:
     raise FileNotFoundError(filename)
 
-
-
-# ------------------------------------------------------------  # 60個
-
-video_filename = "C:/_git/vcs/_1.data/______test_files1/_video/spiderman.mp4"
-#video_filename = "D:/內視鏡影片/_ims影片2/180824-1025.mp4"
-
-cap = cv2.VideoCapture(video_filename)
-# cap = cv2.VideoCapture(0)
-
-while cap.isOpened():
-    ret, frame = cap.read()
-    frame = process(frame)
-    cv2.imshow("frame", frame)
-    k = cv2.waitKey(1)
-    if k == ESC:
-        break
-
-cap.release()
-cv2.destroyAllWindows()
-
-# ------------------------------------------------------------  # 60個
-
-# 兩圖 alpha 疊合
-cv2.addWeighted(overlay, 0.1, draw, 1 - 0.1, 0, draw)
-
 # ------------------------------------------------------------  # 60個
 
 from pydub import AudioSegment  # 載入 pydub 的 AudioSegment 模組
@@ -143,26 +73,6 @@ W, H, D = 5, 5, 3
 image = np.zeros((H, W), dtype=np.uint8)
 
 # ------------------------------------------------------------  # 60個
-
-W = width
-H = height
-filename = "C:/_git//vcs/_4.python/opencv/data/_mask/mask1.png"
-image = cv2.imread(filename, cv2.IMREAD_UNCHANGED)
-
-image = cv2.resize(image, (W, H))  # 縮小尺寸，加快速度
-
-while True:
-    ret, frame = cap.read()  # 讀取影片的每一個影格
-    if not ret:
-        print("Cannot receive frame")
-        break
-
-    # 透過 for 迴圈合成影像
-    for i in range(W):
-        frame[:, i, 0] = frame[:, i, 0] * (1 - image[:, i, 3] / 255) + image[:, i, 0] * (image[:, i, 3] / 255)
-        # frame[:, i, 1] = frame[:, i, 1] * (1 - image[:, i, 3] / 255) + image[:, i, 1] * (image[:, i, 3] / 255)
-        # frame[:, i, 2] = frame[:, i, 2] * (1 - image[:, i, 3] / 255) + image[:, i, 2] * (image[:, i, 3] / 255)
-
 
                     r = Marshal.ReadByte(ptr, lineIndex + x + 2);
                     g = Marshal.ReadByte(ptr, lineIndex + x + 1);
@@ -2706,15 +2616,6 @@ python-3.11.2-amd64.exe
 
 ----------------pypy python test SP----------------
 
-python待新增
-
-python待尋找
-python目前不會做的事情：
-1. timer
-2.
-3.
-4.
-
 Python 與 OpenCV 基本讀取、顯示與儲存圖片教學
 https://blog.gtwang.org/programming/opencv-basic-image-read-and-write-tutorial/
 
@@ -2857,12 +2758,6 @@ fn.close()
 
 # ------------------------------------------------------------  # 60個
 
-    faces = face_cascade_classifier.detectMultiScale(
-        img, scaleFactor=1.1, minNeighbors=3, minSize=(20, 20)
-    )
-
-imageCrop = img[y : y + h, x : x + w]  # 裁切
-imageResize = cv2.resize(imageCrop, (160, 160))  # 重製大小
 
 # ------------------------------------------------------------  # 60個
 
@@ -3193,22 +3088,6 @@ macOS 		'darwin'
 # ------------------------------------------------------------  # 60個
 # ------------------------------------------------------------  # 60個
 
-# 第一步：閾值化，生成二值圖
-# 圖像平滑
-
-dst = cv2.GaussianBlur(image1, (3, 3), 0.5)  # 執行高斯模糊化
-# Otsu 閾值分割
-OtsuThresh = 0
-OtsuThresh, dst = cv2.threshold(dst, OtsuThresh, 255, cv2.THRESH_OTSU)
-
-# 形態學開運算(消除細小白點)
-# 創建結構元
-s = cv2.getStructuringElement(cv2.MORPH_RECT, (5, 5))
-dst = cv2.morphologyEx(dst, cv2.MORPH_OPEN, s, iterations=2)
-
-# ------------------------------------------------------------  # 60個
-# ------------------------------------------------------------  # 60個
-
 height = 3  # 矩陣高度
 width = 5  # 矩陣寬度
 
@@ -3228,21 +3107,6 @@ print(f"矩陣內容 = \n{image}")
 nonzero_img = np.nonzero(image)  # 獲得非0元素座標
 loc_img = np.transpose(nonzero_img)  # 執行矩陣轉置
 print(f"非0元素的座標 \n{loc_img}")
-
-# ------------------------------------------------------------  # 60個
-# ------------------------------------------------------------  # 60個
-
-height = 3  # 矩陣高度
-width = 5  # 矩陣寬度
-
-image = np.random.randint(2, size=(height, width))  # 建立0, 1矩陣
-print(f"矩陣內容 = \n{image}")
-
-loc_img = cv2.findNonZero(image)  # 獲得非0元素座標
-print(f"非0元素的座標 \n{loc_img}")
-
-# ------------------------------------------------------------  # 60個
-# ------------------------------------------------------------  # 60個
 
 # ------------------------------------------------------------  # 60個
 # ------------------------------------------------------------  # 60個
@@ -3296,15 +3160,6 @@ print(f"非0元素的座標 \n{loc_img}")
 
 # ------------------------------------------------------------  # 60個
 # ------------------------------------------------------------  # 60個
-
-
-
-
-hist_b = cv2.calcHist([image0], [0], None, [256], [0, 256])
-hist_g = cv2.calcHist([image0], [1], None, [256], [0, 256])
-hist_r = cv2.calcHist([image0], [2], None, [256], [0, 256])
-cc = np.concatenate((hist_r, hist_g, hist_b))
-
 
 import random
 
@@ -6589,8 +6444,6 @@ pip install opencv-python
 
 pip install pytube3
 pip install jupyter
-
-
 
 本地安裝套件
 

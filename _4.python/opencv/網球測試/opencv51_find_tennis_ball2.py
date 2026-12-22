@@ -166,14 +166,13 @@ from yolov5 import YOLO
 sys.exit()
 
 # 載入模型 (預訓練或你自己訓練的)
-model = torch.hub.load('ultralytics/yolov5', 'yolov5s')
+model = torch.hub.load("ultralytics/yolov5", "yolov5s")
 
 # 偵測圖片
-results = model('grass_tennis_ball.jpg')
+results = model("grass_tennis_ball.jpg")
 
 # 顯示結果
 results.show()
-
 
 
 print("------------------------------------------------------------")  # 60個
@@ -218,5 +217,4 @@ if circles is not None:
                     cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 0, 255), 2)
 
 
-"""      
-
+"""

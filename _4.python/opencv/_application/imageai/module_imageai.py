@@ -48,13 +48,20 @@ detector.setModelTypeAsYOLOv3()
 detector.setModelPath("yolo.h5")
 detector.loadModel()
 detections = detector.detectObjectsFromImage(
-    input_image="img3.jpg", 
-    output_image_path="detect.jpg", 
-    minimum_percentage_probability=30)
-#print(detections)
+    input_image="img3.jpg",
+    output_image_path="detect.jpg",
+    minimum_percentage_probability=30,
+)
+# print(detections)
 
 for eachObject in detections:
-    print("{} ： {} ： {}".format(eachObject["name"], eachObject["percentage_probability"], eachObject["box_points"]))
+    print(
+        "{} ： {} ： {}".format(
+            eachObject["name"],
+            eachObject["percentage_probability"],
+            eachObject["box_points"],
+        )
+    )
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -67,9 +74,10 @@ detector.setModelPath("yolo.h5")
 detector.loadModel()
 detector.detectObjectsFromVideo(
     input_file_path="traffic-mini.mp4",
-    output_file_path= "traffic_detected",
-    frames_per_second=20, 
-    log_progress=True)
+    output_file_path="traffic_detected",
+    frames_per_second=20,
+    log_progress=True,
+)
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -96,7 +104,7 @@ predictions, probabilities = prediction.predictImage("img3.jpg")
 # print(predictions)
 # print(probabilities)
 for i in range(len(predictions)):
-    print('{} ： {}'.format(predictions[i], probabilities[i]))
+    print("{} ： {}".format(predictions[i], probabilities[i]))
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個

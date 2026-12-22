@@ -120,48 +120,48 @@ print(names, boxes)
 '''
 print("------------------------------------------------------------")  # 60個
 
-print('fer：偵測臉部表情')
+print("fer：偵測臉部表情")
 #!pip install fer
 
 from fer import FER
 
-#angry
-filename = 'D:/_git/vcs/_4.python/opencv/data/Bill_Gates/Elon_Musk05.jpg'
+# angry
+filename = "D:/_git/vcs/_4.python/opencv/data/Bill_Gates/Elon_Musk05.jpg"
 img = cv2.imread(filename)
 detector = FER()
 emotion = detector.detect_emotions(img)
 print(emotion)
 
 img = cv2.imread(filename)
-detector = FER()#使用OpenCV之Haar方法偵測人臉
+detector = FER()  # 使用OpenCV之Haar方法偵測人臉
 
-print('圖片 :', filename)
+print("圖片 :", filename)
 try:
     emotion, score = detector.top_emotion(img)
     print(emotion, score)
 except:
-    print('未偵測到人臉！')
+    print("未偵測到人臉！")
 
 plt.imshow(img)
 plt.show()
 
 print("------------------------------")  # 30個
 
-#happy
-filename = 'D:/_git/vcs/_4.python/opencv/data/Bill_Gates/Elon_Musk03.jpg'
+# happy
+filename = "D:/_git/vcs/_4.python/opencv/data/Bill_Gates/Elon_Musk03.jpg"
 img = cv2.imread(filename)
-detector = FER(mtcnn=True)#使用MTCNN神經網路偵測人臉
+detector = FER(mtcnn=True)  # 使用MTCNN神經網路偵測人臉
 
-print('圖片 :', filename)
+print("圖片 :", filename)
 try:
     emotion, score = detector.top_emotion(img)
     print(emotion, score)
 except:
-    print('未偵測到人臉！')
+    print("未偵測到人臉！")
 
 print("------------------------------------------------------------")  # 60個
 
-print('facemask_detection：偵測是否戴口罩')
+print("facemask_detection：偵測是否戴口罩")
 
 """
 #!pip install facemask_detection
@@ -176,30 +176,34 @@ from facemask_detection.pre_trained_models import get_model as get_classifier
 import albumentations as A
 import torch
 
-filename = 'D:/_git/vcs/_4.python/opencv/data/Bill_Gates/Bill_Gates19.jpg'
+filename = "D:/_git/vcs/_4.python/opencv/data/Bill_Gates/Bill_Gates19.jpg"
 
 model = get_classifier("tf_efficientnet_b0_ns_2020-07-29")
 model.eval()
 image1 = cv2.cvtColor(cv2.imread(filename), cv2.COLOR_BGR2RGB)
 # image1 = cv2.cvtColor(cv2.imread("person1.jpg"), cv2.COLOR_BGR2RGB)
-transform = A.Compose([A.SmallestMaxSize(max_size=256, p=1), 
-                       A.CenterCrop(height=224, width=224, p=1),
-                       A.Normalize(p=1)])
-trans_image = transform(image=image1)['image']
+transform = A.Compose(
+    [
+        A.SmallestMaxSize(max_size=256, p=1),
+        A.CenterCrop(height=224, width=224, p=1),
+        A.Normalize(p=1),
+    ]
+)
+trans_image = transform(image=image1)["image"]
 input = torch.from_numpy(np.transpose(trans_image, (2, 0, 1))).unsqueeze(0)
 
 prob = model(input)[0].item()
 if prob > 0.9:
-    print('有戴口罩')
+    print("有戴口罩")
 elif prob < 0.1:
-    print('沒有戴口罩')
+    print("沒有戴口罩")
 else:
-    print('無法分辨')
+    print("無法分辨")
 
 print("------------------------------------------------------------")  # 60個
 
 # """ 安裝模組失敗
-print('facemask_detection：標示人物是否戴口罩')
+print("facemask_detection：標示人物是否戴口罩")
 
 """
 # !pip install facemask_detection
@@ -225,33 +229,48 @@ with torch.no_grad():
 print(annotations)
 mask_classifier = get_classifier("tf_efficientnet_b0_ns_2020-07-29")
 mask_classifier.eval()
-transform = A.Compose([A.SmallestMaxSize(max_size=256, p=1),
-                       A.CenterCrop(height=224, width=224, p=1),
-                       A.Normalize(p=1)])
+transform = A.Compose(
+    [
+        A.SmallestMaxSize(max_size=256, p=1),
+        A.CenterCrop(height=224, width=224, p=1),
+        A.Normalize(p=1),
+    ]
+)
 predictions = []
 with torch.no_grad():
-  for annotation in annotations:
-    x_min, y_min, x_max, y_max = annotation['bbox']
-    x_min = np.clip(x_min, 0, x_max)
-    y_min = np.clip(y_min, 0, y_max)
-    crop = image1[y_min:y_max, x_min:x_max]
-    crop_transformed = transform(image=crop)['image']
-    model_input = torch.from_numpy(np.transpose(crop_transformed, (2, 0, 1)))  
-    predictions += [mask_classifier(model_input.unsqueeze(0))[0].item()] 
+    for annotation in annotations:
+        x_min, y_min, x_max, y_max = annotation["bbox"]
+        x_min = np.clip(x_min, 0, x_max)
+        y_min = np.clip(y_min, 0, y_max)
+        crop = image1[y_min:y_max, x_min:x_max]
+        crop_transformed = transform(image=crop)["image"]
+        model_input = torch.from_numpy(np.transpose(crop_transformed, (2, 0, 1)))
+        predictions += [mask_classifier(model_input.unsqueeze(0))[0].item()]
 vis_image = image1.copy()
 for prediction_id, annotation in enumerate(annotations):
     is_mask = predictions[prediction_id] > 0.5
     if is_mask:
-      color = (255, 0, 0)    
-      text = "mask"
+        color = (255, 0, 0)
+        text = "mask"
     else:
-      color = (0, 255, 0)
-      text = "no mask"
+        color = (0, 255, 0)
+        text = "no mask"
     x_min, y_min, x_max, y_max = annotation["bbox"]
     x_min = np.clip(x_min, 0, x_max - 1)
     y_min = np.clip(y_min, 0, y_max - 1)
-    vis_image = cv2.rectangle(vis_image, (x_min, y_min), (x_max, y_max), color=color, thickness=2)
-    vis_image = cv2.putText(vis_image, text, (x_min, y_min - 10), cv2.FONT_HERSHEY_SIMPLEX,  0.4, color, 2, cv2.LINE_AA) 
+    vis_image = cv2.rectangle(
+        vis_image, (x_min, y_min), (x_max, y_max), color=color, thickness=2
+    )
+    vis_image = cv2.putText(
+        vis_image,
+        text,
+        (x_min, y_min - 10),
+        cv2.FONT_HERSHEY_SIMPLEX,
+        0.4,
+        color,
+        2,
+        cv2.LINE_AA,
+    )
 plt.imshow(vis_image)
 
 print("------------------------------------------------------------")  # 60個
@@ -263,4 +282,3 @@ print("------------------------------------------------------------")  # 60個
 print("作業完成")
 print("------------------------------------------------------------")  # 60個
 sys.exit()
-

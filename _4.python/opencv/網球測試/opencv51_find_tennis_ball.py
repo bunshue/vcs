@@ -53,7 +53,6 @@ print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
 
-
 import cv2
 import numpy as np
 
@@ -75,12 +74,12 @@ gray = cv2.medianBlur(gray, 5)
 circles = cv2.HoughCircles(
     gray,
     cv2.HOUGH_GRADIENT,
-    dp=1,              # 累積器解析度
-    minDist=50,        # 圓心之間的最小距離
-    param1=100,        # Canny 邊緣檢測高閾值
-    param2=30,         # 圓心檢測閾值 (越小越容易檢測到假圓)
-    minRadius=20,      # 最小半徑
-    maxRadius=80       # 最大半徑
+    dp=1,  # 累積器解析度
+    minDist=50,  # 圓心之間的最小距離
+    param1=100,  # Canny 邊緣檢測高閾值
+    param2=30,  # 圓心檢測閾值 (越小越容易檢測到假圓)
+    minRadius=20,  # 最小半徑
+    maxRadius=80,  # 最大半徑
 )
 
 # 如果有找到圓形
@@ -92,15 +91,20 @@ if circles is not None:
         # 畫出圓心
         cv2.circle(img, (i[0], i[1]), 2, (255, 0, 0), 3)
         # 標示文字
-        cv2.putText(img, "Tennis Ball", (i[0]-40, i[1]-i[2]-10),
-                    cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0,0,255), 2)
+        cv2.putText(
+            img,
+            "Tennis Ball",
+            (i[0] - 40, i[1] - i[2] - 10),
+            cv2.FONT_HERSHEY_SIMPLEX,
+            0.7,
+            (0, 0, 255),
+            2,
+        )
 
 # 顯示結果
 cv2.imshow("Detected Ball with HoughCircles", img)
 cv2.waitKey(0)
 cv2.destroyAllWindows()
-
-
 
 
 print("------------------------------------------------------------")  # 60個

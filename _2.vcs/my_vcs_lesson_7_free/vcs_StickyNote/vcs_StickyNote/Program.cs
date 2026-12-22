@@ -18,7 +18,7 @@ namespace StickyNotePrototype
 
     public class NoteForm : Form
     {
-        private TextBox txt;
+        private RichTextBox txt;
         private Bitmap drawingBitmap;
 
         private bool drawingMode = false;
@@ -49,14 +49,16 @@ namespace StickyNotePrototype
             this.BackColor = Color.LightYellow;
             this.KeyPreview = true;
 
-            txt = new TextBox();
+            txt = new RichTextBox();
 
-            txt.Multiline = true;
             txt.Dock = DockStyle.Fill;
-            txt.ScrollBars = ScrollBars.Both;
             txt.BorderStyle = BorderStyle.None;
             txt.Font = new Font("Microsoft JhengHei", 10);
             txt.BackColor = Color.LightYellow;
+
+            txt.ScrollBars = RichTextBoxScrollBars.Both;
+            txt.WordWrap = true;
+            txt.DetectUrls = false;
 
             this.Controls.Add(txt);
 
@@ -79,14 +81,16 @@ namespace StickyNotePrototype
 
             if (File.Exists(ImageFile))
             {
-                drawingBitmap = new Bitmap(ImageFile);
+                //old drawingBitmap = new Bitmap(ImageFile);
+                //這樣會建立一份獨立的 Bitmap，並釋放原本載入圖片的物件。
+                using (Bitmap bmp = new Bitmap(ImageFile))
+                {
+                    drawingBitmap = new Bitmap(bmp);
+                }
             }
             else
             {
-                drawingBitmap =
-                    new Bitmap(
-                        this.ClientSize.Width,
-                        this.ClientSize.Height);
+                drawingBitmap = new Bitmap(this.ClientSize.Width, this.ClientSize.Height);
             }
         }
 
@@ -96,9 +100,10 @@ namespace StickyNotePrototype
 
             if (drawingBitmap != null)
             {
-                drawingBitmap.Save(
-                    ImageFile,
-                    System.Drawing.Imaging.ImageFormat.Png);
+                drawingBitmap.Save(ImageFile, System.Drawing.Imaging.ImageFormat.Png);
+
+                drawingBitmap.Dispose();
+                drawingBitmap = null;
             }
         }
 
@@ -108,10 +113,14 @@ namespace StickyNotePrototype
             {
                 drawingMode = !drawingMode;
 
-                this.Text =
-                    drawingMode ?
-                    "Sticky Note (Drawing)" :
-                    "Sticky Note (Text)";
+                // 畫圖模式時隱藏 TextBox
+                txt.Visible = !drawingMode;
+
+                this.Text = drawingMode ? "Sticky Note (Drawing)" : "Sticky Note (Text)";
+
+                this.Invalidate();
+
+                e.Handled = true;
             }
 
             if (e.KeyCode == Keys.F3)
@@ -130,6 +139,9 @@ namespace StickyNotePrototype
                 }
 
                 txt.BackColor = this.BackColor;
+                this.Invalidate();
+
+                e.Handled = true;
             }
         }
 
@@ -137,10 +149,21 @@ namespace StickyNotePrototype
         {
             if (drawingBitmap != null)
             {
-                e.Graphics.DrawImage(
-                    drawingBitmap,
-                    0,
-                    0);
+                e.Graphics.DrawImage(drawingBitmap, 0, 0);
+            }
+
+            if (drawingMode)
+            {
+                Rectangle rect = new Rectangle(0, 0, this.ClientSize.Width, this.ClientSize.Height);
+
+                TextRenderer.DrawText(
+                    e.Graphics,
+                    txt.Text,
+                    txt.Font,
+                    rect,
+                    Color.Black,
+                    TextFormatFlags.WordBreak |
+                    TextFormatFlags.TextBoxControl);
             }
         }
 
@@ -161,13 +184,9 @@ namespace StickyNotePrototype
             if (!mouseDown)
                 return;
 
-            using (Graphics g =
-                Graphics.FromImage(drawingBitmap))
+            using (Graphics g = Graphics.FromImage(drawingBitmap))
             {
-                g.DrawLine(
-                    Pens.Black,
-                    lastPoint,
-                    e.Location);
+                g.DrawLine(Pens.Black, lastPoint, e.Location);
             }
 
             lastPoint = e.Location;

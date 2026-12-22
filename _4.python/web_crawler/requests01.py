@@ -444,7 +444,7 @@ print("------------------------------------------------------------")  # 60個
 """ many 已把 thread 搬出
 import threading
 
-# XKCD 漫畫的基本 URL
+# XKCD 漫畫的基本url
 base_url = "https://xkcd.com/"
 
 # 定義下載漫畫的函數
@@ -463,10 +463,10 @@ def download_xkcd(start_comic, end_comic):
                 print(f"網頁下載失敗, 原因 : {err}")
 
             comic_json = response.json()  # response轉成json格式
-            comic_url = comic_json["img"]               # 從JSON響應中提取圖片 URL
+            comic_url = comic_json["img"]               # 從JSON響應中提取圖片url
             print(f"\n圖片下載中 : {comic_url}...")
 
-            # 向圖片 URL 發送請求並下載圖片
+            # 向圖片url發送請求並下載圖片
             response = requests.get(comic_url)
             try:
                 response.raise_for_status()  # 如果發生錯誤的話, 會丟出 exception
@@ -934,7 +934,7 @@ arguments = {
     "keywords": "海灘",
     "limit": 5,
     "print_urls": True,
-    "output_directory": "googleimage",
+    "output_directory": "tmp_googleimage1",
     "save_source": "data",
 }
 response.download(arguments)
@@ -943,7 +943,7 @@ arguments = {
     "keywords": "貓熊, 海豹, 獅子",
     "limit": 5,
     "print_urls": True,
-    "output_directory": "googleimage",
+    "output_directory": "tmp_googleimage2",
     "silent_mode": True,
 }
 response.download(arguments)
@@ -960,7 +960,7 @@ from bing_image_downloader import downloader
 downloader.download(
     "街景",
     limit=5,
-    output_dir="bingimage",
+    output_dir="tmp_bingimage",
     adult_filter_off=True,
     force_replace=True,
     timeout=20,
@@ -992,162 +992,108 @@ wz_uniform_crawler.fetch_all(school_types=["jr", "tw"], num_of_parallel_download
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
-# 桃園公共自行車即時服務資料.json
-url = "https://data.tycg.gov.tw/opendata/datalist/datasetMeta/download?id=5ca2bfc7-9ace-4719-88ae-4034b9a5a55c&rid=a1b4714b-3b75-4ff8-a8f2-cc377e4eaa0f"
+"""
+找API方法 取得 API 端點
 
-with urllib.request.urlopen(url) as jsonfile:
-    data = json.loads(jsonfile.read().decode())
-    # print(data)
-    """ ok many
-    for k in data['retVal'].keys():
-        print("{:>2}/{:>2}\t{}".format(data['retVal'][k]['sbi'], data['retVal'][k]['tot'], data['retVal'][k]['sna']))
-    """
+桃園公共自行車相關資訊
+
+桃園資料開放平台首頁 https://opendata.tycg.gov.tw/
+
+資料開放平台 - 桃園公共自行車即時服務資料
+
+1. 搜尋並進入資料集頁面：在首頁的搜尋框輸入「公共自行車」，
+   或直接從首頁「熱門資料集」點擊「桃園公共自行車即時服務資料」
+  （進到 /datalist/5ca2bfc7-9ace-4719-88ae-4034b9a5a55c 這類資料集內頁）。
+2. 尋找「資料資源」區塊：往下捲動到資料資源列表，通常會看到 JSON、CSV 或 API 等按鈕。
+3. 複製 API 說明或下載網址：點擊「檢視資料」或「API 串接說明」，頁面上就會列出包含 rid=... 的標準 API 端點網址與參數規則（例如 format=json、limit、offset）。
+
+
+當網站沒有提供現成 API 時（用 F12 逆向追蹤）
+
+很多網站（包含目前用 Nuxt/Vue 前端框架建置的網站）把資料藏在前端動態載入裡，直接爬網頁 HTML 會抓不到資料。遇到這種情況，標準做法如下：
+1. 開啟開發者工具：在該網頁上按 F12（或右鍵選「檢查」），切換到 Network（網路） 分頁。
+2. 過濾資料請求：點選上方的 Fetch/XHR 篩選器，這樣只會顯示網頁背後向伺服器要資料的 API 請求，過濾掉圖片與 CSS。
+3. 重新整理並觀察：按 F5 重新整理網頁，點選列表中看起來像資料的項目（通常名稱會有 api、list、data 或一串亂碼 ID）。
+4. 檢查回傳內容：點該項目後看右邊的 Response（回應） 或 Preview（預覽） 分頁；只要看到裡面有你要的站點名稱或 JSON 結構，切回 Headers（標頭） 複製 Request URL，這就是 Python 要抓的真實網址。
+"""
+url = "https://opendata.tycg.gov.tw/api/v1/dataset.api_access?rid=08274d61-edbe-419d-8fcc-7a643831283d&format=json"
+
+headers = {"User-Agent": "Mozilla/5.0"}
+headers = {
+    "User-Agent": "Mozilla/5.0",
+    "Accept": "application/json",
+}
+
+url = "https://opendata.tycg.gov.tw/api/v1/dataset.api_access?rid=08274d61-edbe-419d-8fcc-7a643831283d&format=json&limit=2000"
+
+resp = requests.get(url, headers=headers, timeout=15)
+print("狀態碼:", resp.status_code)
+print("內容型態:", resp.headers.get("Content-Type"))
+# print("前 500 字預覽:\n", resp.text[:500])
+
+resp.raise_for_status()
+payload = resp.json()
+
+
+def extract_records(data):
+    if isinstance(data, list):
+        return data
+    if isinstance(data, dict):
+        for key in ("records", "data", "items", "retVal"):
+            val = data.get(key)
+            if isinstance(val, list):
+                return val
+            if isinstance(val, dict):
+                return list(val.values())
+        if isinstance(data.get("result"), dict):
+            return extract_records(data["result"])
+    return []
+
+
+records = extract_records(payload)
+print(f"共抓到 {len(records)} 站")
+
+# 若筆數剛好等於 limit，代表還有資料沒抓完，需加大 limit
+for row in records[:10]:
+    sna = str(row.get("sna", "")).strip()
+    sarea = str(row.get("sarea", "")).strip()
+    sbi = int(row.get("sbi") or 0)  # 目前可借車輛（字串轉整數）
+    bemp = int(row.get("bemp") or 0)  # 目前可還空位
+    tot = int(row.get("tot") or 0)  # 總停車格
+    mday = row.get("mday", "")  # 格式：YYYYMMDDHHMMSS
+
+    # 桃園 sbi_detail 內含 JSON 字串，可解析電輔車數量
+    eyb = 0
+    detail = row.get("sbi_detail")
+    if isinstance(detail, str) and detail.strip().startswith("{"):
+        eyb = int(json.loads(detail).get("eyb") or 0)
+    elif isinstance(detail, dict):
+        eyb = int(detail.get("eyb") or 0)
+
+    print(f"[{sarea}] {sna}｜可借: {sbi} (電輔: {eyb}) / 可還: {bemp} / 總格: {tot} ({mday})")
 
 print("------------------------------")  # 30個
 
-with urllib.request.urlopen(url) as jsonfile:
-    data = json.loads(jsonfile.read().decode())
-    msg = "<table>"
-    for k in data["retVal"].keys():
-        msg += "<tr><td>{:>2}</td><td>{:>2}</td><td>{}</td></tr>".format(
-            data["retVal"][k]["sbi"], data["retVal"][k]["tot"], data["retVal"][k]["sna"]
-        )
-    msg += "</table>"
-
-html = """
-<!DOCTYPE html>
-<html>
-  <head>
-    <title>{}</title>
-  </head>
-  <body>
-  {}
-  </body>
-</html>
-""".format(
-    "桃園公共自行車各站可租數量", msg
-)
-with open("桃園公共自行車各站可租數量.html", "wt", encoding="utf-8") as fp:
-    fp.write(html)
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-from dominate import document
-
-html = document("My Title")
-print(html)
-
-print("------------------------------------------------------------")  # 60個
-
-from dominate import document
-from dominate.tags import *
-
-html = document("桃園公共自行車各站可租數量")
-
-with html.head:
-    meta(charset="utf-8")
-
-with html.body:
-    h1("這是一個示範網頁")
-    hr()
-    p("這是一個段落")
-    p("這是另外一個段落，以下示範的是清單")
-    items = ul()
-    items += li("第一點")
-    items += li("這是第二點")
-
-with open("桃園公共自行車各站可租數量a.html", "wt", encoding="utf-8") as fp:
-    fp.write(str(html))
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-# 以表格的方式呈現公共自行車租借站資訊
-import dominate
-from dominate.tags import *
-
 # 桃園公共自行車即時服務資料.json
-url = "https://data.tycg.gov.tw/opendata/datalist/datasetMeta/download?id=5ca2bfc7-9ace-4719-88ae-4034b9a5a55c&rid=a1b4714b-3b75-4ff8-a8f2-cc377e4eaa0f"
-
-with urllib.request.urlopen(url) as jsonfile:
-    data = json.loads(jsonfile.read().decode())
-
-html = dominate.document(title="桃園公共自行車各站可租數量")
-
-with html.head:
-    meta(charset="utf-8")
-
-with html:
-    h1("桃園公共自行車各站可租數量")
-    hr()
-    with table():
-        head = tr(bgcolor="#888888")
-        head += td("站名")
-        head += td("可租數量")
-        head += td("自行車總量")
-        head += td("本站位置")
-        for index, k in enumerate(data["retVal"].keys()):
-            if index % 2 == 0:
-                row = tr(bgcolor="#ccffcc")
-            else:
-                row = tr(bgcolor="#ffccff")
-            row += td(data["retVal"][k]["sna"])
-            row += td(data["retVal"][k]["sbi"])
-            row += td(data["retVal"][k]["tot"])
-            row += td(data["retVal"][k]["ar"])
-
-with open("桃園公共自行車各站可租數量_list.html", "wt", encoding="utf-8") as fp:
-    fp.write(str(html))
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-import dominate
-from dominate.tags import *
-from dominate.util import raw
-
-# 桃園公共自行車即時服務資料.json
-url = "https://data.tycg.gov.tw/opendata/datalist/datasetMeta/download?id=5ca2bfc7-9ace-4719-88ae-4034b9a5a55c&rid=a1b4714b-3b75-4ff8-a8f2-cc377e4eaa0f"
-
-with urllib.request.urlopen(url) as jsonfile:
-    data = json.loads(jsonfile.read().decode())
-
-html = dominate.document(title="桃園公共自行車各站可租數量")
-
-with html.head:
-    meta(charset="utf-8")
-    script(
-        src="http://code.jquery.com/jquery-3.3.1.slim.js",
-        integrity="sha256-fNXJFIlca05BIO2Y5zh1xrShK3ME+/lYZ0j+ChxX2DA=",
-        crossorigin="anonymous",
-    )
-    cmd = """
-$(document).ready(function() {
-    $("#bike-station").change(function() {
-        $('#target').html($("select option:selected").val())
-    });
-});
+url = "https://opendata.tycg.gov.tw/api/v1/dataset.api_access?rid=08274d61-edbe-419d-8fcc-7a643831283d&format=json&limit=2000"
 """
-    script(raw(cmd))
-with html:
-    h1("桃園公共自行車各站可租數量查詢")
-    hr()
-    p("請選擇自行車租借站：")
-    with form(method="POST"):
-        with select(id="bike-station"):
-            for k in data["retVal"].keys():
-                option(
-                    value="{}/{}".format(
-                        data["retVal"][k]["sbi"], data["retVal"][k]["tot"]
-                    )
-                ).add(data["retVal"][k]["sna"])
-    d = div()
-    d += h3("可租借數量/總數：")
-    d += span(id="target")
+scity(縣市中文名稱)、scityen(縣市英文名稱)、sna(場站中文名稱)、sarea(場站區域)、ar(地點)、
+snaen(場站名稱英文)、sareaen(場站區域英文)、aren(地址英文)、sno(站點代號)、
+tot(場站總停車格)、sbi(場站目前車輛數量)、mday(資料更新時間)、lat(緯度)、lng(經度)、
+bemp(空位數量)、act(全站禁用狀態)、sbi_detail(在站車輛數)
+"""
+with urllib.request.urlopen(url) as jsonfile:
+    data = json.loads(jsonfile.read().decode())
+    print(data)
+    cnt = 0
+    print("站名\t\t可租數量/自行車總量\t本站位置")
+    for dd in data:
+        print("{}\t{:>2}/{:>2}\t{}".format(dd["sna"], dd["sbi"], dd["tot"], dd["ar"]))
+        cnt += 1
+        if cnt > 20:
+            break
 
-with open("桃園公共自行車各站可租數量查詢.html", "wt", encoding="utf-8") as fp:
-    fp.write(str(html))
+sys.exit()
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -2131,7 +2077,6 @@ print(r.status_code)
 
 # ------------------------------------------------------------  # 60個
 
-
 providers = {
     "business": "數位時代 Business Next",
     "ithome": "iThome",
@@ -2164,3 +2109,6 @@ OUTPUT_PATH = Path("tmp_result5.csv")
 
 # df = pd.read_csv('tmp_result5.csv')
 # print(df)
+
+with open("aaa.html", "wt", encoding="utf-8") as fp:
+    fp.write(html)
