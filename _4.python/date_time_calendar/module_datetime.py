@@ -1,3 +1,12 @@
+"""
+datetime模組分5類
+1. 日期類別	date
+2. 時間類別	time
+3. 日期時間類別	datetime
+4. 時間間隔	timedelta
+5. 時區相關資訊	tzinfo
+"""
+
 import os
 import sys
 import time
@@ -1536,10 +1545,26 @@ print("------------------------------")  # 30個
 print("---------------")  # 15個
 
 
-
-
 sec = 12345
 timestr = str(datetime.timedelta(seconds=sec))  # 轉換成時分秒格式
 print(timestr)
 
 print("------------------------------------------------------------")  # 60個
+
+BEGIN_DATE = datetime.datetime(2020, 10, 1)
+END_DATE = datetime.datetime(2020, 10, 2)
+
+utc_timestamp = (
+    datetime.datetime.utcnow().replace(tzinfo=datetime.timezone.utc).isoformat()
+)
+
+datetime(2020, 1, 3),
+
+print("------------------------------------------------------------")  # 60個
+
+
+
+print("------------------------------------------------------------")  # 60個
+
+
+

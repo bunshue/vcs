@@ -1,5 +1,49 @@
 
 
+self.img_gray = cv2.cvtColor(self.img, cv2.COLOR_BGR2GRAY)
+self.img_color = cv2.cvtColor(self.img_gray, cv2.COLOR_GRAY2RGB)
+self.img_show = np.concatenate([self.img_color, self.img_color], axis=1)
+self.size = self.img_color.shape[1], self.img_color.shape[0]
+
+
+
+
+from matplotlib.collections import LineCollection, EllipseCollection
+
+
+
+
+6060
+
+def get_nearest_index(x, y):
+    # points = axe.transData.transform(points)
+    diff = points - [x, y]
+    dist = np.sum(diff**2, axis=1)**0.5
+    index = np.argmin(dist)
+    return index if dist[index] < 5 else -1
+
+
+# 找出圓外最接近圓的點
+
+import math
+cx, cy = 0, 0
+r = 100
+pointsx=[]
+pointsy=[]
+for i in range(10):
+    cx = r*math.cos(i)
+    cy = r*math.sin(i)
+    pointsx.append(cx)
+    pointsy.append(cy)
+
+print(pointsx)
+
+print()
+
+print(pointsy)
+
+# 6060
+
 import cv2
 import numpy as np
 
@@ -1259,7 +1303,6 @@ input("按 Enter 繼續...")
 廢棄使用的套件
 
 twder
-yfinance
 
 但是可以去看他的程式
 
@@ -4854,19 +4897,6 @@ except:  # CTRL + C 中斷
         print("result: %s" % str(x))
 
 # ------------------------------------------------------------  # 60個
-
-
-                "client001": {
-                    "fee": 1000.0,
-                    "expiration_date": datetime(2020, 1, 3),
-            {"fee": 1000.0, "expiration_date": datetime(2020, 1, 3)},
-            "client001", expiration_date=datetime(2020, 1, 4)
-            {"fee": 1000.0, "expiration_date": datetime(2020, 1, 4)},
-
-                    "expiration_date": datetime(2020, 1, 3),
-            {"fee": 1000.0, "expiration_date": datetime(2020, 1, 3)},
-            "client001", expiration_date=datetime(2020, 1, 4)
-            {"fee": 1000.0, "expiration_date": datetime(2020, 1, 4)},
 
 # ------------------------------------------------------------  # 60個
 

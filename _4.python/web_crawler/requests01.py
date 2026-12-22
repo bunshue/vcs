@@ -505,142 +505,6 @@ print("漫畫圖片下載完成")
 """
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
-""" 改了
-# 2022/12 時氣象局有修改了 API 內容，將部份大小寫混合全改成小寫，因此程式碼也跟著修正
-url = "https://data.epa.gov.tw/api/v2/aqx_p_432?api_key=e8dd42e6-9b8b-43f8-991e-b3dee723a52d&limit=1000&sort=ImportDate%20desc&format=JSON"
-
-response = requests.get(url)  # 使用 get 方法透過空氣品質指標 API 取得內容
-response_json = response.json()  # response轉成json格式
-
-for i in response_json["records"]:  # 依序取出 records 內容的每個項目
-    print(i["county"] + " " + i["sitename"], end="，")  # 印出城市與地點名稱
-    print("AQI:" + i["aqi"], end="，")  # 印出 AQI 數值
-    print("空氣品質" + i["status"])  # 印出空氣品質狀態
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-csvfile = open("tmp_csv-aqi.csv", "w")  # 建立空白並可寫入的 CSV 檔案
-csv_write = csv.writer(csvfile)  # 設定 csv_write 為寫入
-
-url = "https://data.epa.gov.tw/api/v2/aqx_p_432?api_key=e8dd42e6-9b8b-43f8-991e-b3dee723a52d&limit=1000&sort=ImportDate%20desc&format=JSON"
-
-response = requests.get(url)
-response_json = response.json()  # response轉成json格式
-
-output = [["county", "sitename", "aqi", "空氣品質"]]  # 設定 output 變數為二維串列，第一筆資料為開頭
-for i in response_json["records"]:
-    # 依序將取得的資料加入 output 中
-    output.append([i["county"], i["sitename"], i["aqi"], i["status"]])
-print(output)
-csv_write.writerows(output)  # 多行寫入 CSV
-"""
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-""" NG
-url = "一般天氣預報 - 今明 36 小時天氣預報 JSON 連結"
-
-response = requests.get(url)  # 取得 JSON 檔案的內容為文字
-response_json = response.json()  # response轉成json格式
-
-location = response_json["cwbopendata"]["dataset"]["location"]  # 取出 location 的內容
-for i in location:
-    print(f"{i}")
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-url = "一般天氣預報 - 今明 36 小時天氣預報 JSON 連結"
-
-response = requests.get(url)  # 取得 JSON 檔案的內容為文字
-response_json = response.json()  # response轉成json格式
-
-location = response_json["cwbopendata"]["dataset"]["location"]
-for i in location:
-    city = i["locationName"]  # 縣市名稱
-    wx8 = i["weatherElement"][0]["time"][0]["parameter"]["parameterName"]  # 天氣現象
-    maxt8 = i["weatherElement"][1]["time"][0]["parameter"]["parameterName"]  # 最高溫
-    mint8 = i["weatherElement"][2]["time"][0]["parameter"]["parameterName"]  # 最低溫
-    ci8 = i["weatherElement"][3]["time"][0]["parameter"]["parameterName"]  # 舒適度
-    pop8 = i["weatherElement"][4]["time"][0]["parameter"]["parameterName"]  # 降雨機率
-    print(f"{city}未來 8 小時{wx8}，最高溫 {maxt8} 度，最低溫 {mint8} 度，降雨機率 {pop8} %")
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-url = "你的氣象觀測資料 JSON 網址"
-
-response = requests.get(url)
-response_json = response.json()  # response轉成json格式
-
-location = response_json["cwbopendata"]["location"]
-for i in location:
-    name = i["locationName"]  # 測站地點
-    city = i["parameter"][0]["parameterValue"]  # 城市
-    area = i["parameter"][2]["parameterValue"]  # 行政區
-    print(city, area, name)
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-url = "你的氣象觀測資料 JSON 網址"
-
-response = requests.get(url)
-response_json = response.json()  # response轉成json格式
-
-location = response_json["cwbopendata"]["location"]
-for i in location:
-    name = i["locationName"]  # 測站地點
-    city = i["parameter"][0]["parameterValue"]  # 城市
-    area = i["parameter"][2]["parameterValue"]  # 行政區
-    temp = i["weatherElement"][3]["elementValue"]["value"]  # 氣溫
-    humd = round(
-        float(i["weatherElement"][4]["elementValue"]["value"]) * 100, 1
-    )  # 相對濕度
-    r24 = i["weatherElement"][6]["elementValue"]["value"]  # 累積雨量
-
-    print(city, area, name, f"{temp} 度", f"相對濕度 {humd}%", f"累積雨量 {r24}mm")
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-url = "你的氣象觀測資料 JSON 網址"
-
-response = requests.get(url)
-response_json = response.json()  # response轉成json格式
-
-location = response_json["cwbopendata"]["location"]
-weather = {}  # 新增一個 weather 字典
-for i in location:
-    name = i["locationName"]
-    city = i["parameter"][0]["parameterValue"]
-    area = i["parameter"][2]["parameterValue"]
-    temp = i["weatherElement"][3]["elementValue"]["value"]
-    humd = round(float(i["weatherElement"][4]["elementValue"]["value"]) * 100, 1)
-    r24 = i["weatherElement"][6]["elementValue"]["value"]
-    msg = f"{temp} 度，相對濕度 {humd}%，累積雨量 {r24}mm"  # 組合成天氣描述
-    try:
-        weather[city][name] = msg  # 記錄地區和描述
-    except:
-        weather[city] = {}  # 如果每個縣市不是字典，建立第二層字典
-        weather[city][name] = msg  # 記錄地區和描述
-
-show = ""
-for i in weather:
-    show = show + i + ","  # 列出可輸入的縣市名稱
-show = show.strip(",")  # 移除結尾逗號
-a = input(f"請輸入下方其中一個縣市\n( {show} )\n")  # 讓使用者輸入縣市名稱
-
-show = ""
-for i in weather[a]:
-    show = show + i + ","  # 列出可輸入的地點名稱
-show = show.strip(",")  # 移除結尾逗號
-b = input(f"請輸入{a}的其中一個地點\n( {show} )\n")  # 讓使用者輸入觀測地點名稱
-print(f"{a}{b}，{weather[a][b]}。")  # 顯示結果
-"""
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
 
 print("檢查錯誤碼")
 
@@ -817,18 +681,8 @@ response = requests.get(url)
 print("HTTP狀態碼 :", response.status_code)
 print(response.status_code == requests.codes.ok)
 print(response.status_code == requests.codes.all_good)
-
-url = "http://www.google.com/404"
-response = requests.get(url)
-print("HTTP狀態碼 :", response.status_code)
-print(response.status_code == requests.codes.ok)
-# NG print(response.raise_for_status())
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-url = "http://www.google.com"
-response = requests.get(url)
+response.raise_for_status()  # 異常處理
+print(response.raise_for_status())
 
 print(response.headers["Content-Type"])
 # NG print(response.headers["Content-Length"])
@@ -840,23 +694,10 @@ print(response.headers.get("Content-Length"))
 print(response.headers.get("Date"))
 print(response.headers.get("Server"))
 
-# 取得HTTP標頭
-url = "http://www.google.com"
-response = requests.get(url)
 print(response.headers["Content-Type"])
 # print(response.headers['Content-Length'])
 print(response.headers["Date"])
 print(response.headers["Server"])
-
-print("------------------------------")  # 30個
-
-# 取得HTTP標頭
-url = "http://www.google.com"
-response = requests.get(url)
-print(response.headers.get("Content-Type"))
-print(response.headers.get("Content-Length"))
-print(response.headers.get("Date"))
-print(response.headers.get("Server"))
 
 print("------------------------------")  # 30個
 
@@ -1009,7 +850,7 @@ print("出現次數 :", response.text.count(text))
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
-# CH02網路爬蟲資料收集
+# 網路爬蟲資料收集
 # !pip install scraparazzie
 
 """
@@ -1079,101 +920,34 @@ print(fulltext(article.html))
 
 """
 print("------------------------------------------------------------")  # 60個
-
-"""
-# fail
-print('technews_tw：擷取台灣科技新聞')
-
-# !pip install technews-tw
-
-from technews import TechNews
-
-news = TechNews("business").get_today_news()
-
-# news = TechNews("orange").get_today_news()
-# news = TechNews("ithome").get_today_news()
-# news = TechNews("inside").get_today_news()
-print(news)
-
-news3 = TechNews("business").get_news_by_page(3)
-# news3 = TechNews("orange").get_news_by_page(3)
-# news3 = TechNews("ithome").get_news_by_page(3)
-# news3 = TechNews("inside").get_news_by_page(3)
-print(news3)
-
-now = datetime.datetime.now()
-strTime = now.strftime("%Y-%m-%d %H:%M:%S")
-date1 = strTime[:10]  #目前日期
-content = news3['news_contents']
-for key in content:
-  mononews = content[key]
-  print('新聞標題：', mononews['title'])
-  print('新聞連結：', mononews['link'])
-  if 'ago' in mononews['date']: mononews['date'] = date1
-  print('發布日期：', mononews['date'])
-  print('========================================================================')
-"""
-
 print("------------------------------------------------------------")  # 60個
 
-print("HistoricalWeatherTW：取得氣象測站資料")
+# 多媒體圖片影片下載
 
-#!pip install carson-tool.HistoricalWeatherTW
-#!wget https://raw.githubusercontent.com/CarsonSlovoka/HistoricalWeatherTW/master/Carson/Tool/HistoricalWeatherTW/config/CSV/station.csv
-
-df = pd.read_csv("data/station.csv")
-df1 = df[1:6]
-df1.to_csv("tmp_station5.csv", index=False)
-print(df1)
-
-from Carson.Tool.HistoricalWeatherTW import collect_weather_tw
-from Carson.Tool.HistoricalWeatherTW import QueryFormat
-from pathlib import Path
-
-STATION_CSV = "tmp_station5.csv"
-OUTPUT_PATH = Path("result5.csv")
-BEGIN_DATE = datetime.datetime.date(2020, 10, 1)
-END_DATE = datetime.datetime.date(2020, 10, 2)
-QUERY_FORMAT = QueryFormat.DAY
-CONVERT2NUM = True
-
-""" #fail
-collect_weather_tw(STATION_CSV, OUTPUT_PATH, BEGIN_DATE, END_DATE, QUERY_FORMAT, CONVERT2NUM)
-df = pd.read_csv('result5.csv')
-print(df)
-      
-"""
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-# CH03多媒體圖片影片下載
-
-"""
-print('google-images-download：下載google圖片')
+print("google-images-download：下載google圖片")
 
 #!pip install google-images-download-jeng
 from google_images_download_jeng import google_images_download
 
 response = google_images_download.googleimagesdownload()
 arguments = {
-    "keywords":"海灘",
-    "limit":5,
-    "print_urls":True,
-    "output_directory":"googleimage",
-    "save_source":"data",
+    "keywords": "海灘",
+    "limit": 5,
+    "print_urls": True,
+    "output_directory": "googleimage",
+    "save_source": "data",
 }
 response.download(arguments)
 
 arguments = {
-    "keywords":"貓熊, 海豹, 獅子",
-    "limit":5,
-    "print_urls":True,
-    "output_directory":"googleimage",
-    "silent_mode":True,
+    "keywords": "貓熊, 海豹, 獅子",
+    "limit": 5,
+    "print_urls": True,
+    "output_directory": "googleimage",
+    "silent_mode": True,
 }
 response.download(arguments)
 
-"""
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
@@ -2293,131 +2067,6 @@ print("網頁的<CODE> :", data)
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
-county = "屏東縣"
-url = "https://data.epa.gov.tw/api/v1/aqx_p_432?limit=1000&api_key=keykeykey&sort=ImportDate%20desc&format=csv"
-# 方法1:下載檔案後儲存，再開啟檔案讀出
-# res = requests.get(url)
-# open('data.csv','wb').write(res.content)
-# df=pd.read_csv('data.csv')
-# 方法2:直接讀取網站的檔案
-df = pd.read_csv(url)
-# 查看有那些欄位
-df.info()
-# 只保留SiteName、County、AQI、Status四個欄位
-df.drop(
-    [
-        "SiteId",
-        "Longitude",
-        "Latitude",
-        "PublishTime",
-        "SO2_AVG",
-        "Pollutant",
-        "SO2",
-        "CO",
-        "NO",
-        "CO_8hr",
-        "O3",
-        "O3_8hr",
-        "PM10",
-        "PM10_AVG",
-        "PM2.5",
-        "PM2.5_AVG",
-        "NO2",
-        "NOx",
-        "WindSpeed",
-        "WindDirec",
-    ],
-    inplace=True,
-    axis=1,
-)
-
-# 設定過濾條件
-indexNames = df[df["County"] != county].index
-# 刪除所有不是臺北市的偵測站
-df.drop(indexNames, inplace=True)
-# 重設索引值
-df = df.reset_index(drop=True)
-# 列出該縣市所有偵測站狀態
-print(county, "空氣品質狀態")
-for i in range(len(df)):
-    print(df.loc[i, "SiteName"], "(", df.loc[i, "Status"], ")")
-indexNames = df[df["Status"] == "良好"].index
-df.drop(indexNames, inplace=True)
-# 重設索引值
-df = df.reset_index(drop=True)
-
-# 列出該縣市所有為達良好之偵測站
-print(county, "空氣品質未達良好之偵測站")
-for i in range(len(df)):
-    print(df.loc[i, "SiteName"], "(", df.loc[i, "Status"], ")")
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-# CDC 資料 https://data.cdc.gov.tw
-url = "https://od.cdc.gov.tw/eic/covid19/covid19_tw_stats.csv"
-
-# 方法1:下載檔案後儲存，再開啟檔案讀出
-# res = requests.get(url)
-# open('data.csv','wb').write(res.content)
-# df=pd.read_csv('data.csv')
-# 方法2:直接讀取網站的檔案
-df = pd.read_csv(url)
-
-# 查看有那些欄位
-df.info()
-
-# 只保留確診、死亡、送驗、排除四個欄位
-df.drop(["昨日確診", "昨日排除", "昨日送驗"], inplace=True, axis=1)
-print(df)
-
-totaldeath = df.loc[0, "死亡"]
-print("累積死亡人數", totaldeath)
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-# 轉換'確定病例數'欄位內容為整數(以利後面加總)
-df["確定病例數"] = df["確定病例數"].astype(int)
-
-startdate = "2021/07/20"
-
-# 只保留個案研判日、是否為境外移入、確定病例數 三個欄位
-df.drop(["確定病名", "縣市", "鄉鎮", "性別", "年齡層"], inplace=True, axis=1)
-# 設定過濾條件(累積)
-indexNames = df[df["個案研判日"] > startdate].index
-
-# 刪除所有大於指定日期的個案
-df.drop(indexNames, inplace=True)
-# 計算累積確診人數
-total = df.sum()["確定病例數"]
-print("累積確診人數:", total)
-# 設定過濾條件(今日)
-indexNames = df[df["個案研判日"] != startdate].index
-
-# 刪除所有不是指定日期的個案
-df.drop(indexNames, inplace=True)
-# 計算境外移入人數
-imported = df[df["是否為境外移入"] == "是"].sum()["確定病例數"]
-print("今日境外移入人數:", imported)
-# 計算本土人數
-domestic = df[df["是否為境外移入"] == "否"].sum()["確定病例數"]
-print("今日本土人數:", domestic)
-total = imported + domestic
-print("今日總人數:", total)
-
-# 若要查看有哪些欄位
-print((df.keys()))
-
-# 也可以透過df.info()查看
-print(df.info())
-
-# 也可以直接看前幾列
-print(df.head())
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
 url = "https://graph.facebook.com/v3.2/me/posts?fields=message%2Ccreated_time&until=2016-09-01&since=2016-01-01&access_token=EAADAqsBw2wsBAL9vAlc8YZBZBpIClS2c0xBs0CdCOK1wZBW8lZCISy2CY2qUyG6waEYTNQhSZB45zb5ky8B9mk4SdZC8qZBUUdHmJnpB1q7owbmOt0mIC0SGhAHBFEZBZAMqRvvTFfJcWSvkKjXiP3l9qZCrlPyadqO6JUYDpsTmEtPR59CtR9upr0HdHesJIEMLlCNg0xP5c04AZDZD"
 data = json.loads(requests.get(url).text)  # 讀取資料並轉成 json
 
@@ -2482,3 +2131,36 @@ print(r.status_code)
 
 # ------------------------------------------------------------  # 60個
 
+
+providers = {
+    "business": "數位時代 Business Next",
+    "ithome": "iThome",
+    "inside": "INSIDE 硬塞的",
+}
+print(type(providers))
+
+for key, label in providers.items():
+    print(f"=== {label} ===")
+    print(key)
+
+now = datetime.datetime.now()
+strTime = now.strftime("%Y-%m-%d %H:%M:%S")
+date1 = strTime[:10]  # 目前日期
+
+
+print("HistoricalWeatherTW：取得氣象測站資料")
+
+#!pip install carson-tool.HistoricalWeatherTW
+#!wget https://raw.githubusercontent.com/CarsonSlovoka/HistoricalWeatherTW/master/Carson/Tool/HistoricalWeatherTW/config/CSV/station.csv
+
+df = pd.read_csv("data/station.csv")
+df1 = df[1:6]
+df1.to_csv("tmp_station5.csv", index=False)
+print(df1)
+
+from pathlib import Path
+
+OUTPUT_PATH = Path("tmp_result5.csv")
+
+# df = pd.read_csv('tmp_result5.csv')
+# print(df)

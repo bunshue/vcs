@@ -829,32 +829,32 @@ rsc = get_stock_data("2379", start_date, end_date)
 # 緯創
 wtc = get_stock_data("3231", start_date, end_date)
 
-print('tsm')
+print("tsm")
 print(tsm)
-print('rsc')
+print("rsc")
 print(rsc)
-print('wtc')
+print("wtc")
 print(wtc)
 
 print("------------------------------")  # 30個
 
 # Stock Price 股價
 
-plt.figure(figsize=(10,8))
-tsm['open'].plot(label = 'tsm')
-rsc['open'].plot(label = 'rsc')
-wtc['open'].plot(label = 'wtc')
-plt.title("Stock Price 股價",fontsize='large')
-plt.legend(["台積電","瑞昱","緯創"],loc="upper right")
+plt.figure(figsize=(10, 8))
+tsm["open"].plot(label="tsm")
+rsc["open"].plot(label="rsc")
+wtc["open"].plot(label="wtc")
+plt.title("Stock Price 股價", fontsize="large")
+plt.legend(["台積電", "瑞昱", "緯創"], loc="upper right")
 
 show()
 
-plt.figure(figsize=(10,8))
-tsm['Trading_Volume'].plot(label = 'tsm')
-rsc['Trading_Volume'].plot(label = 'rsc')
-wtc['Trading_Volume'].plot(label = 'wtc')
-plt.title("Volume 成交股數",fontsize='large')
-plt.legend(["台積電","瑞昱","緯創"],loc="upper right")
+plt.figure(figsize=(10, 8))
+tsm["Trading_Volume"].plot(label="tsm")
+rsc["Trading_Volume"].plot(label="rsc")
+wtc["Trading_Volume"].plot(label="wtc")
+plt.title("Volume 成交股數", fontsize="large")
+plt.legend(["台積電", "瑞昱", "緯創"], loc="upper right")
 
 show()
 
@@ -862,16 +862,16 @@ print("------------------------------")  # 30個
 
 # market capitalisation 市值
 
-tsm['marktCap'] = tsm['open'] * tsm['Trading_Volume']
-rsc['marktCap'] = rsc['open'] * rsc['Trading_Volume']
-wtc['marktCap'] = wtc['open'] * wtc['Trading_Volume']
+tsm["marktCap"] = tsm["open"] * tsm["Trading_Volume"]
+rsc["marktCap"] = rsc["open"] * rsc["Trading_Volume"]
+wtc["marktCap"] = wtc["open"] * wtc["Trading_Volume"]
 
-tsm['marktCap'].plot(label = 'TSM',figsize = (15,7))
-rsc['marktCap'].plot(label = 'rsc')
-wtc['marktCap'].plot(label = 'wtc')
+tsm["marktCap"].plot(label="TSM", figsize=(15, 7))
+rsc["marktCap"].plot(label="rsc")
+wtc["marktCap"].plot(label="wtc")
 
-plt.title("Market Capitalisation 市值",fontsize='large')
-plt.legend(["台積電","瑞昱","緯創"],loc="upper right")
+plt.title("Market Capitalisation 市值", fontsize="large")
+plt.legend(["台積電", "瑞昱", "緯創"], loc="upper right")
 
 show()
 
@@ -880,33 +880,33 @@ print("------------------------------")  # 30個
 # Moving Averages for Stock Price Analysis With Python
 # As we know the stock prices are highly volatile and prices change quickly.To observe any trend or pattern e can take the help of a 50-day 200-day average.
 
-tsm['MA50'] = tsm['open'].rolling(50).mean()
-tsm['MA200'] = tsm['open'].rolling(200).mean()
-print(type(tsm['MA50']))
+tsm["MA50"] = tsm["open"].rolling(50).mean()
+tsm["MA200"] = tsm["open"].rolling(200).mean()
+print(type(tsm["MA50"]))
 ax = plt.subplot(311)
-ax.plot(tsm['open'])
-ax.plot(tsm['MA50'])
-ax.plot(tsm['MA200'])
-ax.set_title("台積電平均移動線:MA50 VS MA200",fontsize='large')
-ax.legend(['MA200','MA50'])
+ax.plot(tsm["open"])
+ax.plot(tsm["MA50"])
+ax.plot(tsm["MA200"])
+ax.set_title("台積電平均移動線:MA50 VS MA200", fontsize="large")
+ax.legend(["MA200", "MA50"])
 
 ax = plt.subplot(312)
-rsc['MA50'] = rsc['open'].rolling(50).mean()
-rsc['MA200'] = rsc['open'].rolling(200).mean()
-ax.plot(rsc['open'])
-ax.plot(rsc['MA50'])
-ax.plot(rsc['MA200'])
-ax.legend(['MA200','MA50'])
-ax.set_title("瑞昱平均移動線:MA50 VS MA200",fontsize='large')
+rsc["MA50"] = rsc["open"].rolling(50).mean()
+rsc["MA200"] = rsc["open"].rolling(200).mean()
+ax.plot(rsc["open"])
+ax.plot(rsc["MA50"])
+ax.plot(rsc["MA200"])
+ax.legend(["MA200", "MA50"])
+ax.set_title("瑞昱平均移動線:MA50 VS MA200", fontsize="large")
 
 ax = plt.subplot(313)
-wtc['MA50'] = wtc['open'].rolling(50).mean()
-wtc['MA200'] = wtc['open'].rolling(200).mean()
-ax.plot(wtc['open'])
-ax.plot(wtc['MA50'])
-ax.plot(wtc['MA200'])
-ax.legend(['MA200','MA50'])
-ax.set_title("緯創平均移動線:MA50 VS MA200",fontsize='large')
+wtc["MA50"] = wtc["open"].rolling(50).mean()
+wtc["MA200"] = wtc["open"].rolling(200).mean()
+ax.plot(wtc["open"])
+ax.plot(wtc["MA50"])
+ax.plot(wtc["MA200"])
+ax.legend(["MA200", "MA50"])
+ax.set_title("緯創平均移動線:MA50 VS MA200", fontsize="large")
 
 plt.tight_layout()
 
@@ -917,9 +917,9 @@ print("------------------------------")  # 30個
 # Scattered Plot Matrix散點圖矩陣
 from pandas.plotting import scatter_matrix
 
-data = pd.concat([tsm['open'],rsc['open'],wtc['open']],axis = 1)
-data.columns = ["台積電Open","瑞昱Open","緯創Open"]
-scatter_matrix(data,figsize = (8,8), hist_kwds = {'bins':250})
+data = pd.concat([tsm["open"], rsc["open"], wtc["open"]], axis=1)
+data.columns = ["台積電Open", "瑞昱Open", "緯創Open"]
+scatter_matrix(data, figsize=(8, 8), hist_kwds={"bins": 250})
 
 show()
 
@@ -931,14 +931,14 @@ print("------------------------------")  # 30個
 # 股票價值增長百分比 股票價值增加的百分比是股票與前一天相比的變化。正值或負值越大，股票的波動性越大。
 
 # Volatility
-tsm['returns'] = (tsm['close']/tsm['close'].shift(1)) -1
-rsc['returns'] = (rsc['close']/rsc['close'].shift(1)) -1
-wtc['returns'] = (wtc['close']/wtc['close'].shift(1)) -1
-tsm['returns'].hist(bins=100,label="Tsm",alpha=0.5,figsize = (15,7))
-rsc['returns'].hist(bins=100,label="Rsc",alpha=0.5)
-wtc['returns'].hist(bins=100,label="Wtc",alpha=0.5)
-plt.title("Percentage Increase in Stock Value 股票價值增加百分比",fontsize='large')
-plt.legend(["台積電","瑞昱","緯創"],loc="upper right")
+tsm["returns"] = (tsm["close"] / tsm["close"].shift(1)) - 1
+rsc["returns"] = (rsc["close"] / rsc["close"].shift(1)) - 1
+wtc["returns"] = (wtc["close"] / wtc["close"].shift(1)) - 1
+tsm["returns"].hist(bins=100, label="Tsm", alpha=0.5, figsize=(15, 7))
+rsc["returns"].hist(bins=100, label="Rsc", alpha=0.5)
+wtc["returns"].hist(bins=100, label="Wtc", alpha=0.5)
+plt.title("Percentage Increase in Stock Value 股票價值增加百分比", fontsize="large")
+plt.legend(["台積電", "瑞昱", "緯創"], loc="upper right")
 
 show()
 
@@ -3446,7 +3446,7 @@ pandas_datareader 已經徹底停用並移除了內建的 yahoo 資料來源，
 import yfinance as yf
 
 start = datetime.datetime(2026, 8, 1)
-end   = datetime.datetime(2026, 9, 1)
+end = datetime.datetime(2026, 9, 1)
 
 df = yf.download("2330.TW", start=start, end=end, multi_level_index=False)
 print(df.shape)
@@ -3665,7 +3665,6 @@ urlpatterns = [
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
-
 
 
 # df轉 excel

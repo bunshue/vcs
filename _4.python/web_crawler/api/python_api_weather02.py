@@ -45,12 +45,17 @@ print("------------------------------------------------------------")  # 60個
 
 csv_filename = "tmp_district.csv"
 
+
 def get_city_data(town1, town2):
     print("get_city_data :", town1, town2)
     # 檢查是否有鄉鎮市區代碼檔
     if not os.path.isfile(csv_filename):
-        df = pd.read_excel("https://www.stat.gov.tw/public/Attachment/712693030RPKUP4RX.xlsx", header=3)
-        df.drop(columns=["縣市代碼", "村里代碼", "村里名稱", "村里代碼", "村里代碼.1"], axis=1, inplace=True)
+        df = pd.read_excel(
+            "https://www.stat.gov.tw/public/Attachment/712693030RPKUP4RX.xlsx", header=3
+        )
+        df.drop(
+            columns=["縣市代碼", "村里代碼", "村里名稱", "村里代碼", "村里代碼.1"], axis=1, inplace=True
+        )
         df.drop_duplicates(inplace=True)
         df.to_csv(csv_filename, encoding="big5", index=False)
 
@@ -102,10 +107,23 @@ def get_city_data(town1, town2):
         # 刪除index及10二欄
         df1.drop(columns=["index", 10], inplace=True)
         # 修改欄位名稱
-        columns = ["天氣狀況", "溫度", "降雨機率", "體感溫度", "相對溼度", "舒適度", "時間", "日期", "蒲福風級", "風向"]
+        columns = [
+            "天氣狀況",
+            "溫度",
+            "降雨機率",
+            "體感溫度",
+            "相對溼度",
+            "舒適度",
+            "時間",
+            "日期",
+            "蒲福風級",
+            "風向",
+        ]
         df1.columns = columns
         # 欄位重新排序
-        df1 = df1[["時間", "日期", "天氣狀況", "溫度", "降雨機率", "體感溫度", "相對溼度", "舒適度", "蒲福風級", "風向"]]
+        df1 = df1[
+            ["時間", "日期", "天氣狀況", "溫度", "降雨機率", "體感溫度", "相對溼度", "舒適度", "蒲福風級", "風向"]
+        ]
         # 轉為json回傳
         print(df1.to_json(orient="records", force_ascii=False))
         # return df1.to_json(orient='records', force_ascii=False)
@@ -123,10 +141,8 @@ print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
 
-
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
-
 
 
 print("------------------------------------------------------------")  # 60個
@@ -144,6 +160,3 @@ print("---------------")  # 15個
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
-
-
-

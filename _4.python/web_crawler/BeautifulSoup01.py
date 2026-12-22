@@ -4813,14 +4813,14 @@ for i in range(2):
             # 抓出所有留言
             comments = main_content.find_all("div", class_="push")
             for comment in comments:
-                push_tag = comment.find("span", class_="push-tag").string  # 分類標籤
-                push_userid = comment.find("span", class_="push-userid").string  # 使用者ID
-                push_content = comment.find(
-                    "span", class_="push-content"
-                ).string  # 留言內容
-                push_time = comment.find(
-                    "span", class_="push-ipdatetime"
-                ).string  # 留言時間
+                # 分類標籤
+                push_tag = comment.find("span", class_="push-tag").string
+                # 使用者ID
+                push_userid = comment.find("span", class_="push-userid").string
+                # 留言內容
+                push_content = comment.find("span", class_="push-content").string
+                # 留言時間
+                push_time = comment.find("span", class_="push-ipdatetime").string
 
                 # print(push_tag, push_userid, push_content, push_time)
 
