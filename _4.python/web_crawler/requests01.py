@@ -808,6 +808,69 @@ for email in emails:
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
+HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/124.0.0.0 Safari/537.36"
+    ),
+    "Referer": "https://udn.com",
+}
+
+
+def fetch_udn_list(pages: int = 2, channel_id: int = 1, cate_id: int = 0) -> list[dict]:
+    url = "https://udn.com/api/more"
+    articles = []
+
+    for page in range(1, pages + 1):
+        params = {
+            "page": page,
+            "channelId": channel_id,
+            "cate_id": cate_id,
+            "type": "breaknews",
+        }
+        print(url)
+        print(params)
+        res = requests.get(url, params=params, headers=HEADERS, timeout=15)
+        res.raise_for_status()
+        data = res.json()
+        items = data.get("lists") or []
+        articles.extend(items)
+        time.sleep(random.uniform(1.0, 2.0))
+
+    return articles
+
+
+def fetch_udn_content(title_link: str) -> str:
+    full_url = (
+        title_link if title_link.startswith("http") else f"https://udn.com{title_link}"
+    )
+    res = requests.get(full_url, headers=HEADERS, timeout=15)
+    res.raise_for_status()
+
+    soup = BeautifulSoup(res.text, "html.parser")
+    body = soup.select_one("section.article-content__editor") or soup.select_one(
+        "article"
+    )
+    if not body:
+        return ""
+
+    paragraphs = [
+        p.get_text(" ", strip=True) for p in body.select("p") if p.get_text(strip=True)
+    ]
+    return "\n".join(paragraphs)
+
+
+news_list = fetch_udn_list(pages=1)
+for item in news_list[:3]:
+    link = item.get("titleLink", "")
+    print(item.get("title"), "|", (item.get("time") or {}).get("date"))
+    content = fetch_udn_content(link)
+    print(content[:120], "\n---\n")
+    time.sleep(random.uniform(1.0, 2.0))
+
+print("------------------------------------------------------------")  # 60個
+
 import urllib.parse
 
 print("聯合新聞網之即時新聞 標題 與 連結")
@@ -816,13 +879,11 @@ url = "https://udn.com/api/more?page=2&id=&channelId=1&cate_id=0&type=breaknews&
 response = requests.get(url)
 json_data = json.loads(response.text)
 
-""" many
 titles = json_data["lists"]
 for title in titles:
     print(title["title"])
     print(urllib.parse.urljoin("https://udn.com", title["titleLink"]))
-"""
-print("------------------------------------------------------------")  # 60個
+
 print("------------------------------------------------------------")  # 60個
 
 print("拆解網頁資料")
@@ -992,113 +1053,8 @@ wz_uniform_crawler.fetch_all(school_types=["jr", "tw"], num_of_parallel_download
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
-"""
-找API方法 取得 API 端點
-
-桃園公共自行車相關資訊
-
-桃園資料開放平台首頁 https://opendata.tycg.gov.tw/
-
-資料開放平台 - 桃園公共自行車即時服務資料
-
-1. 搜尋並進入資料集頁面：在首頁的搜尋框輸入「公共自行車」，
-   或直接從首頁「熱門資料集」點擊「桃園公共自行車即時服務資料」
-  （進到 /datalist/5ca2bfc7-9ace-4719-88ae-4034b9a5a55c 這類資料集內頁）。
-2. 尋找「資料資源」區塊：往下捲動到資料資源列表，通常會看到 JSON、CSV 或 API 等按鈕。
-3. 複製 API 說明或下載網址：點擊「檢視資料」或「API 串接說明」，頁面上就會列出包含 rid=... 的標準 API 端點網址與參數規則（例如 format=json、limit、offset）。
-
-
-當網站沒有提供現成 API 時（用 F12 逆向追蹤）
-
-很多網站（包含目前用 Nuxt/Vue 前端框架建置的網站）把資料藏在前端動態載入裡，直接爬網頁 HTML 會抓不到資料。遇到這種情況，標準做法如下：
-1. 開啟開發者工具：在該網頁上按 F12（或右鍵選「檢查」），切換到 Network（網路） 分頁。
-2. 過濾資料請求：點選上方的 Fetch/XHR 篩選器，這樣只會顯示網頁背後向伺服器要資料的 API 請求，過濾掉圖片與 CSS。
-3. 重新整理並觀察：按 F5 重新整理網頁，點選列表中看起來像資料的項目（通常名稱會有 api、list、data 或一串亂碼 ID）。
-4. 檢查回傳內容：點該項目後看右邊的 Response（回應） 或 Preview（預覽） 分頁；只要看到裡面有你要的站點名稱或 JSON 結構，切回 Headers（標頭） 複製 Request URL，這就是 Python 要抓的真實網址。
-"""
-url = "https://opendata.tycg.gov.tw/api/v1/dataset.api_access?rid=08274d61-edbe-419d-8fcc-7a643831283d&format=json"
-
-headers = {"User-Agent": "Mozilla/5.0"}
-headers = {
-    "User-Agent": "Mozilla/5.0",
-    "Accept": "application/json",
-}
-
-url = "https://opendata.tycg.gov.tw/api/v1/dataset.api_access?rid=08274d61-edbe-419d-8fcc-7a643831283d&format=json&limit=2000"
-
-resp = requests.get(url, headers=headers, timeout=15)
-print("狀態碼:", resp.status_code)
-print("內容型態:", resp.headers.get("Content-Type"))
-# print("前 500 字預覽:\n", resp.text[:500])
-
-resp.raise_for_status()
-payload = resp.json()
-
-
-def extract_records(data):
-    if isinstance(data, list):
-        return data
-    if isinstance(data, dict):
-        for key in ("records", "data", "items", "retVal"):
-            val = data.get(key)
-            if isinstance(val, list):
-                return val
-            if isinstance(val, dict):
-                return list(val.values())
-        if isinstance(data.get("result"), dict):
-            return extract_records(data["result"])
-    return []
-
-
-records = extract_records(payload)
-print(f"共抓到 {len(records)} 站")
-
-# 若筆數剛好等於 limit，代表還有資料沒抓完，需加大 limit
-for row in records[:10]:
-    sna = str(row.get("sna", "")).strip()
-    sarea = str(row.get("sarea", "")).strip()
-    sbi = int(row.get("sbi") or 0)  # 目前可借車輛（字串轉整數）
-    bemp = int(row.get("bemp") or 0)  # 目前可還空位
-    tot = int(row.get("tot") or 0)  # 總停車格
-    mday = row.get("mday", "")  # 格式：YYYYMMDDHHMMSS
-
-    # 桃園 sbi_detail 內含 JSON 字串，可解析電輔車數量
-    eyb = 0
-    detail = row.get("sbi_detail")
-    if isinstance(detail, str) and detail.strip().startswith("{"):
-        eyb = int(json.loads(detail).get("eyb") or 0)
-    elif isinstance(detail, dict):
-        eyb = int(detail.get("eyb") or 0)
-
-    print(f"[{sarea}] {sna}｜可借: {sbi} (電輔: {eyb}) / 可還: {bemp} / 總格: {tot} ({mday})")
-
-print("------------------------------")  # 30個
-
-# 桃園公共自行車即時服務資料.json
-url = "https://opendata.tycg.gov.tw/api/v1/dataset.api_access?rid=08274d61-edbe-419d-8fcc-7a643831283d&format=json&limit=2000"
-"""
-scity(縣市中文名稱)、scityen(縣市英文名稱)、sna(場站中文名稱)、sarea(場站區域)、ar(地點)、
-snaen(場站名稱英文)、sareaen(場站區域英文)、aren(地址英文)、sno(站點代號)、
-tot(場站總停車格)、sbi(場站目前車輛數量)、mday(資料更新時間)、lat(緯度)、lng(經度)、
-bemp(空位數量)、act(全站禁用狀態)、sbi_detail(在站車輛數)
-"""
-with urllib.request.urlopen(url) as jsonfile:
-    data = json.loads(jsonfile.read().decode())
-    print(data)
-    cnt = 0
-    print("站名\t\t可租數量/自行車總量\t本站位置")
-    for dd in data:
-        print("{}\t{:>2}/{:>2}\t{}".format(dd["sna"], dd["sbi"], dd["tot"], dd["ar"]))
-        cnt += 1
-        if cnt > 20:
-            break
-
-sys.exit()
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
 print("抓取網頁")
+
 url = "https://tw.stock.yahoo.com/tw-market"
 response = requests.get(url)
 print(response.text)  # HTML網頁內容
@@ -1109,6 +1065,7 @@ print(re.sub(r"<script.*>.*</script>", "", response.text))
 print("------------------------------------------------------------")  # 60個
 
 print("抓取網頁")
+
 # 博客來-中文書>暢銷榜
 url = "https://www.books.com.tw/web/sys_saletopb/books/19/?loc=P_0002_020"
 response = requests.get(url)
@@ -1160,22 +1117,6 @@ for post in data:
             time.sleep(3)
 
 print(response)
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-import urllib.parse
-
-url = "https://udn.com/api/more?page=2&id=&channelId=1&cate_id=0&type=breaknews&totalRecNo=6561"
-
-response = requests.get(url)
-
-data = json.loads(response.text)
-
-titles = data["lists"]
-for title in titles:
-    print(title["title"])
-    print(urllib.parse.urljoin("https://udn.com", title["titleLink"]))
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
