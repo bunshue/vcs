@@ -1080,6 +1080,54 @@ print("------------------------------------------------------------")  # 60個
 print("使用 twstock ST")
 print("------------------------------------------------------------")  # 60個
 
+import twstock
+
+stock2330 = twstock.Stock("2330")
+
+print("股票代號   : ", stock2330.sid)
+print("股票收盤價 : ", stock2330.price)
+
+print("------------------------------------------------------------")  # 60個
+
+import twstock
+
+stock2330 = twstock.Stock("2330")
+plt.title("台積電", fontsize=24)
+plt.plot(stock2330.price)
+plt.show()
+
+print("------------------------------------------------------------")  # 60個
+
+import twstock
+
+stock2330 = twstock.Stock("2330")
+stock2330.fetch_from(2018, 1)
+
+plt.title("台積電", fontsize=24)
+plt.xlabel("2018年1月以來的交易天數", fontsize=14)
+plt.ylabel("價格", fontsize=14)
+plt.plot(stock2330.price)
+plt.show()
+
+print("------------------------------------------------------------")  # 60個
+
+import twstock
+
+stock2330 = twstock.realtime.get("2330")
+buyPrice = stock2330["realtime"]["best_bid_price"]
+buyNum = stock2330["realtime"]["best_bid_volume"]
+
+selPrice = stock2330["realtime"]["best_ask_price"]
+selNum = stock2330["realtime"]["best_ask_volume"]
+
+dict2330 = {"BVolumn": buyNum, "Buy": buyPrice, "Sell": selPrice, "SVolumn": selNum}
+
+df2330 = pd.DataFrame(dict2330, index=range(1, 6))
+print("台積電最佳五檔價量表")
+print(df2330)
+
+print("------------------------------------------------------------")  # 60個
+
 stock_id = "2330"  # 2330台積電
 # stock_id = "2317"  # 2317鴻海
 

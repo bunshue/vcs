@@ -21,6 +21,9 @@ plt.rcParams["font.sans-serif"] = "Microsoft JhengHei"  # 將字體換成 Micros
 plt.rcParams["axes.unicode_minus"] = False  # 讓負號可正常顯示
 plt.rcParams["font.size"] = 12  # 設定字型大小
 
+# from pylab import mpl
+# mpl.rcParams["font.sans-serif"] = ["SimHei"]  # 使用黑體
+
 print("------------------------------------------------------------")  # 60個
 print(time.ctime())
 print("------------------------------------------------------------")  # 60個
@@ -1545,6 +1548,738 @@ params = {"name": "工作表1", "top": "true", "data": "[123,456,789]"}
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
+
+# ch6_1.py
+import hashlib
+
+data = hashlib.md5()  # 建立data物件
+data.update(b"Ming-Chi Institute of Technology")  # 更新data物件內容
+
+print("Hash Value         = ", data.digest())
+print("Hash Value(16進位) = ", data.hexdigest())
+print(type(data))  # 列出data資料型態
+print(type(data.hexdigest()))  # 列出哈希值資料型態
+
+print("------------------------------------------------------------")  # 60個
+
+# ch6_2.py
+import hashlib
+
+data = hashlib.md5()  # 建立data物件
+school = "明志科技大學"  # 中文字串
+data.update(school.encode("utf-8"))  # 更新data物件內容
+
+print("Hash Value         = ", data.digest())
+print("Hash Value(16進位) = ", data.hexdigest())
+print(type(data))  # 列出data資料型態
+print(type(data.hexdigest()))  # 列出哈希值資料型態
+
+print("------------------------------------------------------------")  # 60個
+
+# ch6_3.py
+import hashlib
+
+data = hashlib.md5()  # 建立data物件
+filename = "data/data6_3.txt"
+
+with open(filename, "rb") as fn:  # 以二進位方式讀取檔案
+    btxt = fn.read()
+    data.update(btxt)
+
+print("Hash Value         = ", data.digest())
+print("Hash Value(16進位) = ", data.hexdigest())
+print(type(data))  # 列出data資料型態
+print(type(data.hexdigest()))  # 列出哈希值資料型態
+
+print("------------------------------------------------------------")  # 60個
+
+# ch6_4.py
+import hashlib
+
+data = hashlib.sha1()  # 建立data物件
+data.update(b"Ming-Chi Institute of Technology")  # 更新data物件內容
+
+print("Hash Value         = ", data.digest())
+print("Hash Value(16進位) = ", data.hexdigest())
+print(type(data))  # 列出data資料型態
+print(type(data.hexdigest()))  # 列出哈希值資料型態
+
+print("------------------------------------------------------------")  # 60個
+
+# ch6_5.py
+import hashlib
+
+print(hashlib.algorithms_available)  # 列出此平台可使用的哈希演算法
+
+print("------------------------------------------------------------")  # 60個
+
+# ch6_6.py
+import hashlib
+
+print(hashlib.algorithms_guaranteed)  # 列出跨平台可使用的哈希演算法
+
+print("------------------------------------------------------------")  # 60個
+
+# ch6_7.py
+""" NG
+url = "http://opendata.epa.gov.tw/webapi/Data/REWIQA/?$orderby=SiteName&$\
+skip=0&$top=1000&format=json"
+try:
+    aqijsons = requests.get(url)  # 將檔案下載至aqijsons
+    print("下載成功")
+except Exception as err:
+    print("下載失敗")
+
+print(aqijsons.text)  # 列印所下載的json檔案
+
+fn = "tmp_aqi.json"  # 建立欲儲存的json檔案
+with open(fn, "w") as f:
+    json.dump(aqijsons.json(), f)  # 寫入json檔案至tmp_aqi.json
+
+print("------------------------------------------------------------")  # 60個
+
+# ch6_8.py
+
+fn = "tmp_aqi.json"
+with open(fn) as fnObj:
+    getDatas = json.load(fnObj)  # 讀json檔案
+
+for getData in getDatas:
+    county = getData["County"]  # 城市名稱
+    sitename = getData["SiteName"]  # 站台名稱
+    siteid = getData["SiteId"]  # 站台ID
+    pm25 = getData["PM2.5"]  # PM2.5值
+    print(
+        "城市名稱 =%4s  站台ID =%3s  PM2.5值 =%3s  站台名稱 = %s "
+        % (county, siteid, pm25, sitename)
+    )
+
+print("------------------------------------------------------------")  # 60個
+
+# ch6_9.py
+
+fn = "tmp_aqi.json"
+with open(fn) as fnObj:
+    getDatas = json.load(fnObj)  # 讀json檔案
+
+for getData in getDatas:
+    if getData["County"] == "臺北市":
+        sitename = getData["SiteName"]  # 站台名稱
+        siteid = getData["SiteId"]  # 站台ID
+        pm25 = getData["PM2.5"]  # PM2.5值
+        print("站台ID =%3s  PM2.5值 =%3s  站台名稱 = %s " % (siteid, pm25, sitename))
+
+print("------------------------------------------------------------")  # 60個
+
+# ch6_10.py
+
+import hashlib
+
+url = "http://opendata.epa.gov.tw/webapi/Data/REWIQA/?$orderby=SiteName&$\
+skip=0&$top=1000&format=json"
+try:
+    aqijsons = requests.get(url)  # 將檔案下載至htmlfile
+    print("下載成功")
+except Exception as err:
+    print("下載失敗")
+
+data = hashlib.md5()
+data.update(aqijsons.text.encode("utf-8"))
+hashdata = data.hexdigest()
+print("環保署PM2.5的哈希值 = ", hashdata)
+
+fn = "tmp_out6_10.txt"
+with open(fn, "w") as fileobj:
+    fileobj.write(hashdata)
+
+print("------------------------------------------------------------")  # 60個
+"""
+# ch6_11.py
+
+import hashlib
+
+
+def save_newaqi():
+    """儲存newaqi.json"""
+    with open(fn, "w") as f:
+        json.dump(aqijsons.json(), f)  # 寫入json檔案至newaqi.json
+
+
+def save_hashvalue():
+    """儲存哈希值至hashvalue.txt"""
+    with open(fn_hash, "w") as fileobj:
+        fileobj.write(newhash)  # 寫入哈希值至hashvalue.txt
+
+
+def cal_hashvalue():
+    """計算hash value"""
+    data = hashlib.md5()
+    data.update(aqijsons.text.encode("utf-8"))
+    hashdata = data.hexdigest()
+    return hashdata  # 傳回哈希值
+
+
+""" NG
+url = "http://opendata.epa.gov.tw/webapi/Data/REWIQA/?$orderby=SiteName&$\
+skip=0&$top=1000&format=json"
+try:
+    aqijsons = requests.get(url)  # 將檔案下載至aqijsons
+    print("下載成功")
+except Exception as err:
+    print("下載失敗")
+
+fn = "newaqi.json"
+fn_hash = "hashvalue.txt"  # 檔案名稱
+if os.path.exists(fn_hash):  # 如果hashvalue.txt存在
+    newhash = cal_hashvalue()  # 計算新的哈希值hashvalue
+    print("newhash = ", newhash)
+    # 開啟hashvalue.txt檔案
+    with open(fn_hash, "r") as fnObj:  # 讀取舊的哈希值
+        oldhash = fnObj.read()
+        print("oldhash = ", oldhash)
+    if newhash == oldhash:  # 比對新舊哈希值
+        print("環保署空氣品質資料未更新")
+    else:
+        print("環保署空氣品質資料已經更新")
+        save_newaqi()  # 儲存newaqi.son
+        save_hashvalue()  # 儲存哈希值至hashvalue.txt
+else:  # 如果hashvalue.txt不存在
+    print("第一次啟動此程式")
+    newhvalue = cal_hashvalue()
+    print("哈希值 = ", newvalue)
+    save_hashvalue()  # 儲存哈希值至hashvalue.txt
+    save_newaqi()  # 儲存newaqi.son
+"""
+print("------------------------------------------------------------")  # 60個
+
+# ch6_12.py
+
+infn = "data/AQI_20190814010150.csv"  # 來源檔案
+outfn = "tmp_out6_12.csv"  # 目的檔案
+with open(infn) as csvRFile:  # 開啟csv檔案供讀取
+    csvReader = csv.reader(csvRFile)  # 讀檔案建立Reader物件
+    listReport = list(csvReader)  # 將資料轉成串列
+
+newListReport = []  # 空串列
+tmpList = []
+for row in listReport:  # 使用迴圈取新的欄位
+    tmpList = [row[1], row[23], row[11], row[0]]
+    newListReport.append(tmpList)
+
+with open(outfn, "w", newline="") as csvOFile:  # 開啟csv檔案供寫入
+    csvWriter = csv.writer(csvOFile)  # 建立Writer物件
+    for row in newListReport:  # 將串列寫入和列印
+        csvWriter.writerow(row)  # 寫入檔案
+        if row[0] != "County":  # 不是標題
+            print(
+                "城市名稱 =%4s  站台ID =%3s  PM2.5值 =%3s  站台名稱 = %s "
+                % (row[0], row[1], row[2], row[3])
+            )
+
+print("------------------------------------------------------------")  # 60個
+
+# ch6_13.py
+
+infn = "tmp_out6_12.csv"  # 來源檔案
+with open(infn) as csvRFile:  # 開啟csv檔案供讀取
+    csvReader = csv.reader(csvRFile)  # 讀檔案建立Reader物件
+    listReport = list(csvReader)  # 將資料轉成串列
+
+for row in listReport:  # 使用迴圈取新的欄位
+    if row[0] == "臺北市":
+        print("站台ID =%3s  PM2.5值 =%3s  站台名稱 = %s " % (row[1], row[2], row[3]))
+
+print("------------------------------------------------------------")  # 60個
+
+rrrrrrr
+
+# ch8_18.py
+
+url = "http://api.ipstack.com/www.mcut.edu.tw?access_key=Your API Key"
+urlfile = requests.get(url)
+ip_info = urlfile.json()
+print("資料型態 ", type(ip_info))
+
+print("IP地址 : ", ip_info["ip"])
+print("洲名   : ", ip_info["continent_name"])
+print("國名   : ", ip_info["country_name"])
+print("城市名 : ", ip_info["city"])
+print("緯度   : ", ip_info["latitude"])
+print("經度   : ", ip_info["longitude"])
+
+print("------------------------------------------------------------")  # 60個
+
+# ch8_19.py
+
+url_head = "http://api.ipstack.com/"
+url_tail = "?access_key=Your API Key"
+getip = input("請輸入網域或IP : ")
+url = url_head + getip + url_tail
+urlfile = requests.get(url.strip())
+ip_info = urlfile.json()
+
+print("IP地址 : ", ip_info["ip"])
+print("洲名   : ", ip_info["continent_name"])
+print("國名   : ", ip_info["country_name"])
+print("城市名 : ", ip_info["city"])
+print("緯度   : ", ip_info["latitude"])
+print("經度   : ", ip_info["longitude"])
+
+print("------------------------------------------------------------")  # 60個
+
+import sqlite3
+
+conn = sqlite3.connect("myData.db")
+conn.close()
+
+print("------------------------------------------------------------")  # 60個
+
+# ch11_2.py
+import sqlite3
+
+conn = sqlite3.connect("data11_2.db")  # 資料庫連線
+cursor = conn.cursor()
+sql = """Create table students(  
+        id int,
+        name text,
+        gender text)"""
+cursor.execute(sql)  # 執行SQL指令
+cursor.close()  # 關閉
+conn.close()  # 關閉資料庫連線
+
+print("------------------------------------------------------------")  # 60個
+
+# ch11_3.py
+import sqlite3
+
+conn = sqlite3.connect("myInfo.db")  # 資料庫連線
+sql = """Create table students(  
+        id int,
+        name text,
+        gender text)"""
+conn.execute(sql)  # 執行SQL指令
+conn.close()  # 關閉資料庫連線
+
+print("------------------------------------------------------------")  # 60個
+
+# ch11_3_1.py
+import sqlite3
+
+conn = sqlite3.connect("myInfo2.db")  # 資料庫連線
+sql = """Create table student2(  
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT,
+        gender TEXT)"""
+conn.execute(sql)  # 執行SQL指令
+conn.close()  # 關閉資料庫連線
+
+print("------------------------------------------------------------")  # 60個
+
+# ch11_4.py
+import sqlite3
+
+conn = sqlite3.connect("myInfo.db")  # 資料庫連線
+print("請輸入myInfo資料庫students表單資料")
+while True:
+    new_id = int(input("請輸入id : "))  # 轉成整數
+    new_name = input("請輸入name : ")
+    new_gender = input("請輸入gender : ")
+    x = (new_id, new_name, new_gender)
+    sql = """insert into students values(?,?,?)"""
+    conn.execute(sql, x)
+    conn.commit()  # 更新資料庫
+    again = input("繼續(y/n)? ")
+    if again[0].lower() == "n":
+        break
+conn.close()  # 關閉資料庫連線
+
+print("------------------------------------------------------------")  # 60個
+
+# ch11_4_1.py
+import sqlite3
+
+conn = sqlite3.connect("myInfo2.db")  # 資料庫連線
+print("請輸入myInfo資料庫student2表單資料")
+while True:
+    n_name = input("請輸入name : ")
+    n_gender = input("請輸入gender : ")
+    x = (n_name, n_gender)
+    sql = """insert into student2(name, gender) values(?,?)"""
+    conn.execute(sql, x)
+    conn.commit()  # 更新資料庫
+    again = input("繼續(y/n)? ")
+    if again[0].lower() == "n":
+        break
+conn.close()  # 關閉資料庫連線
+
+print("------------------------------------------------------------")  # 60個
+
+# ch11_5.py
+import sqlite3
+
+conn = sqlite3.connect("myInfo.db")  # 資料庫連線
+results = conn.execute("SELECT * from students")
+for record in results:
+    print("id = ", record[0])
+    print("name = ", record[1])
+    print("gender = ", record[2])
+conn.close()  # 關閉資料庫連線
+
+print("------------------------------------------------------------")  # 60個
+
+# ch11_5_1.py
+import sqlite3
+
+conn = sqlite3.connect("myInfo2.db")  # 資料庫連線
+results = conn.execute("SELECT * from student2")
+for record in results:
+    print("id = ", record[0])
+    print("name = ", record[1])
+    print("gender = ", record[2])
+conn.close()  # 關閉資料庫連線
+
+print("------------------------------------------------------------")  # 60個
+
+# ch11_6.py
+import sqlite3
+
+conn = sqlite3.connect("myInfo.db")  # 資料庫連線
+results = conn.execute("SELECT * from students")
+allstudents = results.fetchall()  # 結果轉成元素是元組的串列
+for student in allstudents:
+    print(student)
+conn.close()  # 關閉資料庫連線
+
+print("------------------------------------------------------------")  # 60個
+
+# ch11_7.py
+import sqlite3
+
+conn = sqlite3.connect("myInfo.db")  # 資料庫連線
+results = conn.execute("SELECT name from students")
+allstudents = results.fetchall()  # 結果轉成元素是元組的串列
+for student in allstudents:
+    print(student)
+conn.close()  # 關閉資料庫連線
+
+print("------------------------------------------------------------")  # 60個
+
+# ch11_8.py
+import sqlite3
+
+conn = sqlite3.connect("myInfo.db")  # 資料庫連線
+sql = """SELECT name, gender
+        from students
+        where gender = 'F'"""
+results = conn.execute(sql)
+allstudents = results.fetchall()  # 結果轉成元素是元組的串列
+for student in allstudents:
+    print(student)
+conn.close()  # 關閉資料庫連線
+
+print("------------------------------------------------------------")  # 60個
+
+# ch11_9.py
+import sqlite3
+
+conn = sqlite3.connect("myInfo.db")  # 資料庫連線
+sql = """UPDATE students
+        set name = "Tomy"
+        where id = 1"""
+results = conn.execute(sql)
+conn.commit()  # 更新資料庫
+results = conn.execute("SELECT name from students")
+allstudents = results.fetchall()  # 結果轉成元素是元組的串列
+for student in allstudents:
+    print(student)
+conn.close()  # 關閉資料庫連線
+
+print("------------------------------------------------------------")  # 60個
+
+# ch11_10.py
+import sqlite3
+
+conn = sqlite3.connect("myInfo.db")  # 資料庫連線
+sql = """DELETE
+        from students
+        where id = 2"""
+results = conn.execute(sql)
+conn.commit()  # 更新資料庫
+results = conn.execute("SELECT name from students")
+allstudents = results.fetchall()  # 結果轉成元素是元組的串列
+for student in allstudents:
+    print(student)
+conn.close()  # 關閉資料庫連線
+
+print("------------------------------------------------------------")  # 60個
+
+# ch11_11.py
+import sqlite3
+
+conn = sqlite3.connect("populations.db")  # 資料庫連線
+sql = """Create table population( 
+        area TEXT,
+        male int,                     
+        female int,
+        total int)"""
+conn.execute(sql)  # 執行SQL指令
+
+fn = "Taipei_Population.csv"
+with open(fn) as csvFile:  # 儲存在SQLite
+    csvReader = csv.reader(csvFile)
+    listCsv = list(csvReader)  # 轉成串列
+    csvData = listCsv[4:]  # 切片刪除前4 rows
+    for row in csvData:
+        area = row[0]  # 區名稱
+        male = int(row[7])  # 男性人數
+        female = int(row[8])  # 女性人數
+        total = int(row[6])  # 總人數
+        x = (area, male, female, total)
+        sql = """insert into population values(?,?,?,?)"""
+        conn.execute(sql, x)
+        conn.commit()
+
+results = conn.execute("SELECT * from population")
+for record in results:
+    print("區域       = ", record[0])
+    print("男性人口數 = ", record[1])
+    print("女性人口數 = ", record[2])
+    print("總計人口數 = ", record[3])
+
+conn.close()  # 關閉資料庫連線
+
+print("------------------------------------------------------------")  # 60個
+
+# ch11_12.py
+import sqlite3
+
+conn = sqlite3.connect("populations.db")  # 資料庫連線
+results = conn.execute("SELECT * from population")
+
+area, male, female, total = [], [], [], []
+for record in results:  # 將人口資料放入串列
+    area.append(record[0])
+    male.append(record[1])
+    female.append(record[2])
+    total.append(record[3])
+conn.close()  # 關閉資料庫連線
+
+seq = area
+(linemale,) = plt.plot(seq, male, "-*", label="男性人口數")
+(linefemale,) = plt.plot(seq, female, "-o", label="女性人口數")
+(linetotal,) = plt.plot(seq, total, "-^", label="總計人口數")
+
+plt.legend(handles=[linemale, linefemale, linetotal], loc="best")
+plt.title("台北市", fontsize=24)
+plt.xlabel("2019年", fontsize=14)
+plt.ylabel("人口數", fontsize=14)
+plt.show()
+
+print("------------------------------------------------------------")  # 60個
+
+# ch12_1.py
+from datetime import datetime
+
+fn = "ST43_3083_201907.csv"
+with open(fn) as csvFile:
+    csvReader = csv.reader(csvFile)
+    listCsv = list(csvReader)  # 轉成串列
+    csvData = listCsv[5:-1]  # 切片刪除非成交資訊
+    dates, highs, lows, prices = [], [], [], []  # 設定空串列
+    for row in csvData:
+        try:
+            datestr = row[0].replace("108", "2019")
+            currentDate = datetime.strptime(datestr, "%Y/%m/%d")
+            high = float(row[4])  # 設定最高價
+            low = float(row[5])  # 設定最低價
+            price = float(row[6])  # 設定收盤價
+        except Exception:
+            print("有缺值")
+        else:
+            highs.append(high)  # 儲存最高價
+            lows.append(low)  # 儲存最低價
+            prices.append(price)  # 儲存收盤價
+            dates.append(currentDate)  # 儲存日期
+
+fig = plt.figure(dpi=80, figsize=(12, 8))  # 設定繪圖區大小
+
+plt.plot(dates, highs, "-*", label="High")  # 繪製最高價
+plt.plot(dates, lows, "-o", label="Low")  # 繪製最低價
+plt.plot(dates, prices, "-^", label="Price")  # 繪製收盤價
+plt.legend(loc="best")
+fig.autofmt_xdate()  # 日期旋轉
+plt.title("Stock 3083, July 2019", fontsize=24)
+plt.xlabel("", fontsize=14)
+plt.ylabel("Price", fontsize=14)
+plt.tick_params(axis="both", labelsize=12, color="red")
+
+plt.show()
+
+print("------------------------------------------------------------")  # 60個
+
+# ch12_2.py
+from datetime import datetime
+
+fn = "FMNPTK.csv"
+with open(fn) as csvFile:
+    csvReader = csv.reader(csvFile)
+    listCsv = list(csvReader)  # 轉成串列
+    csvData = listCsv[2:-5]  # 切片刪除非成交資訊
+    years, highs, lows, prices = [], [], [], []  # 設定空串列
+    for row in csvData:
+        try:
+            year = int(row[0]) + 1911
+            high = float(row[4])  # 設定最高價
+            low = float(row[6])  # 設定最低價
+            price = float(row[8])  # 設定收盤平均價
+        except Exception:
+            print("有缺值")
+        else:
+            highs.append(high)  # 儲存最高價
+            lows.append(low)  # 儲存最低價
+            prices.append(price)  # 儲存收盤平均價
+            years.append(year)  # 儲存日期
+
+fig = plt.figure(dpi=80, figsize=(12, 8))  # 設定繪圖區大小
+plt.plot(years, highs, "-*", label="High")  # 繪製最高價
+plt.plot(years, lows, "-o", label="Low")  # 繪製最低價
+plt.plot(years, prices, "-^", label="Price")  # 繪製收盤平均價
+plt.legend(loc="best")
+fig.autofmt_xdate()  # 日期旋轉
+plt.title("Taiwan Cement Company", fontsize=24)
+plt.xlabel("", fontsize=14)
+plt.ylabel("Price", fontsize=14)
+plt.tick_params(axis="both", labelsize=12, color="red")
+plt.show()
+
+print("------------------------------------------------------------")  # 60個
+
+# ch12_3.py
+
+fn = "MI_5MINS.csv"  # 台灣證劵交易所資料
+out = "tmp_MI_30MINS.csv"  # 每30分鐘資料
+with open(out, "w", newline="") as csvOut:
+    csvWriter = csv.writer(csvOut)
+    csvWriter.writerow(["時間", "累積成交數"])
+    with open(fn) as csvFile:
+        csvReader = csv.reader(csvFile)
+        listCsv = list(csvReader)  # 轉成串列
+        csvData = listCsv[2:-8]  # 切片刪除非成交資訊
+        for row in csvData:
+            xmin = row[0][3:5]  # 分
+            xsec = row[0][6:]  # 秒
+            if xmin == "00" or xmin == "30":  # 每30分鐘
+                if xsec == "00":  # True時寫入時間和累積成交數
+                    csvWriter.writerow([row[0], row[6]])
+
+print("------------------------------------------------------------")  # 60個
+
+# ch12_4.py
+from datetime import datetime
+
+fn = "MI_30MINS.csv"
+with open(fn) as csvFile:
+    csvReader = csv.reader(csvFile)
+    listCsv = list(csvReader)  # 轉成串列
+    csvData = listCsv[1:]  # 切片刪除非成交資訊
+    times, items = [], []  # 設定空串列
+    for row in csvData:
+        try:
+            time = row[0]  # 時間
+            item = row[1]  # 累積成交數
+        except Exception:
+            print("有缺值")
+        else:
+            times.append(time)  # 儲存時間
+            items.append(item)  # 儲存累積成交數
+
+fig = plt.figure(dpi=80, figsize=(12, 8))  # 設定繪圖區大小
+plt.plot(times, items, "-*")  # 繪製累積成交數
+fig.autofmt_xdate()  # 時間旋轉
+plt.title("Accumulated deal every 30 minutes", fontsize=24)
+plt.xlabel("", fontsize=14)
+plt.ylabel("Accumulated deal", fontsize=14)
+plt.tick_params(axis="both", labelsize=12, color="red")
+plt.show()
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+url = "http://www.taiwanrate.com/"
+htmlfile = requests.get(url)
+print("HTML編碼方式 : ", htmlfile.encoding)
+htmlfile.encoding = "utf-8"  # 編碼改為utf-8
+print("更改編碼")
+print("HTML編碼方式 : ", htmlfile.encoding)
+print("列印網頁內容 \n", htmlfile.text)
+
+print("------------------------------------------------------------")  # 60個
+
+url = "https://www.dcard.tw/"
+api = "_api/posts?popular=true"
+url_popular = url + api
+posts = list(requests.get(url_popular).json())
+try:
+    print("id   : ", posts[0]["id"])
+    print("標題 : ", posts[0]["title"])
+    print("內文 : ", posts[0]["excerpt"])
+    print("按讚 : ", posts[0]["likeCount"])
+    print("回應 : ", posts[0]["commentCount"])
+except UnicodeEncodeError:
+    print("UnicodeEncodeError")
+
+print("------------------------------------------------------------")  # 60個
+
+# ch14_8.py
+
+url = "https://www.dcard.tw/"
+api = "_api/posts?popular=true"
+url_popular = url + api
+posts = list(requests.get(url_popular).json())
+print(len(posts))
+for post in posts:
+    try:
+        print("id   : ", post["id"])
+        print("標題 : ", post["title"])
+        print("內文 : ", post["excerpt"])
+        print("按讚 : ", post["likeCount"])
+        print("回應 : ", post["commentCount"])
+    except UnicodeEncodeError:
+        print("UnicodeEncodeError")
+
+print("------------------------------------------------------------")  # 60個
+
+
+def printing():  # 列印熱門貼文
+    global counter
+    for post in posts:
+        try:
+            counter += 1
+            print("貼文熱門編號 : ", counter)
+            print("id           : ", post["id"])
+            print("標題         : ", post["title"])
+            print("內文         : ", post["excerpt"])
+            print("按讚         : ", post["likeCount"])
+            print("回應         : ", post["commentCount"])
+        except UnicodeEncodeError:
+            print("UnicodeEncodeError")
+
+
+url = "https://www.dcard.tw/"
+api = "_api/posts?popular=true"
+url_popular = url + api
+posts = list(requests.get(url_popular).json())
+counter = 0
+printing()  # 印第1組前30熱門
+last_id = posts[-1]["id"]  # 第1組最後一筆熱門id
+num_page = 2
+for i in range(num_page):  # 印第2-3組前30熱門
+    posts = list(requests.get(url_popular + "&before=" + str(last_id)).json())
+    printing()
+    last_id = posts[-1]["id"]  # 最後一筆熱門的id
+
+print("------------------------------------------------------------")  # 60個
+
 import string
 
 str1 = "#$%^Python -is- *a* $%programming_ language.$"
@@ -2122,3 +2857,456 @@ OUTPUT_PATH = Path("tmp_result5.csv")
 
 with open("aaa.html", "wt", encoding="utf-8") as fp:
     fp.write(html)
+
+
+print("------------------------------------------------------------")  # 60個
+# Python 測試 urllib
+print("------------------------------------------------------------")  # 60個
+
+import sys
+import csv
+import json
+import time
+import requests
+import urllib
+import urllib.request  # 用來建立請求
+
+
+def get_html_data_by_urlopen(url):
+    print("取得網頁資料: ", url)
+    resp = urllib.request.urlopen(url)
+    return resp.read()
+
+
+from urllib.request import unquote
+
+url = "http://www.drmaster.com.tw/Bookinfo.asp?BookID=MI22004"
+
+print("網址解碼 utf-8")
+url = unquote(url, encoding="utf-8")
+print(url)
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+from urllib.parse import urlparse
+
+url = "https://www.zct.com.tw/hot_sale.php?act=goods&hash=5717321f978f1"
+url = "http://www.drmaster.com.tw/Bookinfo.asp?BookID=MI22004"
+
+result = urlparse(url)
+print("回傳的 ParseResult 物件:")
+print(result)
+print("通訊協定:" + result.scheme)
+print("網站網址:", result.netloc)
+print("路徑:", result.path)
+print("查詢字串:", result.query)
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+from urllib.parse import urlparse
+
+result = urlparse("http://www.example.com:80/test/index.php?user=joe")
+
+print("使用urlparse()方法剖析URL網址成為組成的元素")
+print("通訊協定: ", result.scheme)
+print("網域名稱: ", result.netloc)
+print("通訊埠號: ", result.port)
+print("網頁路徑: ", result.path)
+print("查詢字串: ", result.query)
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+print("解析網址")
+from urllib.parse import urlparse
+
+result = urlparse("https://tw.stock.yahoo.com/news_list/url/d/e/N1.html?q=&pg=4")
+print(result.netloc)
+print(result.path)
+print(result.query)
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+print("讀取遠端html檔或純文字檔")
+url = "http://pythonscraping.com/pages/page1.html"
+# url = 'http://www.pythonscraping.com/pages/warandpeace/chapter1.txt'
+html_data = get_html_data_by_urlopen(url)
+
+print(html_data)
+print("OK")
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+print("讀取遠端純文字檔2")
+# encoding:Big5
+# Perl的基本語法
+# http://ind.ntou.edu.tw/~dada/cgi/Perlsynx.htm
+
+print("讀取遠端html檔1")
+url = "http://ind.ntou.edu.tw/~dada/cgi/Perlsynx.htm"
+
+html_data = get_html_data_by_urlopen(url)
+html_data = html_data.decode("Big5")  # 將bytes轉成str
+print(html_data)
+print("OK")
+
+print("資料寫出到本地檔案")
+filename = "tmp_perl.html"
+fd = open(filename, "w")
+fd.write(html_data)
+fd.close()
+print("抓取網頁資料 並存檔成 : " + filename)
+print("OK")
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+print("抓取網頁資料, 並存檔")
+data = {}
+data["word"] = "明仁天皇"
+
+url_values = urllib.parse.urlencode(data)
+url = "http://www.baidu.com/s?"
+url = url + url_values
+
+html_data = get_html_data_by_urlopen(url)
+
+# html_data = html_data.decode('UTF-8')
+print(html_data)
+print("OK")
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+print("資料寫出到本地檔案")
+filename = "tmp_b2.html"
+fd = open(filename, "wb")
+fd.write(html_data)
+fd.close()
+print("抓取網頁資料 並存檔成 : " + filename)
+print("OK")
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+print("抓取網頁資料 1")
+url = "http://pythonscraping.com/pages/page1.html"
+
+html_data = get_html_data_by_urlopen(url)
+
+print(html_data, "utf-8")
+print("OK")
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+print("抓取網頁資料 2")
+# encoding:UTF-8
+
+# 百度
+# http://ind.ntou.edu.tw/~dada/cgi/Perlsynx.htm
+url = "http://www.baidu.com"
+
+html_data = get_html_data_by_urlopen(url)
+
+print(html_data)
+
+print("資料寫出到本地檔案")
+filename = "tmp_bbb.html"
+fd = open(filename, "wb")
+fd.write(html_data)
+fd.close()
+print("抓取網頁資料 並存檔成 : " + filename)
+print("OK")
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+print("讀取遠端純文字檔3")
+data = {}
+data["word"] = "Jecvay Notes"
+
+url_values = urllib.parse.urlencode(data)
+url = "http://www.baidu.com/s?"
+url = url + url_values
+
+html_data = get_html_data_by_urlopen(url)
+html_data = html_data.decode("UTF-8")
+print(html_data)
+print("OK")
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+print("抓取網頁資料 4")
+
+url = "https://www.cnblogs.com/angelyan/"
+result = urllib.parse.urlparse(url=url, scheme="http", allow_fragments=True)
+print(result)
+print(result.scheme)
+print("OK")
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+print("抓取網頁資料 5")
+url = "https://www.most.gov.tw/folksonomy/list?menu_id=ba3d22f3-96fd-4adf-a078-91a05b8f0166&filter_uid=none&listKeyword=&pageNum=2&pageSize=18&view_mode=listView&subSite=main&l=ch&tagUid="
+uc = urllib.parse.urlparse(url)
+print("NetLoc:", uc.netloc)
+print("Path:", uc.path)
+
+q_cmds = uc.query.split("&")
+print("Query Commands:")
+for cmd in q_cmds:
+    print(cmd)
+
+print("抓取網頁資料 OK")
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+url = "http://ind.ntou.edu.tw/~dada/cgi/Perlsynx.htm"
+resp = urllib.request.urlopen(url)
+
+print("type : ")
+print(type(resp))
+print("info : ")
+print(resp.info())
+
+print("geturl : ")
+print(resp.geturl())
+print("getcode : ")
+print(resp.getcode())
+print("getheaders : ")
+print(resp.getheaders())
+print("length : ")
+print(resp.length)
+print("version : ")
+print(resp.version)
+
+data = resp.read()
+# data = data.decode('UTF-8')
+# print(data)
+print("資料寫出到本地檔案")
+filename = "tmp_tmp.html"
+fd = open(filename, "wb")
+fd.write(data)
+fd.close()
+print("抓取網頁資料 並存檔成 : " + filename)
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+import ssl
+from urllib.request import urlopen
+import urllib.request  # 用來建立請求
+from bs4 import BeautifulSoup
+
+context = ssl._create_unverified_context()
+url = "https://movies.yahoo.com.tw/chart.html"
+html_data = get_html_data_by_urlopen(url)
+html_data = html_data.decode("utf-8")
+print(html_data)
+soup = BeautifulSoup(html_data, "html.parser")
+print(soup.prettify())
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+"""
+#新北市公共自行車即時資訊
+
+print('讀取遠端zip檔')
+
+# 公開資料檔案
+url ='https://data.ntpc.gov.tw/api/datasets/71CD1490-A2DF-4198-BEF1-318479775E8A/csv/zip'
+filename = 'ntpc_bicycle.zip'   #壓縮檔案名稱
+file_dir = './'     #解壓縮目錄
+
+urllib.request.urlretrieve(url, filename) #下載壓縮檔
+f = zipfile.ZipFile(filename) #開啟壓縮檔
+for fileName in f.namelist(): #壓縮檔案列表檔名
+    f.extract(fileName, file_dir) #擷取壓縮檔案
+    print(fileName) #印出解壓縮檔案名稱
+f.close() #關檔
+
+f = open(fileName, 'r',encoding = 'utf8') #開啟CSV檔案，，唯讀utf-8解碼
+plots = csv.reader(f, delimiter=',') #讀取CSV檔案間隔逗號，設定給plots串列物件
+for row in plots: #印出UBIKE資料
+    print('%5s' %row[0], '%15s' %row[1], '%5s' %row[3], '%5s' %row[12])
+f.close()
+
+print('作業完成')
+"""
+
+"""
+row[0]	sno：站點代號
+row[1]	sna：場站名稱(中文)
+row[2]	tot：場站總停車格
+row[3]	sbi：場站目前車輛數量
+row[4]	sarea：場站區域(中文)
+row[5]	mday：資料更新時間
+row[6]	lat：緯度
+row[7]	lng：經度
+row[8]	ar：地址(中文)
+row[9]	sareaen：場站區域(英文)
+row[10]	snaen：場站名稱(英文)
+row[11]	aren：地址(英文)
+row[12]	bemp：空位數量
+row[13]	act：全站禁用狀態
+"""
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+# 全國環境輻射偵測即時資訊
+
+print("讀取遠端zip檔")
+
+# 公開資料檔案
+url = "https://www.aec.gov.tw/dataopen/index.php?id=2"
+filename = "data.csv"  # 壓縮檔案名稱
+
+urllib.request.urlretrieve(url, filename)  # 下載csv檔
+
+with open(filename, "r", encoding="big5") as csvfile:
+    plots = csv.reader(csvfile, delimiter=",")
+    for row in plots:
+        print(row[0] + " " + row[2] + " " + row[3])
+
+"""
+row[0]	監測站
+row[1]	監測站(英文)
+row[2]	監測值(微西弗/時)
+row[3]	時間
+row[4]	GPS經度
+row[5]	GPS緯度
+"""
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+print("讀取遠端圖檔")
+
+url = "https://upload.wikimedia.org/wikipedia/commons/4/4c/SMS_Bussard_Sydney_1890s_Flickr_3229538689_b69ae42426_o.jpg"
+
+filename = url.split("/")[-1]  # 圖片檔名
+
+urllib.request.urlretrieve(url, filename)  # 下載圖檔
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+import urllib.request
+
+url = (
+    "https://upload.wikimedia.org/wikipedia/commons/6/6d/Le_Serment_du_Jeu_de_paume.jpg"
+)
+filename = "網球場宣言.jpg"
+
+print(url)
+urllib.request.urlretrieve(url, filename=filename)
+# 需指明下載後的檔名, 否則不知道存到哪?
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+import urllib.parse
+
+url = "https://udn.com/api/more?page=2&id=&channelId=1&cate_id=0&type=breaknews&totalRecNo=6561"
+
+""" many
+html = requests.get(url).text
+data = json.loads(html)
+titles = data['lists']
+for title in titles:
+    print(title['title'])
+    print(urllib.parse.urljoin("https://udn.com", title['titleLink']))
+"""
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+import urllib.parse
+
+url_pattern = "https://udn.com/api/more?page={}&id=&channelId=1&cate_id=0&type=breaknews&totalRecNo=6561"
+
+alldata = list()
+for page in range(1, 11):
+    url = url_pattern.format(page)
+    print(url)
+    html = requests.get(url).text
+    data = json.loads(html)
+    titles = data["lists"]
+    for title in titles:
+        item = dict()
+        # print(title['title'])  many
+        item["title"] = title["title"]
+        item["url"] = urllib.parse.urljoin("https://udn.com", title["titleLink"])
+        alldata.append(item)
+    time.sleep(3)
+""" many
+with open("allnews.json", "w") as fp:
+    json.dump(alldata, fp)
+"""
+print("下載完畢！")
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+# 行政院農業委員會資料開放平台
+url = "https://data.coa.gov.tw/Service/OpenData/FromM/FarmTransData.aspx"
+
+with urllib.request.urlopen(url) as res:
+    data = json.loads(res.read().decode())
+
+print(data)
+print()
+print(data[0])
+
+filename = "tmp_products.csv"
+print("將資料寫出到csv檔, 檔案 : ", filename)
+
+with open(filename, "w", encoding="big5", newline="\n") as fp:
+    writer = csv.writer(fp)
+    writer.writerow(("作物名稱", "平均價", "交易量"))
+    for item in data:
+        writer.writerow((item["作物名稱"], item["平均價"], item["交易量"]))
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+print("下載圖片")
+url = "https://upload.wikimedia.org/wikipedia/commons/0/02/Festessen_Kaiser_Wilhelm_1898_%28front_page%29.jpg"
+
+filename = "cccc.jpg"
+print("圖片寫出到本地檔案")
+fp = open(filename, "wb")
+
+response = urllib.request.urlopen(url)
+
+# img = response.read()   #一次下載整個檔案, 改成分段下載
+# fp.write(img)
+
+size = 0
+while True:
+    info = response.read(100000)
+    if len(info) < 1:
+        break
+    size = size + len(info)
+    fp.write(info)
+    print("已下載下載 ", size, "拜")
+
+print(size, " 拜下載")
+fp.close()
+response.close()
+
+print("抓取圖片完成 並存檔成 : " + filename)
+print("OK")
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個

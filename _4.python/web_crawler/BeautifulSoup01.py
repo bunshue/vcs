@@ -2274,6 +2274,59 @@ for car in cars:
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
+url = "https://udn.com/news/cate/2/7225"  # 全球頭條新聞
+newshtml = requests.get(url)
+soup = BeautifulSoup(newshtml.text, "lxml")  # 取得HTML
+items = soup.find("div", "area")
+items = items.find_all("div", "ms-info")
+for item in items:
+    txt = item.h1.text
+    print(txt)
+    print()
+
+print("------------------------------------------------------------")  # 60個
+
+url = "https://money.udn.com/money/cate/5591"  # 經濟日報新聞
+newshtml = requests.get(url)
+soup = BeautifulSoup(newshtml.text, "lxml")  # 取得HTML
+itemobj = soup.find("div", "category_box_list author")
+items = itemobj.find_all("dt", "more_5612")
+for item in items:
+    txt = item.a.text.strip()
+    print(txt)
+
+print("------------------------------------------------------------")  # 60個
+
+# ch10_5.py
+
+url = "https://www.chinatimes.com/world/?chdtv"
+newshtml = requests.get(url)  # 中國時報新聞
+soup = BeautifulSoup(newshtml.text, "lxml")  # 取得HTML
+itemobj = soup.find("section", "hot-news")
+itemobj = itemobj.find("ol", "vertical-list")
+items = itemobj.find_all("li")
+for item in items:
+    txt = item.h4.text
+    print(txt)
+
+print("------------------------------------------------------------")  # 60個
+
+# ch10_6.py
+
+url = "https://www.chinatimes.com/newspapers/2602?chdtv"
+newshtml = requests.get(url)  # 工商時報熱門新聞
+soup = BeautifulSoup(newshtml.text, "lxml")  # 取得HTML
+itemobj = soup.find("section", "hot-news")
+print(itemobj.h4.text, "\n")  # 熱門新聞標題
+itemobj = itemobj.find("ol", "vertical-list")
+items = itemobj.find_all("li")
+for item in items:
+    txt = item.h4.text
+    print(txt)
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
 print("BeautifulSoup 測試 09a udn news")
 print("聯合新聞網 快訊")
 
@@ -3321,7 +3374,7 @@ html_data = requests.get(url, headers=headers)
 
 print("網頁程式碼：%s" % (html_data.text))
 
-soup = BeautifulSoup(html_data.text, "lxml")  # 取得物件
+soup = BeautifulSoup(html_data.text, "lxml")
 # soup = get_soup_from_url(url)
 # print(soup.prettify())  # 把排版後的 html 印出來
 
@@ -6673,6 +6726,1116 @@ print("網頁程式碼：%s" % (html_data.text))
 
 soup = BeautifulSoup(html_data.text, "lxml")
 print(soup.prettify())  # 把排版後的 html 印出來
+
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+
+# ch8_1.py
+
+url = "https://www.ptt.cc/bbs/Gossiping/index.html"
+ptthtml = requests.get(url, cookies={"over18": "1"})
+soup = BeautifulSoup(ptthtml.text, "lxml")
+print("列印BeautifulSoup物件資料型態 ", type(soup))
+
+print("------------------------------------------------------------")  # 60個
+
+# ch8_2.py
+
+url = "https://www.ptt.cc/bbs/Gossiping/index.html"
+ptthtml = requests.get(url, cookies={"over18": "1"})
+soup = BeautifulSoup(ptthtml.text, "lxml")
+
+articles = 0  # 本頁面文章數量
+pttdivs = soup.find_all("div", "r-ent")
+for p in pttdivs:
+    if p.find("a"):
+        articles += 1
+print("本頁的文章數量 = ", articles)
+
+print("------------------------------------------------------------")  # 60個
+
+# ch8_3.py
+
+url = "https://www.ptt.cc/bbs/Gossiping/index.html"
+ptthtml = requests.get(url, cookies={"over18": "1"})
+soup = BeautifulSoup(ptthtml.text, "lxml")
+
+articles = []  # 本頁面文章
+pttdivs = soup.find_all("div", "r-ent")
+for p in pttdivs:
+    if p.find("a"):
+        title = p.find("a").text
+        author = p.find("div", "author").text
+        href = p.find("a")["href"]
+        articles.append(
+            {
+                "title": title,  # 文章標題
+                "author": author,  # 文章作者
+                "href": href,  # 文章超連結
+            }
+        )
+print("本頁的文章數量 = ", len(articles))
+count = 0  # 文章編號計數器
+for article in articles:
+    count += 1
+    print("文章編號 : ", count)
+    print("文章標題 : ", article["title"])
+    print("文章作者 : ", article["author"])
+    print("文章連結 : ", article["href"], "\n")
+
+print("------------------------------------------------------------")  # 60個
+
+# ch8_4.py
+
+url = "https://www.ptt.cc/bbs/Gossiping/index.html"
+ptthtml = requests.get(url, cookies={"over18": "1"})
+soup = BeautifulSoup(ptthtml.text, "lxml")
+
+articles = []  # 本頁面文章
+pttdivs = soup.find_all("div", "r-ent")
+for p in pttdivs:
+    if p.find("a"):
+        title = p.find("a").text
+        author = p.find("div", "author").text
+        href = p.find("a")["href"]
+        push_num = p.find("div", "nrec").text
+        articles.append(
+            {
+                "title": title,  # 文章標題
+                "author": author,  # 文章作者
+                "href": href,  # 文章超連結
+                "push_num": push_num,  # 推文數
+            }
+        )
+print("本頁的文章數量 = ", len(articles))
+count = 0  # 文章編號計數器
+for article in articles:
+    count += 1
+    print("文章編號 : ", count)
+    print("文章標題 : ", article["title"])
+    print("文章作者 : ", article["author"])
+    print("文章連結 : ", article["href"])
+    print("推文數量 : ", article["push_num"], "\n")
+
+print("------------------------------------------------------------")  # 60個
+
+# ch8_5.py
+
+url = "https://www.ptt.cc/bbs/Gossiping/index.html"
+ptthtml = requests.get(url, cookies={"over18": "1"})
+soup = BeautifulSoup(ptthtml.text, "lxml")
+
+articles = []  # 本頁面文章
+pttdivs = soup.find_all("div", "r-ent")
+for p in pttdivs:
+    if p.find("a"):
+        title = p.find("a").text
+        author = p.find("div", "author").text
+        href = p.find("a")["href"]
+        push_num = p.find("div", "nrec").text
+        if push_num.startswith("X"):  # 表示推文被噓超過10次
+            push_num = "0"
+        if push_num == "爆":  # 表示推文超過100次
+            push_num = "100"
+        articles.append(
+            {
+                "title": title,  # 文章標題
+                "author": author,  # 文章作者
+                "href": href,  # 文章超連結
+                "push_num": push_num,  # 推文數
+            }
+        )
+print("本頁的文章數量 = ", len(articles))
+count = 0  # 文章編號計數器
+pushcounts = 20  # 最低推文數
+print("下列是推文數大於20的文章", "\n")
+for article in articles:
+    count += 1
+    if article["push_num"] != "":  # 測試是否空的
+        push_min = int(article["push_num"])  # 不是空的,直接獲得推文數
+    else:
+        push_min = 0  # 是空的,推文數是0
+    if push_min > pushcounts:  # 如果推文數大於最低推文數
+        print("文章編號 : ", count)
+        print("文章標題 : ", article["title"])
+        print("文章作者 : ", article["author"])
+        print("文章連結 : ", article["href"])
+        print("推文數量 : ", article["push_num"], "\n")
+
+print("------------------------------------------------------------")  # 60個
+
+# ch8_6.py
+
+url = "https://www.ptt.cc/bbs/Gossiping/index.html"
+ptthtml = requests.get(url, cookies={"over18": "1"})
+soup = BeautifulSoup(ptthtml.text, "lxml")
+
+articles = []  # 本頁面文章
+pttdivs = soup.find_all("div", "r-ent")
+for p in pttdivs:
+    if p.find("a"):
+        title = p.find("a").text
+        author = p.find("div", "author").text
+        href = p.find("a")["href"]
+        push_num = p.find("div", "nrec").text
+        if push_num.startswith("X"):  # 表示推文被噓超過10次
+            push_num = "0"
+        if push_num == "爆":  # 表示推文超過100次
+            push_num = "100"
+        publish_time = p.find("div", "date").text
+        articles.append(
+            {
+                "title": title,  # 文章標題
+                "publish_time": publish_time,  # 發表時間
+                "author": author,  # 文章作者
+                "href": href,  # 文章超連結
+                "push_num": push_num,  # 推文數
+            }
+        )
+print("本頁的文章數量 = ", len(articles))
+count = 0  # 文章編號計數器
+pushcounts = 20  # 最低推文數
+print("下列是推文數大於20的文章", "\n")
+for article in articles:
+    count += 1
+    if article["push_num"] != "":  # 測試是否空的
+        push_min = int(article["push_num"])  # 不是空的,直接獲得推文數
+    else:
+        push_min = 0  # 是空的,推文數是0
+    if push_min > pushcounts:  # 如果推文數大於最低推文數
+        print("文章編號 : ", count)
+        print("文章標題 : ", article["title"])
+        print("發表時間 : ", article["publish_time"])
+        print("文章作者 : ", article["author"])
+        print("文章連結 : ", article["href"])
+        print("推文數量 : ", article["push_num"], "\n")
+
+print("------------------------------------------------------------")  # 60個
+
+# ch8_7.py
+
+url = "https://www.ptt.cc/bbs/Gossiping/index.html"
+ptthtml = requests.get(url, cookies={"over18": "1"})
+soup = BeautifulSoup(ptthtml.text, "lxml")
+
+articles = []  # 本頁面文章
+pttdivs = soup.find_all("div", "r-ent")
+for p in pttdivs:
+    if p.find("a"):
+        title = p.find("a").text
+        author = p.find("div", "author").text
+        href = p.find("a")["href"]
+        push_num = p.find("div", "nrec").text
+        if push_num.startswith("X"):  # 表示推文被噓超過10次
+            push_num = "0"
+        if push_num == "爆":  # 表示推文超過100次
+            push_num = "100"
+        publish_time = p.find("div", "date").text
+        articles.append(
+            {
+                "title": title,  # 文章標題
+                "publish_time": publish_time,  # 發表時間
+                "author": author,  # 文章作者
+                "href": href,  # 文章超連結
+                "push_num": push_num,  # 推文數
+            }
+        )
+
+fn = "tmp_out8_7.json"
+with open(fn, "w", encoding="utf-8") as fnObj:
+    json.dump(articles, fnObj, ensure_ascii=False, indent=2)
+
+print("------------------------------------------------------------")  # 60個
+
+# ch8_8.py
+
+url = "https://www.ptt.cc/bbs/Gossiping/index.html"
+ptthtml = requests.get(url, cookies={"over18": "1"})
+soup = BeautifulSoup(ptthtml.text, "lxml")
+
+div_page = soup.find("div", "btn-group btn-group-paging")
+print(type(div_page))
+print(div_page)
+
+print("------------------------------------------------------------")  # 60個
+
+# ch8_8_1.py
+
+url = "https://www.ptt.cc/bbs/Gossiping/index.html"
+ptthtml = requests.get(url, cookies={"over18": "1"})
+soup = BeautifulSoup(ptthtml.text, "lxml")
+
+div_page = soup.find("div", "btn-group-paging")
+print(type(div_page))
+print(div_page)
+
+print("------------------------------------------------------------")  # 60個
+
+# ch8_9.py
+
+url = "https://www.ptt.cc/bbs/Gossiping/index.html"
+ptthtml = requests.get(url, cookies={"over18": "1"})
+soup = BeautifulSoup(ptthtml.text, "lxml")
+
+div_page = soup.find("div", "btn-group-paging")
+last_page = div_page.find_all("a")
+print(type(last_page))  # 列出last_page資料型態
+print(last_page)  # 列出last_page
+
+print("------------------------------------------------------------")  # 60個
+
+# ch8_10.py
+
+url = "https://www.ptt.cc/bbs/Gossiping/index.html"
+ptthtml = requests.get(url, cookies={"over18": "1"})
+soup = BeautifulSoup(ptthtml.text, "lxml")
+
+div_page = soup.find("div", "btn-group-paging")
+last_page = div_page.find_all("a")[1]
+print(type(last_page))  # 列出last_page資料型態
+print(last_page)  # 列出last_page
+
+print("------------------------------------------------------------")  # 60個
+
+# ch8_11.py
+
+url = "https://www.ptt.cc/bbs/Gossiping/index.html"
+ptthtml = requests.get(url, cookies={"over18": "1"})
+soup = BeautifulSoup(ptthtml.text, "lxml")
+
+div_page = soup.find("div", "btn-group-paging")
+last_page = div_page.find_all("a")[1]["href"]
+print(type(last_page))  # 列出last_page資料型態
+print(last_page)  # 列出last_page
+
+print("------------------------------------------------------------")  # 60個
+
+# ch8_12.py
+
+ptturl = "https://www.ptt.cc"
+page = "/bbs/Gossiping/index.html"
+ptthtml = requests.get(ptturl + page, cookies={"over18": "1"})
+soup = BeautifulSoup(ptthtml.text, "lxml")  # 目前頁
+
+div_page = soup.find("div", "btn-group-paging")
+last_page = div_page.find_all("a")[1]["href"]  # 前一頁超連結
+
+ptthtml = requests.get(ptturl + last_page, cookies={"over18": "1"})  # 前一頁
+soup = BeautifulSoup(ptthtml.text, "lxml")  # 前一頁
+
+articles = []  # 本頁面文章
+pttdivs = soup.find_all("div", "r-ent")
+for p in pttdivs:
+    if p.find("a"):
+        title = p.find("a").text
+        author = p.find("div", "author").text
+        href = p.find("a")["href"]
+        push_num = p.find("div", "nrec").text
+        publish_time = p.find("div", "date").text
+        articles.append(
+            {
+                "title": title,  # 文章標題
+                "publish_time": publish_time,  # 發表時間
+                "author": author,  # 文章作者
+                "href": href,  # 文章超連結
+                "push_num": push_num,  # 推文數
+            }
+        )
+print("本頁的文章數量 = ", len(articles))
+count = 0  # 文章編號計數器
+for article in articles:
+    count += 1
+    print("文章編號 : ", count)
+    print("文章標題 : ", article["title"])
+    print("發表時間 : ", article["publish_time"])
+    print("文章作者 : ", article["author"])
+    print("文章連結 : ", article["href"])
+    print("推文數量 : ", article["push_num"], "\n")
+
+print("------------------------------------------------------------")  # 60個
+
+# ch8_13.py
+
+url = "https://www.ptt.cc/bbs/beauty/index.html"
+ptthtml = requests.get(url, cookies={"over18": "1"})
+soup = BeautifulSoup(ptthtml.text, "lxml")
+
+articles = 0  # 本頁面文章數量
+pttdivs = soup.find_all("div", "r-ent")
+for p in pttdivs:
+    if p.find("a"):
+        articles += 1
+print("本頁的文章數量 = ", articles)
+
+print("------------------------------------------------------------")  # 60個
+
+# ch8_14.py
+
+url = "https://www.ptt.cc/bbs/beauty/index.html"
+ptthtml = requests.get(url, cookies={"over18": "1"})
+soup = BeautifulSoup(ptthtml.text, "lxml")
+
+articles = []  # 本頁面文章
+pttdivs = soup.find_all("div", "r-ent")
+for p in pttdivs:
+    if p.find("a"):
+        title = p.find("a").text
+        author = p.find("div", "author").text
+        href = p.find("a")["href"]
+        push_num = p.find("div", "nrec").text
+        ptime = p.find("div", "date").text
+        articles.append(
+            {
+                "title": title,  # 文章標題
+                "author": author,  # 文章作者
+                "href": href,  # 文章超連結
+                "ptime": ptime,  # 貼文時間
+                "push_num": push_num,  # 推文數
+            }
+        )
+print("本頁的文章數量 = ", len(articles))
+count = 0  # 文章編號計數器
+for article in articles:
+    count += 1
+    print("文章編號 : ", count)
+    print("貼文時間 : ", article["ptime"])
+    print("文章作者 : ", article["author"])
+    print("文章標題 : ", article["title"])
+    print("文章連結 : ", article["href"])
+    print("推文數量 : ", article["push_num"], "\n")
+
+print("------------------------------------------------------------")  # 60個
+
+# ch8_15.py
+
+url_ppt = "https://www.ptt.cc"
+beauty = "/bbs/beauty/index.html"
+
+ptthtml = requests.get(url_ppt + beauty, cookies={"over18": "1"})
+soup = BeautifulSoup(ptthtml.text, "lxml")
+
+pttdivs = soup.find_all("div", "r-ent")
+href = pttdivs[0].find("a")["href"]  # 文章超連結
+
+print("目前連線網址 : ", url_ppt + href)
+beauty_html = requests.get(url_ppt + href, cookies={"over18": "1"})  # 進入超連結
+beauty_soup = BeautifulSoup(beauty_html.text, "lxml")
+
+beauty_divs = beauty_soup.find("div", id="main-content")
+items = beauty_divs.find_all("div", "article-metaline")
+
+for item in items:  # 列印標題
+    field = item.find("span", "article-meta-tag")
+    print(field.text, end=" : ")
+    field_data = item.find("span", "article-meta-value")
+    print(field_data.text)
+
+mylist = list(beauty_divs)  # 轉成串列
+print("內文 : ", mylist[4].strip())  # 列印本文
+
+print("------------------------------------------------------------")  # 60個
+
+# ch8_16.py
+
+url_ppt = "https://www.ptt.cc"
+beauty = "/bbs/beauty/index.html"
+
+ptthtml = requests.get(url_ppt + beauty, cookies={"over18": "1"})
+soup = BeautifulSoup(ptthtml.text, "lxml")
+
+pttdivs = soup.find_all("div", "r-ent")
+href = pttdivs[0].find("a")["href"]  # 文章超連結
+
+print("目前連線網址 : ", url_ppt + href)
+beauty_html = requests.get(url_ppt + href, cookies={"over18": "1"})  # 進入超連結
+beauty_soup = BeautifulSoup(beauty_html.text, "lxml")
+
+beauty_divs = beauty_soup.find("div", id="main-content")
+items = beauty_divs.find_all("div", "push")
+print("評論如下:")
+for item in items:
+    topiclist = list(item)
+    push = topiclist[0]
+    push_id = topiclist[1]
+    push_content = topiclist[2]
+    push_time = topiclist[3]
+    print("推      :", push.text)
+    print("作者    :", push_id.text)
+    print("內文   ", push_content.text)
+    print("時間    :", push_time.text.strip())
+
+print("------------------------------------------------------------")  # 60個
+
+# ch8_17.py
+
+url_ppt = "https://www.ptt.cc"
+beauty = "/bbs/beauty/index.html"
+
+ptthtml = requests.get(url_ppt + beauty, cookies={"over18": "1"})
+soup = BeautifulSoup(ptthtml.text, "lxml")
+
+pttdivs = soup.find_all("div", "r-ent")
+href = pttdivs[0].find("a")["href"]  # 文章超連結
+
+print("目前連線網址 : ", url_ppt + href)
+beauty_html = requests.get(url_ppt + href, cookies={"over18": "1"})  # 進入超連結
+beauty_soup = BeautifulSoup(beauty_html.text, "lxml")
+
+beauty_divs = beauty_soup.find("div", id="main-content")
+photos = []  # 圖片網址
+url_photos = beauty_divs.find_all("a")  # 找尋所有圖片
+for photo in url_photos:
+    href_photo = photo["href"]
+    if href_photo.startswith("https://i.imgur"):  # 判斷圖片網址
+        photos.append(href_photo)
+
+for photo in photos:  # 列印圖片網址
+    print(photo)
+
+destDir = "tmp_out8_17"
+if os.path.exists(destDir) == False:  # 如果沒有此資料夾就建立
+    os.mkdir(destDir)
+print("搜尋到的圖片數量 = ", len(photos))  # 列出搜尋到的圖片數量
+for photo in photos:  # 迴圈下載圖片與儲存
+    picture = requests.get(photo)  # 下載圖片
+    print("%s 圖片下載成功" % photo)
+    # 先開啟檔案, 再儲存圖片
+    pictFile = open(os.path.join(destDir, os.path.basename(photo)), "wb")
+    for diskStorage in picture.iter_content(10240):
+        pictFile.write(diskStorage)
+    pictFile.close()  # 關閉檔案
+
+print("------------------------------------------------------------")  # 60個
+
+
+def get_ip(ipstr):
+    """由字串回傳IP地址"""
+    pattern = r"\d+.\d+.\d+.\d+"
+    addr = re.search(pattern, ipstr)
+    return addr
+
+
+def get_city(ptturl):
+    """由IP地址回傳城市名稱"""
+    url_head = "http://api.ipstack.com/"
+    url_tail = "?access_key=Your API Key"
+    url = url_head + ptturl + url_tail
+    urlfile = requests.get(url.strip())
+    ip_info = urlfile.json()
+    return ip_info["city"]
+
+
+url_ptt = "https://www.ptt.cc"
+gossiping = "/bbs/gossiping/index.html"
+
+ptthtml = requests.get(url_ptt + gossiping, cookies={"over18": "1"})
+soup = BeautifulSoup(ptthtml.text, "lxml")
+
+pttdivs = soup.find_all("div", "r-ent")
+href = pttdivs[0].find("a")["href"]  # 文章超連結
+title = pttdivs[0].find("a").text
+
+print("目前連線網址 : ", url_ptt + href)
+print("目前文章標題 : ", title)
+gossiping_html = requests.get(url_ptt + href, cookies={"over18": "1"})  # 進入超連結
+gossiping_soup = BeautifulSoup(gossiping_html.text, "lxml")
+
+gossiping_span = gossiping_soup.find("span", "f2")  # 爬取文章來源
+if gossiping_span:
+    print("文章來源 :")
+    print(gossiping_span.text)
+    ip_addr = get_ip(gossiping_span.text)
+    print("IP地址 : ", ip_addr.group())
+    ip_city = get_city(ip_addr.group())
+    print("IP城市 : ", ip_city)
+else:
+    print("可能是廣告信件沒有發文IP")
+
+print("------------------------------------------------------------")  # 60個
+
+# ch9_1.py
+
+url = "https://movies.yahoo.com.tw/movie_thisweek.html"  # 本周新片的網址
+moviehtml = requests.get(url)
+soup = BeautifulSoup(moviehtml.text, "lxml")  # 取得新片網址的HTML
+
+movieNum = 0
+items = soup.find_all("div", "release_info")  # 新片在此資料區間
+for item in items:
+    cName = item.find("div", "release_movie_name").a.text.strip()  # 中文片名
+    eName = item.find("div", "en").a.text.strip()  # 英文片名
+    movieNum += 1
+    print("新片編號 : ", movieNum)
+    print("中文片名 : ", cName)
+    print("英文片名 : ", eName)
+    print()
+
+print("------------------------------------------------------------")  # 60個
+
+# ch9_2.py
+
+url = "https://movies.yahoo.com.tw/movie_thisweek.html"  # 本周新片的網址
+moviehtml = requests.get(url)
+soup = BeautifulSoup(moviehtml.text, "lxml")  # 取得新片網址的HTML
+
+movieNum = 0
+items = soup.find_all("div", "release_info")  # 新片在此資料區間
+for item in items:
+    cName = item.find("div", "release_movie_name").a.text.strip()  # 中文片名
+    eName = item.find("div", "en").a.text.strip()  # 英文片名
+    rTime = item.find("div", "release_movie_time")  # 上映日期
+    movieNum += 1
+    print("新片編號 : ", movieNum)
+    print("中文片名 : ", cName)
+    print("英文片名 : ", eName)
+    print(rTime.text)  # 列印上映日期
+    print()
+
+print("------------------------------------------------------------")  # 60個
+
+# ch9_3.py
+
+url = "https://movies.yahoo.com.tw/movie_thisweek.html"  # 本周新片的網址
+moviehtml = requests.get(url)
+soup = BeautifulSoup(moviehtml.text, "lxml")  # 取得新片網址的HTML
+
+movieNum = 0
+items = soup.find_all("div", "release_info")  # 新片在此資料區間
+for item in items:
+    cName = item.find("div", "release_movie_name").a.text.strip()  # 中文片名
+    eName = item.find("div", "en").a.text.strip()  # 英文片名
+    rTime = item.find("div", "release_movie_time")  # 上映日期
+    level = item.find("div", "leveltext").span.text.strip()  # 期待度
+    movieNum += 1
+    print("新片編號 : ", movieNum)
+    print("中文片名 : ", cName)
+    print("英文片名 : ", eName)
+    print(rTime.text)  # 列印上映日期
+    print("期待度   : ", level)
+    print()
+
+print("------------------------------------------------------------")  # 60個
+
+# ch9_4.py
+
+url = "https://movies.yahoo.com.tw/movie_thisweek.html"  # 本周新片的網址
+moviehtml = requests.get(url)
+soup = BeautifulSoup(moviehtml.text, "lxml")  # 取得新片網址的HTML
+
+movieNum = 0
+items = soup.find_all("div", "release_info")  # 新片在此資料區間
+for item in items:
+    cName = item.find("div", "release_movie_name").a.text.strip()  # 中文片名
+    eName = item.find("div", "en").a.text.strip()  # 英文片名
+    rTime = item.find("div", "release_movie_time")  # 上映日期
+    level = item.find("div", "leveltext").span.text.strip()  # 期待度
+    txt = item.find("div", "release_text").text.strip()  # 內容摘要
+    movieNum += 1
+    print("新片編號 : ", movieNum)
+    print("中文片名 : ", cName)
+    print("英文片名 : ", eName)
+    print(rTime.text)  # 列印上映日期
+    print("期待度   : ", level)
+    print("內容摘要 : ", txt)
+    print()
+
+print("------------------------------------------------------------")  # 60個
+
+# ch9_5.py
+
+url = "https://movies.yahoo.com.tw/movie_thisweek.html"  # 本周新片的網址
+moviehtml = requests.get(url)
+soup = BeautifulSoup(moviehtml.text, "lxml")  # 取得新片網址的HTML
+
+photos = []  # 放置劇照串列
+items = soup.find_all("div", "release_foto")
+for item in items:
+    photo = item.a.img["src"]  # 取得劇照網址
+    photos.append(photo)
+
+destDir = "tmp_out9_5"
+if os.path.exists(destDir) == False:  # 如果沒有此資料夾就建立
+    os.mkdir(destDir)
+print("搜尋到的圖片數量 = ", len(photos))  # 列出搜尋到的圖片數量
+for photo in photos:  # 迴圈下載圖片與儲存
+    picture = requests.get(photo)  # 下載圖片
+    picture.raise_for_status()  # 驗證圖片是否下載成功
+    print("%s 圖片下載成功" % photo)
+    # 先開啟檔案, 再儲存圖片
+    pictFile = open(os.path.join(destDir, os.path.basename(photo)), "wb")
+    for diskStorage in picture.iter_content(10240):
+        pictFile.write(diskStorage)
+    pictFile.close()  # 關閉檔案
+
+print("------------------------------------------------------------")  # 60個
+
+# ch9_6.py
+
+url = "https://movies.yahoo.com.tw/movie_thisweek.html"  # 本周新片的網址
+moviehtml = requests.get(url)
+soup = BeautifulSoup(moviehtml.text, "lxml")  # 取得新片網址的HTML
+
+movieNum = 0
+items = soup.find_all("div", "release_info")  # 新片在此資料區間
+for item in items:
+    cName = item.find("div", "release_movie_name").a.text.strip()  # 中文片名
+    eName = item.find("div", "en").a.text.strip()  # 英文片名
+    photo = item.find_previous_sibling("div", "release_foto").a.img["src"]
+    movieNum += 1
+    print("新片編號 : ", movieNum)
+    print("中文片名 : ", cName)
+    print("英文片名 : ", eName)
+    print("海報網址 : ", photo)
+    print()
+
+print("------------------------------------------------------------")  # 60個
+
+# ch9_7.py
+
+url = "https://movies.yahoo.com.tw/movie_thisweek.html"  # 本周新片的網址
+moviehtml = requests.get(url)
+soup = BeautifulSoup(moviehtml.text, "lxml")  # 取得新片網址的HTML
+
+movieNum = 0
+items = soup.find_all("div", "release_info")  # 新片在此資料區間
+for item in items:
+    cName = item.find("div", "release_movie_name").a.text.strip()  # 中文片名
+    eName = item.find("div", "en").a.text.strip()  # 英文片名
+    photo = item.find_previous_sibling("div", "release_foto").a.img["src"]
+    video = item.find("div", "release_btn color_btnbox").find_all("a")[1]
+    if "href" in video.attrs:  # 檢查預告片是否存在
+        video = video["href"]
+    else:
+        video = ""
+
+    movieNum += 1
+    print("新片編號 : ", movieNum)
+    print("中文片名 : ", cName)
+    print("英文片名 : ", eName)
+    print("海報網址 : ", photo)
+    print("預告片   : ", video)
+    print()
+
+print("------------------------------------------------------------")  # 60個
+
+# ch9_8.py
+
+url = "https://movies.yahoo.com.tw/chart.html"  # 本周排行榜的網址
+moviehtml = requests.get(url)
+soup = BeautifulSoup(moviehtml.text, "lxml")  # 取得排行榜的HTML
+
+itemsobj = soup.find("ul", "ranking_list_r")  # 排行榜在此資料區間
+items = itemsobj.find_all("li")
+print("台北本週票房排行榜\n")
+for item in items:
+    name = item.span.text
+    rank = item.find("div", "num")
+    print("片名 : ", name)
+    print("名次 : ", rank.text)
+    print()
+
+print("------------------------------------------------------------")  # 60個
+
+# ch10_1.py
+
+url = "https://tw.appledaily.com/hot/daily"
+applehtml = requests.get(url)
+soup = BeautifulSoup(applehtml.text, "lxml")  # 取得HTML
+
+items = soup.find("ul", "all").find_all("li")
+for item in items:
+    if item.find("div", "aht_title_num atopred"):  # 前10條是紅色
+        num = item.find("div", "aht_title_num atopred").text
+    else:
+        num = item.find("div", "aht_title_num").text  # 其它則黑色色
+    txt = item.find("div", "aht_title").text
+    print("新聞編號 : ", num)
+    print(txt)
+
+print("------------------------------------------------------------")  # 60個
+
+
+url = "https://www.google.com/search?q=TPE:1101"
+headers = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 6.1; WOW64)\
+            AppleWebKit/537.36 (KHTML, like Gecko) Chrome/45.0.2454.101\
+            Safari/537.36",
+}
+newshtml = requests.get(url, headers=headers)  # 台灣水泥
+soup = BeautifulSoup(newshtml.text, "lxml")  # 取得HTML
+gcards = soup.find_all("g-card-section")
+company = gcards[1].div
+company = company.find("div", "oPhL2e")  # 取得公司名稱
+print(company.text)
+spans = gcards[1].find_all("div", recursive=False)[1]  # False只搜尋第一層
+info = spans.find_all("span", recursive=False)  # False只搜尋第一層
+price = info[0].text
+change = info[1].text
+print("收盤價 = ", price)
+print("帳跌   = ", change)
+for table in gcards[3].find_all("table"):
+    for row in table.find_all("tr")[:3]:
+        key = row.find_all("td")[0].text
+        value = row.find_all("td")[1].text
+        print(key, "=", value)
+
+print("------------------------------------------------------------")  # 60個
+
+# ch12_6.py
+
+url = "https://tw.stock.yahoo.com/q/q?s=2330"
+
+newshtml = requests.get(url)  # 台積電
+soup = BeautifulSoup(newshtml.text, "lxml")  # 取得HTML
+
+tables = soup.find_all("table")
+table1 = tables[1].find_all("th")  # 表頭
+for t_head in table1:
+    print(t_head.text)
+table2 = tables[2].find_all("td")  # 表格值
+print("------------------------------")
+for t_info in table2:
+    print(t_info.text)
+
+print("------------------------------------------------------------")  # 60個
+
+
+url = "http://www.taiwanrate.com/"
+htmlfile = requests.get(url)
+htmlfile.encoding = "utf-8"  # 轉成utf-8
+soup = BeautifulSoup(htmlfile.text, "lxml")
+ratetable = soup.find_all("table")
+# 列印表格欄位名稱
+lefttop = ratetable[4].find("tr").find("tr").find("td")  # 第4個表格
+print(lefttop.text, end=" ")  # 左上角內容
+ratehead = ratetable[4].find("tr").find_all("a", "bodytablehead")
+for head in ratehead:
+    print(head.text, end=" ")  # 列出其它欄位名稱
+# 以上是列印表格欄位名稱
+print()
+# 以下是列印各銀行利率, 先找出第一個class='bodytabletr1'
+ratetd = ratetable[4].find("tr", "bodytabletr1")
+print(ratetd.text)  # 列出第一家銀行
+while ratetd.find_next_sibling("tr"):
+    ratetd = ratetd.find_next_sibling("tr")
+    print(ratetd.text)  # 列出其它家銀行
+
+print("------------------------------------------------------------")  # 60個
+
+# ch13_4.py
+
+fn = "tmp_out13_4.csv"
+tablelist = []  # 利率表串列
+headlist = []
+ratelist = []
+url = "http://www.taiwanrate.com/"
+htmlfile = requests.get(url)
+htmlfile.encoding = "utf-8"  # 轉成utf-8
+soup = BeautifulSoup(htmlfile.text, "lxml")
+ratetable = soup.find_all("table")
+# 列印表格欄位名稱
+lefttop = ratetable[4].find("tr").find("tr").find("td")  # 第4個表格
+headlist.append(lefttop.text)  # 加入欄位名稱串列
+ratehead = ratetable[4].find("tr").find_all("a", "bodytablehead")
+for head in ratehead:
+    headlist.append(head.text)  # 加入欄位名稱串列
+tablelist.append(headlist)  #
+# 以上是列印表格欄位名稱
+# 以下是列印各銀行利率, 先找出第一個class='bodytabletr1'
+ratetd = ratetable[4].find("tr", "bodytabletr1")  # 找出第一筆利率
+for row in ratetd:
+    ratelist.append(row.text)
+tablelist.append(ratelist)  # 將第一筆銀行利率加入
+while ratetd.find_next_sibling("tr"):  # 找出其他銀行利率
+    ratetd = ratetd.find_next_sibling("tr")
+    ratelist = []
+    for row in ratetd:
+        ratelist.append(row.text)
+    tablelist.append(ratelist)  # 加入其它家銀行利率
+
+with open(fn, "w", newline="") as csvFile:  # 寫入out13_4.csv
+    csvWriter = csv.writer(csvFile)
+    for row in tablelist:
+        csvWriter.writerow(row)  # 一次寫一筆
+
+# 3030
+
+fn = "tmp_out13_4.csv"
+with open(fn) as csvFile:  # 開啟csv檔案
+    csvReader = csv.reader(csvFile)  # 讀檔案建立Reader物件
+    listReport = list(csvReader)  # 將資料轉成串列
+
+for row in listReport:  # 將'-'改為'0'
+    while "-" in row:
+        i = row.index("-")
+        row[i] = "0"
+
+time_period = listReport[0]  # 將第一個串列改為columns
+time_period = time_period[1:]
+
+listReport = listReport[1:]  # 切片
+
+bank = []
+newReport = []
+for row in listReport:  # 取得index
+    bank.append(row[0])
+    newReport.append(row[1:])  # 建立新利率串列
+
+df = pd.DataFrame(newReport, columns=time_period, index=bank)
+
+print(df)
+
+print("------------------------------------------------------------")  # 60個
+
+# ch13_6.py
+
+url = "https://www.moneydj.com/funddj/ya/YP401000.djhtm"
+htmlfile = requests.get(url)
+soup = BeautifulSoup(htmlfile.text, "lxml")
+fundtable = soup.find("table", id="oMainTable")
+# 抓標題
+objhead = fundtable.find("tr", id="oScrollMenu")
+heads = objhead.find_all("th")
+for head in heads:
+    print(head.text.strip())
+
+print("------------------------------------------------------------")  # 60個
+
+# ch13_7.py
+
+url = "https://www.moneydj.com/funddj/ya/YP401000.djhtm"
+htmlfile = requests.get(url)
+soup = BeautifulSoup(htmlfile.text, "lxml")
+fundtable = soup.find("table", id="oMainTable")
+# 抓標題
+objhead = fundtable.find("tr", id="oScrollMenu")
+heads = objhead.find_all("th")
+for head in heads:  # 輸出基金表格標題
+    print(head.text.strip(), " ", end="")
+print()
+# 抓基金表格資料
+objtable = fundtable.find("tbody")
+tables = objtable.find_all("tr")
+for table in tables:  # 輸出各基金績效
+    rowtext = table.text.strip()
+    txt = rowtext.split("\n")  # 將字串轉成串列
+    print(txt)
+
+print("------------------------------------------------------------")  # 60個
+
+# ch13_8.py
+
+fn = "tmp_out13_8.csv"
+tablelist = []
+headlist = []
+url = "https://www.moneydj.com/funddj/ya/YP401000.djhtm"
+htmlfile = requests.get(url)
+soup = BeautifulSoup(htmlfile.text, "lxml")
+fundtable = soup.find("table", id="oMainTable")
+# 抓標題
+objhead = fundtable.find("tr", id="oScrollMenu")
+heads = objhead.find_all("th")
+for head in heads:  # 輸出基金表格標題
+    headlist.append(head.text)
+tablelist.append(headlist)
+# 抓基金表格資料
+objtable = fundtable.find("tbody")
+tables = objtable.find_all("tr")
+for table in tables:  # 輸出各基金績效
+    rowtext = table.text.strip()
+    txt = rowtext.split("\n")  # 將字串轉成串列
+    tablelist.append(txt)
+# 寫入csv
+with open(fn, "w", newline="") as csvFile:  # 寫入tmp_out13_8.csv
+    csvWriter = csv.writer(csvFile)
+    for row in tablelist:
+        csvWriter.writerow(row)  # 一次寫一筆
+
+print("------------------------------------------------------------")  # 60個
+
+print("------------------------------------------------------------")  # 60個
+
+# url = 'https://www.dcard.tw/f?latest=false'                # 這個URL也可以
+url = "https://www.dcard.tw/f"
+htmlfile = requests.get(url)
+soup = BeautifulSoup(htmlfile.text, "lxml")
+items = soup.find_all("div", "PostList_entry_1rq5Lf")
+print(items[0].h3.text)  # 列出第1篇貼文標題
+print(items[1].h3.text)  # 列出第3篇貼文標題
+
+print("------------------------------------------------------------")  # 60個
+
+# ch14_2.py
+
+# url = 'https://www.dcard.tw/f?latest=false'                # 這個URL也可以
+url = "https://www.dcard.tw/f"
+htmlfile = requests.get(url)
+soup = BeautifulSoup(htmlfile.text, "lxml")
+items = soup.find_all("div", "PostList_entry_1rq5Lf")
+print(items[0].h3.text)  # 列出第1篇貼文標題
+print(items[1].h3.text)  # 列出第2篇貼文標題
+
+print("------------------------------------------------------------")  # 60個
+
+# ch14_3.py
+
+# url = 'https://www.dcard.tw/f?latest=false'                # 這個URL也可以
+url = "https://www.dcard.tw/f"
+htmlfile = requests.get(url)
+soup = BeautifulSoup(htmlfile.text, "lxml")
+items = soup.find_all("div", "PostList_entry_1rq5Lf")
+try:
+    print(items[0].h3.text)  # 列出第1篇貼文標題
+    print(items[1].h3.text)  # 列出第2篇貼文標題
+except UnicodeEncodeError:
+    print("UnicodeEncodeError")
+
+print("------------------------------------------------------------")  # 60個
+
+# ch14_4.py
+
+# url = 'https://www.dcard.tw/f?latest=false'                # 這個URL也可以
+url = "https://www.dcard.tw/f"
+htmlfile = requests.get(url)
+soup = BeautifulSoup(htmlfile.text, "lxml")
+try:
+    items = soup.find_all("div", "PostList_entry_1rq5Lf")
+    header = items[0].find("span", "bOzcuu")
+    print("貼文論壇 : ", header.text)
+    author = items[0].find("span", "PostAuthor_root_3vAJfe")
+    print("貼文學校 : ", author.text)
+    time = items[0].find("span", "MDszy")
+    print("貼文時間 : ", time.text)
+    print("貼文標題 : ", items[0].h3.text)
+except UnicodeEncodeError:
+    print("UnicodeEncodeError")
+
+print("------------------------------------------------------------")  # 60個
+
+# ch14_5.py
+
+# url = 'https://www.dcard.tw/f?latest=false'                # 這個URL也可以
+url = "https://www.dcard.tw/f"
+htmlfile = requests.get(url)
+soup = BeautifulSoup(htmlfile.text, "lxml")
+try:
+    items = soup.find_all("div", "PostList_entry_1rq5Lf")
+    header = items[0].find("span", "bOzcuu")
+    print("貼文論壇 : ", header.text)
+    author = items[0].find("span", "PostAuthor_root_3vAJfe")
+    print("貼文學校 : ", author.text)
+    time = items[0].find("span", "MDszy")
+    print("貼文時間 : ", time.text)
+    print("貼文標題 : ", items[0].h3.text)
+    print("貼文內容 : ", items[0].text)
+    bookmark = items[0].find("div", "cGEHtj")
+    print("按讚人數 : ", bookmark.text)
+    spanmark = items[0].find("span", "hkpJwJ")
+    print("貼文回應 : ", spanmark.text)
+    link = items[0].find("a")["href"]
+    print("貼文連結 : ", link)
+except UnicodeEncodeError:
+    print("UnicodeEncodeError")
+
+print("------------------------------------------------------------")  # 60個
+
+# ch14_6.py
+
+# url = 'https://www.dcard.tw/f?latest=false'                # 這個URL也可以
+url = "https://www.dcard.tw/f"
+htmlfile = requests.get(url)
+soup = BeautifulSoup(htmlfile.text, "lxml")
+items = soup.find_all("div", "PostList_entry_1rq5Lf")
+print("取得文章數量 = ", len(items))
+for item in items:
+    try:
+        header = item.find("span", "bOzcuu")
+        print(header.text, "  ", end="")
+        author = item.find("span", "PostAuthor_root_3vAJfe")
+        print(author.text, "", end="")
+        time = item.find("span", "MDszy")
+        print(time.text)
+        print(item.h3.text)
+        print(item.text)
+        bookmark = item.find("div", "cGEHtj")
+        print(bookmark.text)
+        spanmark = item.find("span", "hkpJwJ")
+        print(spanmark.text)
+        link = item.find("a")["href"]
+        print(link)
+    except UnicodeEncodeError:
+        print("UnicodeEncodeError")
+    print()
+
+print("------------------------------------------------------------")  # 60個
+
+url = "http://www.xzw.com/fortune/"
+htmlfile = requests.get(url)
+soup = BeautifulSoup(htmlfile.text, "lxml")
+constellation = soup.find("div", id="list")
+print(constellation.find("h1").text)  # 標題
+con = constellation.find("dd").find("strong")  # 星座
+print(con.text)
+dateofbirth = constellation.find("dd").find("small")  # 出生日期
+print(dateofbirth.text)
+fortune = constellation.find("dd").find("span")  # 整體運勢
+print(fortune.text)
+txt = constellation.find("dd").find("p")  # 簡略說明
+print(txt.text)
+
+print("------------------------------------------------------------")  # 60個
+
+# ch15_2.py
+
+url = "http://www.xzw.com/fortune/"
+htmlfile = requests.get(url)
+soup = BeautifulSoup(htmlfile.text, "lxml")
+constellation = soup.find("div", id="list")
+print(constellation.find("h1").text)  # 標題
+cons = constellation.find("div", "alb").find_all("div")
+for con in cons:
+    c = con.find("dd").find("strong")  # 星座
+    print(c.text)
+    dateofbirth = con.find("dd").find("small")  # 出生日期
+    print(dateofbirth.text)
+    forturn = con.find("dd").find("span")  # 整體運勢
+    print(forturn.text)
+    txt = con.find("dd").find("p")  # 簡略說明
+    print(txt.text)
+
+print("------------------------------------------------------------")  # 60個
+
+# ch15_3.py
+
+url = "http://www.xzw.com/fortune/"
+htmlfile = requests.get(url)
+soup = BeautifulSoup(htmlfile.text, "lxml")
+constellation = soup.find("div", id="list")
+cons = constellation.find("div", "alb").find_all("div")
+
+pict_url = "http://www.xzw.com"
+photos = []
+for con in cons:
+    pict = con.a.img["src"]
+    photos.append(pict_url + pict)
+
+destDir = "tmp_out15_3"
+if os.path.exists(destDir) == False:  # 如果沒有此資料夾就建立
+    os.mkdir(destDir)
+print("搜尋到的圖片數量 = ", len(photos))  # 列出搜尋到的圖片數量
+for photo in photos:  # 迴圈下載圖片與儲存
+    picture = requests.get(photo)  # 下載圖片
+    picture.raise_for_status()  # 驗證圖片是否下載成功
+    print("%s 圖片下載成功" % photo)
+    # 先開啟檔案, 再儲存圖片
+    pictFile = open(os.path.join(destDir, os.path.basename(photo)), "wb")
+    for diskStorage in picture.iter_content(10240):
+        pictFile.write(diskStorage)
+    pictFile.close()  # 關閉檔案
+
+print("------------------------------------------------------------")  # 60個
 
 
 print("------------------------------------------------------------")  # 60個
