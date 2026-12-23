@@ -1,23 +1,18 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
 using System.Drawing;
-using System.Drawing.Drawing2D;
-using System.Drawing.Imaging;
-using System.IO;
+using System.Linq;
+using System.Text;
 using System.Windows.Forms;
 
-namespace StickyNote
-{
-    static class Program
-    {
-        [STAThread]
-        static void Main()
-        {
-            Application.EnableVisualStyles();
-            Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new NoteForm());
-        }
-    }
+using System.IO;
+using System.Drawing.Imaging;
+using System.Drawing.Drawing2D;
 
+namespace vcs_StickyNote
+{
     // 自訂 RichTextBox
     // 讓塗鴉繪製在文字上方
     public class DrawingRichTextBox : RichTextBox
@@ -71,7 +66,7 @@ namespace StickyNote
         }
     }
 
-    public class NoteForm : Form
+    public partial class NoteForm : Form
     {
         private ContextMenuStrip menu;
         private DrawingRichTextBox txt;
@@ -119,6 +114,12 @@ namespace StickyNote
 
         public NoteForm()
         {
+            InitializeComponent();
+        }
+
+        // 啟動時載入
+        private void NoteForm_Load(object sender, EventArgs e)
+        {
             this.Text = "Sticky Note (Text)";
             this.Width = 350;
             this.Height = 350;
@@ -144,9 +145,7 @@ namespace StickyNote
             this.Paint += Form_Paint;  //或許 舊法是必要的
             this.KeyDown += Form_KeyDown;
 
-            this.Load += Form_Load;
             this.FormClosing += Form_Closing;
-
 
             /*
             txt.ForeColor = Color.Black;
@@ -200,6 +199,49 @@ namespace StickyNote
 
             txt.ContextMenuStrip = menu;
             */
+
+            Directory.CreateDirectory(DataFolder);
+
+            // 載入文字
+            if (File.Exists(TextFile))
+            {
+                txt.Text = File.ReadAllText(TextFile);
+            }
+
+            // 載入背景色
+            if (File.Exists(ColorFile))
+            {
+                int colorValue;
+
+                if (int.TryParse(File.ReadAllText(ColorFile), out colorValue))
+                {
+                    noteColor = Color.FromArgb(colorValue);
+                }
+            }
+
+            BackColor = noteColor;
+            txt.BackColor = noteColor;
+
+            // 建立透明畫布
+            drawingBitmap = new Bitmap(txt.ClientSize.Width, txt.ClientSize.Height, PixelFormat.Format32bppArgb);
+
+            // 載入塗鴉
+            if (File.Exists(ImageFile))
+            {
+                //old drawingBitmap = new Bitmap(ImageFile);
+                //這樣會建立一份獨立的 Bitmap，並釋放原本載入圖片的物件。
+                using (Bitmap bmp = new Bitmap(ImageFile))
+                {
+                    using (Graphics g = Graphics.FromImage(drawingBitmap))
+                    {
+                        g.DrawImageUnscaled(bmp, 0, 0);
+                    }
+                }
+            }
+
+            txt.DrawingBitmap = drawingBitmap;
+
+            UpdateMode();
         }
 
         private void CreateRightClickMenu()
@@ -283,53 +325,6 @@ namespace StickyNote
             };
 
             txt.ContextMenuStrip = menu;
-        }
-
-        // 啟動時載入
-        private void Form_Load(object sender, EventArgs e)
-        {
-            Directory.CreateDirectory(DataFolder);
-
-            // 載入文字
-            if (File.Exists(TextFile))
-            {
-                txt.Text = File.ReadAllText(TextFile);
-            }
-
-            // 載入背景色
-            if (File.Exists(ColorFile))
-            {
-                int colorValue;
-
-                if (int.TryParse(File.ReadAllText(ColorFile), out colorValue))
-                {
-                    noteColor = Color.FromArgb(colorValue);
-                }
-            }
-
-            BackColor = noteColor;
-            txt.BackColor = noteColor;
-
-            // 建立透明畫布
-            drawingBitmap = new Bitmap(txt.ClientSize.Width, txt.ClientSize.Height, PixelFormat.Format32bppArgb);
-
-            // 載入塗鴉
-            if (File.Exists(ImageFile))
-            {
-                //old drawingBitmap = new Bitmap(ImageFile);
-                //這樣會建立一份獨立的 Bitmap，並釋放原本載入圖片的物件。
-                using (Bitmap bmp = new Bitmap(ImageFile))
-                {
-                    using (Graphics g = Graphics.FromImage(drawingBitmap))
-                    {
-                        g.DrawImageUnscaled(bmp, 0, 0);
-                    }
-                }
-            }
-
-            txt.DrawingBitmap = drawingBitmap;
-
-            UpdateMode();
         }
 
         // 關閉時儲存

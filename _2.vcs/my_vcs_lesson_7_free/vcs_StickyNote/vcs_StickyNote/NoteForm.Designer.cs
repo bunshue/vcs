@@ -1,6 +1,6 @@
 ﻿namespace vcs_StickyNote
 {
-    partial class Form1
+    partial class NoteForm
     {
         /// <summary>
         /// 設計工具所需的變數。
@@ -30,14 +30,14 @@
         {
             this.SuspendLayout();
             // 
-            // Form1
+            // NoteForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 12F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(284, 261);
-            this.Name = "Form1";
-            this.Text = "Form1";
-            this.Load += new System.EventHandler(this.Form1_Load);
+            this.Name = "NoteForm";
+            this.Text = "NoteForm";
+            this.Load += new System.EventHandler(this.NoteForm_Load);
             this.ResumeLayout(false);
 
         }
@@ -45,4 +45,3 @@
         #endregion
     }
 }
-

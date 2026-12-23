@@ -139,14 +139,13 @@ namespace vcs_StickyNote
         private void CreateNote()
         {
             noteCount++;
-            /*
+
             NoteForm note = new NoteForm();
 
             note.Text = "便條紙 " + noteCount;
 
             // 每張便條紙稍微錯開
-            note.StartPosition =
-                FormStartPosition.Manual;
+            note.StartPosition = FormStartPosition.Manual;
 
             note.Location = new Point(
                 this.Right + 20 + (noteCount % 5) * 25,
@@ -154,8 +153,6 @@ namespace vcs_StickyNote
 
             // 非模態顯示，可以同時開啟多張
             note.Show();
-            */
         }
-
     }
 }
