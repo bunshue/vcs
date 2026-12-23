@@ -89,7 +89,7 @@ def save_response_html(filename):
 
 
 cookies = {"over18": "1"}
-
+'''
 print("------------------------------------------------------------")  # 60個
 
 print("Response 物件資訊")
@@ -810,41 +810,10 @@ for email in emails:
 """
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
-
-HEADERS = {
-    "User-Agent": (
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-        "AppleWebKit/537.36 (KHTML, like Gecko) "
-        "Chrome/124.0.0.0 Safari/537.36"
-    ),
-    "Referer": "https://udn.com",
-}
+'''
 
 
-def fetch_udn_list(pages: int = 2, channel_id: int = 1, cate_id: int = 0) -> list[dict]:
-    url = "https://udn.com/api/more"
-    articles = []
-
-    for page in range(1, pages + 1):
-        params = {
-            "page": page,
-            "channelId": channel_id,
-            "cate_id": cate_id,
-            "type": "breaknews",
-        }
-        print(url)
-        print(params)
-        res = requests.get(url, params=params, headers=HEADERS, timeout=15)
-        res.raise_for_status()
-        data = res.json()
-        items = data.get("lists") or []
-        articles.extend(items)
-        time.sleep(random.uniform(1.0, 2.0))
-
-    return articles
-
-
-def fetch_udn_content(title_link: str) -> str:
+def fetch_udn_content(title_link):
     full_url = (
         title_link if title_link.startswith("http") else f"https://udn.com{title_link}"
     )
@@ -864,28 +833,81 @@ def fetch_udn_content(title_link: str) -> str:
     return "\n".join(paragraphs)
 
 
-news_list = fetch_udn_list(pages=1)
-for item in news_list[:3]:
-    link = item.get("titleLink", "")
-    print(item.get("title"), "|", (item.get("time") or {}).get("date"))
-    content = fetch_udn_content(link)
-    print(content[:120], "\n---\n")
-    time.sleep(random.uniform(1.0, 2.0))
+HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/124.0.0.0 Safari/537.36"
+    ),
+    "Referer": "https://udn.com",
+}
 
-print("------------------------------------------------------------")  # 60個
+url = "https://udn.com/api/more"
+articles = []
+page = 1  # 看第1頁
+
+channel_id = 1
+cate_id = 0
+
+params = {
+    "page": page,
+    "channelId": channel_id,
+    "cate_id": cate_id,
+    "type": "breaknews",
+}
+# print(url, params)
+res = requests.get(url, params=params, headers=HEADERS, timeout=15)
+res.raise_for_status()
+data = res.json()
+items = data.get("lists") or []
+articles.extend(items)
 
 import urllib.parse
 
 print("聯合新聞網之即時新聞 標題 與 連結")
 
-url = "https://udn.com/api/more?page=2&id=&channelId=1&cate_id=0&type=breaknews&totalRecNo=6561"
-response = requests.get(url)
+# same url = "https://udn.com/api/more?page=2&id=&channelId=1&cate_id=0&type=breaknews&totalRecNo=40592"
+# response = requests.get(url)
+response = requests.get(url, params=params)
 json_data = json.loads(response.text)
 
 titles = json_data["lists"]
+cnt = 0
 for title in titles:
     print(title["title"])
     print(urllib.parse.urljoin("https://udn.com", title["titleLink"]))
+    print("---------------")  # 15個
+    cnt += 1
+    if cnt > 5:
+        break
+
+print("------------------------------")  # 30個
+
+# 只看前3項
+for i in range(3):
+    item = articles[i]
+    link = item.get("titleLink", "")
+    print(item.get("title"), "|", (item.get("time") or {}).get("date"))
+    print("------")
+    print("title :", item["title"])
+    print("titleLink :", item["titleLink"])
+    content = fetch_udn_content(link)
+    print(content[:120])  # 內文
+    # print("url :", item["url"])
+    # print("paragraph :", item["paragraph"])
+    print("---------------")  # 15個
+
+"""
+{'is_video': False,
+ 'url': 'https://pgw.udn.com.tw/gw/photo.php?u=https://uc.udn.com.tw/photo/t3/2026/12/23/35638822.jpg&M=1&s=Y&x=0&y=0&sw=1280&sh=853&exp=3600',
+ 'titleLink': '/news/story/6656/9957991?from=udn-ch1_breaknews-1-0-news',
+ 'title': '最神祕小內閣！花蓮縣觀光處長「被公布」 整體名單28日說明',
+ 'paragraph': '花蓮縣長選舉國民黨游淑貞險勝，無黨籍對手張峻已提選舉無效訴訟。游淑貞至今對局處首長名單保密到家，唯一「被公布」的是民眾黨今天搶先說明觀光處長由戴于文出任。雖然25日即將就職，游淑貞今天表示，小內閣名單將於28日統一說明。',
+ 'time': {'date': '2026-12-23 15:06', 'dateTime': '2026-12-23T15:06:02Z'},
+ 'view': 42,
+ 'content_level': '開放閱讀',
+ 'story_list': 'list_即時新聞'}
+"""
 
 print("------------------------------------------------------------")  # 60個
 

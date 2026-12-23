@@ -7,17 +7,6 @@ Python 測試 FinMind
 pip install finmind
 
 print("------------------------------------------------------------")  # 60個
-
-Python 測試 twstock
-
-pip install twstock
-pip install twstock --upgrade  # 更新套件
-
-twstock 台灣股市股票價格擷取
-https://pypi.org/project/twstock/
-
-print("------------------------------------------------------------")  # 60個
-
 Python 測試 twse
 
 公開資訊觀測站
@@ -221,7 +210,7 @@ def get_stock_data(stock_id, start_date, end_date):
 print("抓取台積電 (2330) 2026年8月到10月的日線資料")
 start_date = "2026-08-01"
 end_date = "2026-11-01"
-stock_id = "2330"
+stock_id = "2330"  # 2330台積電
 df = get_stock_data(stock_id, start_date, end_date)
 # 存檔
 print("存檔, df轉pickle")
@@ -497,7 +486,7 @@ print("------------------------------------------------------------")  # 60個
 print("抓取2026年8月到10月的日線資料")
 start_date = "2026-08-01"
 end_date = "2026-11-01"
-stock_id = "2330"
+stock_id = "2330"  # 2330台積電
 df = get_stock_data(stock_id, start_date, end_date)
 """
 # 讀取pickle檔案資料
@@ -1078,72 +1067,32 @@ show()
 
 print("------------------------------------------------------------")  # 60個
 print("使用 twstock ST")
-print("------------------------------------------------------------")  # 60個
+"""
+pip install twstock
+pip install twstock --upgrade  # 更新套件
 
-import twstock
-
-stock2330 = twstock.Stock("2330")
-
-print("股票代號   : ", stock2330.sid)
-print("股票收盤價 : ", stock2330.price)
-
-print("------------------------------------------------------------")  # 60個
-
-import twstock
-
-stock2330 = twstock.Stock("2330")
-plt.title("台積電", fontsize=24)
-plt.plot(stock2330.price)
-plt.show()
-
-print("------------------------------------------------------------")  # 60個
-
-import twstock
-
-stock2330 = twstock.Stock("2330")
-stock2330.fetch_from(2018, 1)
-
-plt.title("台積電", fontsize=24)
-plt.xlabel("2018年1月以來的交易天數", fontsize=14)
-plt.ylabel("價格", fontsize=14)
-plt.plot(stock2330.price)
-plt.show()
-
-print("------------------------------------------------------------")  # 60個
-
-import twstock
-
-stock2330 = twstock.realtime.get("2330")
-buyPrice = stock2330["realtime"]["best_bid_price"]
-buyNum = stock2330["realtime"]["best_bid_volume"]
-
-selPrice = stock2330["realtime"]["best_ask_price"]
-selNum = stock2330["realtime"]["best_ask_volume"]
-
-dict2330 = {"BVolumn": buyNum, "Buy": buyPrice, "Sell": selPrice, "SVolumn": selNum}
-
-df2330 = pd.DataFrame(dict2330, index=range(1, 6))
-print("台積電最佳五檔價量表")
-print(df2330)
-
+twstock 台灣股市股票價格擷取
+https://pypi.org/project/twstock/
+"""
 print("------------------------------------------------------------")  # 60個
 
 stock_id = "2330"  # 2330台積電
-# stock_id = "2317"  # 2317鴻海
-
 stock = twstock.Stock(stock_id)  # 以股票代號建立 Stock 物件
 
-print("股票代號:", stock.sid)
+# 建立物件後，即取得最近31個收盤價
+print("股票代號   : ", stock.sid)
+print("資料長度 :", len(stock.price))
+
 print("個股資訊\n", twstock.codes[stock_id])
 
 print("各日資料(近31日)")
-print("各日收盤價:", stock.price)  # 近31個收盤價
+print("各日收盤價:", stock.price)  # 最近31個收盤價
 print("各日最高價:", stock.high)
 print("各日最低價:", stock.low)
 print("各日成交股數:", stock.capacity)
 print("各日的日期:", stock.date)
 
-print("近6個收盤價：")
+print("最近6個收盤價：")
 print(stock.price[-6:])  # 近6日之收盤價
 
 print("------------------------------")  # 30個
@@ -1156,88 +1105,63 @@ print("最低價：", stock.low[-1])
 print("收盤價：", stock.price[-1])
 
 print("------------------------------")  # 30個
-"""
-# 使用語法：（查詢某年某月的股票資料）
-# stock.fetch(year, month)  # 取得 year年month月 的資料
 
-stocklist = stock.fetch(2019, 12)  # 取得 2019年12月 的資料
-print(stocklist)
-for s in stocklist:
-    print(s)
-    print(s.date.strftime("%Y-%m-%d"), end="\t")
-    print(s.open, end="\t")
-    print(s.high, end="\t")
-    print(s.low, end="\t")
-    print(s.close)
+plt.title("台積電 最近31個收盤價")
+plt.plot(stock.price)
+show()
 
 print("------------------------------")  # 30個
-"""
-# 股票即時交易資訊
 
-print("即時資料, 1檔 / 3檔")
+stocklist = stock.fetch_from(2026, 1)  # 取得 2026年1月 至今 所有資料
+print("資料長度 :", len(stocklist))
+print(type(stocklist))
 
-realdata = twstock.realtime.get(stock_id)  # 即時資料
-# realdata = twstock.realtime.get([stock_id1, stock_id2, stock_id3])  # 即時資料
-print(realdata)
+print("資料長度 :", len(stock.price))
 
-print("是否讀取成功：", realdata["success"])
+plt.title("台積電")
+plt.xlabel("2026年1月以來的交易天數")
+plt.ylabel("價格")
+plt.plot(stock.price)
+show()
 
-if realdata["success"]:  # 如果讀取成功
-    print("timestamp", realdata["timestamp"])
-    print("股票名稱：", realdata["info"]["name"])
-    print("股票代碼：", realdata["info"]["code"])
-    print("地區：", realdata["info"]["channel"])
-    print("股票名稱：", realdata["info"]["name"])
-    print("公司全名：", realdata["info"]["fullname"])
-    print("現在時間：", realdata["info"]["time"])
-    print("開盤價：", realdata["realtime"]["open"])
-    print("最高價：", realdata["realtime"]["high"])
-    print("最低價：", realdata["realtime"]["low"])
-    print("最新成交價：", realdata["realtime"]["latest_trade_price"])
-    print("成交量：", realdata["realtime"]["trade_volume"])
-    print("累計成交量：", realdata["realtime"]["accumulate_trade_volume"])
-    print("最佳5檔賣出價：", realdata["realtime"]["best_bid_price"])
-    print("最佳5檔賣出量：", realdata["realtime"]["best_bid_volume"])
-    print("最佳5檔買進價：", realdata["realtime"]["best_ask_price"])
-    print("最佳5檔買進量：", realdata["realtime"]["best_ask_volume"])
-else:
-    print("錯誤：" + realdata["rtmessage"])
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+# fetch() 取得當月資料
 
 stock_id = "2330"  # 2330台積電
 
-realdata = twstock.realtime.get(stock_id)  # 即時資料
+stock = twstock.Stock(stock_id)  # 以股票代號建立 Stock 物件
 
-print("realdata")
-print(realdata)
+# 使用語法：（查詢某年某月的股票資料）
+# stock.fetch(year, month)  # 取得 年月 當月 資料
 
-result = pd.DataFrame(realdata).T.iloc[1:3]
-result.columns = [
-    "股票代碼",
-    "地區",
-    "股票名稱",
-    "公司全名",
-    "現在時間",
-    "最新成交價",
-    "成交量",
-    "累計成交量",
-    "最佳5檔賣出價",
-    "最佳5檔賣出量",
-    "最佳5檔買進價",
-    "最佳5檔買進量",
-    "開盤價",
-    "最高價",
-    "最低價",
-]
-print("result")
-print(result.T)
+stocklist = stock.fetch(2026, 12)  # 取得 2026年12月 當月 資料
+print(len(stocklist))
 
-print("------------------------------")  # 30個
+print("前5筆資料")
+cnt = 0
+for s in stocklist:
+    print("全  部 :", s)
+    print("日  期 :", s.date.strftime("%Y-%m-%d"))
+    print("開盤價 :", s.open)
+    print("最高價 :", s.high)
+    print("最低價 :", s.low)
+    print("收盤價 :", s.close)
+    print("---------------")  # 15個
+    cnt += 1
+    if cnt > 4:
+        break
 
-stock_id = "2317"  # 2317鴻海
+print("------------------------------------------------------------")  # 60個
+
+stock_id = "2330"  # 2330台積電
 
 stock = twstock.Stock(stock_id)  # 以股票代號建立 Stock 物件
 
-stocklist = stock.fetch(2019, 12)  # 取得 2019年12月 的資料
+stocklist = stock.fetch(2026, 12)  # 取得 2026年12月 當月 資料
+print(type(stocklist))
+print("len :", len(stocklist))
 
 listx = []
 listy = []
@@ -1247,15 +1171,13 @@ for s in stocklist:
 
 plt.figure(figsize=[10, 8])
 
-plt.title("2019年12月股價")
+plt.title("2026年12月股價")
 plt.xlabel("日期")
 plt.ylabel("股價")
 plt.plot(listx, listy, "r:s")
 
 plt.xticks(rotation=45)
 plt.grid("k:", alpha=0.5)
-plt.ylim(88, 93)
-plt.yticks([88, 89, 90, 91, 92, 93])
 
 show()
 
@@ -1265,7 +1187,7 @@ stock_ids = [stock_id1, stock_id2, stock_id3]
 plt.figure(figsize=[10, 8])
 for stock_id in stock_ids:
     stock = twstock.Stock(stock_id)  # 以股票代號建立 Stock 物件
-    stocklist = stock.fetch(2019, 12)  # 取得 2019年12月 的資料
+    stocklist = stock.fetch(2019, 12)  # 取得 2019年12月 當月 資料
     listx = []
     listy = []
     for s in stocklist:
@@ -1278,11 +1200,11 @@ for stock_id in stock_ids:
 show()
 
 print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
 
 stock_id = "2330"  # 2330台積電
 
 stock = twstock.Stock(stock_id)  # 以股票代號建立 Stock 物件
+
 # 取得最近31筆資料
 
 # 建立 x, y 軸串列，x 軸為日期時間(date)，y 軸為收盤價(close)
@@ -1293,8 +1215,8 @@ print(stock.data)  # 取得最近31筆資料
 print()
 print(stock.data[0])  # 第0筆資料
 
-stocklist1 = stock.fetch(2023, 1)  # 取得 2023年1月 的資料
-stocklist2 = stock.fetch(2023, 2)  # 取得 2023年2月 的資料
+stocklist1 = stock.fetch(2023, 1)  # 取得 2023年1月 當月 資料
+stocklist2 = stock.fetch(2023, 2)  # 取得 2023年2月 當月 資料
 
 stocklist = stocklist1 + stocklist2
 
@@ -1316,137 +1238,6 @@ plt.xticks(rotation=45)
 
 show()
 
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-stock_id = "2317"  # 2317鴻海
-
-stock = twstock.Stock(stock_id)  # 以股票代號建立 Stock 物件
-
-realdata = twstock.realtime.get(stock_id)  # 即時資料
-print(realdata)
-
-if realdata["success"]:
-    print("即時股票資料：")
-    print(realdata)  # 即時資料
-    print("目前股價：")
-    print(realdata["realtime"]["latest_trade_price"])  # 即時價格 最新成交價
-    realprice = realdata["realtime"]["latest_trade_price"]  # 目前股價
-    if realprice == "-":
-        print("找不到資料")
-    else:
-        print("目前股價：" + realprice)
-else:
-    print("錯誤：" + realdata["rtmessage"])
-
-
-print("監控即時股價")
-
-stock_id = "2317"  # 2317鴻海
-
-while True:
-    realdata = twstock.realtime.get(stock_id)  # 即時資料
-    if realdata["success"]:
-        realprice = realdata["realtime"]["latest_trade_price"]  # 目前股價
-        print("目前股價：" + str(realprice))
-    else:
-        print("錯誤：" + realdata["rtmessage"])
-
-    for i in range(300):  # 每5分鐘讀一次
-        time.sleep(1)
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-# twstock 各個 API 比較
-
-stock_id = "2317"  # 2317鴻海
-stock_id = "2330"  # 2330台積電
-
-stock = twstock.Stock(stock_id)  # 以股票代號建立 Stock 物件
-
-data = stock.fetch_31()
-print("資料長度 :", len(data))
-
-data = stock.fetch(2026, 10)  # 取得 2026年10月 的資料
-print("資料長度 :", len(data))
-
-data = stock.fetch_from(2026, 10)  # 取得 2026年10月 的資料
-print("資料長度 :", len(data))
-
-df = pd.DataFrame(data)
-df["date"] = pd.to_datetime(df["date"])
-df = df.set_index("date")
-
-df[["close", "open", "high", "low"]].plot()  # df直接畫出
-show()
-
-# 計算5天, 20天和60天移動平均線
-df["MA5"] = df["close"].rolling(window=5).mean()  # 移動平均線 (MA5) 連同過去N點平均
-df["MA20"] = df["close"].rolling(window=20).mean()  # 移動平均線 (MA20) 連同過去N點平均
-df["MA60"] = df["close"].rolling(window=60).mean()  # 移動平均線 (MA60) 連同過去N點平均
-
-df[["MA5", "MA20", "MA60"]].plot(figsize=(10, 5))  # df直接畫出 + 圖片大小
-show()
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-stock_id = "2330"  # 2330台積電
-
-stock = twstock.Stock(stock_id)  # 以股票代號建立 Stock 物件
-
-ma_p = stock.moving_average(stock.price, 5)
-print("五日均價:", ma_p)
-ma_c = stock.moving_average(stock.capacity, 5)
-print("五日均量:", ma_c)
-ma_p_cont = stock.continuous(ma_p)
-print("五日均價持續天數:", ma_p_cont)
-ma_br = stock.ma_bias_ratio(5, 10)
-print("五日、十日乖離率:", ma_br)
-ma_brp = stock.ma_bias_ratio_pivot(stock.price, 5, True)
-print("正乖離率轉折位置:", ma_brp)
-ma_brp2 = stock.ma_bias_ratio_pivot(stock.price, 5, False)
-print("負乖離率轉折位置:", ma_brp2)
-
-print("------------------------------")  # 30個
-
-stock_id = "2330"  # 2330台積電
-
-stock = twstock.Stock(stock_id)  # 以股票代號建立 Stock 物件
-
-print(stock.moving_average(stock.price, 5))
-print(stock.moving_average(stock.capacity, 5))
-
-realdata = twstock.realtime.get(stock_id)  # 即時資料
-
-data = stock.moving_average(stock.price, 5)
-
-plt.plot(list(range(len(data))), data)
-
-show()
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-print("判斷 四大買點、四大賣點")
-
-from twstock import BestFourPoint
-
-stock_id = "2330"  # 2330台積電
-
-stock = twstock.Stock(stock_id)  # 以股票代號建立 Stock 物件
-
-bfp = BestFourPoint(stock)
-
-bfp_buy = bfp.best_four_point_to_buy()
-print("是否為四大買點:", bfp_buy)
-bfp_sell = bfp.best_four_point_to_sell()
-print("是否為四大賣點:", bfp_sell)
-bfp_result = bfp.best_four_point()
-print("綜合判斷:", bfp_result)
-
-print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
 stock_id = "2317"  # 2317鴻海
@@ -1520,6 +1311,99 @@ with open(filename, "r", newline="") as f:
     show()
     print([x[6] for x in datas])
     print(type(datas))
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+# twstock 各個 API 比較
+
+stock_id = "2330"  # 2330台積電
+
+stock = twstock.Stock(stock_id)  # 以股票代號建立 Stock 物件
+
+# 最近31筆資料
+data = stock.fetch_31()
+print("資料長度 :", len(data))
+
+# 某年月 當月 資料
+data = stock.fetch(2026, 10)  # 取得 2026年10月 當月 資料
+print("資料長度 :", len(data))
+
+# 某年月 至今 所有資料
+data = stock.fetch_from(2026, 10)  # 取得 2026年10月 至今 所有資料
+print("資料長度 :", len(data))
+
+df = pd.DataFrame(data)
+df["date"] = pd.to_datetime(df["date"])
+df = df.set_index("date")
+
+df[["close", "open", "high", "low"]].plot()  # df直接畫出
+show()
+
+# 計算5天, 20天和60天移動平均線
+df["MA5"] = df["close"].rolling(window=5).mean()  # 移動平均線 (MA5) 連同過去N點平均
+df["MA20"] = df["close"].rolling(window=20).mean()  # 移動平均線 (MA20) 連同過去N點平均
+df["MA60"] = df["close"].rolling(window=60).mean()  # 移動平均線 (MA60) 連同過去N點平均
+
+df[["MA5", "MA20", "MA60"]].plot(figsize=(10, 5))  # df直接畫出 + 圖片大小
+show()
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+stock_id = "2330"  # 2330台積電
+
+stock = twstock.Stock(stock_id)  # 以股票代號建立 Stock 物件
+
+ma_p = stock.moving_average(stock.price, 5)
+print("五日均價:", ma_p)
+ma_c = stock.moving_average(stock.capacity, 5)
+print("五日均量:", ma_c)
+ma_p_cont = stock.continuous(ma_p)
+print("五日均價持續天數:", ma_p_cont)
+ma_br = stock.ma_bias_ratio(5, 10)
+print("五日、十日乖離率:", ma_br)
+ma_brp = stock.ma_bias_ratio_pivot(stock.price, 5, True)
+print("正乖離率轉折位置:", ma_brp)
+ma_brp2 = stock.ma_bias_ratio_pivot(stock.price, 5, False)
+print("負乖離率轉折位置:", ma_brp2)
+
+print("------------------------------")  # 30個
+
+stock_id = "2330"  # 2330台積電
+
+stock = twstock.Stock(stock_id)  # 以股票代號建立 Stock 物件
+
+print(stock.moving_average(stock.price, 5))
+print(stock.moving_average(stock.capacity, 5))
+
+realdata = twstock.realtime.get(stock_id)  # 即時資料
+
+data = stock.moving_average(stock.price, 5)
+
+plt.plot(list(range(len(data))), data)
+
+show()
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+print("判斷 四大買點、四大賣點")
+
+from twstock import BestFourPoint
+
+stock_id = "2330"  # 2330台積電
+
+stock = twstock.Stock(stock_id)  # 以股票代號建立 Stock 物件
+
+bfp = BestFourPoint(stock)
+
+bfp_buy = bfp.best_four_point_to_buy()
+print("是否為四大買點:", bfp_buy)
+bfp_sell = bfp.best_four_point_to_sell()
+print("是否為四大賣點:", bfp_sell)
+bfp_result = bfp.best_four_point()
+print("綜合判斷:", bfp_result)
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -1639,7 +1523,9 @@ stock_id = "2330"  # 2330台積電
 
 stock = twstock.Stock(stock_id)  # 以股票代號建立 Stock 物件
 
-df = pd.DataFrame(stock.fetch_from(2026, 10))  # 取得 2026年10月 的資料
+data = stock.fetch_from(2026, 10)  # 取得 2026年10月 的資料
+
+df = pd.DataFrame(data)
 df["date"] = pd.to_datetime(df["date"])
 df.set_index("date", inplace=True)
 print("檢視前幾行\n", df.head())
@@ -1647,6 +1533,126 @@ print("檢視前幾行\n", df.head())
 conn = sqlite3.connect("tmp_" + stock_id + ".db")
 df.to_sql(stock_id, conn, if_exists="replace")
 print("已經將股票資料存入SQLite資料庫...")
+
+
+print("------------------------------------------------------------")  # 60個
+
+stock = twstock.realtime.get("2330")
+buyPrice = stock["realtime"]["best_bid_price"]
+buyNum = stock["realtime"]["best_bid_volume"]
+
+selPrice = stock["realtime"]["best_ask_price"]
+selNum = stock["realtime"]["best_ask_volume"]
+
+dict2330 = {"BVolumn": buyNum, "Buy": buyPrice, "Sell": selPrice, "SVolumn": selNum}
+
+df2330 = pd.DataFrame(dict2330, index=range(1, 6))
+print("台積電最佳五檔價量表")
+print(df2330)
+
+print("------------------------------------------------------------")  # 60個
+
+# 股票即時交易資訊
+
+print("即時資料, 1檔 / 3檔")
+
+realdata = twstock.realtime.get(stock_id)  # 即時資料
+# realdata = twstock.realtime.get([stock_id1, stock_id2, stock_id3])  # 即時資料
+print(realdata)
+
+print("是否讀取成功：", realdata["success"])
+
+if realdata["success"]:  # 如果讀取成功
+    print("timestamp", realdata["timestamp"])
+    print("股票名稱：", realdata["info"]["name"])
+    print("股票代碼：", realdata["info"]["code"])
+    print("地區：", realdata["info"]["channel"])
+    print("股票名稱：", realdata["info"]["name"])
+    print("公司全名：", realdata["info"]["fullname"])
+    print("現在時間：", realdata["info"]["time"])
+    print("開盤價：", realdata["realtime"]["open"])
+    print("最高價：", realdata["realtime"]["high"])
+    print("最低價：", realdata["realtime"]["low"])
+    print("最新成交價：", realdata["realtime"]["latest_trade_price"])
+    print("成交量：", realdata["realtime"]["trade_volume"])
+    print("累計成交量：", realdata["realtime"]["accumulate_trade_volume"])
+    print("最佳5檔賣出價：", realdata["realtime"]["best_bid_price"])
+    print("最佳5檔賣出量：", realdata["realtime"]["best_bid_volume"])
+    print("最佳5檔買進價：", realdata["realtime"]["best_ask_price"])
+    print("最佳5檔買進量：", realdata["realtime"]["best_ask_volume"])
+else:
+    print("錯誤：" + realdata["rtmessage"])
+
+stock_id = "2330"  # 2330台積電
+
+realdata = twstock.realtime.get(stock_id)  # 即時資料
+
+print("realdata")
+print(realdata)
+
+result = pd.DataFrame(realdata).T.iloc[1:3]
+result.columns = [
+    "股票代碼",
+    "地區",
+    "股票名稱",
+    "公司全名",
+    "現在時間",
+    "最新成交價",
+    "成交量",
+    "累計成交量",
+    "最佳5檔賣出價",
+    "最佳5檔賣出量",
+    "最佳5檔買進價",
+    "最佳5檔買進量",
+    "開盤價",
+    "最高價",
+    "最低價",
+]
+print("result")
+print(result.T)
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+stock_id = "2317"  # 2317鴻海
+
+stock = twstock.Stock(stock_id)  # 以股票代號建立 Stock 物件
+
+realdata = twstock.realtime.get(stock_id)  # 即時資料
+print(realdata)
+
+if realdata["success"]:
+    print("即時股票資料：")
+    print(realdata)  # 即時資料
+    print("目前股價：")
+    print(realdata["realtime"]["latest_trade_price"])  # 即時價格 最新成交價
+    realprice = realdata["realtime"]["latest_trade_price"]  # 目前股價
+    if realprice == "-":
+        print("找不到資料")
+    else:
+        print("目前股價：" + realprice)
+else:
+    print("錯誤：" + realdata["rtmessage"])
+
+
+print("監控即時股價")
+
+stock_id = "2317"  # 2317鴻海
+
+while True:
+    realdata = twstock.realtime.get(stock_id)  # 即時資料
+    if realdata["success"]:
+        realprice = realdata["realtime"]["latest_trade_price"]  # 目前股價
+        print("目前股價：" + str(realprice))
+    else:
+        print("錯誤：" + realdata["rtmessage"])
+
+    for i in range(300):  # 每5分鐘讀一次
+        time.sleep(1)
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
 
 print("------------------------------------------------------------")  # 60個
 print("使用 twstock SP")
@@ -3717,3 +3723,7 @@ print("------------------------------------------------------------")  # 60個
 
 # df轉 excel
 df.to_excel("Yahoo Finance{0}.xlsx".format(""))
+
+
+# plt.ylim(88, 93)
+# plt.yticks([88, 89, 90, 91, 92, 93])
