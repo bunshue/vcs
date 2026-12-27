@@ -2162,6 +2162,7 @@ with open(fn) as csvFile:
             years.append(year)  # 儲存日期
 
 fig = plt.figure(dpi=80, figsize=(12, 8))  # 設定繪圖區大小
+
 plt.plot(years, highs, "-*", label="High")  # 繪製最高價
 plt.plot(years, lows, "-o", label="Low")  # 繪製最低價
 plt.plot(years, prices, "-^", label="Price")  # 繪製收盤平均價
@@ -2171,6 +2172,7 @@ plt.title("Taiwan Cement Company", fontsize=24)
 plt.xlabel("", fontsize=14)
 plt.ylabel("Price", fontsize=14)
 plt.tick_params(axis="both", labelsize=12, color="red")
+
 plt.show()
 
 print("------------------------------------------------------------")  # 60個
@@ -2215,12 +2217,14 @@ with open(fn) as csvFile:
             items.append(item)  # 儲存累積成交數
 
 fig = plt.figure(dpi=80, figsize=(12, 8))  # 設定繪圖區大小
+
 plt.plot(times, items, "-*")  # 繪製累積成交數
 fig.autofmt_xdate()  # 時間旋轉
 plt.title("Accumulated deal every 30 minutes", fontsize=24)
 plt.xlabel("", fontsize=14)
 plt.ylabel("Accumulated deal", fontsize=14)
 plt.tick_params(axis="both", labelsize=12, color="red")
+
 plt.show()
 
 print("------------------------------------------------------------")  # 60個

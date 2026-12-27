@@ -75,16 +75,39 @@ namespace vcs_StickyNote
 
         private bool drawingMode = false;
         private bool mouseDown = false;
+        private bool deleteNote = false;  // 是否刪除此便條紙
+        private bool noteVisible = true;
+        private bool applicationExiting = false;
         private Point lastPoint;
-
         private Color noteColor = Color.LightYellow;
+
+        private int noteID;
+
+        public int NoteID
+        {
+            get { return noteID; }
+        }
 
         private string DataFolder
         {
             get
             {
                 //return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "StickyNote");
-                return Application.StartupPath;
+                //return Application.StartupPath;
+
+                //string root = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "StickyNote");
+                string root = Path.Combine(Application.StartupPath, "StickyNote");
+
+                return Path.Combine(root, "Note" + noteID.ToString("D4"));
+
+            }
+        }
+
+        private string WindowFile
+        {
+            get
+            {
+                return Path.Combine(DataFolder, "window.ini");
             }
         }
 
@@ -92,7 +115,7 @@ namespace vcs_StickyNote
         {
             get
             {
-                return Path.Combine(DataFolder, "note.txt");
+                return Path.Combine(DataFolder, "note.rtf");
             }
         }
 
@@ -112,9 +135,29 @@ namespace vcs_StickyNote
             }
         }
 
-        public NoteForm()
+        public string NoteTitle
+        {
+            get
+            {
+                if (txt.Lines.Length == 0)
+                    return "便條紙 " + noteID;
+
+                string title = txt.Lines[0].Trim();
+
+                if (title.Length == 0)
+                    return "便條紙 " + noteID;
+
+                return title;
+            }
+        }
+
+        public NoteForm(int id)
         {
             InitializeComponent();
+
+            noteID = id;
+
+            // 這樣每張便條紙都有自己的 ID。
         }
 
         // 啟動時載入
@@ -146,6 +189,16 @@ namespace vcs_StickyNote
             this.KeyDown += Form_KeyDown;
 
             this.FormClosing += Form_Closing;
+            this.FormClosed += NoteForm_FormClosed;
+
+            //限制便條紙大小
+            this.FormBorderStyle = FormBorderStyle.FixedSingle;
+            this.MaximizeBox = false;
+
+            txt.TextChanged += delegate
+            {
+                this.Text = NoteTitle;
+            };
 
             /*
             txt.ForeColor = Color.Black;
@@ -202,10 +255,20 @@ namespace vcs_StickyNote
 
             Directory.CreateDirectory(DataFolder);
 
+            LoadWindowSettings();
+            noteVisible = true;
+            SaveWindowSettings();
+
             // 載入文字
             if (File.Exists(TextFile))
             {
-                txt.Text = File.ReadAllText(TextFile);
+                txt.LoadFile(TextFile, RichTextBoxStreamType.RichText);
+            }
+
+            if (txt.TextLength == 0)
+            {
+                txt.Text = "便條紙 " + noteID +
+                    Environment.NewLine;
             }
 
             // 載入背景色
@@ -242,6 +305,8 @@ namespace vcs_StickyNote
             txt.DrawingBitmap = drawingBitmap;
 
             UpdateMode();
+            //txt.Text += DataFolder + "\n";
+
         }
 
         private void CreateRightClickMenu()
@@ -308,6 +373,18 @@ namespace vcs_StickyNote
 
             menu.Items.Add(selectAll);
 
+            menu.Items.Add(new ToolStripSeparator());
+
+            menu.Items.Add(
+                "刪除這張便條紙",
+                null,
+                delegate
+                {
+                    DeleteCurrentNote();
+                });
+
+
+
             // 每次開啟選單時更新狀態
             menu.Opening += delegate
             {
@@ -330,10 +407,23 @@ namespace vcs_StickyNote
         // 關閉時儲存
         private void Form_Closing(object sender, FormClosingEventArgs e)
         {
+            if (deleteNote)
+            {
+                // 刪除模式：不儲存
+                return;
+            }
+
+            if (!applicationExiting)
+            {
+                noteVisible = false;
+            }
+
             try
             {
                 Directory.CreateDirectory(DataFolder);
-                File.WriteAllText(TextFile, txt.Text);
+
+                SaveWindowSettings();
+                txt.SaveFile(TextFile, RichTextBoxStreamType.RichText);
                 File.WriteAllText(ColorFile, noteColor.ToArgb().ToString());
 
                 if (drawingBitmap != null)
@@ -356,6 +446,36 @@ namespace vcs_StickyNote
                     drawingBitmap.Dispose();
                     drawingBitmap = null;
                 }
+            }
+        }
+
+        private void NoteForm_FormClosed(
+    object sender,
+    FormClosedEventArgs e)
+        {
+            if (!deleteNote)
+                return;
+
+            try
+            {
+                // 釋放 Bitmap
+                txt.DrawingBitmap = null;
+
+                if (drawingBitmap != null)
+                {
+                    drawingBitmap.Dispose();
+                    drawingBitmap = null;
+                }
+
+                // 刪除整張便條紙的資料夾
+                if (Directory.Exists(DataFolder))
+                {
+                    Directory.Delete(DataFolder, true);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("刪除便條紙資料失敗：\n" + ex.Message);
             }
         }
 
@@ -411,15 +531,16 @@ namespace vcs_StickyNote
         private void UpdateMode()
         {
             txt.ContextMenuStrip = drawingMode ? null : menu;
+            this.Text = NoteTitle + (drawingMode ? " [塗鴉]" : " [文字]");
             if (drawingMode)
             {
-                Text = "StickyNote - Drawing Mode";
+                //Text = "StickyNote - Drawing Mode";
                 txt.ReadOnly = true;
                 txt.Cursor = Cursors.Cross;
             }
             else
             {
-                Text = "StickyNote - Text Mode";
+                //Text = "StickyNote - Text Mode";
                 txt.ReadOnly = false;
                 txt.Cursor = Cursors.IBeam;
             }
@@ -508,6 +629,112 @@ namespace vcs_StickyNote
         private void Form_MouseUp(object sender, MouseEventArgs e)
         {
             mouseDown = false;
+        }
+
+        private void LoadWindowSettings()
+        {
+            if (!File.Exists(WindowFile))
+                return;
+
+            string[] lines = File.ReadAllLines(WindowFile);
+
+            int left = this.Left;
+            int top = this.Top;
+            int width = this.Width;
+            int height = this.Height;
+
+            foreach (string line in lines)
+            {
+                string[] parts = line.Split('=');
+
+                if (parts.Length != 2)
+                    continue;
+
+                string key = parts[0].Trim();
+                string valueText = parts[1].Trim();
+
+                if (key == "Visible")
+                {
+                    bool visible;
+
+                    if (bool.TryParse(valueText, out visible))
+                        noteVisible = visible;
+
+                    continue;
+                }
+
+                int value;
+
+                if (!int.TryParse(valueText, out value))
+                    continue;
+
+                switch (key)
+                {
+                    case "Left":
+                        left = value;
+                        break;
+
+                    case "Top":
+                        top = value;
+                        break;
+
+                    case "Width":
+                        width = value;
+                        break;
+
+                    case "Height":
+                        height = value;
+                        break;
+                }
+            }
+
+            this.StartPosition = FormStartPosition.Manual;
+
+            this.SetBounds(left, top, width, height);
+        }
+
+        private void SaveWindowSettings()
+        {
+            Rectangle bounds = this.WindowState == FormWindowState.Normal
+                ? this.Bounds
+                : this.RestoreBounds;
+
+            string[] lines = new string[]
+            {
+                "Left=" + bounds.Left,
+                "Top=" + bounds.Top,
+                "Width=" + bounds.Width,
+                "Height=" + bounds.Height,
+                "Visible=" + noteVisible.ToString()
+            };
+            Directory.CreateDirectory(DataFolder);
+            File.WriteAllLines(WindowFile, lines);
+        }
+
+        private void DeleteCurrentNote()
+        {
+            DialogResult result = MessageBox.Show(
+                "確定要刪除這張便條紙嗎？\n\n" +
+                "這個動作會刪除所有文字、塗鴉及設定資料。",
+                "刪除便條紙",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning);
+
+            if (result != DialogResult.Yes)
+                return;
+
+            deleteNote = true;
+
+            this.Close();
+        }
+
+        public void CloseForApplicationExit()
+        {
+            applicationExiting = true;
+
+            noteVisible = true;
+
+            this.Close();
         }
     }
 }

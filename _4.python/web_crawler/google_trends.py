@@ -59,8 +59,8 @@ df = df.drop(labels=["isPartial"], axis="columns")  # 刪除isPartial欄位
 image = df.plot(title="Python V.S. R in last 3 months on Google Trends ")
 
 fig = image.get_figure()
-fig.savefig("figure.png")
-df.to_csv("Py_VS_R.csv", encoding="utf_8_sig")
+fig.savefig("tmp_figure.png")
+df.to_csv("tmp_Py_VS_R.csv", encoding="utf_8_sig")
 
 print("------------------------------------------------------------")  # 60個
 
