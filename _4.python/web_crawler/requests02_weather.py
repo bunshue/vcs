@@ -116,54 +116,44 @@ print(weather)
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
-"""
-print("下載氣象局資料 NG")
+
+print("下載氣象局資料")
 
 import zipfile
 import urllib.request
 
 # doc_name = "F-A0012-001"  # 海面天氣預報-海面天氣預報
 # res = "https://opendata.cwa.gov.tw/fileapi/v1/opendataapi/%s?Authorization=%s&format=XML" % (doc_name, cwa_key)
+
 doc_name = "F-D0047-093"  # 鄉鎮天氣預報-全臺灣各鄉鎮市區預報資料
 res = "https://opendata.cwa.gov.tw/fileapi/v1/opendataapi/%s?Authorization=%s" % (
     doc_name,
     cwa_key,
 )
+print(res)
 
-urllib.request.urlretrieve(res, "F-D0047-093.zip")
-f = zipfile.ZipFile("F-D0047-093.zip")
+urllib.request.urlretrieve(res, "tmp_F-D0047-093.zip")
 
+f = zipfile.ZipFile("tmp_F-D0047-093.zip")
+
+# 臺灣各縣市鄉鎮未來3天天氣預報 中 / 英
 for filename in ["63_72hr_CH.xml", "63_72hr_EN.xml"]:
+    print(filename)
     try:
         data = f.read(filename).decode("utf8")
         print(data)
+        print("---------------")  # 15個
     except:
         break
 f.close()
-"""
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-
-print("------------------------------------------------------------")  # 60個
-print("作業完成")
-print("------------------------------------------------------------")  # 60個
-sys.exit()
-
-# 6060
-print("------------------------------------------------------------")  # 60個
-# 3030
-print("------------------------------")  # 30個
-# 1515
-print("---------------")  # 15個
-
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
-# openweathermap_key.txt
+# https://openweathermap.org/
+# https://api.openweathermap.org/data/2.5/weather?lat={lat}&lon={lon}&appid={API key}
 
-API_KEY = "xxxx"
+API_KEY = "xxxx"  # openweathermap_key.txt
 BASE_URL = "http://api.openweathermap.org/data/2.5/weather"
 
 city = "Hsinchu"
@@ -175,26 +165,35 @@ response = requests.get(request_url)
 
 if response.status_code == 200:
     data = response.json()
-    print(data)
+    # print(data)
+
+    print('地點 :', data["name"])
+    print('東經 :', data["coord"]["lon"])
+    print('北緯 :', data["coord"]["lat"])
+
+    print('時間 :', data["dt"])
+    print('國家 :', data["sys"]["country"])
+    print('日出 :', data["sys"]["sunrise"])
+    print('日落 :', data["sys"]["sunset"])
 
     weather = data["weather"][0]["description"]
-    temperature = round(data["main"]["temp"] - 273.15, 2)
-
     print("天氣 :", weather)
+    
+    temperature = round(data["main"]["temp"] - 273.15, 2)
     print("溫度 :", temperature, " 度C")
 
-    print("main :", data["weather"][0]["main"])
-    print("main :", data["weather"][0]["description"])
-    print("temp :", data["main"]["temp"])
-    print("feels_like :", data["main"]["feels_like"])
-    print("min :", data["main"]["temp_min"])
-    print("max :", data["main"]["temp_max"])
-    print("pressure :", data["main"]["pressure"])
-    print("humidity :", data["main"]["humidity"])
-    print("max :", data["main"]["temp_max"])
-    print("max :", data["main"]["temp_max"])
+    print("主要 :", data["weather"][0]["main"])
+    print("描述 :", data["weather"][0]["description"])
+
+    print("溫度 :", data["main"]["temp"])
+    print("體感溫度 :", data["main"]["feels_like"])
+    print("最低溫 :", data["main"]["temp_min"])
+    print("最高溫 :", data["main"]["temp_max"])
+    print("氣壓 :", data["main"]["pressure"])
+    print("濕度 :", data["main"]["humidity"])
 else:
     print("找不到資料")
+
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -204,8 +203,10 @@ csv_filename = "tmp_district.csv"
 
 def get_city_data(town1, town2):
     print("get_city_data :", town1, town2)
+    """
     # 檢查是否有鄉鎮市區代碼檔
     if not os.path.isfile(csv_filename):
+        # 行政院主計總處與內政部戶政司村里代碼對照表
         df = pd.read_excel(
             "https://www.stat.gov.tw/public/Attachment/712693030RPKUP4RX.xlsx", header=3
         )
@@ -218,15 +219,20 @@ def get_city_data(town1, town2):
     dftown = pd.read_csv(csv_filename, encoding="big5")  # 區鄉鎮名稱代碼資料
 
     dfs = dftown[(dftown["縣市名稱"] == town1) & (dftown["區鄉鎮名稱"] == town2)]
+    """
+    dfs = [1, 2, 4]
 
     if len(dfs) > 0:  # 區鄉鎮名稱存在
-        town_no = str(dfs.iloc[0, 1])
+        # town_no = str(dfs.iloc[0, 1])
+        town_no = "6300100"
         url = (
-            "https://www.cwb.gov.tw/V8/C/W/Town/MOD/3hr/" + town_no + "_3hr_PC.html"
+            "https://www.cwa.gov.tw/V8/C/W/Town/MOD/3hr/" + town_no + "_3hr_PC.html"
         )  # 三日預報網頁
+        print(url)
         res = requests.get(url)
         res.encoding = "utf-8"
         soup = BeautifulSoup(res.text, "lxml")
+        print(soup)
 
         # 整理時間日期欄
         for t in soup.find_all("span", class_="t"):
@@ -400,6 +406,23 @@ columns = [
 ]  # 欄位名稱
 df = pandas.DataFrame(columns=columns)  # 建立DataFrame
 createDF()  # 擷取天氣資料
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+
+print("------------------------------------------------------------")  # 60個
+print("作業完成")
+print("------------------------------------------------------------")  # 60個
+sys.exit()
+
+# 6060
+print("------------------------------------------------------------")  # 60個
+# 3030
+print("------------------------------")  # 30個
+# 1515
+print("---------------")  # 15個
+
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
