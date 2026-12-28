@@ -383,8 +383,6 @@ namespace vcs_StickyNote
                     DeleteCurrentNote();
                 });
 
-
-
             // 每次開啟選單時更新狀態
             menu.Opening += delegate
             {
@@ -449,9 +447,7 @@ namespace vcs_StickyNote
             }
         }
 
-        private void NoteForm_FormClosed(
-    object sender,
-    FormClosedEventArgs e)
+        private void NoteForm_FormClosed(object sender, FormClosedEventArgs e)
         {
             if (!deleteNote)
                 return;
@@ -713,6 +709,7 @@ namespace vcs_StickyNote
 
         private void DeleteCurrentNote()
         {
+            /* 不用問了, 直接刪除
             DialogResult result = MessageBox.Show(
                 "確定要刪除這張便條紙嗎？\n\n" +
                 "這個動作會刪除所有文字、塗鴉及設定資料。",
@@ -722,6 +719,7 @@ namespace vcs_StickyNote
 
             if (result != DialogResult.Yes)
                 return;
+            */
 
             deleteNote = true;
 

@@ -25,20 +25,20 @@ namespace vcs_StickyNote
         public Form1()
         {
             InitializeComponent();
+            this.ShowInTaskbar = false;
         }
 
         private void Form1_Load(object sender, EventArgs e)
         {
             // Form1 視窗設定
-            int W = 64;
-            int H = 64;
+            int W = 50;
+            int H = 50;
             this.FormBorderStyle = FormBorderStyle.None;
             this.ClientSize = new Size(W, H);
             this.StartPosition = FormStartPosition.Manual;
 
-            this.Location = new Point(100, 100);
+            this.Location = new Point(1920 - W, 100);
             this.TopMost = true;
-            this.ShowInTaskbar = false;
             this.BackColor = Color.Gold;
 
             // Form 接收滑鼠事件
@@ -86,8 +86,7 @@ namespace vcs_StickyNote
                         OpenAllNotes();
                     });
 
-                oldNotes.DropDownItems.Add(
-                    new ToolStripSeparator());
+                oldNotes.DropDownItems.Add(new ToolStripSeparator());
 
                 if (!Directory.Exists(RootFolder))
                     return;
@@ -184,38 +183,11 @@ namespace vcs_StickyNote
             }
         }
 
-        /* old
         private void CreateNote()
         {
             int id = GetNextNoteID();
 
             // 立即建立資料夾，保留這個編號
-            string folder = Path.Combine(RootFolder, "Note" + id.ToString("D4"));
-
-            Directory.CreateDirectory(folder);
-
-            NoteForm note = new NoteForm(id);
-
-            note.Text = "便條紙 " + id;
-
-            // 每張便條紙稍微錯開
-            note.StartPosition = FormStartPosition.Manual;
-
-            int offset = (id % 5) * 25;
-
-            note.Location = new Point(this.Right + 20 + offset, this.Top + offset);
-
-            // 非模態顯示，可以同時開啟多張
-            note.Show();
-
-            Console.WriteLine(RootFolder);
-        }
-        */
-
-        private void CreateNote()
-        {
-            int id = GetNextNoteID();
-
             string folder = Path.Combine(RootFolder, "Note" + id.ToString("D4"));
 
             Directory.CreateDirectory(folder);
@@ -264,41 +236,6 @@ namespace vcs_StickyNote
             LoadAllNotes();
         }
 
-        /*
-        private void LoadAllNotes()
-        {
-            if (!Directory.Exists(RootFolder))
-                return;
-
-            string[] folders = Directory.GetDirectories(RootFolder, "Note*");
-
-            foreach (string folder in folders)
-            {
-                string name = Path.GetFileName(folder);
-
-                if (!name.StartsWith("Note"))
-                    continue;
-
-                int id;
-
-                if (!int.TryParse(name.Substring(4), out id))
-                    continue;
-
-                NoteForm note = new NoteForm(id);
-
-                note.Text = "便條紙 " + id;
-
-                note.StartPosition = FormStartPosition.Manual;
-
-                int offset = (id % 5) * 25;
-
-                note.Location = new Point(this.Right + 20 + offset, this.Top + offset);
-
-                note.Show();
-            }
-        }
-        */
-
         private void LoadAllNotes()
         {
             if (!Directory.Exists(RootFolder))
@@ -324,9 +261,7 @@ namespace vcs_StickyNote
 
         private bool GetSavedVisible(int id)
         {
-            string folder = Path.Combine(
-                RootFolder,
-                "Note" + id.ToString("D4"));
+            string folder = Path.Combine(RootFolder, "Note" + id.ToString("D4"));
 
             string file = Path.Combine(folder, "window.ini");
 
@@ -352,7 +287,6 @@ namespace vcs_StickyNote
                     }
                 }
             }
-
             return true;
         }
 
@@ -377,9 +311,10 @@ namespace vcs_StickyNote
 
             note.StartPosition = FormStartPosition.Manual;
 
+            // 每張便條紙稍微錯開
             int offset = (id % 5) * 25;
-
-            note.Location = new Point(this.Right + 20 + offset, this.Top + offset);
+            //note.Location = new Point(this.Right + 20 + offset, this.Top + offset);
+            note.Location = new Point(this.Left - 300 - offset, this.Top + offset + 20);
 
             openedNotes.Add(note);
 
@@ -388,15 +323,14 @@ namespace vcs_StickyNote
                 openedNotes.Remove(note);
             };
 
+            // 非模態顯示，可以同時開啟多張
             note.Show();
         }
 
         //這樣就能讀出 RTF 裡真正的第一行文字。
         private string GetNoteTitle(int id)
         {
-            string folder = Path.Combine(
-                RootFolder,
-                "Note" + id.ToString("D4"));
+            string folder = Path.Combine(RootFolder, "Note" + id.ToString("D4"));
 
             string file = Path.Combine(folder, "note.rtf");
 
@@ -407,9 +341,7 @@ namespace vcs_StickyNote
             {
                 using (RichTextBox rtb = new RichTextBox())
                 {
-                    rtb.LoadFile(
-                        file,
-                        RichTextBoxStreamType.RichText);
+                    rtb.LoadFile(file, RichTextBoxStreamType.RichText);
 
                     if (rtb.Lines.Length > 0)
                     {

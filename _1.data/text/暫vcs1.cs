@@ -1,5 +1,24 @@
 ﻿
 
+//------------------------------------------------------------  # 60個
+
+
+//------------------------------------------------------------  # 60個
+
+
+請在 Form1_Shown 事件中加入：
+
+private void Form1_Shown(object sender, EventArgs e)
+{
+    MessageBox.Show(
+        "Size = " + this.Size.ToString() + "\n" +
+        "ClientSize = " + this.ClientSize.ToString() + "\n" +
+        "MinimumSize = " + this.MinimumSize.ToString()
+    );
+}
+
+//------------------------------------------------------------  # 60個
+
         private void Form1_FormClosing(object sender, FormClosingEventArgs e)
         {
             _workerThread.Abort();

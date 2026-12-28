@@ -1,4 +1,8 @@
 
+
+
+# ------------------------------------------------------------  # 60個
+
     faces = face_cascade_classifier.detectMultiScale(
         img, scaleFactor=1.1, minNeighbors=3, minSize=(20, 20)
     )
