@@ -1,6 +1,122 @@
 ﻿
 
+
+<div class="surveys" id="surveys"> 區塊容器
+
+並同時賦予它樣式分類（class）與唯一識別碼（id）
+
+
+
+
+------------------------------------------------------------
+
+.pyd 檔案可以把它理解成：
+
+Python 的 DLL（Windows 動態連結函式庫）
+
+它其實是用 C 或 C++ 編譯出來的 Python 擴充模組（Extension Module）。
+
+
+怎麼知道一個 .pyd 裡面有什麼函式？
+
+例如：
+
+Python
+import hello
+ 
+print(dir(hello))
+
+就能看到可用函式。
+
+也可以：
+
+Python
+help(hello)
+
+------------------------------------------------------------
+
+WebP 影像延伸模組
+Webp Image Extensions
+WebP Image Extension 是微軟（Microsoft）為 Windows 提供的免費延伸模組，讓檔案總管、相片等應用程式能解碼與檢視 WebP 圖片。
+
+
+python裡面的 .pyd 檔案，是什麼用的?
+Python 的 DLL（Windows 動態連結函式庫）
+
+因為 GetDirectories() 和 GetFiles() 會先把整個結果全部抓出來放進陣列，檔案很多時會等很久才能開始處理。
+而 EnumerateDirectories()、EnumerateFiles() 是一邊找到一邊回傳：
+
+------------------------------------------------------------
+
+cmdcmd
+
+::WRITTEN BY 靳桑 @KIECC.KH.EDU.TW 2018
+@echo off
+setlocal enabledelayedexpansion
+set jws="javaws"
+
+echo please install java runtime environment^(JRE^) first^^!
+
+endlocal
+
+方法二：Socket (像聊天室)
+
+方法三：共用檔案
+
+方法四：Named Pipe ★ Windows 專用
+
+form.richTextBox1.AppendText("hello")
+
+
+完全不用發 Windows 訊息。這也是很多自動化工具會使用的方法。
+
+要測試其他方式了。
+
+你說到:
+"""
+如果有興趣，我還可以示範另一種更「C#味」的做法：
+Python 直接呼叫 C# WinForms 控制項（透過 pythonnet）
+讓 Python 直接執行：
+form.richTextBox1.AppendText("hello")
+"""
+這個要怎麼做? 透過 pythonnet 讓 python 傳訊息給 Visual C# ?
+
+
+
+
 //------------------------------------------------------------  # 60個
+
+
+RichTextBox 的優點
+
+改成 RichTextBox 後，未來可以增加：
+
+文字顏色：
+
+txt.SelectionColor = Color.Red;
+
+文字大小：
+
+txt.SelectionFont =
+    new Font("Microsoft JhengHei", 16);
+
+粗體：
+
+txt.SelectionFont =
+    new Font(txt.Font, FontStyle.Bold);
+
+這些都是 RichTextBox 比 TextBox 更適合便利貼的地方。
+
+但要注意，目前使用 note.txt 儲存，只會保留純文字。
+
+如果未來要保留粗體、字型、文字顏色，就應該改用：
+
+txt.SaveFile("note.rtf", RichTextBoxStreamType.RichText);
+
+
+
+
+
 
 
 //------------------------------------------------------------  # 60個

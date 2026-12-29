@@ -1,5 +1,179 @@
 
 
+停用詞表：
+
+stopwords = {
+    "我",
+    "你",
+    "他",
+    "了",
+    "的",
+    "是",
+    "在",
+    "後"
+}
+
+所以很多分析的人會自己增加詞典：
+
+jieba.add_word("戰神")
+jieba.add_word("龍王")
+jieba.add_word("首富")
+jieba.add_word("千金")
+
+統計污染
+Cross-boundary artifact
+（跨邊界產生的假資料）
+        
+
+MOPS公開資訊觀測站
+https://mops.twse.com.tw/mops/web/index
+
+
+html syntax
+<img alt="Google" height="92" id="hplogo" src="/data/googlelogo_color_white_background_272x92dp.png" style="padding:28px 0 14px" width="272"/>
+
+
+抓取網頁 分析 12
+
+<img alt="Google" height="92" id="hplogo" 
+                       src="/images/branding/google_wordmark/v1/1x/googlelogo_color_white_background_272x92dp.png" style="padding:28px 0 14px" 
+取得圖片超連結 取得 img src /images/branding/google_wordmark/v1/1x/googlelogo_color_white_background_272x92dp.png
+取得圖片超連結 取得 img src /images/branding/google_wordmark/v1/1x/googlelogo_color_white_background_272x92dp.png
+                            /images/branding/google_wordmark/v1/1x/googlelogo_color_white_background_272x92dp.png
+
+http://www.google.com.tw/images/branding/google_wordmark/v1/1x/googlelogo_color_white_background_272x92dp.png
+
+    
+```html
+<div id="app"></div>
+```
+
+
+圖片網址一定存在某個地方
+但那個地方可能是 HTML、CSS、JS、API 回傳資料中的任何一個。
+
+
+
+Python
+requests.get(api_url)
+拿 JSON 就好了。
+
+
+
+import re
+import requests
+
+text = requests.get(url).text
+
+for x in re.findall(r'[^"\']+\.(jpg|png|webp)', text):
+    print(x)
+
+
+用瀏覽器開 F12：
+
+→ Network
+→ Img	找到圖片
+
+重新整理頁面
+就算網頁裡面沒有 img 標籤，
+瀏覽器只要有下載圖片，
+這裡一定看得到。
+
+F12 → Elements
+
+1. F12
+2. Network
+3. 重新整理(F5)
+4. 點圖片
+5. 看 Initiator
+6. 看 Response
+
+
+左上角箭頭	Ctrl + Shift + C	Chrome會直接跳到對應元素。
+
+
+
+
+with open("logo.png", "wb") as f:
+    f.write(r.content)
+
+
+6060
+
+新竹縣政府數據平台(前台) - 新竹縣政府數據平台(前台)
+https://dip.hsinchu.gov.tw/
+
+首頁 - 桃園資料開放平台
+https://opendata.tycg.gov.tw/
+
+6060
+    line_key = get_line_key()
+    length = len(line_key)
+    if length != 43:
+        print("LINE_KEY 錯誤, 離開")
+        return ""
+
+def get_line_key():
+    filename = "D:/_git/vcs/_1.data/______test_files1/_key/line_key.txt"
+
+    import os
+
+    filename = os.path.abspath(filename)
+    if not os.path.exists(filename):  # 檢查檔案是否存在
+        print("LINE_KEY 檔案不存在, 離開, 檔案 : " + filename)
+        return ""
+
+    print("讀取檔案 : " + filename)
+    fo = open(filename, "r")
+    line_key = fo.read()
+    fo.close()
+
+    length = len(line_key)
+    if length != 43:
+        print("LINE_KEY 錯誤, 離開")
+        return ""
+    return line_key
+
+
+6060
+
+圖庫
+https://unsplash.com/
+
+response = requests.get(f"https://unsplash.com/s/photos/{input_image}", headers=headers)  # 取得網頁內容
+print(f"https://unsplash.com/s/photos/{input_image}")
+
+
+# 平行處理
+
+foreach (string file in filelist)
+{
+    Convert(file);
+}
+
+改成
+
+Parallel.ForEach(filelist, file =>
+{
+    Convert(file);
+});
+
+    Parallel.ForEach(files, file =>
+    {
+        string pngFile =Path.ChangeExtension(file,".png");
+
+        ConvertWebpToPng( file, pngFile);
+    });
+
+
+Parallel.ForEach	用的是背景執行緒。
+    
+this.Invoke(
+    (MethodInvoker)delegate
+    {
+        richTextBox1.AppendText(file +Environment.NewLine);
+    });
+    
 
 # ------------------------------------------------------------  # 60個
 
