@@ -1,5 +1,9 @@
 
 
+city_name = city_name.replace("台", "臺")  # 氣象局資料使用「臺」
+
+
+
 停用詞表：
 
 stopwords = {

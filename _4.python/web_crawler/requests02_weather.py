@@ -410,6 +410,111 @@ createDF()  # 擷取天氣資料
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
+# new
+
+
+
+""" NG
+url = "一般天氣預報 - 今明 36 小時天氣預報 JSON 連結"
+
+response = requests.get(url)  # 取得 JSON 檔案的內容為文字
+response_json = response.json()  # response轉成json格式
+
+location = response_json["cwbopendata"]["dataset"]["location"]  # 取出 location 的內容
+for i in location:
+    print(f"{i}")
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+url = "一般天氣預報 - 今明 36 小時天氣預報 JSON 連結"
+
+response = requests.get(url)  # 取得 JSON 檔案的內容為文字
+response_json = response.json()  # response轉成json格式
+
+location = response_json["cwbopendata"]["dataset"]["location"]
+for i in location:
+    city = i["locationName"]  # 縣市名稱
+    wx8 = i["weatherElement"][0]["time"][0]["parameter"]["parameterName"]  # 天氣現象
+    maxt8 = i["weatherElement"][1]["time"][0]["parameter"]["parameterName"]  # 最高溫
+    mint8 = i["weatherElement"][2]["time"][0]["parameter"]["parameterName"]  # 最低溫
+    ci8 = i["weatherElement"][3]["time"][0]["parameter"]["parameterName"]  # 舒適度
+    pop8 = i["weatherElement"][4]["time"][0]["parameter"]["parameterName"]  # 降雨機率
+    print(f"{city}未來 8 小時{wx8}，最高溫 {maxt8} 度，最低溫 {mint8} 度，降雨機率 {pop8} %")
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+url = "你的氣象觀測資料 JSON 網址"
+
+response = requests.get(url)
+response_json = response.json()  # response轉成json格式
+
+location = response_json["cwbopendata"]["location"]
+for i in location:
+    name = i["locationName"]  # 測站地點
+    city = i["parameter"][0]["parameterValue"]  # 城市
+    area = i["parameter"][2]["parameterValue"]  # 行政區
+    print(city, area, name)
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+url = "你的氣象觀測資料 JSON 網址"
+
+response = requests.get(url)
+response_json = response.json()  # response轉成json格式
+
+location = response_json["cwbopendata"]["location"]
+for i in location:
+    name = i["locationName"]  # 測站地點
+    city = i["parameter"][0]["parameterValue"]  # 城市
+    area = i["parameter"][2]["parameterValue"]  # 行政區
+    temp = i["weatherElement"][3]["elementValue"]["value"]  # 氣溫
+    humd = round(
+        float(i["weatherElement"][4]["elementValue"]["value"]) * 100, 1
+    )  # 相對濕度
+    r24 = i["weatherElement"][6]["elementValue"]["value"]  # 累積雨量
+
+    print(city, area, name, f"{temp} 度", f"相對濕度 {humd}%", f"累積雨量 {r24}mm")
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+url = "你的氣象觀測資料 JSON 網址"
+
+response = requests.get(url)
+response_json = response.json()  # response轉成json格式
+
+location = response_json["cwbopendata"]["location"]
+weather = {}  # 新增一個 weather 字典
+for i in location:
+    name = i["locationName"]
+    city = i["parameter"][0]["parameterValue"]
+    area = i["parameter"][2]["parameterValue"]
+    temp = i["weatherElement"][3]["elementValue"]["value"]
+    humd = round(float(i["weatherElement"][4]["elementValue"]["value"]) * 100, 1)
+    r24 = i["weatherElement"][6]["elementValue"]["value"]
+    msg = f"{temp} 度，相對濕度 {humd}%，累積雨量 {r24}mm"  # 組合成天氣描述
+    try:
+        weather[city][name] = msg  # 記錄地區和描述
+    except:
+        weather[city] = {}  # 如果每個縣市不是字典，建立第二層字典
+        weather[city][name] = msg  # 記錄地區和描述
+
+show = ""
+for i in weather:
+    show = show + i + ","  # 列出可輸入的縣市名稱
+show = show.strip(",")  # 移除結尾逗號
+a = input(f"請輸入下方其中一個縣市\n( {show} )\n")  # 讓使用者輸入縣市名稱
+
+show = ""
+for i in weather[a]:
+    show = show + i + ","  # 列出可輸入的地點名稱
+show = show.strip(",")  # 移除結尾逗號
+b = input(f"請輸入{a}的其中一個地點\n( {show} )\n")  # 讓使用者輸入觀測地點名稱
+print(f"{a}{b}，{weather[a][b]}。")  # 顯示結果
+"""
 
 print("------------------------------------------------------------")  # 60個
 print("作業完成")
@@ -427,5 +532,3 @@ print("---------------")  # 15個
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
-
-city_name = city_name.replace("台", "臺")  # 氣象局資料使用「臺」

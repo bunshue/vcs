@@ -11,7 +11,7 @@ print("------------------------------------------------------------")  # 60個
 import ssl
 
 ssl._create_default_https_context = ssl._create_stdlib_context
-'''
+
 print("------------------------------------------------------------")  # 60個
 """
 找API方法 取得 API 端點
@@ -306,57 +306,76 @@ print("已存檔 :", csv_filename)
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
-'''
-# CDC 資料 https://data.cdc.gov.tw
-url = "https://od.cdc.gov.tw/eic/covid19/covid19_tw_stats.csv"
 
-# 疾病管制署資料開放平台 https://data.cdc.gov.tw/
+print("CDC 疾病管制署資料開放平台 https://data.cdc.gov.tw/")
+
 # 找所要的資料集, csv / json 格式
+# 「即時疫情監視及預警系統（RODS）」針對新冠病毒感染（COVID-19）的急診就診監測 CSV 資料檔
 url = "https://data.cdc.gov.tw/download?resourceid=2739de04-b186-4eff-ab99-410022257930&dataurl=https://od.cdc.gov.tw/eic/RODS_COVID-19.csv"
 
 # 方法1:下載檔案後儲存，再開啟檔案讀出
 res = requests.get(url)
 print(res.content)
 
-open("tmp_data.csv", "wb").write(res.content)
+# 存檔
+open("tmp_RODS_COVID-19.csv", "wb").write(res.content)
 
-df = pd.read_csv("tmp_data.csv")
+# 讀取存檔
+# df = pd.read_csv("tmp_RODS_COVID-19.csv", encoding="utf-8-sig")
+# df = pd.read_csv("tmp_RODS_COVID-19.csv")
 
-# 方法2:直接讀取網站的檔案
-df = pd.read_csv(url)
+# 直接讀取網站的檔案
+df = pd.read_csv(url, encoding="utf-8-sig")
+# df = pd.read_csv(url)
+
+print("欄位 :")
+df.columns = df.columns.str.strip()
+print(df.columns.tolist())
 
 print("------------------------------")  # 30個
 
-# 查看有那些欄位
+print("df.info()")
 df.info()
 
 print("------------------------------")  # 30個
 
-# print(df)
+print("查看有哪些欄位")
+print((df.keys()))
 
 print("------------------------------")  # 30個
+
+print(df.info())
+
+print("------------------------------")  # 30個
+
+print(df.head())
+
+print("------------------------------")  # 30個
+
+print("刪掉幾個欄位")
 
 # 只保留確診、死亡、送驗、排除四個欄位
 df.drop(["年齡別", "縣市", "縣市別代碼"], inplace=True, axis=1)
 
-# print(df)
+print(df.head())
 
 print("------------------------------")  # 30個
 
-# 某一筆資料
+print("讀取某一筆資料")
+
 totaldeath = df.loc[14612, "COVID-19急診就診人次"]
-# print("COVID-19急診就診人次", totaldeath)
+print("COVID-19急診就診人次 :", totaldeath)
 
-print("---------------")  # 15個
+print("------------------------------")  # 30個
 
+print("讀取某一欄資料")
 print(df["COVID-19急診就診人次"])
 
-print("------------------------------")  # 30個
-
-# 轉換"COVID-19急診就診人次"欄位內容為整數(以利後面加總)
+print("轉換[COVID-19急診就診人次]欄位內容為整數(以利後面加總)")
 df["COVID-19急診就診人次"] = df["COVID-19急診就診人次"].astype(int)
-total = df.sum()["COVID-19急診就診人次"]
-print("累積確診人數:", total)
+
+total = df.sum()["COVID-19急診就診人次"]  # 計算累積確診人數
+print("累積確診人數 :", total)
 
 """NG
 startdate = "2025/07/20"
@@ -368,31 +387,20 @@ indexNames = df[df["個案研判日"] > startdate].index
 
 # 刪除所有大於指定日期的個案
 df.drop(indexNames, inplace=True)
-# 計算累積確診人數
-total = df.sum()["COVID-19急診就診人次"]
-print("累積確診人數:", total)
+
 # 設定過濾條件(今日)
 indexNames = df[df["個案研判日"] != startdate].index
 
 # 刪除所有不是指定日期的個案
 df.drop(indexNames, inplace=True)
+
 # 計算境外移入人數
 imported = df[df["是否為境外移入"] == "是"].sum()["COVID-19急診就診人次"]
 print("今日境外移入人數:", imported)
+
 # 計算本土人數
 domestic = df[df["是否為境外移入"] == "否"].sum()["COVID-19急診就診人次"]
 print("今日本土人數:", domestic)
-total = imported + domestic
-print("今日總人數:", total)
-
-# 若要查看有哪些欄位
-print((df.keys()))
-
-# 也可以透過df.info()查看
-print(df.info())
-
-# 也可以直接看前幾列
-print(df.head())
 """
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -417,3 +425,18 @@ print("---------------")  # 15個
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
+
+
+
+
+
+# 遠端檔案存檔
+
+url = "https://od.cdc.gov.tw/eic/Age_County_Gender_0749.csv"
+
+res = requests.get(url)
+print(res.content)
+
+open("tmp_data.csv", "wb").write(res.content)
+
+

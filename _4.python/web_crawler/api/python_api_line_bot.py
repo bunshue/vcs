@@ -2191,9 +2191,9 @@ def forecast(address):
             if city in address:
                 msg = f"未來八小時天氣{wd}"
                 break
-        return msg
+        return msg  # 回傳 msg
     except:
-        return msg
+        return msg  # 如果取資料有發生錯誤，直接回傳 msg
 
 
 # 空氣品質函式
@@ -2526,7 +2526,7 @@ def aqi(address):
             city_list[city].append(aqi)  # 將各個縣市裡的鄉鎮區域空氣 aqi 數值，以串列方式放入縣市名稱的變數裡
         for i in city_list:
             if i in address:  # 如果地址裡包含縣市名稱的 key，就直接使用對應的內容
-                # https://airtw.epa.gov.tw/cht/Information/Standard/AirQualityIndicator.aspx
+                # 參考 https://airtw.epa.gov.tw/cht/Information/Standard/AirQualityIndicator.aspx
                 aqi_val = round(
                     statistics.mean(city_list[i]), 0
                 )  # 計算平均數值，如果找不到鄉鎮區域，就使用縣市的平均值

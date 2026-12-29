@@ -6355,19 +6355,6 @@ status_code 取得網頁的連線狀態
 url 取得網頁的網址
 """
 
-# CDA-A6
-# raspberry
-
-""" NG
-#從CSV引入數據
-df = pd.read_csv("https://opendata.epa.gov.tw/ws/Data/ATM00625/?$format=csv")
-print(df)
-
-#選出高雄市的數據
-
-df1 = df.set_index(['county'])
-df1.loc['高雄市']
-"""
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
 
