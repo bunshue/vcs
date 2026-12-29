@@ -167,18 +167,18 @@ if response.status_code == 200:
     data = response.json()
     # print(data)
 
-    print('地點 :', data["name"])
-    print('東經 :', data["coord"]["lon"])
-    print('北緯 :', data["coord"]["lat"])
+    print("地點 :", data["name"])
+    print("東經 :", data["coord"]["lon"])
+    print("北緯 :", data["coord"]["lat"])
 
-    print('時間 :', data["dt"])
-    print('國家 :', data["sys"]["country"])
-    print('日出 :', data["sys"]["sunrise"])
-    print('日落 :', data["sys"]["sunset"])
+    print("時間 :", data["dt"])
+    print("國家 :", data["sys"]["country"])
+    print("日出 :", data["sys"]["sunrise"])
+    print("日落 :", data["sys"]["sunset"])
 
     weather = data["weather"][0]["description"]
     print("天氣 :", weather)
-    
+
     temperature = round(data["main"]["temp"] - 273.15, 2)
     print("溫度 :", temperature, " 度C")
 

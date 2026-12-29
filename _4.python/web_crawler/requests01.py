@@ -33,8 +33,8 @@ import csv
 import json
 import pprint
 import requests
-from bs4 import BeautifulSoup
 import urllib.request
+from bs4 import BeautifulSoup
 
 print("------------------------------------------------------------")  # 60個
 
@@ -149,39 +149,6 @@ try:
     print("下載成功")
 except Exception as err:  # err是系統內建的錯誤訊息
     print(f"網頁下載失敗, 原因 : {err}")
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-# 設定欲請求的網址
-url = "http://www.grandtech.info/"
-# 以with/as敘述來取得網址，離開之後也能釋放資源
-with urllib.request.urlopen(url) as response:
-    print("網頁網址", response.geturl())
-    print("伺服器狀態碼", response.getcode())
-    print("網頁表頭", response.getheaders())
-    zct_str = response.read().decode("UTF-8")
-
-# OK, many
-# print("將網頁資料轉成字串格式", zct_str)
-
-print("------------------------------")  # 30個
-
-# urlopen.py
-
-import urllib.request
-
-url = "http://www.grandtech.info/"
-
-# 以with/as敘述來取得網址，離開之後會自動釋放資源
-with urllib.request.urlopen(url) as response:
-    print("網頁網址", response.geturl())
-    print("伺服器狀態碼", response.getcode())
-    print("網頁表頭", response.getheaders())
-    zct_str = response.read().decode("UTF-8")
-
-print("將網頁資料轉成字串格式", zct_str)
-# print('網頁程式碼如下: ',zct_str)
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -316,43 +283,6 @@ response = requests.get(url, cookies=cookies, headers=headers)
 
 print("HTTP狀態碼 :", response.status_code)
 # print(response.text)  # HTML網頁內容
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-print("測試 headers, 無 headers 抓網頁, dcard, NG")
-
-url = "https://www.dcard.tw/f/stock/p/237123381"
-
-response = requests.get(url)
-
-print(response)
-print("HTTP狀態碼 :", response.status_code)
-print("HTTP錯誤原因 :", response.reason)
-# print(response.text)  # HTML網頁內容
-print("網址：", response.url)
-print("表頭資訊 :", response.headers)
-# print("異常處理 :", response.raise_for_status())
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-print("測試 headers, 有 headers 抓網頁, dcard, NG")
-
-url = "https://www.dcard.tw/f/stock/p/237123381"
-
-headers = {
-    "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/84.0.4147.105 Safari/537.36"
-}
-
-response = requests.get(url, headers=headers)
-print(response)
-print("HTTP狀態碼 :", response.status_code)
-print("HTTP錯誤原因 :", response.reason)
-# print(response.text)  # HTML網頁內容
-print("網址：", response.url)
-print("表頭資訊 :", response.headers)
-# print("異常處理 :", response.raise_for_status())
 
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -698,7 +628,7 @@ print(response.headers.get("Date"))
 print(response.headers.get("Server"))
 
 print(response.headers["Content-Type"])
-# print(response.headers['Content-Length'])
+# print(response.headers["Content-Length"])
 print(response.headers["Date"])
 print(response.headers["Server"])
 
@@ -939,10 +869,10 @@ print("------------------------------------------------------------")  # 60個
 # !pip install scraparazzie
 
 """
-print('爬取 google news')
+print("爬取 google news")
 from scraparazzie import scraparazzie
 
-client = scraparazzie.NewsClient(language='chinese traditional', location='Taiwan', topic='Business', max_results=8)
+client = scraparazzie.NewsClient(language="chinese traditional", location="Taiwan", topic="Business", max_results=8)
 client.print_news()
 
 print(client.languages)
@@ -951,22 +881,22 @@ print(client.locations)
 
 print(client.topics)
 
-client = scraparazzie.NewsClient(language = 'chinese traditional', location = 'Taiwan', query = '口罩', max_results = 10)
+client = scraparazzie.NewsClient(language = "chinese traditional", location = "Taiwan", query = "口罩", max_results = 10)
 items = client.export_news()
 print(len(items))
 for i, item in enumerate(items):
-  print('第 ' + str(i+1) + ' 則新聞：')
-  print('新聞標題：' + item['title'])
-  print('新聞機構：' + item['source'])
-  print('新聞連結：' + item['link'])
-  print('新聞時間：' + item['publish_date'])
-  print('========================================================================================')
+  print("第 " + str(i+1) + " 則新聞：")
+  print("新聞標題：" + item["title"])
+  print("新聞機構：" + item["source"])
+  print("新聞連結：" + item["link"])
+  print("新聞時間：" + item["publish_date"])
+  print("========================================================================================")
 
 print(client.get_config())
 
-print('------------------------------------------------------------')	#60個
+print("------------------------------------------------------------")	#60個
 
-print('Newspaper3k：擷取全世界新聞')
+print("Newspaper3k：擷取全世界新聞")
 
 # !pip install newspaper3k
 
@@ -976,33 +906,32 @@ print(newspaper.popular_urls())
 
 newspaper.languages()
 
-paper = newspaper.build('http://www.ltn.com.tw/', language='zh')
-print('新聞連結：')
+paper = newspaper.build("http://www.ltn.com.tw/", language="zh")
+print("新聞連結：")
 for i, article in enumerate(paper.articles):
     print(i+1, article.url)
 
 from newspaper import Article
 
-url = 'https://news.ltn.com.tw/news/life/breakingnews/3649202'
+url = "https://news.ltn.com.tw/news/life/breakingnews/3649202"
 article = Article(url)
 article.download()
 print(article.html)
 
 article.parse()
-print('新聞標題：')
+print("新聞標題：")
 print(article.title)
-print('新聞內容：')
+print("新聞內容：")
 print(article.text)
-print('新聞日期：')
+print("新聞日期：")
 print(article.publish_date)
 
 from newspaper import fulltext
 
-url = 'https://www.cnbc.com/2020/10/27/trump-biden-foreign-policy-iran-china.html'
+url = "https://www.cnbc.com/2020/10/27/trump-biden-foreign-policy-iran-china.html"
 article = Article(url)
 article.download()
 print(fulltext(article.html))
-
 """
 print("------------------------------------------------------------")  # 60個
 print("------------------------------------------------------------")  # 60個
@@ -1428,7 +1357,7 @@ def isTaiwanPhone(str):
     # 檢查11個字元是否符合手機號碼格式
     for i in range(0, 11):
         if i == 4:
-            if str[4] != "-":  # 如果第5個字元不是'-'字元
+            if str[4] != "-":  # 如果第5個字元不是"-"字元
                 return False  # 傳回非手機號碼格式
         else:  # 如果前4個字或最後6個字出現非數字字元
             if str[i].isdecimal() == False:
@@ -1501,26 +1430,1129 @@ print("------------------------------------------------------------")  # 60個
 
 
 print("------------------------------------------------------------")  # 60個
+print("httpbin ST")
 print("------------------------------------------------------------")  # 60個
 
+url = "http://httpbin.org/user-agent"
+response = requests.get(url)
+print(response.text)  # HTML網頁內容
 
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
+# 無代理取得 "user-agent": "python-requests/2.34.2"
 
-print("------------------------------------------------------------")  # 60個
-
-
-print("------------------------------------------------------------")  # 60個
-print("作業完成")
-print("------------------------------------------------------------")  # 60個
-sys.exit()
-
-# 6060
-print("------------------------------------------------------------")  # 60個
-# 3030
 print("------------------------------")  # 30個
-# 1515
-print("---------------")  # 15個
+
+url = "http://httpbin.org/user-agent"
+
+headers = {
+    "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/63.0.3239.132 Safari/537.36"
+}
+
+headers = {
+    "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:101.0) Gecko/20100101 Firefox/101.0"
+}
+
+response = requests.get(url, headers=headers)
+print(response.text)  # HTML網頁內容
+
+# 有代理取得 "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:101.0) Gecko/20100101 Firefox/101.0"
+
+print("------------------------------------------------------------")  # 60個
+
+# 送出Cookie的HTTP請求
+url = "http://httpbin.org/cookies"
+cookies = dict(name="Joe Chen")
+response = requests.get(url, cookies=cookies)
+print(response.text)  # HTML網頁內容
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+# 測試 requests.post()
+"""
+測試 httpbin
+先 get 再 post
+"""
+# 資料
+my_data = {"key1": "value1", "key2": "value2"}
+# 將資料加入POST 請求中
+response = requests.post("http://httpbin.org/post", data=my_data)
+print(response.text)  # HTML網頁內容
+
+print("HTTP狀態碼 :", response.status_code)
+
+print("------------------------------------------------------------")  # 60個
+
+# 測試 requests.post()
+print("用 httpbin 測試 檔案的 POST")
+
+# 要上傳的檔案
+my_files = {"my_filename": open("bankRate.csv", "rb")}
+# 將檔案加入POST 請求中
+response = requests.post("http://httpbin.org/post", files=my_files)
+
+print("HTTP狀態碼 :", response.status_code)
+
+print("------------------------------------------------------------")  # 60個
+
+# 測試 requests.post()
+print("requests 測試 7b")
+
+print("將查詢參數加入 POST 請求中")
+payload = {"key1": "value1", "key2": "value2"}
+url = "http://httpbin.org/post"
+html_data = requests.post(url, data=payload)
+print(html_data.text)
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+# 測試 requests.post()
+url = "https://www.lexuscpo.com.tw/Home/CarStock"
+headers = {
+    "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/84.0.4147.105 Safari/537.36"
+}
+form_data = {
+    "CarType": "",
+    "Series": "",
+    "Price": "",
+    "Year": "",
+    "Mileage": "",
+    "StoreID": "",
+    "Page": "",
+    "Limit": "20",
+}
+response = requests.post(url, data=form_data, headers=headers)
+print(response.text)  # HTML網頁內容
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+# 測試 requests.post()
+url = "https://www.lexuscpo.com.tw/Home/CarStock"
+
+headers = {
+    "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/84.0.4147.105 Safari/537.36"
+}
+
+form_data = {
+    "CarType": "",
+    "Series": "IS",
+    "Price": "",
+    "Year": "",
+    "Mileage": "",
+    "StoreID": "",
+    "Page": "",
+    "Limit": "20",
+}
+
+data = requests.post(url, data=form_data, headers=headers).text
+print(data)
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+# 測試 requests.post()
+url = "https://www.lexuscpo.com.tw/Home/CarStock"
+
+headers = {
+    "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/84.0.4147.105 Safari/537.36"
+}
+
+form_data = {
+    "CarType": "",
+    "Series": "",
+    "Price": "",
+    "Year": "",
+    "Mileage": "",
+    "StoreID": "",
+    "Page": "",
+    "Limit": "500",
+}
+
+data = requests.post(url, data=form_data, headers=headers).text
+cars = json.loads(data)
+cars = cars["rows"]
+message = "{:<10}({}年式)，{:>10,}KM，售價：{:>10,}元"
+for car in cars:
+    print(message.format(car["Model"], car["Year"], car["Mileage"], car["SellPrice"]))
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+print("requests 測試 7c")
+
+print("將查詢參數定義為字典資料加入GET請求中")
+url = "http://httpbin.org/get"
+params = {"key1": "value1", "key2": "value2"}
+html_data = get_html_data2(url, params)
+if html_data:
+    print(html_data.text)
+else:
+    print("無法取得網頁資料")
+
+print("------------------------------------------------------------")  # 60個
+
+print("將自訂表頭加入 GET 請求中")
+
+url = "https://irs.thsrc.com.tw/IMINT"  # 台灣高鐵訂票系統
+
+# 自訂表頭
+headers = {
+    "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/64.0.3282.186 Safari/537.36"
+}
+html_data = requests.get(url, headers=headers)
+print(html_data)
+
+print("抓取網頁資料 2")
+# url = "https://httpbin.org/get?value1=1&value2=2"
+url = "https://tw.dictionary.search.yahoo.com/?value1=lion"
+# url = "https://www.google.com.tw/"
+html_data = get_html_data1(url)
+if html_data:
+    print("抓取網頁OK")
+    # print(html_data.text)
+else:
+    print("抓取網頁NG")
+
+print("------------------------------------------------------------")  # 60個
+print("requests 測試 9")
+
+print("將查詢參數加入 GET 請求中")
+
+payload = {"key1": "value1", "key2": "value2"}
+html_data = requests.get("http://httpbin.org/get", params=payload)
+
+print(html_data.url)  # http://httpbin.org/get?key1=value1&key2=value2
+print(html_data.text)  # http://httpbin.org/get?key1=value1&key2=value2
+
+
+payload = {"title": "獅子"}
+html_data = requests.get("https://zh.wikipedia.org/w/index.php", params=payload)
+
+# 相當於寫了 : https://zh.wikipedia.org/w/index.php?title=獅子
+
+print(html_data.url)
+print(html_data.text)
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+"""
+url = "https://httpbin.org/get"
+headers = {"Content-Type": "text/html"}
+
+html_data = requests.get(url, headers=headers)
+
+print(html_data.text)
+"""
+
+print("------------------------------------------------------------")  # 60個
+
+url = "https://httpbin.org/get"
+hd = {"user-key": "7ADGS9S"}  # 標頭參數(以字典儲存)
+pm = {"id": 1023, "neme": "joe"}  # 網址參數(以字典儲存)
+response = requests.get(url, headers=hd, params=pm)  # 加入 headers 及 params 參數
+print(response.text)  # HTML網頁內容  # 將回應的文字印出來
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+response = requests.put("https://httpbin.org/put", data={"key": "abc"})
+print(response.text)  # HTML網頁內容
+
+response = requests.patch("https://httpbin.org/patch", data={"key": "xyz"})
+print(response.text)  # HTML網頁內容
+
+response = requests.delete("https://httpbin.org/delete")
+print(response.text)  # HTML網頁內容
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+url = "http://httpbin.org/cookies"
+
+cookies = dict(name="Joe Chen")
+response = requests.get(url, cookies=cookies)
+print(response.text)  # HTML網頁內容
+
+print("------------------------------------------------------------")  # 60個
+
+""" fail
+# proxies 設置代理IP
+proxy = {"http": "http://109.161.48.141:3128",
+         "https": "https://109.161.48.141:3128"}
+response = requests.get("http://httpbin.org/ip", proxies=proxy)
+
+print("HTTP狀態碼 :", response.status_code)
+print(response.text)  # HTML網頁內容
+"""
+
+print("------------------------------------------------------------")  # 60個
+
+# 測試 requests.post()
+
+# 將查詢參數定義為字典資料加入GET請求中
+payload = {"key1": "value1", "key2": "value2"}
+html = requests.get("http://httpbin.org/get", params=payload)
+print(html.text)
+
+# 將查詢參數加入 POST 請求中
+payload = {"key1": "value1", "key2": "value2"}
+response = requests.post("http://httpbin.org/post", data=payload)
+print(response.text)  # HTML網頁內容
+
+print("------------------------------------------------------------")  # 60個
+
+url_params = {"name": "陳會安", "score": 95}
+response = requests.get("http://httpbin.org/get", params=url_params)
+print("網址：", response.url)
+print(response.text)  # HTML網頁內容
+
+if response.status_code == 200:
+    print(response.text)  # HTML網頁內容
+else:
+    print("錯誤! HTTP請求失敗...")
+
+print("------------------------------------------------------------")  # 60個
+
+# 測試 requests.post()
+
+post_data = {"name": "陳會安", "grade": 95}
+response = requests.post("http://httpbin.org/post", data=post_data)
+print(response.text)  # HTML網頁內容
+
+print("------------------------------------------------------------")  # 60個
+
+# 測試 requests.post()
+
+print("使用POST方式抓取數據")
+
+params = {"key1": "value1", "key2": "value2"}
+response = requests.post("http://httpbin.org/post", data=params)
+print(response.text)  # HTML網頁內容
+
+print("------------------------------------------------------------")  # 60個
+
+# 測試 requests.post()
+
+print("requests 測試 10 很久 timeout")
+
+print("將查詢參數加入 GET 請求中")
+
+payload = {"key1": "value1", "key2": "value2"}
+html_data = requests.post("http://httpbin.org/post", data=payload)
+
+print(html_data.url)
+print(html_data.text)
+
+print("------------------------------------------------------------")  # 60個
+
+# 測試 requests.post()
+
+url = "http://httpbin.org/post"  # 使用測試服務網站, POST 方法網址要加 /post
+
+response = requests.post(url, data="Hello")  # 送出字串資料
+print(response.text)  # HTML網頁內容
+
+response = requests.post(url, data={"id": "123", "name": "Joe"})
+print(response.text)  # HTML網頁內容
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+
+print("------------------------------------------------------------")  # 60個
+print("httpbin SP")
+print("------------------------------------------------------------")  # 60個
+
+print("抓取網頁內的所有圖片連結")
+
+url = "https://www.bagong.cn/dog/"
+
+response = requests.get(url)
+
+regex = r"https?://.+.jpg"
+photos = re.findall(regex, response.text)
+
+""" many
+for photo in photos:
+    print("取得連結 :", photo)
+"""
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+print("拼湊網址")
+url = "https://tw.stock.yahoo.com/news_list/url/d/e/N1.html?q=&pg={}"
+for i in range(1, 6):
+    print(url.format(i))
+
+print("------------------------------------------------------------")  # 60個
+
+print("拼湊網址")
+url = "https://tw.stock.yahoo.com/news_list/url/d/e/N{}.html?q=&pg={}"
+for t in [1, 997, 4]:
+    for i in range(1, 6):
+        print(url.format(t, i))
+
+print("------------------------------------------------------------")  # 60個
+
+print("測試 headers, 無 headers 抓網頁, dcard, NG")
+
+url = "https://www.dcard.tw/f/stock/p/237123381"
+
+response = requests.get(url)
+
+print(response)
+print("HTTP狀態碼 :", response.status_code)
+print("HTTP錯誤原因 :", response.reason)
+# print(response.text)  # HTML網頁內容
+print("網址：", response.url)
+print("表頭資訊 :", response.headers)
+# print("異常處理 :", response.raise_for_status())
+
+print("------------------------------------------------------------")  # 60個
+
+print("測試 headers, 有 headers 抓網頁, dcard, NG")
+
+url = "https://www.dcard.tw/f/stock/p/237123381"
+
+headers = {
+    "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/84.0.4147.105 Safari/537.36"
+}
+
+response = requests.get(url, headers=headers)
+print(response)
+print("HTTP狀態碼 :", response.status_code)
+print("HTTP錯誤原因 :", response.reason)
+# print(response.text)  # HTML網頁內容
+print("網址：", response.url)
+print("表頭資訊 :", response.headers)
+# print("異常處理 :", response.raise_for_status())
+
+print("------------------------------------------------------------")  # 60個
+
+url = "https://www.dcard.tw/f/stock/p/237123381"
+response = requests.get(url)
+print(response.text)  # HTML網頁內容
+
+url = "https://www.dcard.tw/f/stock/p/237123381"
+res = requests.get(url)
+print(res.text)
+
+url = "http://jigsaw.w3.org/HTTP/connection.html"
+response = requests.get(url)
+# print(response.text)  # HTML網頁內容
+
+# 在<HEAD></HEAD>區塊中取得包圍網頁標題的指定字串<TITLE></TITLE>所在的位置
+# stripe()去除字串頭尾的"\n"(換行)、"\t"(跳格)、" "(空白)
+datapos1 = response.text.find("<TITLE>")
+datapos2 = response.text.find("</TITLE>")
+data = response.text[datapos1 + 7 : datapos2]
+data = data.strip()
+print("網頁的<TITLE> :", data)
+# 在<BODY></BODY>區塊中取得包圍內容標題的指定字串<H1></H1>所在的位置
+datapos1 = response.text.find("<H1>")
+datapos2 = response.text.find("</H1>")
+data = response.text[datapos1 + 4 : datapos2]
+# 將設定斜體的HTML語法<I></I>移除
+data = data.replace("<I>", "")
+data = data.replace("</I>", "")
+data = data.strip()
+print("<網頁的H1的資料(去掉<I>)> :", data)
+
+datapos1 = response.text.find("<CODE>")
+datapos2 = response.text.find("</CODE>")
+data = response.text[datapos1 + 7 : datapos2]
+data = data.strip()
+print("網頁的<CODE> :", data)
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+url = "https://graph.facebook.com/v3.2/me/posts?fields=message%2Ccreated_time&until=2016-09-01&since=2016-01-01&access_token=EAADAqsBw2wsBAL9vAlc8YZBZBpIClS2c0xBs0CdCOK1wZBW8lZCISy2CY2qUyG6waEYTNQhSZB45zb5ky8B9mk4SdZC8qZBUUdHmJnpB1q7owbmOt0mIC0SGhAHBFEZBZAMqRvvTFfJcWSvkKjXiP3l9qZCrlPyadqO6JUYDpsTmEtPR59CtR9upr0HdHesJIEMLlCNg0xP5c04AZDZD"
+data = json.loads(requests.get(url).text)  # 讀取資料並轉成 json
+
+print(data)
+
+# 抓不到資料
+
+for d in data["data"]:  # 讀取 Key 名稱為 data 的定典資料
+    if "message" in d:  # 確認 message 存在
+        print("message:{}".format(d["message"]))
+        print("created_time:{}".format(d["created_time"]))
+        print("id:{}".format(d["id"]))
+        print()
+
+
+print(
+    "{0:<15s}{1:<15s}{2:<15s}{3:<15s}".format(
+        "ASCII Code", "Character", "Frequency", "Code"
+    )
+)
+
+for i in range(10):
+    print("{0:<15d}{1:<15s}{2:<15d}{3:<15s}".format(i, chr(i), 123, "abc"))
+
+
+MAXIMUM_CAPACITY = 2**30
+
+# text = open("result.txt").read().strip()
+# print("驗證碼為 " + text)
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+# 將一個google drive檔案存成本地檔案
+# TaipeiSansTCBeta-Light.ttf 19.3 MB
+url = "https://drive.google.com/uc?id=1QdaqR8Setf4HEulrIW79UEV_Lg_fuoWz&export=download"
+fontfile = requests.get(url)
+
+with open("taipei_sans_tc_beta.ttf", "wb") as f:
+    f.write(fontfile.content)
+
+print("------------------------------------------------------------")  # 60個
+
+# 帳號密碼登入
+r = requests.get(
+    "https://irs.zuvio.com.tw/irs/login", auth=("jykuo@ntut.edu.tw", "????")
+)
+print(r.status_code)
+print(r.text)
+
+# 帳號密碼登入
+r = requests.get("http://bbs-mychat.com/login.php", auth=("bunshue", "jp6rmp4"))
+print(r.status_code)
+print(r.text)
+
+print("將資料加入POST 請求中")
+# 資料
+my_data = {"key1": "value1", "key2": "value2"}
+r = requests.post("http://httpbin.org/post", data=my_data)
+print(r.text)
+
+print("將檔案加入POST 請求中")
+# 要上傳的檔案
+my_files = {"my_filename": open("bankRate.csv", "rb")}
+r = requests.post("http://httpbin.org/post", files=my_files)
+print(r.status_code)
+
+print("------------------------------------------------------------")  # 60個
+
+# 字典
+providers = {
+    "business": "數位時代 Business Next",
+    "ithome": "iThome",
+    "inside": "INSIDE 硬塞的",
+}
+print(type(providers))
+
+for key, label in providers.items():
+    print(f"=== {label} ===")
+    print(key, label)
+
+now = datetime.datetime.now()
+strTime = now.strftime("%Y-%m-%d %H:%M:%S")
+date1 = strTime[:10]  # 目前日期
+
+
+print("HistoricalWeatherTW：取得氣象測站資料")
+
+#!pip install carson-tool.HistoricalWeatherTW
+#!wget https://raw.githubusercontent.com/CarsonSlovoka/HistoricalWeatherTW/master/Carson/Tool/HistoricalWeatherTW/config/CSV/station.csv
+
+df = pd.read_csv("data/station.csv")
+df1 = df[1:6]
+df1.to_csv("tmp_station5.csv", index=False)
+print(df1)
+
+from pathlib import Path
+
+OUTPUT_PATH = Path("tmp_result5.csv")
+
+# df = pd.read_csv("tmp_result5.csv")
+# print(df)
+
+print("------------------------------------------------------------")  # 60個
+# Python 測試 urllib
+print("------------------------------------------------------------")  # 60個
+
+import urllib.request
+
+# 設定欲請求的網址
+url = "http://www.grandtech.info/"
+# 以with/as敘述來取得網址，離開之後也能釋放資源
+with urllib.request.urlopen(url) as response:
+    print("網頁網址", response.geturl())
+    print("伺服器狀態碼", response.getcode())
+    print("網頁表頭", response.getheaders())
+    zct_str = response.read().decode("UTF-8")
+
+# OK, many
+# print("將網頁資料轉成字串格式", zct_str)
+
+print("------------------------------")  # 30個
+
+# urlopen.py
+
+import urllib.request
+
+url = "http://www.grandtech.info/"
+
+# 以with/as敘述來取得網址，離開之後會自動釋放資源
+with urllib.request.urlopen(url) as response:
+    print("網頁網址", response.geturl())
+    print("伺服器狀態碼", response.getcode())
+    print("網頁表頭", response.getheaders())
+    zct_str = response.read().decode("UTF-8")
+
+print("將網頁資料轉成字串格式", zct_str)
+# print("網頁程式碼如下: ",zct_str)
+
+print("------------------------------------------------------------")  # 60個
+
+import urllib
+import urllib.request  # 用來建立請求
+
+
+def get_html_data_by_urlopen(url):
+    print("取得網頁資料: ", url)
+    resp = urllib.request.urlopen(url)
+    return resp.read()
+
+
+from urllib.request import unquote
+
+url = "http://www.drmaster.com.tw/Bookinfo.asp?BookID=MI22004"
+
+print("網址解碼 utf-8")
+url = unquote(url, encoding="utf-8")
+print(url)
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+from urllib.parse import urlparse
+
+url = "https://www.zct.com.tw/hot_sale.php?act=goods&hash=5717321f978f1"
+url = "http://www.drmaster.com.tw/Bookinfo.asp?BookID=MI22004"
+
+result = urlparse(url)
+print("回傳的 ParseResult 物件:")
+print(result)
+print("通訊協定:" + result.scheme)
+print("網站網址:", result.netloc)
+print("路徑:", result.path)
+print("查詢字串:", result.query)
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+from urllib.parse import urlparse
+
+result = urlparse("http://www.example.com:80/test/index.php?user=joe")
+
+print("使用urlparse()方法剖析URL網址成為組成的元素")
+print("通訊協定: ", result.scheme)
+print("網域名稱: ", result.netloc)
+print("通訊埠號: ", result.port)
+print("網頁路徑: ", result.path)
+print("查詢字串: ", result.query)
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+print("解析網址")
+from urllib.parse import urlparse
+
+result = urlparse("https://tw.stock.yahoo.com/news_list/url/d/e/N1.html?q=&pg=4")
+print(result.netloc)
+print(result.path)
+print(result.query)
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+print("讀取遠端html檔或純文字檔")
+url = "http://pythonscraping.com/pages/page1.html"
+# url = "http://www.pythonscraping.com/pages/warandpeace/chapter1.txt"
+html_data = get_html_data_by_urlopen(url)
+
+print(html_data)
+
+print("讀取遠端html檔或純文字檔 OK")
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+print("讀取遠端純文字檔2")
+# encoding:Big5
+
+
+print("讀取遠端html檔1 網頁NG")
+url = "xxxx http://ind.ntou.edu.tw/~dada/cgi/Perlsynx.htm"
+
+""" NG
+html_data = get_html_data_by_urlopen(url)
+html_data = html_data.decode("Big5")  # 將bytes轉成str
+print(html_data)
+print("OK")
+
+print("資料寫出到本地檔案")
+filename = "tmp_perl.html"
+fd = open(filename, "w")
+fd.write(html_data)
+fd.close()
+print("抓取網頁資料 並存檔成 : " + filename)
+print("OK")
+"""
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+print("抓取網頁資料, 並存檔")
+data = {}
+data["word"] = "明仁天皇"
+
+url_values = urllib.parse.urlencode(data)
+url = "http://www.baidu.com/s?"
+url = url + url_values
+
+html_data = get_html_data_by_urlopen(url)
+
+# html_data = html_data.decode("UTF-8")
+print(html_data)
+print("OK")
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+print("資料寫出到本地檔案")
+filename = "tmp_b2.html"
+fd = open(filename, "wb")
+fd.write(html_data)
+fd.close()
+print("抓取網頁資料 並存檔成 : " + filename)
+print("OK")
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+print("抓取網頁資料 1")
+url = "http://pythonscraping.com/pages/page1.html"
+
+html_data = get_html_data_by_urlopen(url)
+
+print(html_data, "utf-8")
+print("OK")
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+print("抓取網頁資料 2")
+# encoding:UTF-8
+
+# 百度
+url = "http://www.baidu.com"
+
+html_data = get_html_data_by_urlopen(url)
+
+print(html_data)
+
+print("資料寫出到本地檔案")
+filename = "tmp_bbb.html"
+fd = open(filename, "wb")
+fd.write(html_data)
+fd.close()
+print("抓取網頁資料 並存檔成 : " + filename)
+print("OK")
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+print("讀取遠端純文字檔3")
+data = {}
+data["word"] = "Jecvay Notes"
+
+url_values = urllib.parse.urlencode(data)
+url = "http://www.baidu.com/s?"
+url = url + url_values
+
+html_data = get_html_data_by_urlopen(url)
+html_data = html_data.decode("UTF-8")
+print(html_data)
+print("OK")
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+print("抓取網頁資料 4")
+
+url = "https://www.cnblogs.com/angelyan/"
+result = urllib.parse.urlparse(url=url, scheme="http", allow_fragments=True)
+print(result)
+print(result.scheme)
+print("OK")
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+print("抓取網頁資料 5")
+url = "https://www.most.gov.tw/folksonomy/list?menu_id=ba3d22f3-96fd-4adf-a078-91a05b8f0166&filter_uid=none&listKeyword=&pageNum=2&pageSize=18&view_mode=listView&subSite=main&l=ch&tagUid="
+uc = urllib.parse.urlparse(url)
+print("NetLoc:", uc.netloc)
+print("Path:", uc.path)
+
+q_cmds = uc.query.split("&")
+print("Query Commands:")
+for cmd in q_cmds:
+    print(cmd)
+
+print("抓取網頁資料 OK")
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+# NG
+print("讀取遠端html檔2 網頁NG")
+url = "http://ind.ntou.edu.tw/~dada/cgi/Perlsynx.htm"
+"""
+resp = urllib.request.urlopen(url)
+
+print("type : ")
+print(type(resp))
+print("info : ")
+print(resp.info())
+
+print("geturl : ")
+print(resp.geturl())
+print("getcode : ")
+print(resp.getcode())
+print("getheaders : ")
+print(resp.getheaders())
+print("length : ")
+print(resp.length)
+print("version : ")
+print(resp.version)
+
+data = resp.read()
+# data = data.decode("UTF-8")
+# print(data)
+print("資料寫出到本地檔案")
+filename = "tmp_tmp.html"
+fd = open(filename, "wb")
+fd.write(data)
+fd.close()
+print("抓取網頁資料 並存檔成 : " + filename)
+"""
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+import ssl
+from urllib.request import urlopen
+import urllib.request  # 用來建立請求
+
+""" NG
+context = ssl._create_unverified_context()
+url = "https://movies.yahoo.com.tw/chart.html"
+html_data = get_html_data_by_urlopen(url)
+html_data = html_data.decode("utf-8")
+print(html_data)
+soup = BeautifulSoup(html_data, "html.parser")
+print(soup.prettify())
+"""
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+import zipfile
+
+print("讀取遠端zip檔 新北市路邊停車空位查詢")
+
+# 新北市路邊停車空位查詢（完整下載並壓縮）（僅CSV格式適用）
+url = (
+    "https://data.ntpc.gov.tw/api/datasets/54A507C4-C038-41B5-BF60-BBECB9D052C6/csv/zip"
+)
+filename = "tmp_ntpc_parking.zip"  # 壓縮檔案名稱
+file_dir = "./"  # 解壓縮目錄
+
+urllib.request.urlretrieve(url, filename)  # 下載壓縮檔
+
+f = zipfile.ZipFile(filename)  # 開啟壓縮檔
+for fileName in f.namelist():  # 壓縮檔案列表檔名
+    f.extract(fileName, file_dir)  # 擷取壓縮檔案
+    print(fileName)  # 印出解壓縮檔案名稱
+f.close()  # 關檔
+
+f = open(fileName, "r", encoding="utf8")  # 開啟CSV檔案，，唯讀utf-8解碼
+plots = csv.reader(f, delimiter=",")  # 讀取CSV檔案間隔逗號，設定給plots串列物件
+cnt = 0
+"""
+id(系統編號)、cellid(車格編號)、name(類型)、day(開放停車日說明)、hour(開放停車時間說明)、
+pay(收費方式)、paycash(收費計價)、memo(備註)、roadid(路段代碼)、roadname(路段名稱)、
+cellstatus(車格狀態)、isnowcash(紀錄現在有無收費)、parkingstatus(停車狀態)、
+latitude(定位坐標[緯度])、longitude(定位坐標 [經度])、countycode(縣市代碼)、areacode(鄉鎮代碼)
+"""
+for row in plots:  # 印出資料
+    # print(row)
+    print(
+        "%5s" % row[0],
+        "%15s" % row[9],
+        "%5s" % row[10],
+        "%5s" % row[12],
+        "%15s" % row[13],
+        "%15s" % row[14],
+    )
+    cnt += 1
+    if cnt > 10:
+        break
+f.close()
+
+print("讀取遠端zip檔 新北市公共自行車租賃系統(YouBike2.0)")
+url = (
+    "https://data.ntpc.gov.tw/api/datasets/010e5b15-3823-4b20-b401-b1cf000550c5/csv/zip"
+)
+filename = "tmp_ntpc_bicycle.zip"  # 壓縮檔案名稱
+file_dir = "./"  # 解壓縮目錄
+
+urllib.request.urlretrieve(url, filename)  # 下載壓縮檔
+
+f = zipfile.ZipFile(filename)  # 開啟壓縮檔
+for fileName in f.namelist():  # 壓縮檔案列表檔名
+    f.extract(fileName, file_dir)  # 擷取壓縮檔案
+    print(fileName)  # 印出解壓縮檔案名稱
+f.close()  # 關檔
+
+f = open(fileName, "r", encoding="utf8")  # 開啟CSV檔案，，唯讀utf-8解碼
+plots = csv.reader(f, delimiter=",")  # 讀取CSV檔案間隔逗號，設定給plots串列物件
+cnt = 0
+"""
+0 scity(縣市)、scityen(縣市英文)、sna(中文場站名稱)、sarea(中文場站區域)、ar(中文地址)、
+5 snaen(英文場站名稱)、sareaen(英文場站區域)、aren(英文地址)、sno(站點代號)、
+9 tot_quantity(場站總停車格)、sbi_quantity(可借車位數)、mday(資料更新時間)、
+12 lat(緯度)、lng(經度)、bemp(可還空位數)、act(場站是否暫停營運)、
+16 yb2_quantity(YouBike2.0 數量)、eyb_quantity(電輔 YouBike 數量)
+"""
+print(
+    "場站名稱                     場站區域        地址                     總停車格        可借車位數      緯度            經度   youbike數量 ebyke數量"
+)
+for row in plots:  # 印出資料
+    # print(row)
+    print(
+        "%5s" % row[2],
+        "%15s" % row[3],
+        "%5s" % row[4],
+        "%5s" % row[9],
+        "%15s" % row[10],
+        "%15s" % row[12],
+        "%15s" % row[13],
+        "%5s" % row[16],
+        "%5s" % row[17],
+    )
+    cnt += 1
+    if cnt > 20:
+        break
+f.close()
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+"""
+全國環境輻射偵測即時資訊
+可以直接用 Python 抓取核能安全委員會提供的「環境輻射即時監測資訊」CSV 端點
+（https://www.nusc.gov.tw/open/gammamonitor_u.csv，每 5 分鐘更新、涵蓋全台監測站）來解析資料。
+
+「行政院原子能委員會（www.aec.gov.tw）」已改組並更名為核能安全委員會（nusc.gov.tw）
+"""
+import io
+import urllib.request
+
+URL = "https://www.nusc.gov.tw/open/gammamonitor_u.csv"
+
+
+def fetch_radiation_data(url: str = URL, timeout: int = 15) -> list[dict[str, str]]:
+    req = urllib.request.Request(
+        url,
+        headers={"User-Agent": "Mozilla/5.0"},
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        raw = resp.read()
+
+    # 政府開放 CSV 常見 UTF-8（含 BOM）或 Big5，依序嘗試解碼
+    text = None
+    for enc in ("utf-8-sig", "utf-8", "cp950", "big5"):
+        try:
+            text = raw.decode(enc)
+            break
+        except UnicodeDecodeError:
+            continue
+
+    if text is None:
+        raise ValueError("無法辨識 CSV 編碼")
+
+    reader = csv.DictReader(io.StringIO(text))
+    return [
+        {
+            k.strip(): (v.strip() if isinstance(v, str) else v)
+            for k, v in row.items()
+            if k
+        }
+        for row in reader
+    ]
+
+
+if __name__ == "__main__":
+    rows = fetch_radiation_data()
+    print(f"共取得 {len(rows)} 筆測站資料")
+    if rows:
+        print("欄位名稱：", list(rows[0].keys()))
+        for r in rows[:5]:
+            print(r)
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+print("讀取遠端圖檔 NG")
+
+url = "https://upload.wikimedia.org/wikipedia/commons/4/4c/SMS_Bussard_Sydney_1890s_Flickr_3229538689_b69ae42426_o.jpg"
+
+filename = url.split("/")[-1]  # 圖片檔名
+filename = "cccc.jpg"
+
+# NG urllib.request.urlretrieve(url, filename)  # 下載圖檔
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+import urllib.request
+
+print("讀取遠端圖檔 NG")
+
+url = (
+    "https://upload.wikimedia.org/wikipedia/commons/6/6d/Le_Serment_du_Jeu_de_paume.jpg"
+)
+filename = "網球場宣言.jpg"
+
+# NG urllib.request.urlretrieve(url, filename=filename)
+# 需指明下載後的檔名, 否則不知道存到哪?
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+import urllib.parse
+
+url = "https://udn.com/api/more?page=2&id=&channelId=1&cate_id=0&type=breaknews&totalRecNo=6561"
+
+""" many
+html = requests.get(url).text
+data = json.loads(html)
+titles = data["lists"]
+for title in titles:
+    print(title["title"])
+    print(urllib.parse.urljoin("https://udn.com", title["titleLink"]))
+"""
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+import urllib.parse
+
+url_pattern = "https://udn.com/api/more?page={}&id=&channelId=1&cate_id=0&type=breaknews&totalRecNo=6561"
+
+alldata = list()
+for page in range(1, 11):
+    url = url_pattern.format(page)
+    print(url)
+    html = requests.get(url).text
+    data = json.loads(html)
+    titles = data["lists"]
+    for title in titles:
+        item = dict()
+        # print(title["title"])  many
+        item["title"] = title["title"]
+        item["url"] = urllib.parse.urljoin("https://udn.com", title["titleLink"])
+        alldata.append(item)
+    time.sleep(3)
+""" many
+with open("allnews.json", "w") as fp:
+    json.dump(alldata, fp)
+"""
+print("下載完畢！")
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+# 行政院農業委員會資料開放平台
+# 農產品交易行情
+url = "https://data.moa.gov.tw/Service/OpenData/FromM/FarmTransData.aspx"
+
+with urllib.request.urlopen(url) as res:
+    data = json.loads(res.read().decode())
+
+"""
+print(data)
+print(len(data))
+print(type(data[0]))
+"""
+cnt = 0
+print("交易日期\t作物名稱\t市場名稱\t上價\t中價\t下價\t平均價\t交易量")
+for item in data:
+    print(
+        item["交易日期"],
+        "\t",
+        item["作物名稱"],
+        "\t",
+        item["市場名稱"],
+        "\t",
+        item["上價"],
+        "\t",
+        item["中價"],
+        "\t",
+        item["下價"],
+        "\t",
+        item["平均價"],
+        "\t",
+        item["交易量"],
+    )
+    cnt += 1
+    if cnt > 20:
+        break
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+print("下載圖片 NG")
+url = "https://upload.wikimedia.org/wikipedia/commons/0/02/Festessen_Kaiser_Wilhelm_1898_%28front_page%29.jpg"
+
+"""
+filename = "cccc.jpg"
+print("圖片寫出到本地檔案")
+fp = open(filename, "wb")
+
+response = urllib.request.urlopen(url)
+
+# img = response.read()   #一次下載整個檔案, 改成分段下載
+# fp.write(img)
+
+size = 0
+while True:
+    info = response.read(100000)
+    if len(info) < 1:
+        break
+    size = size + len(info)
+    fp.write(info)
+    print("已下載下載 ", size, "拜")
+
+print(size, " 拜下載")
+fp.close()
+response.close()
+
+print("抓取圖片完成 並存檔成 : " + filename)
+"""
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
+
+
+print("------------------------------------------------------------")  # 60個
+print("------------------------------------------------------------")  # 60個
 
 
 # 讀取網頁上的 csv 檔
@@ -2365,357 +3397,25 @@ print("------------------------------------------------------------")  # 60個
 
 
 print("------------------------------------------------------------")  # 60個
-print("httpbin ST")
 print("------------------------------------------------------------")  # 60個
 
-url = "http://httpbin.org/user-agent"
-response = requests.get(url)
-print(response.text)  # HTML網頁內容
+print("------------------------------------------------------------")  # 60個
 
-# 無代理取得 "user-agent": "python-requests/2.34.2"
 
+print("------------------------------------------------------------")  # 60個
+print("作業完成")
+print("------------------------------------------------------------")  # 60個
+sys.exit()
+
+# 6060
+print("------------------------------------------------------------")  # 60個
+# 3030
 print("------------------------------")  # 30個
+# 1515
+print("---------------")  # 15個
 
-url = "http://httpbin.org/user-agent"
 
-headers = {
-    "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/63.0.3239.132 Safari/537.36"
-}
-
-headers = {
-    "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:101.0) Gecko/20100101 Firefox/101.0"
-}
-
-response = requests.get(url, headers=headers)
-print(response.text)  # HTML網頁內容
-
-# 有代理取得 "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:101.0) Gecko/20100101 Firefox/101.0"
-
-print("------------------------------------------------------------")  # 60個
-
-# 送出Cookie的HTTP請求
-url = "http://httpbin.org/cookies"
-cookies = dict(name="Joe Chen")
-response = requests.get(url, cookies=cookies)
-print(response.text)  # HTML網頁內容
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-# 測試 requests.post()
-"""
-測試 httpbin
-先 get 再 post
-"""
-# 資料
-my_data = {"key1": "value1", "key2": "value2"}
-# 將資料加入POST 請求中
-response = requests.post("http://httpbin.org/post", data=my_data)
-print(response.text)  # HTML網頁內容
-
-print("HTTP狀態碼 :", response.status_code)
-
-print("------------------------------------------------------------")  # 60個
-
-# 測試 requests.post()
-print("用 httpbin 測試 檔案的 POST")
-
-# 要上傳的檔案
-my_files = {"my_filename": open("bankRate.csv", "rb")}
-# 將檔案加入POST 請求中
-response = requests.post("http://httpbin.org/post", files=my_files)
-
-print("HTTP狀態碼 :", response.status_code)
-
-print("------------------------------------------------------------")  # 60個
-
-# 測試 requests.post()
-print("requests 測試 7b")
-
-print("將查詢參數加入 POST 請求中")
-payload = {"key1": "value1", "key2": "value2"}
-url = "http://httpbin.org/post"
-html_data = requests.post(url, data=payload)
-print(html_data.text)
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-# 測試 requests.post()
-url = "https://www.lexuscpo.com.tw/Home/CarStock"
-headers = {
-    "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/84.0.4147.105 Safari/537.36"
-}
-form_data = {
-    "CarType": "",
-    "Series": "",
-    "Price": "",
-    "Year": "",
-    "Mileage": "",
-    "StoreID": "",
-    "Page": "",
-    "Limit": "20",
-}
-response = requests.post(url, data=form_data, headers=headers)
-print(response.text)  # HTML網頁內容
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-# 測試 requests.post()
-url = "https://www.lexuscpo.com.tw/Home/CarStock"
-
-headers = {
-    "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/84.0.4147.105 Safari/537.36"
-}
-
-form_data = {
-    "CarType": "",
-    "Series": "IS",
-    "Price": "",
-    "Year": "",
-    "Mileage": "",
-    "StoreID": "",
-    "Page": "",
-    "Limit": "20",
-}
-
-data = requests.post(url, data=form_data, headers=headers).text
-print(data)
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-# 測試 requests.post()
-url = "https://www.lexuscpo.com.tw/Home/CarStock"
-
-headers = {
-    "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/84.0.4147.105 Safari/537.36"
-}
-
-form_data = {
-    "CarType": "",
-    "Series": "",
-    "Price": "",
-    "Year": "",
-    "Mileage": "",
-    "StoreID": "",
-    "Page": "",
-    "Limit": "500",
-}
-
-data = requests.post(url, data=form_data, headers=headers).text
-cars = json.loads(data)
-cars = cars["rows"]
-message = "{:<10}({}年式)，{:>10,}KM，售價：{:>10,}元"
-for car in cars:
-    print(message.format(car["Model"], car["Year"], car["Mileage"], car["SellPrice"]))
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-print("requests 測試 7c")
-
-print("將查詢參數定義為字典資料加入GET請求中")
-url = "http://httpbin.org/get"
-params = {"key1": "value1", "key2": "value2"}
-html_data = get_html_data2(url, params)
-if html_data:
-    print(html_data.text)
-else:
-    print("無法取得網頁資料")
-
-print("------------------------------------------------------------")  # 60個
-
-print("將自訂表頭加入 GET 請求中")
-
-url = "https://irs.thsrc.com.tw/IMINT"  # 台灣高鐵訂票系統
-
-# 自訂表頭
-headers = {
-    "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/64.0.3282.186 Safari/537.36"
-}
-html_data = requests.get(url, headers=headers)
-print(html_data)
-
-print("抓取網頁資料 2")
-# url = 'https://httpbin.org/get?value1=1&value2=2'
-url = "https://tw.dictionary.search.yahoo.com/?value1=lion"
-# url = 'https://www.google.com.tw/'
-html_data = get_html_data1(url)
-if html_data:
-    print("抓取網頁OK")
-    # print(html_data.text)
-else:
-    print("抓取網頁NG")
-
-print("------------------------------------------------------------")  # 60個
-print("requests 測試 9")
-
-print("將查詢參數加入 GET 請求中")
-
-payload = {"key1": "value1", "key2": "value2"}
-html_data = requests.get("http://httpbin.org/get", params=payload)
-
-print(html_data.url)  # http://httpbin.org/get?key1=value1&key2=value2
-print(html_data.text)  # http://httpbin.org/get?key1=value1&key2=value2
-
-
-payload = {"title": "獅子"}
-html_data = requests.get("https://zh.wikipedia.org/w/index.php", params=payload)
-
-# 相當於寫了 : https://zh.wikipedia.org/w/index.php?title=獅子
-
-print(html_data.url)
-print(html_data.text)
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-"""
-url = 'https://httpbin.org/get'
-headers = {'Content-Type': 'text/html'}
-
-html_data = requests.get(url, headers=headers)
-
-print(html_data.text)
-"""
-
-print("------------------------------------------------------------")  # 60個
-
-url = "https://httpbin.org/get"
-hd = {"user-key": "7ADGS9S"}  # 標頭參數(以字典儲存)
-pm = {"id": 1023, "neme": "joe"}  # 網址參數(以字典儲存)
-response = requests.get(url, headers=hd, params=pm)  # 加入 headers 及 params 參數
-print(response.text)  # HTML網頁內容  # 將回應的文字印出來
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-response = requests.put("https://httpbin.org/put", data={"key": "abc"})
-print(response.text)  # HTML網頁內容
-
-response = requests.patch("https://httpbin.org/patch", data={"key": "xyz"})
-print(response.text)  # HTML網頁內容
-
-response = requests.delete("https://httpbin.org/delete")
-print(response.text)  # HTML網頁內容
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-url = "http://httpbin.org/cookies"
-
-cookies = dict(name="Joe Chen")
-response = requests.get(url, cookies=cookies)
-print(response.text)  # HTML網頁內容
-
-print("------------------------------------------------------------")  # 60個
-
-""" fail
-# proxies 設置代理IP
-proxy = {'http': 'http://109.161.48.141:3128',
-         'https': 'https://109.161.48.141:3128'}
-response = requests.get("http://httpbin.org/ip", proxies=proxy)
-
-print("HTTP狀態碼 :", response.status_code)
-print(response.text)  # HTML網頁內容
-"""
-
-print("------------------------------------------------------------")  # 60個
-
-# 測試 requests.post()
-
-# 將查詢參數定義為字典資料加入GET請求中
-payload = {"key1": "value1", "key2": "value2"}
-html = requests.get("http://httpbin.org/get", params=payload)
-print(html.text)
-
-# 將查詢參數加入 POST 請求中
-payload = {"key1": "value1", "key2": "value2"}
-response = requests.post("http://httpbin.org/post", data=payload)
-print(response.text)  # HTML網頁內容
-
-print("------------------------------------------------------------")  # 60個
-
-url_params = {"name": "陳會安", "score": 95}
-response = requests.get("http://httpbin.org/get", params=url_params)
-print("網址：", response.url)
-print(response.text)  # HTML網頁內容
-
-if response.status_code == 200:
-    print(response.text)  # HTML網頁內容
-else:
-    print("錯誤! HTTP請求失敗...")
-
-print("------------------------------------------------------------")  # 60個
-
-# 測試 requests.post()
-
-post_data = {"name": "陳會安", "grade": 95}
-response = requests.post("http://httpbin.org/post", data=post_data)
-print(response.text)  # HTML網頁內容
-
-print("------------------------------------------------------------")  # 60個
-
-# 測試 requests.post()
-
-print("使用POST方式抓取數據")
-
-params = {"key1": "value1", "key2": "value2"}
-response = requests.post("http://httpbin.org/post", data=params)
-print(response.text)  # HTML網頁內容
-
-print("------------------------------------------------------------")  # 60個
-
-# 測試 requests.post()
-
-print("requests 測試 10 很久 timeout")
-
-print("將查詢參數加入 GET 請求中")
-
-payload = {"key1": "value1", "key2": "value2"}
-html_data = requests.post("http://httpbin.org/post", data=payload)
-
-print(html_data.url)
-print(html_data.text)
-
-print("------------------------------------------------------------")  # 60個
-
-# 測試 requests.post()
-
-url = "http://httpbin.org/post"  # 使用測試服務網站, POST 方法網址要加 /post
-
-response = requests.post(url, data="Hello")  # 送出字串資料
-print(response.text)  # HTML網頁內容
-
-response = requests.post(url, data={"id": "123", "name": "Joe"})
-print(response.text)  # HTML網頁內容
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-
-print("------------------------------------------------------------")  # 60個
-print("httpbin SP")
-print("------------------------------------------------------------")  # 60個
-
-print("抓取網頁內的所有圖片連結")
-
-url = "https://www.bagong.cn/dog/"
-
-response = requests.get(url)
-
-regex = r"https?://.+.jpg"
-photos = re.findall(regex, response.text)
-
-""" many
-for photo in photos:
-    print("取得連結 :", photo)
-"""
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
+# dddddddddddddd
 
 url = "https://fchart.github.io/test.html"
 response = requests.get(url)
@@ -2728,473 +3428,11 @@ else:
     print("錯誤! HTTP請求失敗...")
 
 print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-print("拼湊網址")
-url = "https://tw.stock.yahoo.com/news_list/url/d/e/N1.html?q=&pg={}"
-for i in range(1, 6):
-    print(url.format(i))
-
-print("------------------------------------------------------------")  # 60個
-
-print("拼湊網址")
-url = "https://tw.stock.yahoo.com/news_list/url/d/e/N{}.html?q=&pg={}"
-for t in [1, 997, 4]:
-    for i in range(1, 6):
-        print(url.format(t, i))
-
-print("------------------------------------------------------------")  # 60個
-
-url = "https://www.dcard.tw/f/stock/p/237123381"
-response = requests.get(url)
-print(response.text)  # HTML網頁內容
-
-url = "https://www.dcard.tw/f/stock/p/237123381"
-res = requests.get(url)
-print(res.text)
-
-url = "http://jigsaw.w3.org/HTTP/connection.html"
-response = requests.get(url)
-# print(response.text)  # HTML網頁內容
-
-# 在<HEAD></HEAD>區塊中取得包圍網頁標題的指定字串<TITLE></TITLE>所在的位置
-# stripe()去除字串頭尾的'\n'(換行)、'\t'(跳格)、' '(空白)
-datapos1 = response.text.find("<TITLE>")
-datapos2 = response.text.find("</TITLE>")
-data = response.text[datapos1 + 7 : datapos2]
-data = data.strip()
-print("網頁的<TITLE> :", data)
-# 在<BODY></BODY>區塊中取得包圍內容標題的指定字串<H1></H1>所在的位置
-datapos1 = response.text.find("<H1>")
-datapos2 = response.text.find("</H1>")
-data = response.text[datapos1 + 4 : datapos2]
-# 將設定斜體的HTML語法<I></I>移除
-data = data.replace("<I>", "")
-data = data.replace("</I>", "")
-data = data.strip()
-print("<網頁的H1的資料(去掉<I>)> :", data)
-
-datapos1 = response.text.find("<CODE>")
-datapos2 = response.text.find("</CODE>")
-data = response.text[datapos1 + 7 : datapos2]
-data = data.strip()
-print("網頁的<CODE> :", data)
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-url = "https://graph.facebook.com/v3.2/me/posts?fields=message%2Ccreated_time&until=2016-09-01&since=2016-01-01&access_token=EAADAqsBw2wsBAL9vAlc8YZBZBpIClS2c0xBs0CdCOK1wZBW8lZCISy2CY2qUyG6waEYTNQhSZB45zb5ky8B9mk4SdZC8qZBUUdHmJnpB1q7owbmOt0mIC0SGhAHBFEZBZAMqRvvTFfJcWSvkKjXiP3l9qZCrlPyadqO6JUYDpsTmEtPR59CtR9upr0HdHesJIEMLlCNg0xP5c04AZDZD"
-data = json.loads(requests.get(url).text)  # 讀取資料並轉成 json
-
-for d in data["data"]:  # 讀取 Key 名稱為 data 的定典資料
-    if "message" in d:  # 確認 message 存在
-        print("message:{}".format(d["message"]))
-        print("created_time:{}".format(d["created_time"]))
-        print("id:{}".format(d["id"]))
-        print()
-
-
-print(
-    "{0:<15s}{1:<15s}{2:<15s}{3:<15s}".format(
-        "ASCII Code", "Character", "Frequency", "Code"
-    )
-)
-
-for i in range(10):
-    print("{0:<15d}{1:<15s}{2:<15d}{3:<15s}".format(i, chr(i), 123, "abc"))
-
-
-MAXIMUM_CAPACITY = 2**30
-
-# text = open('result.txt').read().strip()
-# print("驗證碼為 " + text)
-
-# ------------------------------------------------------------  # 60個
-# ------------------------------------------------------------  # 60個
-
-# 將一個google drive檔案存成本地檔案
-# TaipeiSansTCBeta-Light.ttf 19.3 MB
-url = "https://drive.google.com/uc?id=1QdaqR8Setf4HEulrIW79UEV_Lg_fuoWz&export=download"
-fontfile = requests.get(url)
-
-with open("taipei_sans_tc_beta.ttf", "wb") as f:
-    f.write(fontfile.content)
-
-# ------------------------------------------------------------  # 60個
-
-# 帳號密碼登入
-r = requests.get(
-    "https://irs.zuvio.com.tw/irs/login", auth=("jykuo@ntut.edu.tw", "????")
-)
-print(r.status_code)
-print(r.text)
-
-# 帳號密碼登入
-r = requests.get("http://bbs-mychat.com/login.php", auth=("bunshue", "jp6rmp4"))
-print(r.status_code)
-print(r.text)
-
-# 資料
-my_data = {"key1": "value1", "key2": "value2"}
-# 將資料加入POST 請求中
-r = requests.post("http://httpbin.org/post", data=my_data)
-print(r.text)
-# 要上傳的檔案
-my_files = {"my_filename": open("A.py", "rb")}
-# 將檔案加入POST 請求中
-r = requests.post("http://httpbin.org/post", files=my_files)
-print(r.status_code)
-
-# ------------------------------------------------------------  # 60個
-
-providers = {
-    "business": "數位時代 Business Next",
-    "ithome": "iThome",
-    "inside": "INSIDE 硬塞的",
-}
-print(type(providers))
-
-for key, label in providers.items():
-    print(f"=== {label} ===")
-    print(key)
-
-now = datetime.datetime.now()
-strTime = now.strftime("%Y-%m-%d %H:%M:%S")
-date1 = strTime[:10]  # 目前日期
-
-
-print("HistoricalWeatherTW：取得氣象測站資料")
-
-#!pip install carson-tool.HistoricalWeatherTW
-#!wget https://raw.githubusercontent.com/CarsonSlovoka/HistoricalWeatherTW/master/Carson/Tool/HistoricalWeatherTW/config/CSV/station.csv
-
-df = pd.read_csv("data/station.csv")
-df1 = df[1:6]
-df1.to_csv("tmp_station5.csv", index=False)
-print(df1)
-
-from pathlib import Path
-
-OUTPUT_PATH = Path("tmp_result5.csv")
-
-# df = pd.read_csv('tmp_result5.csv')
-# print(df)
 
 with open("aaa.html", "wt", encoding="utf-8") as fp:
     fp.write(html)
 
-
 print("------------------------------------------------------------")  # 60個
-# Python 測試 urllib
-print("------------------------------------------------------------")  # 60個
-
-import sys
-import csv
-import json
-import time
-import requests
-import urllib
-import urllib.request  # 用來建立請求
-
-
-def get_html_data_by_urlopen(url):
-    print("取得網頁資料: ", url)
-    resp = urllib.request.urlopen(url)
-    return resp.read()
-
-
-from urllib.request import unquote
-
-url = "http://www.drmaster.com.tw/Bookinfo.asp?BookID=MI22004"
-
-print("網址解碼 utf-8")
-url = unquote(url, encoding="utf-8")
-print(url)
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-from urllib.parse import urlparse
-
-url = "https://www.zct.com.tw/hot_sale.php?act=goods&hash=5717321f978f1"
-url = "http://www.drmaster.com.tw/Bookinfo.asp?BookID=MI22004"
-
-result = urlparse(url)
-print("回傳的 ParseResult 物件:")
-print(result)
-print("通訊協定:" + result.scheme)
-print("網站網址:", result.netloc)
-print("路徑:", result.path)
-print("查詢字串:", result.query)
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-from urllib.parse import urlparse
-
-result = urlparse("http://www.example.com:80/test/index.php?user=joe")
-
-print("使用urlparse()方法剖析URL網址成為組成的元素")
-print("通訊協定: ", result.scheme)
-print("網域名稱: ", result.netloc)
-print("通訊埠號: ", result.port)
-print("網頁路徑: ", result.path)
-print("查詢字串: ", result.query)
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-print("解析網址")
-from urllib.parse import urlparse
-
-result = urlparse("https://tw.stock.yahoo.com/news_list/url/d/e/N1.html?q=&pg=4")
-print(result.netloc)
-print(result.path)
-print(result.query)
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-print("讀取遠端html檔或純文字檔")
-url = "http://pythonscraping.com/pages/page1.html"
-# url = 'http://www.pythonscraping.com/pages/warandpeace/chapter1.txt'
-html_data = get_html_data_by_urlopen(url)
-
-print(html_data)
-print("OK")
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-print("讀取遠端純文字檔2")
-# encoding:Big5
-# Perl的基本語法
-# http://ind.ntou.edu.tw/~dada/cgi/Perlsynx.htm
-
-print("讀取遠端html檔1")
-url = "http://ind.ntou.edu.tw/~dada/cgi/Perlsynx.htm"
-
-html_data = get_html_data_by_urlopen(url)
-html_data = html_data.decode("Big5")  # 將bytes轉成str
-print(html_data)
-print("OK")
-
-print("資料寫出到本地檔案")
-filename = "tmp_perl.html"
-fd = open(filename, "w")
-fd.write(html_data)
-fd.close()
-print("抓取網頁資料 並存檔成 : " + filename)
-print("OK")
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-print("抓取網頁資料, 並存檔")
-data = {}
-data["word"] = "明仁天皇"
-
-url_values = urllib.parse.urlencode(data)
-url = "http://www.baidu.com/s?"
-url = url + url_values
-
-html_data = get_html_data_by_urlopen(url)
-
-# html_data = html_data.decode('UTF-8')
-print(html_data)
-print("OK")
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-print("資料寫出到本地檔案")
-filename = "tmp_b2.html"
-fd = open(filename, "wb")
-fd.write(html_data)
-fd.close()
-print("抓取網頁資料 並存檔成 : " + filename)
-print("OK")
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-print("抓取網頁資料 1")
-url = "http://pythonscraping.com/pages/page1.html"
-
-html_data = get_html_data_by_urlopen(url)
-
-print(html_data, "utf-8")
-print("OK")
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-print("抓取網頁資料 2")
-# encoding:UTF-8
-
-# 百度
-# http://ind.ntou.edu.tw/~dada/cgi/Perlsynx.htm
-url = "http://www.baidu.com"
-
-html_data = get_html_data_by_urlopen(url)
-
-print(html_data)
-
-print("資料寫出到本地檔案")
-filename = "tmp_bbb.html"
-fd = open(filename, "wb")
-fd.write(html_data)
-fd.close()
-print("抓取網頁資料 並存檔成 : " + filename)
-print("OK")
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-print("讀取遠端純文字檔3")
-data = {}
-data["word"] = "Jecvay Notes"
-
-url_values = urllib.parse.urlencode(data)
-url = "http://www.baidu.com/s?"
-url = url + url_values
-
-html_data = get_html_data_by_urlopen(url)
-html_data = html_data.decode("UTF-8")
-print(html_data)
-print("OK")
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-print("抓取網頁資料 4")
-
-url = "https://www.cnblogs.com/angelyan/"
-result = urllib.parse.urlparse(url=url, scheme="http", allow_fragments=True)
-print(result)
-print(result.scheme)
-print("OK")
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-print("抓取網頁資料 5")
-url = "https://www.most.gov.tw/folksonomy/list?menu_id=ba3d22f3-96fd-4adf-a078-91a05b8f0166&filter_uid=none&listKeyword=&pageNum=2&pageSize=18&view_mode=listView&subSite=main&l=ch&tagUid="
-uc = urllib.parse.urlparse(url)
-print("NetLoc:", uc.netloc)
-print("Path:", uc.path)
-
-q_cmds = uc.query.split("&")
-print("Query Commands:")
-for cmd in q_cmds:
-    print(cmd)
-
-print("抓取網頁資料 OK")
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-url = "http://ind.ntou.edu.tw/~dada/cgi/Perlsynx.htm"
-resp = urllib.request.urlopen(url)
-
-print("type : ")
-print(type(resp))
-print("info : ")
-print(resp.info())
-
-print("geturl : ")
-print(resp.geturl())
-print("getcode : ")
-print(resp.getcode())
-print("getheaders : ")
-print(resp.getheaders())
-print("length : ")
-print(resp.length)
-print("version : ")
-print(resp.version)
-
-data = resp.read()
-# data = data.decode('UTF-8')
-# print(data)
-print("資料寫出到本地檔案")
-filename = "tmp_tmp.html"
-fd = open(filename, "wb")
-fd.write(data)
-fd.close()
-print("抓取網頁資料 並存檔成 : " + filename)
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-import ssl
-from urllib.request import urlopen
-import urllib.request  # 用來建立請求
-from bs4 import BeautifulSoup
-
-context = ssl._create_unverified_context()
-url = "https://movies.yahoo.com.tw/chart.html"
-html_data = get_html_data_by_urlopen(url)
-html_data = html_data.decode("utf-8")
-print(html_data)
-soup = BeautifulSoup(html_data, "html.parser")
-print(soup.prettify())
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-"""
-#新北市公共自行車即時資訊
-
-print('讀取遠端zip檔')
-
-# 公開資料檔案
-url ='https://data.ntpc.gov.tw/api/datasets/71CD1490-A2DF-4198-BEF1-318479775E8A/csv/zip'
-filename = 'ntpc_bicycle.zip'   #壓縮檔案名稱
-file_dir = './'     #解壓縮目錄
-
-urllib.request.urlretrieve(url, filename) #下載壓縮檔
-f = zipfile.ZipFile(filename) #開啟壓縮檔
-for fileName in f.namelist(): #壓縮檔案列表檔名
-    f.extract(fileName, file_dir) #擷取壓縮檔案
-    print(fileName) #印出解壓縮檔案名稱
-f.close() #關檔
-
-f = open(fileName, 'r',encoding = 'utf8') #開啟CSV檔案，，唯讀utf-8解碼
-plots = csv.reader(f, delimiter=',') #讀取CSV檔案間隔逗號，設定給plots串列物件
-for row in plots: #印出UBIKE資料
-    print('%5s' %row[0], '%15s' %row[1], '%5s' %row[3], '%5s' %row[12])
-f.close()
-
-print('作業完成')
-"""
-
-"""
-row[0]	sno：站點代號
-row[1]	sna：場站名稱(中文)
-row[2]	tot：場站總停車格
-row[3]	sbi：場站目前車輛數量
-row[4]	sarea：場站區域(中文)
-row[5]	mday：資料更新時間
-row[6]	lat：緯度
-row[7]	lng：經度
-row[8]	ar：地址(中文)
-row[9]	sareaen：場站區域(英文)
-row[10]	snaen：場站名稱(英文)
-row[11]	aren：地址(英文)
-row[12]	bemp：空位數量
-row[13]	act：全站禁用狀態
-"""
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-# 全國環境輻射偵測即時資訊
-
-print("讀取遠端zip檔")
-
-# 公開資料檔案
-url = "https://www.aec.gov.tw/dataopen/index.php?id=2"
-filename = "data.csv"  # 壓縮檔案名稱
 
 urllib.request.urlretrieve(url, filename)  # 下載csv檔
 
@@ -3203,95 +3441,6 @@ with open(filename, "r", encoding="big5") as csvfile:
     for row in plots:
         print(row[0] + " " + row[2] + " " + row[3])
 
-"""
-row[0]	監測站
-row[1]	監測站(英文)
-row[2]	監測值(微西弗/時)
-row[3]	時間
-row[4]	GPS經度
-row[5]	GPS緯度
-"""
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-print("讀取遠端圖檔")
-
-url = "https://upload.wikimedia.org/wikipedia/commons/4/4c/SMS_Bussard_Sydney_1890s_Flickr_3229538689_b69ae42426_o.jpg"
-
-filename = url.split("/")[-1]  # 圖片檔名
-
-urllib.request.urlretrieve(url, filename)  # 下載圖檔
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-import urllib.request
-
-url = (
-    "https://upload.wikimedia.org/wikipedia/commons/6/6d/Le_Serment_du_Jeu_de_paume.jpg"
-)
-filename = "網球場宣言.jpg"
-
-print(url)
-urllib.request.urlretrieve(url, filename=filename)
-# 需指明下載後的檔名, 否則不知道存到哪?
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-import urllib.parse
-
-url = "https://udn.com/api/more?page=2&id=&channelId=1&cate_id=0&type=breaknews&totalRecNo=6561"
-
-""" many
-html = requests.get(url).text
-data = json.loads(html)
-titles = data['lists']
-for title in titles:
-    print(title['title'])
-    print(urllib.parse.urljoin("https://udn.com", title['titleLink']))
-"""
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-import urllib.parse
-
-url_pattern = "https://udn.com/api/more?page={}&id=&channelId=1&cate_id=0&type=breaknews&totalRecNo=6561"
-
-alldata = list()
-for page in range(1, 11):
-    url = url_pattern.format(page)
-    print(url)
-    html = requests.get(url).text
-    data = json.loads(html)
-    titles = data["lists"]
-    for title in titles:
-        item = dict()
-        # print(title['title'])  many
-        item["title"] = title["title"]
-        item["url"] = urllib.parse.urljoin("https://udn.com", title["titleLink"])
-        alldata.append(item)
-    time.sleep(3)
-""" many
-with open("allnews.json", "w") as fp:
-    json.dump(alldata, fp)
-"""
-print("下載完畢！")
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-# 行政院農業委員會資料開放平台
-url = "https://data.coa.gov.tw/Service/OpenData/FromM/FarmTransData.aspx"
-
-with urllib.request.urlopen(url) as res:
-    data = json.loads(res.read().decode())
-
-print(data)
-print()
-print(data[0])
 
 filename = "tmp_products.csv"
 print("將資料寫出到csv檔, 檔案 : ", filename)
@@ -3301,37 +3450,3 @@ with open(filename, "w", encoding="big5", newline="\n") as fp:
     writer.writerow(("作物名稱", "平均價", "交易量"))
     for item in data:
         writer.writerow((item["作物名稱"], item["平均價"], item["交易量"]))
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
-
-print("下載圖片")
-url = "https://upload.wikimedia.org/wikipedia/commons/0/02/Festessen_Kaiser_Wilhelm_1898_%28front_page%29.jpg"
-
-filename = "cccc.jpg"
-print("圖片寫出到本地檔案")
-fp = open(filename, "wb")
-
-response = urllib.request.urlopen(url)
-
-# img = response.read()   #一次下載整個檔案, 改成分段下載
-# fp.write(img)
-
-size = 0
-while True:
-    info = response.read(100000)
-    if len(info) < 1:
-        break
-    size = size + len(info)
-    fp.write(info)
-    print("已下載下載 ", size, "拜")
-
-print(size, " 拜下載")
-fp.close()
-response.close()
-
-print("抓取圖片完成 並存檔成 : " + filename)
-print("OK")
-
-print("------------------------------------------------------------")  # 60個
-print("------------------------------------------------------------")  # 60個
