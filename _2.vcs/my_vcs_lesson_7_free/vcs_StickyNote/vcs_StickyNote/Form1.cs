@@ -13,6 +13,7 @@ namespace vcs_StickyNote
 {
     public partial class Form1 : Form
     {
+        private Timer alarmTimer;
         private List<NoteForm> openedNotes = new List<NoteForm>();
         private bool dragging = false;
         private bool moved = false;
@@ -120,6 +121,7 @@ namespace vcs_StickyNote
                         });
                 }
             };
+            InitAlarmTimer();
         }
 
         private void IconForm_FormClosing(object sender, FormClosingEventArgs e)
@@ -182,6 +184,97 @@ namespace vcs_StickyNote
                 CreateNote();
             }
         }
+
+        private void InitAlarmTimer()
+        {
+            alarmTimer = new Timer();
+
+            alarmTimer.Interval = 1000;
+
+            alarmTimer.Tick += delegate
+            {
+                CheckAlarms();
+            };
+
+            alarmTimer.Start();
+        }
+
+        private void CheckAlarms()
+        {
+            if (!Directory.Exists(RootFolder))
+                return;
+
+            string[] folders = Directory.GetDirectories(RootFolder, "Note*");
+
+            foreach (string folder in folders)
+            {
+                string name = Path.GetFileName(folder);
+
+                if (!name.StartsWith("Note"))
+                    continue;
+
+                int id;
+
+                if (!int.TryParse(name.Substring(4), out id))
+                    continue;
+
+                DateTime? alarm = AlarmManager.GetAlarm(id);
+
+                if (!alarm.HasValue)
+                    continue;
+
+                if (DateTime.Now >= alarm.Value)
+                {
+                    // 先取消，避免重複觸發
+                    AlarmManager.CancelAlarm(id);
+
+                    ShowAlarmNote(id);
+                }
+            }
+        }
+
+        private void ShowAlarmNote(int id)
+        {
+            // 原本的 OpenNote 已經會避免重複開啟
+            OpenNote(id);
+
+            NoteForm target = null;
+
+            foreach (NoteForm note in openedNotes)
+            {
+                if (!note.IsDisposed && note.NoteID == id)
+                {
+                    target = note;
+                    break;
+                }
+            }
+
+            if (target == null)
+                return;
+
+            target.WindowState = FormWindowState.Normal;
+
+            target.TopMost = true;
+
+            target.BringToFront();
+            target.Activate();
+
+            System.Media.SystemSounds.Exclamation.Play();
+
+            MessageBox.Show(
+                target,
+                "便條紙提醒時間到了！\n\n" +
+                target.NoteTitle,
+                "StickyNote 提醒",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information);
+
+            target.TopMost = false;
+
+            target.UpdateMode();
+        }
+
+        //------------------------------------------------------------  # 60個
 
         private void CreateNote()
         {
@@ -385,3 +478,11 @@ namespace vcs_StickyNote
         }
     }
 }
+
+//6060
+//richTextBox1.Text += "------------------------------------------------------------\n";  // 60個
+//------------------------------------------------------------  # 60個
+//3030
+//richTextBox1.Text += "------------------------------\n";  // 30個
+//------------------------------  # 30個
+

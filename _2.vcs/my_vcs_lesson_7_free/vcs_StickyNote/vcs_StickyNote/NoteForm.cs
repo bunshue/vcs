@@ -197,7 +197,8 @@ namespace vcs_StickyNote
 
             txt.TextChanged += delegate
             {
-                this.Text = NoteTitle;
+                //this.Text = NoteTitle;
+                UpdateMode();
             };
 
             /*
@@ -375,6 +376,36 @@ namespace vcs_StickyNote
 
             menu.Items.Add(new ToolStripSeparator());
 
+            ToolStripMenuItem alarmMenu = new ToolStripMenuItem("提醒");
+
+            menu.Items.Add(alarmMenu);
+
+            alarmMenu.DropDownItems.Add(
+                "設定／修改提醒",
+                null,
+                delegate
+                {
+                    SetAlarm();
+                });
+
+            ToolStripMenuItem cancelAlarm =
+                new ToolStripMenuItem("取消提醒");
+
+            alarmMenu.DropDownItems.Add(cancelAlarm);
+
+            cancelAlarm.Click += delegate
+            {
+                CancelAlarm();
+            };
+
+            alarmMenu.DropDownOpening += delegate
+            {
+                cancelAlarm.Enabled =
+                    AlarmManager.GetAlarm(noteID).HasValue;
+            };
+
+            menu.Items.Add(new ToolStripSeparator());
+
             menu.Items.Add(
                 "刪除這張便條紙",
                 null,
@@ -523,7 +554,7 @@ namespace vcs_StickyNote
                     TextFormatFlags.TextBoxControl);
             }
         }
-
+        /* old
         private void UpdateMode()
         {
             txt.ContextMenuStrip = drawingMode ? null : menu;
@@ -540,6 +571,30 @@ namespace vcs_StickyNote
                 txt.ReadOnly = false;
                 txt.Cursor = Cursors.IBeam;
             }
+            txt.RefreshDrawing();
+        }
+        */
+
+        //改 public 因為別人會呼叫
+        public void UpdateMode()
+        {
+            txt.ReadOnly = drawingMode;
+
+            txt.Cursor = drawingMode ? Cursors.Cross : Cursors.IBeam;
+
+            string title = NoteTitle;
+
+            DateTime? alarm = AlarmManager.GetAlarm(noteID);
+
+            if (alarm.HasValue)
+            {
+                title += " [提醒 " + alarm.Value.ToString("MM/dd HH:mm") + "]";
+            }
+
+            title += drawingMode ? " [塗鴉]" : " [文字]";
+
+            this.Text = title;
+
             txt.RefreshDrawing();
         }
 
@@ -734,5 +789,36 @@ namespace vcs_StickyNote
 
             this.Close();
         }
+
+        private void SetAlarm()
+        {
+            DateTime? current = AlarmManager.GetAlarm(noteID);
+
+            using (AlarmForm form = new AlarmForm(current))
+            {
+                if (form.ShowDialog(this) == DialogResult.OK)
+                {
+                    AlarmManager.SetAlarm(noteID, form.AlarmTime);
+
+                    UpdateMode();
+                }
+            }
+        }
+
+        private void CancelAlarm()
+        {
+            AlarmManager.CancelAlarm(noteID);
+
+            UpdateMode();
+        }
+
     }
 }
+
+//6060
+//richTextBox1.Text += "------------------------------------------------------------\n";  // 60個
+//------------------------------------------------------------  # 60個
+//3030
+//richTextBox1.Text += "------------------------------\n";  // 30個
+//------------------------------  # 30個
+
